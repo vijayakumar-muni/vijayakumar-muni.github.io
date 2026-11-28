@@ -344,7 +344,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #bcdemo .bc-res{margin-top:.9rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--chip)}
 #bcdemo .bc-res+.bc-d{margin-top:.8rem;padding-top:.6rem}
 .bc-rc a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
-[id^="bc-case"]{scroll-margin-top:5rem}  
+[id^="bc-case"]{scroll-margin-top:5rem} 
+.dm-amx input.dm-np{text-indent:.584em}
+.dm-amx td.dm-ro.dm-np{text-indent:.662em}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1568,6 +1570,9 @@ window.__bcSim=simRefresh;simRefresh();
 window.__bc={analyse:()=>analyse(),get nodes(){return nodes},get edges(){return edges},sim:SIM,pos:pos};
 })()}catch(e){console.error("[bcdemo]",e)}
 </script>
+<script>
+(function(){const neg=s=>/^\s*[-\u2212]/.test(s);function f(r){r.querySelectorAll(".dm-amx input").forEach(i=>i.classList.toggle("dm-np",!neg(i.value)));r.querySelectorAll(".dm-amx td.dm-ro").forEach(c=>c.classList.toggle("dm-np",!neg(c.textContent)))}["demo","bcdemo"].forEach(id=>{const r=document.getElementById(id);if(!r)return;f(r);new MutationObserver(()=>f(r)).observe(r,{childList:true,subtree:true,characterData:true});r.addEventListener("input",()=>f(r))})})();
+</script>  
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
