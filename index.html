@@ -385,6 +385,20 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .bc-lgi{display:inline-flex;align-items:center;gap:.3rem;line-height:1}
 .bc-lgi svg{width:20px;height:6px;flex:none}
 .bc-lgi mjx-container{margin:0!important;font-size:88%!important}  
+#lfdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem}
+#lfdemo .bc-n text{font-family:MJXTEX,"Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif!important;font-size:17px!important;dominant-baseline:alphabetic!important;transform:translateY(5.6px)}
+#lfdemo[hidden]{display:none!important}
+#lfdemo>.bc-p{margin-bottom:.4rem}
+#lfdemo .bc-res{margin-top:.9rem;padding:.55rem .9rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--chip)}
+#lfdemo .bc-res:has(.bc-rw)::before{content:"Analysis of the MAS drawn above";display:block;font:600 .68rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:.45rem}
+#lfdemo .bc-res+.bc-d{margin-top:.8rem;padding-top:.6rem}
+#lfdemo .bc-lm{margin-top:.6rem;font-size:.9rem}
+.lf-ld{font-size:.62rem;color:var(--mute);margin-left:.25rem}
+@media(min-width:1060px){#lfdemo .bc-p>.bc-bar{gap:.3rem}
+#lfdemo .bc-p>.bc-bar button{padding-left:.6rem;padding-right:.6rem}
+#lfdemo .bc-p>.bc-bar .bc-ex{flex:0 1 auto;width:7.4rem}
+#lfdemo .bc-p>.bc-bar .bc-w{width:2.6rem}
+#lfdemo .bc-p>.bc-hint{margin:.1rem 0 .7rem;min-height:2.9em}}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -429,7 +443,7 @@ window.addEventListener("pageshow",()=>window.scrollTo(0,0));
 <figure class="fig"><img src="assets/PhD_Award.jpg" alt="Receiving the PhD Degree" loading="lazy"><figcaption>IIST Convocation @VSSC, Thiruvananthapuram, 2019-07-05</figcaption></figure>
 <h3 class="sub">Timeline</h3><div id="tl"></div>
 </section>
-<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div></section>
+<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following coordination</h3><div id="lfdemo"></div></section>
 <section id="publications"><h2>Publications</h2><input class="srch" type="search" placeholder="Search publications…" aria-label="Search publications"><div class="bar" id="pubbar"></div><h3 class="sub" id="hpubs">Journal Articles</h3><div id="pubs"></div><h3 class="sub" id="hres">Scholarly and Educational Resources</h3><div id="res"></div></section>
 <section id="talks-and-media"><h2>Talks and Media</h2><h3 class="sub">Map</h3><div id="tmap"></div><input class="srch" type="search" placeholder="Search talks and media…" aria-label="Search talks and media"><div class="bar" id="tbar"></div><h3 class="sub" id="hinv">Invited Talks</h3><div id="talklist"></div><h3 class="sub" id="hconf">Conference Presentations</h3><div id="confs"></div><h3 class="sub" id="hmed">Media</h3><div id="media"></div></section>
 <section id="education-and-positions"><h2>Education and Positions</h2><h3 class="sub">Education</h3><div id="edu"></div><h3 class="sub">Positions</h3><div id="pos"></div></section>
@@ -1678,13 +1692,357 @@ window.__bc={analyse:()=>analyse(),get nodes(){return nodes},get edges(){return 
 (function(){const neg=s=>/^\s*[-\u2212]/.test(s);function f(r){r.querySelectorAll(".dm-amx input").forEach(i=>i.classList.toggle("dm-np",!neg(i.value)));r.querySelectorAll(".dm-amx td.dm-ro").forEach(c=>c.classList.toggle("dm-np",!neg(c.textContent)))}["demo","bcdemo"].forEach(id=>{const r=document.getElementById(id);if(!r)return;f(r);new MutationObserver(()=>f(r)).observe(r,{childList:true,subtree:true,characterData:true});r.addEventListener("input",()=>f(r))})})();
 </script>
 <script>
-(function(){["demo","bcdemo"].forEach(function(id){var p=document.getElementById(id),h=p&&p.previousElementSibling;if(!h||h.tagName!=="H3")return;
+(function(){["demo","bcdemo","lfdemo"].forEach(function(id){var p=document.getElementById(id),h=p&&p.previousElementSibling;if(!h||h.tagName!=="H3")return;
 h.classList.add("fold");h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-controls",id);
 function set(o){h.setAttribute("aria-expanded",o?"true":"false");p.hidden=!o;if(o&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([p]).catch(function(){})}
 set(false);
 h.addEventListener("click",function(){set(p.hidden)});
 h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();set(p.hidden)}});
 if(location.hash&&p.querySelector(location.hash.replace(/[^#\w-]/g,"")))set(true)})})();
+</script>
+<script>
+/* Leader-following coordination demo (signed networks, constant leaders) */
+try{(()=>{
+const root=document.getElementById("lfdemo");if(!root)return;
+const W=480,H=300,R=18,MAXN=10;
+let nodes=[],edges=[],mode="node",sel=-1,hint="",pend=null,an=null;
+/* edge convention: [j,i,w] = communication from agent j to agent i, weight w (A[i][j]=w) */
+const EX=[
+["Cooperative network, one leader (every follower reachable)",[[60,150],[170,70],[170,230],[290,150]],[[1,2,1],[1,3,1],[2,4,1],[3,4,1],[4,2,0.5],[4,3,0.5]],[1]],
+["Cooperative network, two leaders",[[60,80],[60,220],[180,150],[290,80],[290,220]],[[1,3,1],[2,3,1],[3,4,1],[3,5,1],[4,5,0.5],[5,4,0.5]],[1,2]],
+["Two antagonistic camps, one leader (structurally balanced)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[1,3,-1],[2,4,-1],[3,4,1],[4,3,1],[2,3,-1]],[1]],
+["Same network with one sign changed (structurally unbalanced)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[1,3,-1],[2,4,-1],[3,4,-1],[4,3,1],[2,3,-1]],[1]],
+["Two leaders in opposite camps (structurally balanced)",[[60,150],[160,70],[260,150],[160,230],[330,150]],[[1,2,1],[1,4,1],[5,3,1],[2,3,-1],[4,3,-1],[3,2,-1],[3,4,-1]],[1,5]],
+["Follower not reached by any leader (inconclusive)",[[60,150],[180,150],[300,150],[300,60]],[[1,2,1],[2,3,1],[4,3,1]],[1]]
+];
+const HINT={lead:"Click an agent to make it a leader (click again to make it a follower). A leader keeps its state constant and ignores incoming communications",node:"Click empty space to add an agent (up to 10). Drag an agent to move it",edge:"Click the source agent, then the target agent (click the same agent again for a self-loop). The communication gets the weight typed above; weight 0 removes it",del:"Click an agent to delete it"};
+const ex=a=>{nodes=a[1].map((p,k)=>({x:240+(p[0]-180)*1.5,y:150+(p[1]-150)*1.2,L:a[3].indexOf(k+1)>=0}));edges=a[2].map(e=>[e[0]-1,e[1]-1,e[2]]);sel=-1;hint=""};
+root.innerHTML=`<div class="bc-p">
+<p class="bc-d">$N$: The total number of agents in the MAS; $\\mathcal{V}_L$ and $\\mathcal{V}_F$: The sets of leaders and followers; $\\boldsymbol{x}_i(t)\\in\\mathbb{R}^n$: The state of agent $i$ at time $t$; $\\boldsymbol{x}_L$ and $\\boldsymbol{x}_F$: The stacked states of the leaders and of the followers; Communication topology of the MAS: Time-invariant; Leaders ignore all incoming communications.</p>
+<p class="bc-d">Communication topology of the MAS (element in row $i$, column $j$ = weight of the communication from agent $j$ to $i$, denoted by $\\mathsf{w}_{ij}$):</p>
+<div class="bc-d dm-aeq bc-ea"></div>
+<p class="bc-d">Laplacian of the MAS (defined by $\\mathcal{L}\\triangleq\\mathcal{D}-\\mathcal{A}$, where $\\mathcal{D}\\triangleq\\mathrm{diag}\\!\\left(\\sum_{j\\in\\mathcal{N}_1}|\\mathsf{w}_{1j}|,\\quad\\sum_{j\\in\\mathcal{N}_2}|\\mathsf{w}_{2j}|,\\quad\\ldots,\\quad\\sum_{j\\in\\mathcal{N}_N}|\\mathsf{w}_{Nj}|\\right)$ and $\\mathcal{N}_i\\triangleq\\{j:\\,\\mathsf{w}_{ij}\\neq 0\\}$):</p>
+<div class="bc-d dm-aeq bc-el"></div>
+<p class="bc-d">Dynamics: each leader keeps its state constant, $\\dot{\\boldsymbol{x}}_i(t)=\\boldsymbol{0}$ for $i\\in\\mathcal{V}_L$, and each follower obeys $\\dot{\\boldsymbol{x}}_i(t)=-\\sum_{j\\in\\mathcal{N}_i}\\left(|\\mathsf{w}_{ij}|\\,\\boldsymbol{x}_i(t)-\\mathsf{w}_{ij}\\,\\boldsymbol{x}_j(t)\\right)$ for $i\\in\\mathcal{V}_F$. In compact form, $\\dot{\\boldsymbol{x}}_F(t)=-(\\mathcal{L}_{FF}\\otimes\\mathbf{I}_n)\\,\\boldsymbol{x}_F(t)-(\\mathcal{L}_{FL}\\otimes\\mathbf{I}_n)\\,\\boldsymbol{x}_L$, where $\\mathcal{L}_{FF}$ and $\\mathcal{L}_{FL}$ are the sub-matrices of $\\mathcal{L}$ whose rows are the followers and whose columns are the followers and the leaders, respectively.</p>
+<p class="bc-d">Question: Under what condition(s) do the followers converge, and to what?</p>
+<div class="bc-d bc-pr"><p style="margin:0">Consider the following two properties:</p><ol><li>Every follower is reachable from at least one leader, that is, there is a directed path of communications from some leader to the follower.</li><li>MAS is structurally balanced.</li></ol></div>
+<div class="bc-d bc-case" id="lf-case1"><b>Case 1:</b><div>If both properties hold, then $\\mathcal{L}_{FF}$ is nonsingular and the MAS achieves a (bipartite) leader&ndash;following: whatever the initial states of the followers, $$\\lim_{t\\to+\\infty}\\boldsymbol{x}_F(t)=-\\left(\\mathcal{L}_{FF}^{-1}\\mathcal{L}_{FL}\\otimes\\mathbf{I}_n\\right)\\boldsymbol{x}_L,$$ and each follower $i$ converges to a convex combination of the vectors $\\sigma_i\\sigma_l\\boldsymbol{x}_l$, $l\\in\\mathcal{V}_L$, where $\\sigma_k=1$ if agent $k$ is in camp A and $\\sigma_k=-1$ if agent $k$ is in camp B. With a single leader $l$, $\\lim_{t\\to+\\infty}\\boldsymbol{x}_i(t)=\\sigma_i\\sigma_l\\boldsymbol{x}_l$.</div></div>
+<div class="bc-d bc-case" id="lf-case2"><b>Case 2:</b><div>If the first property holds, but the second fails, then $\\mathcal{L}_{FF}$ is still nonsingular and the followers still converge, whatever their initial states, to the same limit $-\\left(\\mathcal{L}_{FF}^{-1}\\mathcal{L}_{FL}\\otimes\\mathbf{I}_n\\right)\\boldsymbol{x}_L$, which is fixed by the leaders alone; however, it is no longer a convex combination of $\\pm\\boldsymbol{x}_l$ in general.</div></div>
+<div class="bc-d bc-case" id="lf-case3"><b></b><div>If the first property fails, the result is inconclusive.</div></div>
+<div class="bc-grid"><div>
+<div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lfBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#lfBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lfHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="lfHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#lfHH)"/><circle cx="12" cy="12" r="7" fill="url(#lfHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
+<svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg>
+<div class="bc-hint"></div>
+</div><div class="bc-right"><div class="bc-bar"><span class="bc-lab">Each agent's state dimension $n$:</span><button type="button" data-n="1" class="on">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div><div class="bc-bar"><button type="button" data-s="rnd" class="on">Random initial states</button><button type="button" data-s="own">Enter initial states</button></div><div class="bc-init" hidden></div><div class="bc-spw"><svg class="bc-sp" viewBox="0 0 480 140" role="img" aria-label="State space"></svg><div class="bc-ov"></div><span class="bc-ra">$\\mathbb{R}$</span><span class="bc-rh">$x_{i,1}$</span><span class="bc-rv">$x_{i,2}$</span></div><div class="bc-tlw"><svg class="bc-tl" viewBox="0 0 480 58" role="img" aria-label="Time axis"></svg><span class="bc-ta">$t$</span><span class="bc-tr"><span>$t$</span><span class="bc-tv"></span></span></div><div class="bc-bar"><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="rst">&#8634; Reset</button></div><div class="bc-h2"></div></div></div>
+<div class="bc-res" aria-live="polite"></div></div>`;
+{const rs=root.querySelector(".bc-res");root.querySelectorAll(".bc-d").forEach(p=>rs.parentNode.appendChild(p))}{const g=root.querySelector(".bc-grid");g.parentNode.insertBefore(g.querySelector(".bc-bar"),g);g.parentNode.insertBefore(g.querySelector(".bc-hint"),g)}const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),resEl=q(".bc-res"),wIn=q(".bc-w"),bIn=q(".bc-b"),exSel=q(".bc-ex");
+exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
+const fmt=w=>String(+w.toFixed(3));
+const sg=v=>v>0?1:v<0?-1:0;
+function analyse(){
+const N=nodes.length,A=Array.from({length:N},()=>Array(N).fill(0));
+edges.forEach(([j,i,w])=>{A[i][j]=w});
+const Ld=[],Fo=[];nodes.forEach((n,i)=>(n.L?Ld:Fo).push(i));
+const seen=Array(N).fill(false),Q=[];Ld.forEach(l=>{seen[l]=true;Q.push(l)});
+while(Q.length){const u=Q.shift();for(let v=0;v<N;v++)if(v!==u&&A[v][u]!==0&&!seen[v]){seen[v]=true;Q.push(v)}}
+const unreached=Fo.filter(i=>!seen[i]);
+const col=Array(N).fill(0);
+for(let s0=0;s0<N;s0++)if(!col[s0]){col[s0]=1;const Q2=[s0];while(Q2.length){const u=Q2.shift();for(let v=0;v<N;v++){const w=A[u][v]!==0?A[u][v]:A[v][u];if(w!==0&&!col[v]){col[v]=sg(w)*col[u];Q2.push(v)}}}}
+const balanced=edges.every(([j,i,w])=>col[i]===sg(w)*col[j]);
+return{N,A,Ld,Fo,unreached,reach:Ld.length>0&&Fo.length>0&&unreached.length===0,balanced,col};
+}
+const L=s=>s.length?s.map(i=>i+1).join(", "):" ";
+function fillEq(){
+const N=nodes.length,show=N>=2&&edges.length,ea=q(".bc-ea"),el=q(".bc-el");if(!ea||!el)return;
+const ty=e=>{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([e])};
+if(!show){ea.dataset.cols="";el.dataset.sig="";ea.innerHTML="";el.innerHTML="";return}
+const A=Array.from({length:N},()=>Array(N).fill(0));edges.forEach(([j,i,w])=>{A[i][j]=w});
+const lk=N+"|"+nodes.map(n=>n.L?1:0).join("");if(ea.dataset.cols!==lk){ea.dataset.cols=lk;
+ea.innerHTML='<span class="dm-aeqa">$\\mathcal{A}=$</span><div class="dm-sc dm-amx"><table class="dm-t">'+A.map((r,i)=>"<tr>"+r.map((v,j)=>'<td><input data-i="'+i+'" data-j="'+j+'" value="'+fmt(v)+'"'+(nodes[i].L?' readonly tabindex="-1"':'')+' aria-label="a '+(i+1)+","+(j+1)+'"></td>').join("")+"</tr>").join("")+"</table></div>";ty(ea)}
+else ea.querySelectorAll("input").forEach(x=>{if(x===document.activeElement)return;x.value=fmt(A[+x.dataset.i][+x.dataset.j]);x.classList.remove("bad")});
+const Lm=A.map((r,i)=>r.map((v,j)=>i==j?r.reduce((s,x)=>s+Math.abs(x),0)-v:-v)),t=Lm.map(r=>r.map(fmt).join(",")).join(";");
+if(el.dataset.sig!==t){el.dataset.sig=t;el.innerHTML='<span class="dm-aeqa">$\\mathcal{L}=$</span><div class="dm-sc dm-amx"><table class="dm-t">'+Lm.map(r=>"<tr>"+r.map(v=>'<td class="dm-ro">'+fmt(v)+"</td>").join("")+"</tr>").join("")+"</table></div>";ty(el)}}
+q(".bc-ea").addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.i===undefined||t.readOnly)return;const s=t.value.trim(),w=s===""?0:parseW(s);if(w===null){t.classList.add("bad");return}t.classList.remove("bad");setEdge(+t.dataset.j,+t.dataset.i,w);update()});
+q(".bc-ea").addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.i!==undefined&&!t.readOnly&&t.value.trim()===""){t.value="0";t.classList.remove("bad")}});
+function verdict(){root.querySelectorAll(".bc-d").forEach(p=>{p.style.display=nodes.length>=2&&edges.length?"":"none"});fillEq();
+const a=an,N=a.N;
+if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication to analyse the MAS";return}
+if(!a.Ld.length){resEl.innerHTML="Mark at least one agent as a leader (Leader button, then click the agent) to analyse the MAS";return}
+if(!a.Fo.length){resEl.innerHTML="Every agent is a leader, so there are no followers: all states stay constant";return}
+const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
+let h=ck(a.reach,"Every follower is reachable from at least one leader"+(a.reach?"":" &mdash; not reached: agent"+(a.unreached.length>1?"s ":" ")+L(a.unreached)))
++ck(a.balanced,"MAS is structurally "+(a.balanced?"balanced with camp A = {"+L(a.col.map((c,i)=>c>0?i:-1).filter(i=>i>=0))+"} and camp B = {"+L(a.col.map((c,i)=>c<0?i:-1).filter(i=>i>=0))+"}":"unbalanced"));
+let cs,v;
+if(a.reach&&a.balanced){cs='<a href="#lf-case1">Case 1</a> applied';v="MAS achieves a (bipartite) leader&ndash;following."}
+else if(a.reach){cs='<a href="#lf-case2">Case 2</a> applied';v="Followers converge to values fixed by the leaders."}
+else{cs='<a href="#lf-case3">Others</a> applied';v="The result is inconclusive."}
+const BR='<div class="bc-bw"><svg class="bc-bs" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q5 1 5 12L5 38Q5 50 10 50Q5 50 5 62L5 88Q5 99 0 99" vector-effect="non-scaling-stroke"/></svg></div>';
+resEl.innerHTML='<div class="bc-rw"><div class="bc-rl">'+h+'</div>'+BR+'<div class="bc-rc">'+cs+'</div>'+BR.replace('class="bc-bs"','class="bc-bs bc-bl"')+'<div class="bc-rr">'+v+'</div></div>'+(a.reach?'<div class="bc-lm"><span class="bc-al"></span></div>':'');window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([resEl]);
+}
+function draw(){
+const has=(j,i)=>edges.some(e=>e[0]==j&&e[1]==i);
+const loopGeom=k=>{const n=nodes[k],conn=new Set();edges.forEach(e=>{if(e[0]==k&&e[1]!=k)conn.add(e[1]);if(e[1]==k&&e[0]!=k)conn.add(e[0])});
+const ad=(a,b)=>{const d=Math.abs(a-b)%(2*Math.PI);return d>Math.PI?2*Math.PI-d:d};
+let best=-Math.PI/2,bs=null;
+for(let s=0;s<24;s++){const a=-Math.PI/2+s*Math.PI/12,lx=n.x+Math.cos(a)*56,ly=n.y+Math.sin(a)*56,tx=n.x+Math.cos(a)*38,ty=n.y+Math.sin(a)*38;
+const ov=Math.max(0,16-lx)+Math.max(0,lx-(W-16))+Math.max(0,16-ly)+Math.max(0,ly-(H-16))+Math.max(0,8-tx)+Math.max(0,tx-(W-8))+Math.max(0,8-ty)+Math.max(0,ty-(H-8));
+let s1=9,s2=9;nodes.forEach((o,q2)=>{if(q2==k)return;const d=ad(a,Math.atan2(o.y-n.y,o.x-n.x));if(conn.has(q2))s1=Math.min(s1,d);else s2=Math.min(s2,d)});
+const sc=[-Math.round(ov),Math.round(s1*100),Math.round(s2*100)];
+if(!bs||sc[0]>bs[0]||(sc[0]==bs[0]&&(sc[1]>bs[1]||(sc[1]==bs[1]&&sc[2]>bs[2])))){bs=sc;best=a}}
+const a=.55,r2=R+40,b=.75,P=(rr,t)=>[n.x+rr*Math.cos(best+t),n.y+rr*Math.sin(best+t)],p1=P(R,-a),c1=P(r2,-b),c2=P(r2,b),p2=P(R+1,a);
+return{d:`M${p1[0]} ${p1[1]}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`,lx:n.x+Math.cos(best)*47,ly:n.y+Math.sin(best)*47}};
+const ball=(id,a,b,c)=>`<radialGradient id="${id}" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
+let h=`<defs>${[["g","#1f9d55"],["r","#d63030"]].map(([k,c])=>`<marker id="bc${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}${ball("lfBA","#fffbe8","#f2b92c","#a8780f")}${ball("lfBB","#eaf4ff","#4a9df0","#1d4f96")}${ball("lfHot","#ffffff","#ffd54a","#d9981a")}<radialGradient id="lfHalo"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs>`;
+let lab="";
+edges.forEach(([j,i,w])=>{
+if(j===i){const lp=loopGeom(j),c0=w>0?"#1f9d55":"#d63030";h+=`<path d="${lp.d}" fill="none" stroke="${c0}" stroke-width="1.2" marker-end="url(#${w>0?"lfg":"lfr"})"/>`;lab+=`<text class="bc-l" x="${lp.lx}" y="${lp.ly}" fill="${c0}" dominant-baseline="central">${fmt(w)}</text>`;return}
+const p=nodes[j],t=nodes[i],dx=t.x-p.x,dy=t.y-p.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,nx=-uy,ny=ux;
+const c=w>0?"#1f9d55":"#d63030",mk=w>0?"lfg":"lfr";
+const curved=has(i,j),off=curved?Math.min(30,len*.22):0;
+const cx=(p.x+t.x)/2+nx*off,cy=(p.y+t.y)/2+ny*off;
+const sx=curved?cx-p.x:dx,sy=curved?cy-p.y:dy,sl=Math.hypot(sx,sy)||1;
+const ex_=curved?cx-t.x:-dx,ey=curved?cy-t.y:-dy,el_=Math.hypot(ex_,ey)||1;
+const x1=p.x+sx/sl*R,y1=p.y+sy/sl*R,x2=t.x+ex_/el_*(R+1),y2=t.y+ey/el_*(R+1);
+h+=`<path d="${curved?`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`:`M${x1} ${y1}L${x2} ${y2}`}" fill="none" stroke="${c}" stroke-width="1.2" marker-end="url(#${mk})"/>`;
+const mx=curved?.25*x1+.5*cx+.25*x2:(x1+x2)/2,my=curved?.25*y1+.5*cy+.25*y2:(y1+y2)/2;
+lab+=`<text class="bc-l" x="${mx+nx*(curved?9:10)}" y="${my+ny*(curved?9:10)}" fill="${c}" dominant-baseline="central">${fmt(w)}</text>`;
+});
+h+=lab;
+const colored=an&&an.N>=2&&an.balanced;
+nodes.forEach((n,k)=>{const b=false,ld=!!n.L;
+h+=`<g class="bc-n${k==sel&&mode=="edge"?" src":""}${b?" cb":""}">${ld?`<circle cx="${n.x}" cy="${n.y}" r="${R+12}" fill="url(#lfHalo)" pointer-events="none"/>`:""}<circle class="b" cx="${n.x}" cy="${n.y}" r="${R}" fill="url(#${ld?"lfHot":"lfBA"})" stroke="${ld?"#e0a21a":"#8a6410"}"/><text x="${n.x}" y="${n.y}">${k+1}</text></g>`});
+if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;svg.innerHTML=h;
+hintEl.textContent=hint||HINT[mode];
+}
+function update(){an=analyse();draw();verdict();if(window.__lfSim)window.__lfSim()}
+const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+const hit=(x,y)=>{for(let k=nodes.length-1;k>=0;k--)if(Math.hypot(nodes[k].x-x,nodes[k].y-y)<=R+3)return k;return -1};
+const setEdge=(j,i,w)=>{edges=edges.filter(e=>!(e[0]==j&&e[1]==i));if(w!==0)edges.push([j,i,w])};
+function parseW(s){s=s.trim();let v;const m=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);if(m)v=+m[1]/+m[2];else if(/^-?\d*\.?\d+$/.test(s))v=+s;else return null;return isFinite(v)?v:null}
+function delNode(k){nodes.splice(k,1);edges=edges.filter(e=>e[0]!=k&&e[1]!=k).map(e=>[e[0]>k?e[0]-1:e[0],e[1]>k?e[1]-1:e[1],e[2]])}
+function click(id,x,y){
+hint="";
+if(mode=="lead"){if(id>=0){const nd=nodes[id];nd.L=!nd.L;if(nd.L){edges=edges.filter(e=>e[1]!==id);hint="Agent "+(id+1)+" is now a leader: its state stays constant and incoming communications are ignored."}else hint="Agent "+(id+1)+" is now a follower."}}
+else if(mode=="del"){if(id>=0){delNode(id)}}
+else if(mode=="edge"){
+if(id<0)sel=-1;
+else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the target agent."}
+else if(0){}
+else if(nodes[id].L){hint="Agent "+(id+1)+" is a leader; leaders ignore incoming communications.";sel=-1}
+else{const w=parseW(wIn.value);
+if(w===null){hint="Enter a number or a fraction such as -1.5 or 1/2 as the weight.";wIn.classList.add("bad")}
+else{wIn.classList.remove("bad");setEdge(sel,id,w);if(bIn.checked)setEdge(id,sel,w)}
+sel=-1}
+}else if(id<0){
+if(nodes.length>=MAXN)hint="At most "+MAXN+" agents are allowed.";
+else nodes.push({x:Math.max(R+2,Math.min(W-R-2,x)),y:Math.max(R+2,Math.min(H-R-2,y))});
+}
+update();
+}
+svg.addEventListener("pointerdown",e=>{const[x,y]=pt(e);pend={id:hit(x,y),cx:e.clientX,cy:e.clientY,x,y,drag:false};try{svg.setPointerCapture(e.pointerId)}catch(_){}});
+svg.addEventListener("pointermove",e=>{
+if(!pend||pend.id<0)return;
+if(!pend.drag&&Math.hypot(e.clientX-pend.cx,e.clientY-pend.cy)>6)pend.drag=true;
+if(pend.drag){const[x,y]=pt(e),n=nodes[pend.id];n.x=Math.max(R+2,Math.min(W-R-2,x));n.y=Math.max(R+2,Math.min(H-R-2,y));draw()}
+});
+svg.addEventListener("pointerup",e=>{if(!pend)return;const p=pend;pend=null;if(!p.drag)click(p.id,p.x,p.y)});
+svg.addEventListener("pointercancel",()=>{pend=null});
+root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;sel=-1;hint="";root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));draw()});
+root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";update()};
+exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;ex(EX[+exSel.value]);exSel.selectedIndex=0;update()};
+update();
+/* ===== Step 2: exact simulation (matrix exponential), real-line view, time axis ===== */
+const SIM={n:1,t:0,T:2,M:null,play:false,last:0,raf:0,hd:-1,td:false,lay:[]};
+const RNG=5,DUR=10,PX=v=>240+v*36,SP=q(".bc-sp"),TL=q(".bc-tl"),H2=q(".bc-h2"),PB=q('[data-p="play"]');
+const rnd=()=>Math.round((Math.random()*2*RNG-RNG)*10)/10;
+let ownMode=false;const st=nd=>nd.s||(nd.s=ownMode?[0,0,0]:[rnd(),rnd(),rnd()]);
+function matmul(A,B){const N=A.length,C=Array.from({length:N},()=>new Array(N).fill(0));for(let i=0;i<N;i++)for(let k=0;k<N;k++){const a=A[i][k];if(a!==0)for(let j=0;j<N;j++)C[i][j]+=a*B[k][j]}return C}
+function expm(M,t){
+const N=M.length;let nr=0;for(let i=0;i<N;i++){let s=0;for(let j=0;j<N;j++)s+=Math.abs(M[i][j]);nr=Math.max(nr,s)}nr*=t;
+const sq=nr>0.5?Math.ceil(Math.log2(nr/0.5)):0,f=t/Math.pow(2,sq),B=M.map(r=>r.map(v=>v*f));
+let E=Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=>i==j?1:0)),T=E.map(r=>r.slice());
+for(let k=1;k<=18;k++){T=matmul(T,B).map(r=>r.map(v=>v/k));E=E.map((r,i)=>r.map((v,j)=>v+T[i][j]))}
+for(let k=0;k<sq;k++)E=matmul(E,E);return E}
+function negL(){const N=nodes.length,M=Array.from({length:N},()=>new Array(N).fill(0));edges.forEach(([j,i,w])=>{M[i][j]+=w;M[i][i]-=Math.abs(w)});nodes.forEach((n,i)=>{if(n.L)M[i]=new Array(N).fill(0)});return M}
+const dn=(A,B)=>{let m=0;for(let i=0;i<A.length;i++){let s=0;for(let j=0;j<A.length;j++)s+=Math.abs(A[i][j]-B[i][j]);m=Math.max(m,s)}return m};
+function horizon(M,dm){let T=0.25/dm;for(let k=0;k<70;k++){if(dn(expm(M,T),expm(M,8*T))<1e-3)return T*1.2;T*=1.25;if(T>5000)return 5000}return T}
+function simTopo(){const N=nodes.length;SIM.M=N?negL():null;if(!N){SIM.T=2;return}
+let dm=0;for(let i=0;i<N;i++)dm=Math.max(dm,-SIM.M[i][i]);SIM.T=dm>0?horizon(SIM.M,dm):2}
+function pos(t){const N=nodes.length,P=expm(SIM.M,t),X0=nodes.map(nd=>st(nd));return X0.map((_,i)=>{const r=[0,0,0];for(let j=0;j<N;j++){const e=P[i][j];r[0]+=e*X0[j][0];r[1]+=e*X0[j][1];r[2]+=e*X0[j][2]}return r})}
+const tf=v=>SIM.T<10?v.toFixed(2):SIM.T<100?v.toFixed(1):v.toFixed(0);
+function drawTL(){
+const T=SIM.T,x0=24,w=408,tx=x0+SIM.t/T*w;
+let step=Math.pow(10,Math.floor(Math.log10(T/8)));for(const m of [1,2,5,10])if(step*m>=T/8){step*=m;break}
+let h=`<line class="bc-ax" x1="${x0}" y1="28" x2="456" y2="28"/><path class="bc-ax" d="M450 24L456 28L450 32"/>`;
+for(let k=0;k*step<=T*1.0001;k++){const x=x0+k*step/T*w;h+=`<line class="bc-tk" x1="${x}" y1="24" x2="${x}" y2="32"/><text class="bc-tt" x="${x}" y="46">${+(k*step).toPrecision(6)}</text>`}
+{const A=q(".bc-ta");A.style.left=(470/480*100)+"%";A.style.top=(32/58*100)+"%"}
+h+=`<circle class="bc-pl" cx="${tx}" cy="28" r="3.5"/>`;{const R_=q(".bc-tr");R_.style.left=(Math.min(440,Math.max(50,tx))/480*100)+"%";R_.style.top=(16/58*100)+"%";q(".bc-tv").textContent=" = "+tf(SIM.t)}
+TL.innerHTML=h;
+}
+const INIT=q(".bc-init"),OWN=q('[data-s="own"]');
+let initKey="";
+function limText(){
+const els=root.querySelectorAll(".bc-al");if(!els.length)return;const a=an;let out="";
+if(a&&a.N===nodes.length&&a.N>=2&&a.reach){
+const F=a.Fo,k=F.length,A=a.A,Lm=F.map(i=>F.map(j=>(i===j?A[i].reduce((s,x)=>s+Math.abs(x),0)-A[i][i]:-A[i][j])));
+const nn=Math.max(1,SIM.n),res=F.map(()=>[]);
+for(let c=0;c<nn;c++){const M=F.map((i,r)=>Lm[r].slice().concat([a.Ld.reduce((s,l)=>s+A[i][l]*st(nodes[l])[c],0)]));
+for(let p=0;p<k;p++){let m=p;for(let r=p+1;r<k;r++)if(Math.abs(M[r][p])>Math.abs(M[m][p]))m=r;[M[p],M[m]]=[M[m],M[p]];for(let r=0;r<k;r++)if(r!==p){const f=M[r][p]/M[p][p];for(let q2=p;q2<=k;q2++)M[r][q2]-=f*M[p][q2]}}
+for(let r=0;r<k;r++)res[r].push(M[r][k]/M[r][r])}
+const f=v=>String(+(Math.abs(v)<1e-12?0:v).toPrecision(4)).replace("-","{-}"),cv=r=>nn>1?"\\begin{bmatrix}"+r.map(f).join("&")+"\\end{bmatrix}^\\intercal":f(r[0]);
+out="For the current states of the leaders: "+F.map((i,r)=>"$\\boldsymbol{x}_{"+(i+1)+"}\\to "+cv(res[r])+"$").join(",&ensp;")+"."}
+els.forEach(el=>{if(el.dataset.sig!==out){el.dataset.sig=out;el.innerHTML=out;if(window.MathJax&&MathJax.typesetPromise&&out.indexOf("$")>=0)MathJax.typesetPromise([el])}})}
+window.__lfLim=limText;
+const fit=i=>{i.style.width=Math.max(1.6,i.value.length+0.6)+"ch"};
+function syncInit(){limText();
+if(INIT.hidden)return;
+const N=nodes.length,key=N+"-"+SIM.n;
+if(key!==initKey){initKey=key;
+INIT.innerHTML=N?nodes.map((nd,i)=>`<label><span>$\\boldsymbol{x}_{${i+1}}(0)=$</span> <span class="${SIM.n>1?"bc-col":"bc-row"}">${[0,1,2].slice(0,SIM.n).map(c=>`<input data-i="${i}" data-c="${c}" size="4" aria-label="Initial state of agent ${i+1}, component ${c+1}">`).join("")}</span></label>`).join(""):"Add agents first";
+window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([INIT])}
+INIT.querySelectorAll("input").forEach(inp=>{if(inp===document.activeElement)return;const nd0=nodes[+inp.dataset.i],v=st(nd0)[+inp.dataset.c];inp.value=(ownMode&&!(nd0.u&&nd0.u[+inp.dataset.c])&&v===0)?"":String(+v.toFixed(3));inp.classList.remove("bad");fit(inp)})}
+INIT.addEventListener("input",e=>{const inp=e.target;if(inp.tagName!=="INPUT")return;fit(inp);const v=inp.value.trim()===""?0:parseW(inp.value);
+if(v===null){inp.classList.add("bad");return}
+inp.classList.remove("bad");st(nodes[+inp.dataset.i])[+inp.dataset.c]=v;{const nd1=nodes[+inp.dataset.i];nd1.u=nd1.u||[];nd1.u[+inp.dataset.c]=inp.value.trim()!==""}SIM.play=false;SIM.t=0;drawAll()});
+OWN.onclick=()=>{ownMode=true;nodes.forEach(nd=>{nd.s=[0,0,0];nd.u=[]});INIT.hidden=false;OWN.classList.add("on");q('[data-s="rnd"]').classList.remove("on");SIM.play=false;SIM.t=0;initKey="";syncInit();drawAll()};
+const bcVis=()=>{if(!ownMode)return null;const v=[];nodes.forEach((nd,i)=>{let ok=true;for(let c=0;c<Math.max(1,SIM.n);c++)if(!(nd.u&&nd.u[c]))ok=false;if(ok)v.push(i)});return v.length===nodes.length?null:v};
+let bcBusy=false;
+const bcWrap=fn=>function(){if(bcBusy)return fn.apply(this,arguments);const VI=bcVis(),OVe=q(".bc-ov");
+if(!VI){if(OVe.dataset.vk){OVe.dataset.vk="";SIM.lblN=-1}SIM.lm=null;return fn.apply(this,arguments)}
+bcBusy=true;const n0=nodes,p0=pos,t0=trajGet;let r;
+try{const E=!VI.length;if(E&&(SIM.t>0||SIM.play)){SIM.t=0;SIM.play=false}
+const FP=E?[]:p0(SIM.t),FT=E?[]:t0();
+nodes=E?[{s:[0,0,0],u:[]}]:VI.map(i=>n0[i]);pos=E?()=>[[1e6,1e6,1e6]]:()=>VI.map(i=>FP[i]);trajGet=E?()=>[]:()=>FT.map(fr=>VI.map(i=>fr[i]));
+const key=E?"-":VI.join();if(OVe.dataset.vk!==key)SIM.lblN=-1;
+r=fn.apply(this,arguments);
+if(E){OVe.innerHTML="";OVe.dataset.vk="";SIM.lblN=-1}
+else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
+SIM.lay=[];SIM.lm=null}finally{nodes=n0;pos=p0;trajGet=t0;bcBusy=false}return r};
+function bcGate(){const VI=bcVis(),w2=nodes.length===0||(ownMode&&!!VI);q(".bc-h2").style.display=w2?"none":"";PB.parentNode.querySelectorAll("button").forEach(b=>{b.disabled=w2});if(typeof bcSVt!=="undefined"){bcSVt.disabled=w2;if(w2){bcSVl.hidden=true;bcSVt.setAttribute("aria-expanded","false")}}}
+drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
+{const d0=drawAll;drawAll=function(){d0();bcGate()}}
+{const s0=drawSP;drawSP=function(){s0();bcGate()}}
+const bcSVw=document.createElement("div");bcSVw.className="bc-svw";
+bcSVw.innerHTML='<button type="button" class="bc-svt" aria-expanded="false">State values <i>x<sub>i</sub></i>(<i>t</i>) at the current time</button><div class="bc-svl" hidden></div>';
+q(".bc-h2").after(bcSVw);
+const bcSVt=bcSVw.querySelector(".bc-svt"),bcSVl=bcSVw.querySelector(".bc-svl");let bcSVk="";
+function bcSV(){if(bcSVl.hidden)return;const VI0=bcVis(),idx=VI0||nodes.map((_,i)=>i),n=Math.max(1,SIM.n);
+if(!idx.length||!SIM.M){bcSVl.innerHTML="";bcSVk="";return}
+const key=idx.join()+"|"+n;
+if(key!==bcSVk){bcSVk=key;bcSVl.innerHTML=idx.map(i=>`<div class="bc-svr"><span class="bc-svn">$\\boldsymbol{x}_{${i+1}}(t)=$</span><span class="bc-sv"><span class="bc-svb${n===1?" bc-s1":""}">${"<span></span>".repeat(n)}</span>${n>1?"<sup>⊤</sup>":""}</span></div>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcSVl])}
+const P=pos(SIM.t),cells=bcSVl.querySelectorAll(".bc-svb");idx.forEach((i,k)=>{const sp=cells[k].children;for(let c=0;c<n;c++){const v=P[i][c];sp[c].textContent=(Math.abs(v)<5e-4?0:v).toFixed(3).replace("-","−")}})}
+bcSVt.onclick=()=>{bcSVl.hidden=!bcSVl.hidden;bcSVt.setAttribute("aria-expanded",bcSVl.hidden?"false":"true");bcSVk="";bcSV()};
+{const d1=drawAll;drawAll=function(){d1();bcSV()}}
+root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n]"))bcSV()});
+const BCP=[["#2563eb",""],["#7c3aed",""],["#c026d3",""],["#0891b2",""],["#92400e",""],["#475569","5 3"],["#1e3a8a","5 3"],["#818cf8","5 3"],["#701a75","5 3"],["var(--ink)","5 3"]];
+const bcLg=document.createElement("div");bcLg.className="bc-lg";q(".bc-spw").appendChild(bcLg);let bcLgk="";
+function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
+const key=idx.join()+"|"+nodes.length+"|"+nodes.map(n=>n.L?1:0).join("");
+if(key!==bcLgk){bcLgk=key;bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.8"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$${nodes[i]&&nodes[i].L?'<span class="lf-ld">leader</span>':""}</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
+const tl=[...SP.querySelectorAll(".bc-trl")];if(!tl.length||!idx.length)return;
+let who=idx;
+if(SIM.n===1){const tr=trajGet(),P=pos(SIM.t),kk=Math.min(TS,Math.floor(SIM.t/(SIM.T/TS)));who=idx.filter(i=>{let lo=P[i][0],hi=lo;for(let k=0;k<=kk;k++){const v=tr[k][i][0];if(v<lo)lo=v;if(v>hi)hi=v}return hi>lo})}
+tl.forEach((el,k)=>{const i=who[k];if(i===undefined)return;const c=BCP[i%10];el.style.stroke=c[0];el.style.strokeWidth="1.9";el.style.opacity="1";if(c[1])el.style.strokeDasharray=c[1];
+if(SIM.n===1){const y=(+el.getAttribute("y1"))+(idx.indexOf(i)-(idx.length-1)/2)*3.2;el.setAttribute("y1",y);el.setAttribute("y2",y)}})}
+{const a0=drawSP;drawSP=function(){const r=a0.apply(this,arguments);bcPaint();return r}}
+{const b0=draw3D;draw3D=function(){const r=b0.apply(this,arguments);bcPaint();return r}}
+
+root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n]"))syncInit()});
+root.addEventListener("pointermove",()=>{if(SIM.hd>=0)syncInit()});
+function vr(){if(SIM.hd>=0&&SIM.vrf)return SIM.vrf;let m=0;nodes.forEach(nd=>{const s=st(nd);for(let c=0;c<Math.max(1,SIM.n);c++)m=Math.max(m,Math.abs(s[c]))});m=m>0?m*1.1:1;const g=Math.pow(10,Math.floor(Math.log10(m)));for(const c of [1,1.5,2,3,4,5,6,8,10])if(c*g>=m)return c*g;return 10*g}
+root.addEventListener("pointerup",()=>{if(SIM.vrf){SIM.vrf=null;drawAll()}});root.addEventListener("pointercancel",()=>{if(SIM.vrf){SIM.vrf=null;drawAll()}});
+const TS=400;
+function trajGet(){const N=nodes.length,key=edges.map(e=>e.join(",")).join(";")+"|"+nodes.map(n=>st(n).join(",")+(n.L?"L":"")).join(";");
+if(SIM.tk===key&&SIM.tr)return SIM.tr;SIM.tk=key;const E=expm(SIM.M,SIM.T/TS);let cur=nodes.map(n=>st(n).slice());const tr=[cur];
+for(let k=1;k<=TS;k++){const nx=cur.map((_,i)=>{const r=[0,0,0];for(let j=0;j<N;j++){const e=E[i][j];if(e!==0){r[0]+=e*cur[j][0];r[1]+=e*cur[j][1];r[2]+=e*cur[j][2]}}return r});tr.push(nx);cur=nx}
+return SIM.tr=tr}
+function tickList(VR){const raw=VR/4,g=Math.pow(10,Math.floor(Math.log10(raw)));let stp=10*g,dv=2;for(const c of [[1,2],[2,2],[5,5]])if(c[0]*g>=raw){stp=c[0]*g;dv=c[1];break}
+const K=Math.floor(VR/(stp/dv)*1.000001),o=[];for(let k=-K;k<=K;k++)o.push({v:k*stp/dv,major:k%dv==0});return o}
+const nf=v=>v===0?0:+v.toPrecision(8),f1=v=>v.toFixed(1);
+function drawSP(){
+const N=nodes.length,OV=q(".bc-ov"),RA=q(".bc-ra"),RH=q(".bc-rh"),RV=q(".bc-rv");SIM.lay=[];
+RA.style.display=RH.style.display=RV.style.display="none";
+if(SIM.n>2&&N){draw3D();return}if(SIM.n<3)SP.style.cursor="";if(OV3)OV3.innerHTML="";if(!N||SIM.n>2){OV.innerHTML="";SIM.lblN=-1;SP.setAttribute("viewBox","0 0 480 150");SP.innerHTML=`<text class="bc-ph" x="240" y="78">${N?"The view for n = 3 comes in the next step":"Add agents on the left"}</text>`;if(N){if(H2.dataset.k!=="3"){H2.dataset.k="3";H2.innerHTML="The time axis above already runs the simulation for any $n$.";window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([H2])}}else{H2.dataset.k="";H2.textContent=""}return}
+const VR=vr(),P=pos(SIM.t),tr=trajGet(),kk=Math.min(TS,Math.floor(SIM.t/(SIM.T/TS))),can=SIM.t==0&&!SIM.play,tk=tickList(VR);
+let h="",HV,PX_=[],PY_=[],LX=[],LY=[];
+if(SIM.n===1){
+const y0=40+N*20,px=v=>240+v*216/VR;HV=y0+32;SP.setAttribute("viewBox",`0 0 480 ${HV}`);
+h+=`<line class="bc-ax" x1="24" y1="${y0}" x2="456" y2="${y0}"/><path class="bc-ax" d="M30 ${y0-4}L24 ${y0}L30 ${y0+4}M450 ${y0-4}L456 ${y0}L450 ${y0+4}"/>`;
+tk.forEach(t=>{const x=px(t.v);h+=`<line class="bc-tk" x1="${x}" y1="${y0-4}" x2="${x}" y2="${y0+4}"/>`;if(t.major)h+=`<text class="bc-tt" x="${x}" y="${y0+18}">${nf(t.v)}</text>`});
+const lane=[];
+for(let i=0;i<N;i++){PX_[i]=px(P[i][0]);PY_[i]=y0;let l=0;for(;;l++){let ok=true;for(let j=0;j<i;j++)if(lane[j]==l&&Math.abs(PX_[i]-PX_[j])<56){ok=false;break}if(ok)break}lane[i]=l;LX[i]=PX_[i];LY[i]=y0-14-l*20}
+if(SIM.t>0)for(let i=0;i<N;i++){let lo=P[i][0],hi=lo;for(let k=0;k<=kk;k++){const v=tr[k][i][0];if(v<lo)lo=v;if(v>hi)hi=v}if(hi>lo)h+=`<line class="bc-trl" x1="${px(lo)}" y1="${y0}" x2="${px(hi)}" y2="${y0}"/>`}
+for(let i=0;i<N;i++)h+=`<line class="bc-cn" x1="${PX_[i]}" y1="${y0}" x2="${PX_[i]}" y2="${LY[i]}"/>`;
+RA.style.display="";RA.style.left=(470/480*100)+"%";RA.style.top=(y0/HV*100)+"%";
+}else{
+const cx=240,cy=185,K=160/VR;HV=370;SP.setAttribute("viewBox","0 0 480 370");SIM.geo={cx,cy,K};
+h+=`<line class="bc-ax" x1="24" y1="${cy}" x2="456" y2="${cy}"/><line class="bc-ax" x1="${cx}" y1="14" x2="${cx}" y2="356"/><path class="bc-ax" d="M450 ${cy-4}L456 ${cy}L450 ${cy+4}M${cx-4} 20L${cx} 14L${cx+4} 20"/>`;
+tk.forEach(t=>{const x=cx+t.v*K,y=cy-t.v*K;h+=`<line class="bc-tk" x1="${x}" y1="${cy-4}" x2="${x}" y2="${cy+4}"/><line class="bc-tk" x1="${cx-4}" y1="${y}" x2="${cx+4}" y2="${y}"/>`;if(t.major&&t.v!==0)h+=`<text class="bc-tt" x="${x}" y="${cy+17}">${nf(t.v)}</text><text class="bc-tt" x="${cx-8}" y="${y+3.5}" style="text-anchor:end">${nf(t.v)}</text>`});
+h+=`<text class="bc-tt" x="${cx-8}" y="${cy+16}" style="text-anchor:end">0</text>`;
+for(let i=0;i<N;i++){PX_[i]=cx+P[i][0]*K;PY_[i]=cy-P[i][1]*K;let l=0;for(;;l++){let ok=true;const yy=PY_[i]-7-l*17;for(let j=0;j<i;j++)if(Math.abs(PX_[i]-LX[j])<46&&Math.abs(yy-LY[j])<16){ok=false;break}if(ok){LX[i]=PX_[i];LY[i]=yy;break}}}
+if(SIM.t>0)for(let i=0;i<N;i++){let d="M"+f1(cx+tr[0][i][0]*K)+" "+f1(cy-tr[0][i][1]*K);for(let k=1;k<=kk;k++)d+="L"+f1(cx+tr[k][i][0]*K)+" "+f1(cy-tr[k][i][1]*K);d+="L"+f1(PX_[i])+" "+f1(PY_[i]);h+=`<path class="bc-trl" d="${d}"/>`}
+RH.style.display="block";RH.style.left=(468/480*100)+"%";RH.style.top=((cy-12)/HV*100)+"%";RV.style.display="block";RV.style.left=((cx+22)/480*100)+"%";RV.style.top=(10/HV*100)+"%";
+}
+for(let i=0;i<N;i++){SIM.lay[i]={x:PX_[i],y:PY_[i]};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${PX_[i]}" cy="${PY_[i]}" r="3" fill="#ffd400"/></g>`}
+SP.innerHTML=h;
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+[...OV.children].forEach((s,i)=>{s.style.left=(LX[i]/480*100)+"%";s.style.top=(LY[i]/HV*100)+"%"});
+H2.dataset.k="";H2.textContent=can?(SIM.n===1?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Drag a yellow point in the plane to set the initial state of that agent, then press Play."):"Press Reset (or drag the time marker back to 0) to edit the initial states.";
+}
+const V3={a:-0.62,e:0.38,on:false,px:0,py:0};
+let OV3=null;
+function draw3D(){
+const N=nodes.length,OV=q(".bc-ov");
+if(!OV3){OV3=document.createElement("div");OV3.className="bc-ov";OV.parentNode.appendChild(OV3)}
+const VR=vr(),P=pos(SIM.t),tr=trajGet(),kk=Math.min(TS,Math.floor(SIM.t/(SIM.T/TS))),can=SIM.t==0&&!SIM.play,tk=tickList(VR);
+const cx=240,cy=200,HV=400,s=112/VR,ca=Math.cos(V3.a),sa=Math.sin(V3.a),ce=Math.cos(V3.e),se=Math.sin(V3.e);
+const pj=p=>{const x1=p[0]*ca-p[1]*sa,y1=p[0]*sa+p[1]*ca;return[cx+s*x1,cy-s*(p[2]*ce+y1*se),y1*ce-p[2]*se]};
+SP.setAttribute("viewBox","0 0 480 "+HV);SP.style.cursor="grab";
+let h="";const R=VR,cs=[[-R,-R,-R],[R,-R,-R],[R,R,-R],[-R,R,-R],[-R,-R,R],[R,-R,R],[R,R,R],[-R,R,R]].map(pj);
+[[[-R,-R,0],[R,-R,0],[R,R,0],[-R,R,0]],[[0,-R,-R],[0,R,-R],[0,R,R],[0,-R,R]],[[-R,0,-R],[R,0,-R],[R,0,R],[-R,0,R]]].forEach(q4=>{h+=`<polygon points="${q4.map(p=>pj(p).slice(0,2).map(f1).join(",")).join(" ")}" style="fill:var(--mute);fill-opacity:.07;stroke:var(--mute);stroke-opacity:.35;stroke-width:.8"/>`});
+[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>{const A=cs[a],B=cs[b],bk=(A[2]+B[2])/2>0;h+=`<line x1="${f1(A[0])}" y1="${f1(A[1])}" x2="${f1(B[0])}" y2="${f1(B[1])}" style="stroke:var(--mute);stroke-width:.8;stroke-opacity:${bk?.35:.6};stroke-dasharray:${bk?"3 3":"none"}"/>`});
+const AX=[[1,0,0],[0,1,0],[0,0,1]],lab=[];
+AX.forEach((u,k)=>{const a=pj(u.map(c=>-c*VR)),b=pj(u.map(c=>c*VR)),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+h+=`<line class="bc-ax" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"/><path class="bc-ax" d="M${f1(b[0]-8*ux-4*uy)} ${f1(b[1]-8*uy+4*ux)}L${f1(b[0])} ${f1(b[1])}L${f1(b[0]-8*ux+4*uy)} ${f1(b[1]-8*uy-4*ux)}"/>`;
+tk.forEach(t=>{const q3=pj(u.map(c=>c*t.v));h+=`<line class="bc-tk" x1="${f1(q3[0]-4*uy)}" y1="${f1(q3[1]+4*ux)}" x2="${f1(q3[0]+4*uy)}" y2="${f1(q3[1]-4*ux)}"/>`;if(t.major&&t.v!==0)h+=`<text class="bc-tt" x="${f1(q3[0]-9*uy)}" y="${f1(q3[1]+9*ux+3.5)}">${nf(t.v)}</text>`});
+lab.push([b[0]+12*ux,b[1]+12*uy])});
+if(SIM.t>0)for(let i=0;i<N;i++){let d="";for(let k=0;k<=kk;k++){const q3=pj(tr[k][i]);d+=(k?"L":"M")+f1(q3[0])+" "+f1(q3[1])}const e3=pj(P[i]);d+="L"+f1(e3[0])+" "+f1(e3[1]);h+=`<path class="bc-trl" d="${d}"/>`}
+const Q=P.map(pj),ord=Q.map((_,i)=>i).sort((i,j)=>Q[j][2]-Q[i][2]),LX=[],LY=[];
+ord.forEach(i=>{const g0=pj([P[i][0],P[i][1],0]);h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(g0[0])}" y2="${f1(g0[1])}" style="stroke:var(--mute);stroke-width:.8;stroke-dasharray:2 2;stroke-opacity:.6"/><circle cx="${f1(g0[0])}" cy="${f1(g0[1])}" r="1.6" style="fill:var(--mute);fill-opacity:.7"/>`;h+=`<g class="bc-sb"><circle cx="${f1(Q[i][0])}" cy="${f1(Q[i][1])}" r="3" fill="#ffd400"/></g>`});
+{const W=48,Hh=16,pl=[],free=(x,y)=>{if(x<W/2+4||x>476-W/2||y<Hh/2+2||y>HV-Hh/2-2)return false;for(let j=0;j<pl.length;j++)if(Math.abs(x-pl[j][0])<W&&Math.abs(y-pl[j][1])<Hh+1)return false;for(let j=0;j<N;j++)if(Math.abs(x-Q[j][0])<W/2+7&&Math.abs(y-Q[j][1])<Hh/2+7)return false;return true},an=[-90,-45,-135,0,180,45,135,90];
+Q.map((_,i)=>i).sort((a,b)=>Q[a][2]-Q[b][2]).forEach(i=>{let best=null;
+for(let k=0;k<9&&!best;k++){const rad=15+k*15;for(const a of an){const r=a*Math.PI/180,x=Q[i][0]+Math.cos(r)*rad*1.9,y=Q[i][1]+Math.sin(r)*rad;if(free(x,y)){best=[x,y,k];break}}}
+if(!best)best=[Q[i][0],Q[i][1]-15,0];
+pl.push(best);LX[i]=best[0];LY[i]=best[1]+Hh/2;
+if(best[2]>0)h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(best[0])}" y2="${f1(best[1])}" style="stroke:var(--mute);stroke-width:.7;stroke-dasharray:1.5 2;stroke-opacity:.7"/>`})}
+SIM.lay=[];SP.innerHTML=h;
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+[...OV.children].forEach((sp,i)=>{sp.style.left=(LX[i]/480*100)+"%";sp.style.top=(LY[i]/HV*100)+"%"});
+if(!OV3.children.length){OV3.innerHTML=[1,2,3].map(k=>`<span class="bc-rh" style="display:block">$x_{i,${k}}$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV3])}
+[...OV3.children].forEach((sp,k)=>{sp.style.left=(lab[k][0]/480*100)+"%";sp.style.top=(lab[k][1]/HV*100)+"%"});
+H2.dataset.k="";H2.textContent=can?"Drag the picture to rotate the view. Set the initial states with “Enter initial states” or “Random initial states”, then press Play.":"Drag the picture to rotate the view. Press Reset (or drag the time marker back to 0) to edit the initial states."}
+SP.addEventListener("pointerdown",e=>{if(SIM.n!==3||!nodes.length)return;V3.on=true;V3.px=e.clientX;V3.py=e.clientY;SP.style.cursor="grabbing";try{SP.setPointerCapture(e.pointerId)}catch(_){}});
+SP.addEventListener("pointermove",e=>{if(!V3.on)return;V3.a+=(e.clientX-V3.px)*0.01;V3.e=Math.max(-1.45,Math.min(1.45,V3.e+(e.clientY-V3.py)*0.01));V3.px=e.clientX;V3.py=e.clientY;draw3D()});
+const v3end=()=>{V3.on=false;if(SIM.n===3)SP.style.cursor="grab"};
+SP.addEventListener("pointerup",v3end);SP.addEventListener("pointercancel",v3end);
+function drawAll(){drawSP();drawTL();PB.textContent=SIM.play?"⏸ Pause":"▶ Play";syncInit()}
+function simRefresh(){SIM.play=false;SIM.t=0;simTopo();drawAll()}
+function tick(ts){SIM.raf=0;if(!SIM.play)return;const d=SIM.last?(ts-SIM.last)/1000:0;SIM.last=ts;SIM.t+=d*SIM.T/DUR;if(SIM.t>=SIM.T){SIM.t=SIM.T;SIM.play=false}drawAll();if(SIM.play)SIM.raf=requestAnimationFrame(tick)}
+const vpt=(el,e)=>{const r=el.getBoundingClientRect(),v=el.viewBox.baseVal;return[(e.clientX-r.left)*v.width/r.width,(e.clientY-r.top)*v.height/r.height]};
+SP.addEventListener("pointerdown",e=>{if(SIM.n>2||SIM.t>0||SIM.play)return;const[x,y]=vpt(SP,e);for(let i=SIM.lay.length-1;i>=0;i--)if(Math.hypot(SIM.lay[i].x-x,SIM.lay[i].y-y)<=12){SIM.hd=SIM.lm?SIM.lm[i]:i;try{SP.setPointerCapture(e.pointerId)}catch(_){}break}});
+SP.addEventListener("pointermove",e=>{if(SIM.hd<0)return;if(!SIM.vrf)SIM.vrf=vr();const V=SIM.vrf,f=Math.pow(10,Math.max(0,1-Math.floor(Math.log10(V)))),p=vpt(SP,e),s=st(nodes[SIM.hd]),cl=v=>Math.max(-V,Math.min(V,Math.round(v*f)/f));if(SIM.n===1)s[0]=cl((p[0]-240)/216*V);else{const g=SIM.geo;s[0]=cl((p[0]-g.cx)/g.K);s[1]=cl((g.cy-p[1])/g.K)}drawSP()});
+SP.addEventListener("pointerup",()=>{SIM.hd=-1});SP.addEventListener("pointercancel",()=>{SIM.hd=-1});
+const setT=e=>{SIM.t=Math.max(0,Math.min(1,(vpt(TL,e)[0]-24)/408))*SIM.T;drawAll()};
+TL.addEventListener("pointerdown",e=>{if(!nodes.length||bcVis())return;SIM.td=true;SIM.play=false;try{TL.setPointerCapture(e.pointerId)}catch(_){}setT(e)});
+TL.addEventListener("pointermove",e=>{if(SIM.td)setT(e)});
+TL.addEventListener("pointerup",()=>{SIM.td=false});TL.addEventListener("pointercancel",()=>{SIM.td=false});
+root.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{SIM.n=+b.dataset.n;SIM.play=false;SIM.t=0;root.querySelectorAll("[data-n]").forEach(c=>c.classList.toggle("on",c===b));drawAll()});
+q('[data-s="rnd"]').onclick=function(){ownMode=false;nodes.forEach(nd=>{nd.s=[rnd(),rnd(),rnd()];nd.u=[]});INIT.hidden=true;OWN.classList.remove("on");this.classList.add("on");SIM.play=false;SIM.t=0;drawAll()};
+PB.onclick=()=>{if(!nodes.length)return;if(SIM.play)SIM.play=false;else{if(SIM.t>=SIM.T)SIM.t=0;SIM.play=true;SIM.last=0;if(!SIM.raf)SIM.raf=requestAnimationFrame(tick)}drawAll()};
+q('[data-p="rst"]').onclick=()=>{SIM.play=false;SIM.t=0;drawAll()};
+window.__lfSim=simRefresh;simRefresh();
+window.__lf={update:()=>update(),analyse:()=>analyse(),get nodes(){return nodes},get edges(){return edges},sim:SIM,pos:pos};
+})()}catch(e){console.error("[lfdemo]",e)}
 </script>  
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
