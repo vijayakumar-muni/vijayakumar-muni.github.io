@@ -984,7 +984,7 @@ q(".dm-tab").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b
 q(".dm-lt").textContent=obs?"Sensor":"Leader/Driver";
 HINT.drv=obs?"Click agents to build your own set of sensors and test it.":"Click agents to build your own set of leaders/drivers and test it.";
 if(mode=="drv")q(".dm-hint").textContent=HINT.drv;
-sel=new Set();fillEx();full()});
+nodes=[];S=[];sel=new Set();src=-1;fillEx();full()});
 fillEx();
 q('[data-m="node"]').classList.add("on");q(".dm-hint").textContent=HINT.node;full();
 })()}catch(e){console.error("[demo]",e)}
