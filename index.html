@@ -1666,7 +1666,7 @@ const setT=e=>{SIM.t=Math.max(0,Math.min(1,(vpt(TL,e)[0]-24)/408))*SIM.T;drawAll
 TL.addEventListener("pointerdown",e=>{if(!nodes.length||bcVis())return;SIM.td=true;SIM.play=false;try{TL.setPointerCapture(e.pointerId)}catch(_){}setT(e)});
 TL.addEventListener("pointermove",e=>{if(SIM.td)setT(e)});
 TL.addEventListener("pointerup",()=>{SIM.td=false});TL.addEventListener("pointercancel",()=>{SIM.td=false});
-root.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{SIM.n=+b.dataset.n;root.querySelectorAll("[data-n]").forEach(c=>c.classList.toggle("on",c===b));drawSP()});
+root.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{SIM.n=+b.dataset.n;SIM.play=false;SIM.t=0;root.querySelectorAll("[data-n]").forEach(c=>c.classList.toggle("on",c===b));drawAll()});
 q('[data-s="rnd"]').onclick=function(){ownMode=false;nodes.forEach(nd=>{nd.s=[rnd(),rnd(),rnd()];nd.u=[]});INIT.hidden=true;OWN.classList.remove("on");this.classList.add("on");SIM.play=false;SIM.t=0;drawAll()};
 PB.onclick=()=>{if(!nodes.length)return;if(SIM.play)SIM.play=false;else{if(SIM.t>=SIM.T)SIM.t=0;SIM.play=true;SIM.last=0;if(!SIM.raf)SIM.raf=requestAnimationFrame(tick)}drawAll()};
 q('[data-p="rst"]').onclick=()=>{SIM.play=false;SIM.t=0;drawAll()};
