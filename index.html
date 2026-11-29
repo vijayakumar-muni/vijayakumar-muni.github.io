@@ -379,6 +379,12 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .bc-svb.bc-s1::before,.bc-svb.bc-s1::after{display:none}
 .bc-s1>span{min-width:0;text-align:left}
 .bc-sv sup{font-size:.75em;margin-left:.15em}
+.bc-xm{visibility:hidden}
+.bc-cn{display:none}
+.bc-lg{position:absolute;top:.35rem;right:.5rem;max-width:40%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.1rem .75rem;pointer-events:none;font-size:.72rem;color:var(--ink)}
+.bc-lgi{display:inline-flex;align-items:center;gap:.3rem;line-height:1}
+.bc-lgi svg{width:20px;height:6px;flex:none}
+.bc-lgi mjx-container{margin:0!important;font-size:88%!important}  
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1539,6 +1545,18 @@ const P=pos(SIM.t),cells=bcSVl.querySelectorAll(".bc-svb");idx.forEach((i,k)=>{c
 bcSVt.onclick=()=>{bcSVl.hidden=!bcSVl.hidden;bcSVt.setAttribute("aria-expanded",bcSVl.hidden?"false":"true");bcSVk="";bcSV()};
 {const d1=drawAll;drawAll=function(){d1();bcSV()}}
 root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n]"))bcSV()});
+const BCP=[["#2563eb",""],["#7c3aed",""],["#c026d3",""],["#0891b2",""],["#92400e",""],["#475569","5 3"],["#1e3a8a","5 3"],["#818cf8","5 3"],["#701a75","5 3"],["var(--ink)","5 3"]];
+const bcLg=document.createElement("div");bcLg.className="bc-lg";q(".bc-spw").appendChild(bcLg);let bcLgk="";
+function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
+const key=idx.join()+"|"+nodes.length;
+if(key!==bcLgk){bcLgk=key;bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="2.4"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
+const tl=[...SP.querySelectorAll(".bc-trl")];if(!tl.length||!idx.length)return;
+let who=idx;
+if(SIM.n===1){const tr=trajGet(),P=pos(SIM.t),kk=Math.min(TS,Math.floor(SIM.t/(SIM.T/TS)));who=idx.filter(i=>{let lo=P[i][0],hi=lo;for(let k=0;k<=kk;k++){const v=tr[k][i][0];if(v<lo)lo=v;if(v>hi)hi=v}return hi>lo})}
+tl.forEach((el,k)=>{const i=who[k];if(i===undefined)return;const c=BCP[i%10];el.style.stroke=c[0];el.style.strokeWidth="1.9";el.style.opacity="1";if(c[1])el.style.strokeDasharray=c[1];
+if(SIM.n===1){const y=(+el.getAttribute("y1"))+(idx.indexOf(i)-(idx.length-1)/2)*3.2;el.setAttribute("y1",y);el.setAttribute("y2",y)}})}
+{const a0=drawSP;drawSP=function(){const r=a0.apply(this,arguments);bcPaint();return r}}
+{const b0=draw3D;draw3D=function(){const r=b0.apply(this,arguments);bcPaint();return r}}  
 root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n]"))syncInit()});
 root.addEventListener("pointermove",()=>{if(SIM.hd>=0)syncInit()});
 function vr(){if(SIM.hd>=0&&SIM.vrf)return SIM.vrf;let m=0;nodes.forEach(nd=>{const s=st(nd);for(let c=0;c<Math.max(1,SIM.n);c++)m=Math.max(m,Math.abs(s[c]))});m=m>0?m*1.1:1;const g=Math.pow(10,Math.floor(Math.log10(m)));for(const c of [1,1.5,2,3,4,5,6,8,10])if(c*g>=m)return c*g;return 10*g}
