@@ -1704,7 +1704,7 @@ if(location.hash&&p.querySelector(location.hash.replace(/[^#\w-]/g,"")))set(true
 </script>
 
 <script>
-/*Leader-following coordination demo*/
+/* Leader-following coordination demo (signed networks, constant leaders) */
 try{(()=>{
 const root=document.getElementById("lfdemo");if(!root)return;
 const W=480,H=300,R=18,MAXN=10;
@@ -1817,7 +1817,7 @@ if(!bs||sc[0]>bs[0]||(sc[0]==bs[0]&&(sc[1]>bs[1]||(sc[1]==bs[1]&&sc[2]>bs[2]))))
 const a=.55,r2=R+40,b=.75,P=(rr,t)=>[n.x+rr*Math.cos(best+t),n.y+rr*Math.sin(best+t)],p1=P(R,-a),c1=P(r2,-b),c2=P(r2,b),p2=P(R+1,a);
 return{d:`M${p1[0]} ${p1[1]}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`,lx:n.x+Math.cos(best)*47,ly:n.y+Math.sin(best)*47}};
 const ball=(id,a,b,c)=>`<radialGradient id="${id}" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
-let h=`<defs>${[["g","#1f9d55"],["r","#d63030"]].map(([k,c])=>`<marker id="bc${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}${ball("lfBA","#fffbe8","#f2b92c","#a8780f")}${ball("lfBB","#eaf4ff","#4a9df0","#1d4f96")}${ball("lfHot","#ffffff","#ffd54a","#d9981a")}<radialGradient id="lfHalo"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs>`;
+let h=`<defs>${[["g","#1f9d55"],["r","#d63030"]].map(([k,c])=>`<marker id="lf${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}${ball("lfBA","#fffbe8","#f2b92c","#a8780f")}${ball("lfBB","#eaf4ff","#4a9df0","#1d4f96")}${ball("lfHot","#ffffff","#ffd54a","#d9981a")}<radialGradient id="lfHalo"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs>`;
 let lab="";
 edges.forEach(([j,i,w])=>{
 if(j===i){const lp=loopGeom(j),c0=w>0?"#1f9d55":"#d63030";h+=`<path d="${lp.d}" fill="none" stroke="${c0}" stroke-width="1.2" marker-end="url(#${w>0?"lfg":"lfr"})"/>`;lab+=`<text class="bc-l" x="${lp.lx}" y="${lp.ly}" fill="${c0}" dominant-baseline="central">${fmt(w)}</text>`;return}
@@ -2066,6 +2066,13 @@ window.__lfSim=simRefresh;simRefresh();
 window.__lf={update:()=>update(),analyse:()=>analyse(),get nodes(){return nodes},get edges(){return edges},sim:SIM,pos:pos};
 })()}catch(e){console.error("[lfdemo]",e)}
 </script>
+
+
+
+
+
+
+
 
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
