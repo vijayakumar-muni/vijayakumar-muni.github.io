@@ -1500,7 +1500,7 @@ const key=VI.join();if(OVe.dataset.vk!==key)SIM.lblN=-1;
 r=fn.apply(this,arguments);
 if(VI.length&&OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
 SIM.lm=VI}finally{nodes=n0;pos=p0;trajGet=t0;bcBusy=false}return r};
-function bcGate(){const VI=bcVis(),wait=ownMode&&(VI?VI.length===0:nodes.length===0);[q(".bc-spw"),q(".bc-tlw"),q(".bc-h2"),PB.parentNode].forEach(e=>{e.style.display=wait?"none":""})}
+function bcGate(){const VI=bcVis(),w1=ownMode&&(VI?VI.length===0:nodes.length===0),w2=ownMode&&(!!VI||nodes.length===0);[q(".bc-spw"),q(".bc-tlw")].forEach(e=>{e.style.display=w1?"none":""});[q(".bc-h2"),PB.parentNode].forEach(e=>{e.style.display=w2?"none":""})}
 drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
 {const d0=drawAll;drawAll=function(){d0();bcGate()}}
 {const s0=drawSP;drawSP=function(){s0();bcGate()}}
