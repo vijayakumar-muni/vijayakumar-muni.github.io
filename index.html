@@ -1274,7 +1274,7 @@ if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communicat
 const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
 let h=ck(a.balanced,(a.balanced?"MAS is structurally balanced":"MAS is structurally unbalanced")+(a.balanced?" with camp $\\text{A}$ = {"+L(a.col.map((c,i)=>c>0?i:-1).filter(i=>i>=0))+"} and camp $\\text{B}$ = {"+L(a.col.map((c,i)=>c<0?i:-1).filter(i=>i>=0))+"}":""))
 +ck(a.strong,"MAS is strongly connected")
-+ck(a.symm,"If both $(j,\\,i)$ and $(i,\\,j)$ communications exist, then $\\mathsf{w}_{ij}\\mathsf{w}_{ji}>0$"+(a.symm?"":" &mdash; violated for agents "+a.bad.map(p=>"("+(p[0]+1)+","+(p[1]+1)+")").join(", ")));
++ck(a.symm,"If both $(j,\\,i)$ and $(i,\\,j)$ communications exist, then $\\mathsf{w}_{ij}\\mathsf{w}_{ji}>0$"+(a.symm?"":" &mdash; violated for agents "+a.bad.map(p=>"$\\{"+(p[0]+1)+",\\,"+(p[1]+1)+"\\}$").join(", ")));
 let cs,v;
 if(a.strong&&a.symm&&a.balanced){cs='<a href="#bc-case1">Case 1</a> applies';v="MAS achieves an asymptotic (bipartite) consensus. <span class='bc-al'></span>"}
 else if(a.strong&&a.symm){cs='<a href="#bc-case2">Case 2</a> applies';v="MAS achieves a consensus to the origin."}
