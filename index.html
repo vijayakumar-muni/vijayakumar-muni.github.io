@@ -198,7 +198,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .dm-bm:empty{display:none}
 .dm-bmx{color:var(--ink)}
 .dm-bmx mjx-container{margin:.15rem .4rem!important;font-size:90%!important}
-@media(max-width:700px){.dm-bmx mjx-container{font-size:60%!important}} 
+.dm-bmn{font-size:.68rem;line-height:1.3;color:var(--mute);text-align:right;max-width:15rem;margin:0 .4rem .3rem auto}
+@media(max-width:700px){.dm-bm{position:static;max-width:none;margin-top:.4rem}.dm-bmx{text-align:right}}
 .dm-iol{font:italic 16px 'Latin Modern Math','STIX Two Text','Cambria Math','Times New Roman',Georgia,serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}.dm-iot{font-style:normal;font-size:11px}
 .dm-eq{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.2rem .5rem;margin:.2rem 0}
 .dm-eqm{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.15rem 0}
@@ -950,7 +951,7 @@ res.innerHTML=LT2+h;
 const same=(s,t)=>s.length===t.length&&s.every(x=>t.includes(x)),
 offIO=()=>{io=null;cap.innerHTML="";bm.innerHTML="";res.querySelectorAll("[data-io]").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")})},
 mark=(tg,s)=>res.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("on",!!s&&x.dataset.d===tg&&same(RS[tg].good[+x.dataset.s],s))),
-bmx=(cols,m)=>{const M=Array.from({length:N},()=>Array(m).fill(0));cols.forEach((g,k)=>g.forEach(([a,w])=>{M[a][k]=Number(w)}));const T=obs?Array.from({length:m},(_,k)=>M.map(r=>r[k])):M,ng=T.some(r=>r.some(v=>v<0)),f=v=>ng&&v>=0?"\\phantom{-}"+v:String(v);return`<div class="dm-bmx">$$${obs?"\\mathcal{C}":"\\mathcal{B}"}=\\begin{bmatrix}${T.map(r=>r.map(f).join(" & ")).join(" \\\\ ")}\\end{bmatrix}$$</div>`},
+bmx=(cols,m)=>{const M=Array.from({length:N},()=>Array(m).fill(0));cols.forEach((g,k)=>g.forEach(([a,w])=>{M[a][k]=Number(w)}));const T=obs?Array.from({length:m},(_,k)=>M.map(r=>r[k])):M,ng=T.some(r=>r.some(v=>v<0)),f=v=>ng&&v>=0?"\\phantom{-}"+v:String(v);return`<div class="dm-bmx">$$${obs?"\\mathcal{C}":"\\mathcal{B}"}=\\begin{bmatrix}${T.map(r=>r.map(f).join(" & ")).join(" \\\\ ")}\\end{bmatrix}$$</div><div class="dm-bmn">Every gain on a wave must be nonzero. The values shown are one valid choice: most other nonzero choices also work, but a few exceptional ones do not.</div>`},
 showIO=(tg,set)=>{const m=MM[tg],cols=designIO(RS[tg].P,N,set,m);if(!cols){offIO();drawG();return false}
 io={out:obs,set:set.slice(),groups:cols,dyn:tg};hl=set.slice();hlD=tg;const L=set.length;
 cap.innerHTML=obs?`<b>N<sub>O</sub> = ${m}</b> distinct output signal${m>1?"s":""} (purple circles) read from the <b>N<sub>S</sub> = ${L}</b> sensors (glowing agents). An output is a measured signal; a sensor is an agent whose state enters at least one output. ${m<L?"Here each output combines the states of several sensors.":"Here each sensor gives its own output."} Every arrow has a nonzero gain, chosen so that the MAS is observable.`
