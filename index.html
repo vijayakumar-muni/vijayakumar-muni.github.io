@@ -1527,7 +1527,7 @@ drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
 {const d0=drawAll;drawAll=function(){d0();bcGate()}}
 {const s0=drawSP;drawSP=function(){s0();bcGate()}}
 const bcSVw=document.createElement("div");bcSVw.className="bc-svw";
-bcSVw.innerHTML='<button type="button" class="bc-svt" aria-expanded="false">State values <i>x<sub>i</sub></i>(<i>t</i>) at the current time</button><div class="bc-svl" hidden></div>';
+bcSVw.innerHTML='<button type="button" class="bc-svt" aria-expanded="false">State values at the current time</button><div class="bc-svl" hidden></div>';
 q(".bc-h2").after(bcSVw);
 const bcSVt=bcSVw.querySelector(".bc-svt"),bcSVl=bcSVw.querySelector(".bc-svl");let bcSVk="";
 function bcSV(){if(bcSVl.hidden)return;const VI0=bcVis(),idx=VI0||nodes.map((_,i)=>i),n=Math.max(1,SIM.n);
