@@ -374,6 +374,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .bc-svb::before{left:0;border-right:0}
 .bc-svb::after{right:0;border-left:0}
 .bc-svb>span{min-width:3.3em;text-align:right}
+.bc-svb.bc-s1{padding:.15em 0}
+.bc-svb.bc-s1::before,.bc-svb.bc-s1::after{display:none}
+.bc-s1>span{min-width:0;text-align:left}
 .bc-sv sup{font-size:.75em;margin-left:.15em}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
@@ -1530,7 +1533,7 @@ const bcSVt=bcSVw.querySelector(".bc-svt"),bcSVl=bcSVw.querySelector(".bc-svl");
 function bcSV(){if(bcSVl.hidden)return;const VI0=bcVis(),idx=VI0||nodes.map((_,i)=>i),n=Math.max(1,SIM.n);
 if(!idx.length||!SIM.M){bcSVl.innerHTML="";bcSVk="";return}
 const key=idx.join()+"|"+n;
-if(key!==bcSVk){bcSVk=key;bcSVl.innerHTML=idx.map(i=>`<div class="bc-svr"><span class="bc-svn">$\\boldsymbol{x}_{${i+1}}(t)=$</span><span class="bc-sv"><span class="bc-svb">${"<span></span>".repeat(n)}</span><sup>\u22A4</sup></span></div>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcSVl])}
+if(key!==bcSVk){bcSVk=key;bcSVl.innerHTML=idx.map(i=>`<div class="bc-svr"><span class="bc-svn">$\\boldsymbol{x}_{${i+1}}(t)=$</span><span class="bc-sv"><span class="bc-svb${n===1?" bc-s1":""}">${"<span></span>".repeat(n)}</span>${n>1?"<sup>\u22A4</sup>":""}</span></div>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcSVl])}
 const P=pos(SIM.t),cells=bcSVl.querySelectorAll(".bc-svb");idx.forEach((i,k)=>{const sp=cells[k].children;for(let c=0;c<n;c++){const v=P[i][c];sp[c].textContent=(Math.abs(v)<5e-4?0:v).toFixed(3).replace("-","\u2212")}})}
 bcSVt.onclick=()=>{bcSVl.hidden=!bcSVl.hidden;bcSVt.setAttribute("aria-expanded",bcSVl.hidden?"false":"true");bcSVk="";bcSV()};
 {const d1=drawAll;drawAll=function(){d1();bcSV()}}
