@@ -1530,7 +1530,7 @@ function syncInit(){limText();
 if(INIT.hidden)return;
 const N=nodes.length,key=N+"-"+SIM.n;
 if(key!==initKey){initKey=key;
-INIT.innerHTML=N?nodes.map((nd,i)=>`<label><span>$\\boldsymbol{x}_{${i+1}}(0)=$</span> <span class="${SIM.n>1?"bc-col":"bc-row"}">${[0,1,2].slice(0,SIM.n).map(c=>`<input data-i="${i}" data-c="${c}" size="4" aria-label="Initial state of agent ${i+1}, component ${c+1}">`).join("")}</span></label>`).join(""):"Add agents first";
+INIT.innerHTML=N?nodes.map((nd,i)=>`<label><span>$\\boldsymbol{x}_{${i+1}}(0)=$</span> <span class="${SIM.n>1?"bc-col":"bc-row"}">${[0,1,2].slice(0,SIM.n).map(c=>`<input data-i="${i}" data-c="${c}" size="4" aria-label="Initial state of agent ${i+1}, component ${c+1}">`).join("")}</span></label>`).join(""):"Add agents first.";
 window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([INIT])}
 INIT.querySelectorAll("input").forEach(inp=>{if(inp===document.activeElement)return;const nd0=nodes[+inp.dataset.i],v=st(nd0)[+inp.dataset.c];inp.value=(ownMode&&!(nd0.u&&nd0.u[+inp.dataset.c])&&v===0)?"":String(+v.toFixed(3));inp.classList.remove("bad");fit(inp)})}
 INIT.addEventListener("input",e=>{const inp=e.target;if(inp.tagName!=="INPUT")return;fit(inp);const v=inp.value.trim()===""?0:parseW(inp.value);
@@ -1925,7 +1925,7 @@ function syncInit(){limText();
 if(INIT.hidden)return;
 const N=nodes.length,key=N+"-"+SIM.n;
 if(key!==initKey){initKey=key;
-INIT.innerHTML=N?nodes.map((nd,i)=>`<label><span>$\\boldsymbol{x}_{${i+1}}(0)=$</span> <span class="${SIM.n>1?"bc-col":"bc-row"}">${[0,1,2].slice(0,SIM.n).map(c=>`<input data-i="${i}" data-c="${c}" size="4" aria-label="Initial state of agent ${i+1}, component ${c+1}">`).join("")}</span></label>`).join(""):"Add agents first";
+INIT.innerHTML=N?nodes.map((nd,i)=>`<label><span>$\\boldsymbol{x}_{${i+1}}(0)=$</span> <span class="${SIM.n>1?"bc-col":"bc-row"}">${[0,1,2].slice(0,SIM.n).map(c=>`<input data-i="${i}" data-c="${c}" size="4" aria-label="Initial state of agent ${i+1}, component ${c+1}">`).join("")}</span></label>`).join(""):"Add agents first.";
 window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([INIT])}
 INIT.querySelectorAll("input").forEach(inp=>{if(inp===document.activeElement)return;const nd0=nodes[+inp.dataset.i],v=st(nd0)[+inp.dataset.c];inp.value=(ownMode&&!(nd0.u&&nd0.u[+inp.dataset.c])&&v===0)?"":String(+v.toFixed(3));inp.classList.remove("bad");fit(inp)})}
 INIT.addEventListener("input",e=>{const inp=e.target;if(inp.tagName!=="INPUT")return;fit(inp);const v=inp.value.trim()===""?0:parseW(inp.value);
