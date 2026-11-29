@@ -399,6 +399,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #lfdemo .bc-p>.bc-bar .bc-ex{flex:0 1 auto;width:7.4rem}
 #lfdemo .bc-p>.bc-bar .bc-w{width:2.6rem}
 #lfdemo .bc-p>.bc-hint{margin:.1rem 0 .7rem;min-height:2.9em}}
+#lfdemo .lf-cs{font:600 11px Inter,sans-serif;fill:var(--mute);text-anchor:middle;pointer-events:none}
+#lfdemo .lf-cr{margin:.15rem 0}  
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -443,7 +445,7 @@ window.addEventListener("pageshow",()=>window.scrollTo(0,0));
 <figure class="fig"><img src="assets/PhD_Award.jpg" alt="Receiving the PhD Degree" loading="lazy"><figcaption>IIST Convocation @VSSC, Thiruvananthapuram, 2019-07-05</figcaption></figure>
 <h3 class="sub">Timeline</h3><div id="tl"></div>
 </section>
-<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following coordination</h3><div id="lfdemo"></div></section>
+<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following consensus</h3><div id="lfdemo"></div></section>
 <section id="publications"><h2>Publications</h2><input class="srch" type="search" placeholder="Search publications…" aria-label="Search publications"><div class="bar" id="pubbar"></div><h3 class="sub" id="hpubs">Journal Articles</h3><div id="pubs"></div><h3 class="sub" id="hres">Scholarly and Educational Resources</h3><div id="res"></div></section>
 <section id="talks-and-media"><h2>Talks and Media</h2><h3 class="sub">Map</h3><div id="tmap"></div><input class="srch" type="search" placeholder="Search talks and media…" aria-label="Search talks and media"><div class="bar" id="tbar"></div><h3 class="sub" id="hinv">Invited Talks</h3><div id="talklist"></div><h3 class="sub" id="hconf">Conference Presentations</h3><div id="confs"></div><h3 class="sub" id="hmed">Media</h3><div id="media"></div></section>
 <section id="education-and-positions"><h2>Education and Positions</h2><h3 class="sub">Education</h3><div id="edu"></div><h3 class="sub">Positions</h3><div id="pos"></div></section>
@@ -1700,35 +1702,39 @@ h.addEventListener("click",function(){set(p.hidden)});
 h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();set(p.hidden)}});
 if(location.hash&&p.querySelector(location.hash.replace(/[^#\w-]/g,"")))set(true)})})();
 </script>
+
 <script>
-/* Leader-following coordination demo (signed networks, constant leaders) */
+/*Leader-following coordination demo*/
 try{(()=>{
 const root=document.getElementById("lfdemo");if(!root)return;
 const W=480,H=300,R=18,MAXN=10;
 let nodes=[],edges=[],mode="node",sel=-1,hint="",pend=null,an=null;
 /* edge convention: [j,i,w] = communication from agent j to agent i, weight w (A[i][j]=w) */
 const EX=[
-["Cooperative network, one leader (every follower reachable)",[[60,150],[170,70],[170,230],[290,150]],[[1,2,1],[1,3,1],[2,4,1],[3,4,1],[4,2,0.5],[4,3,0.5]],[1]],
-["Cooperative network, two leaders",[[60,80],[60,220],[180,150],[290,80],[290,220]],[[1,3,1],[2,3,1],[3,4,1],[3,5,1],[4,5,0.5],[5,4,0.5]],[1,2]],
-["Two antagonistic camps, one leader (structurally balanced)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[1,3,-1],[2,4,-1],[3,4,1],[4,3,1],[2,3,-1]],[1]],
-["Same network with one sign changed (structurally unbalanced)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[1,3,-1],[2,4,-1],[3,4,-1],[4,3,1],[2,3,-1]],[1]],
-["Two leaders in opposite camps (structurally balanced)",[[60,150],[160,70],[260,150],[160,230],[330,150]],[[1,2,1],[1,4,1],[5,3,1],[2,3,-1],[4,3,-1],[3,2,-1],[3,4,-1]],[1,5]],
-["Follower not reached by any leader (inconclusive)",[[60,150],[180,150],[300,150],[300,60]],[[1,2,1],[2,3,1],[4,3,1]],[1]]
+["Cooperative network, all communications positive (case A)",[[60,150],[170,70],[170,230],[290,150]],[[1,2,1],[1,3,1],[2,4,1],[3,4,1],[4,2,0.5],[4,3,0.5]],[1]],
+["Negative communication from the leader (case A, followers mirror it)",[[60,150],[170,70],[170,230],[290,150]],[[1,2,-1],[1,3,-1],[2,4,1],[3,4,1],[4,2,0.5],[4,3,0.5]],[1]],
+["Two antagonistic camps (structurally balanced, case A)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[1,3,-1],[2,4,-1],[3,4,1],[4,3,1],[2,3,-1]],[1]],
+["Same network with one sign changed (cases A and B)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[1,3,-1],[2,4,-1],[3,4,-1],[4,3,1],[2,3,-1]],[1]],
+["Conflicting messages cancel (cases A and B)",[[60,150],[180,70],[180,230],[300,150]],[[1,2,1],[1,3,-1],[2,4,1],[3,4,1]],[1]],
+["Reachable follower fed by an isolated balanced group (cases C and D)",[[60,150],[190,150],[320,150],[320,60]],[[1,2,1],[4,2,1],[3,4,1],[4,3,1]],[1]],
+["Isolated group that is not balanced (cases B and E)",[[60,150],[190,150],[320,150],[320,60]],[[1,2,1],[4,2,1],[3,4,1],[4,3,-1]],[1]]
 ];
-const HINT={lead:"Click an agent to make it a leader (click again to make it a follower). A leader keeps its state constant and ignores incoming communications",node:"Click empty space to add an agent (up to 10). Drag an agent to move it",edge:"Click the source agent, then the target agent (click the same agent again for a self-loop). The communication gets the weight typed above; weight 0 removes it",del:"Click an agent to delete it"};
+const HINT={lead:"Click an agent to make it the leader (there is only one; click it again to make it a follower). The leader keeps its state constant and ignores incoming communications",node:"Click empty space to add an agent (up to 10). Drag an agent to move it",edge:"Click the source agent, then the target agent (click the same agent again for a self-loop). The communication gets the weight typed above; weight 0 removes it",del:"Click an agent to delete it"};
 const ex=a=>{nodes=a[1].map((p,k)=>({x:240+(p[0]-180)*1.5,y:150+(p[1]-150)*1.2,L:a[3].indexOf(k+1)>=0}));edges=a[2].map(e=>[e[0]-1,e[1]-1,e[2]]);sel=-1;hint=""};
 root.innerHTML=`<div class="bc-p">
-<p class="bc-d">$N$: The total number of agents in the MAS; $\\mathcal{V}_L$ and $\\mathcal{V}_F$: The sets of leaders and followers; $\\boldsymbol{x}_i(t)\\in\\mathbb{R}^n$: The state of agent $i$ at time $t$; $\\boldsymbol{x}_L$ and $\\boldsymbol{x}_F$: The stacked states of the leaders and of the followers; Communication topology of the MAS: Time-invariant; Leaders ignore all incoming communications.</p>
+<p class="bc-d">$N$: The total number of agents in the MAS; $o$: The leader (the other agents are the followers, $\\mathcal{V}_F$); $\\boldsymbol{x}_i(t)\\in\\mathbb{R}^n$: The state of agent $i$ at time $t$; $\\boldsymbol{x}_F$: The stacked states of the followers; Communication topology of the MAS: Time-invariant; The leader's state is constant, $\\boldsymbol{x}_o(t)\\equiv\\boldsymbol{x}_o$, and the leader ignores all incoming communications.</p>
 <p class="bc-d">Communication topology of the MAS (element in row $i$, column $j$ = weight of the communication from agent $j$ to $i$, denoted by $\\mathsf{w}_{ij}$):</p>
 <div class="bc-d dm-aeq bc-ea"></div>
 <p class="bc-d">Laplacian of the MAS (defined by $\\mathcal{L}\\triangleq\\mathcal{D}-\\mathcal{A}$, where $\\mathcal{D}\\triangleq\\mathrm{diag}\\!\\left(\\sum_{j\\in\\mathcal{N}_1}|\\mathsf{w}_{1j}|,\\quad\\sum_{j\\in\\mathcal{N}_2}|\\mathsf{w}_{2j}|,\\quad\\ldots,\\quad\\sum_{j\\in\\mathcal{N}_N}|\\mathsf{w}_{Nj}|\\right)$ and $\\mathcal{N}_i\\triangleq\\{j:\\,\\mathsf{w}_{ij}\\neq 0\\}$):</p>
 <div class="bc-d dm-aeq bc-el"></div>
-<p class="bc-d">Dynamics: each leader keeps its state constant, $\\dot{\\boldsymbol{x}}_i(t)=\\boldsymbol{0}$ for $i\\in\\mathcal{V}_L$, and each follower obeys $\\dot{\\boldsymbol{x}}_i(t)=-\\sum_{j\\in\\mathcal{N}_i}\\left(|\\mathsf{w}_{ij}|\\,\\boldsymbol{x}_i(t)-\\mathsf{w}_{ij}\\,\\boldsymbol{x}_j(t)\\right)$ for $i\\in\\mathcal{V}_F$. In compact form, $\\dot{\\boldsymbol{x}}_F(t)=-(\\mathcal{L}_{FF}\\otimes\\mathbf{I}_n)\\,\\boldsymbol{x}_F(t)-(\\mathcal{L}_{FL}\\otimes\\mathbf{I}_n)\\,\\boldsymbol{x}_L$, where $\\mathcal{L}_{FF}$ and $\\mathcal{L}_{FL}$ are the sub-matrices of $\\mathcal{L}$ whose rows are the followers and whose columns are the followers and the leaders, respectively.</p>
+<p class="bc-d">Dynamics: $\\dot{\\boldsymbol{x}}_o(t)=\\boldsymbol{0}$, and each follower obeys $\\dot{\\boldsymbol{x}}_i(t)=\\sum_{j\\in\\mathcal{N}_i}\\mathsf{w}_{ij}\\left(\\boldsymbol{x}_j(t)-\\mathrm{sgn}(\\mathsf{w}_{ij})\\,\\boldsymbol{x}_i(t)\\right)$ for $i\\in\\mathcal{V}_F$. A positive communication ($\\mathsf{w}_{ij}>0$) drives $\\boldsymbol{x}_i$ toward $\\boldsymbol{x}_j$; a negative one drives it toward $-\\boldsymbol{x}_j$, the mirror image of $\\boldsymbol{x}_j$ through the origin. In compact form, $\\dot{\\boldsymbol{x}}_F(t)=-(\\mathcal{L}_{FF}\\otimes\\mathbf{I}_n)\\,\\boldsymbol{x}_F(t)-(\\mathcal{L}_{Fo}\\otimes\\mathbf{I}_n)\\,\\boldsymbol{x}_o$, where $\\mathcal{L}_{FF}$ and $\\mathcal{L}_{Fo}$ are the sub-matrices of $\\mathcal{L}$ whose rows are the followers and whose columns are the followers and the leader, respectively.</p>
 <p class="bc-d">Question: Under what condition(s) do the followers converge, and to what?</p>
-<div class="bc-d bc-pr"><p style="margin:0">Consider the following two properties:</p><ol><li>Every follower is reachable from at least one leader, that is, there is a directed path of communications from some leader to the follower.</li><li>MAS is structurally balanced.</li></ol></div>
-<div class="bc-d bc-case" id="lf-case1"><b>Case 1:</b><div>If both properties hold, then $\\mathcal{L}_{FF}$ is nonsingular and the MAS achieves a (bipartite) leader&ndash;following: whatever the initial states of the followers, $$\\lim_{t\\to+\\infty}\\boldsymbol{x}_F(t)=-\\left(\\mathcal{L}_{FF}^{-1}\\mathcal{L}_{FL}\\otimes\\mathbf{I}_n\\right)\\boldsymbol{x}_L,$$ and each follower $i$ converges to a convex combination of the vectors $\\sigma_i\\sigma_l\\boldsymbol{x}_l$, $l\\in\\mathcal{V}_L$, where $\\sigma_k=1$ if agent $k$ is in camp A and $\\sigma_k=-1$ if agent $k$ is in camp B. With a single leader $l$, $\\lim_{t\\to+\\infty}\\boldsymbol{x}_i(t)=\\sigma_i\\sigma_l\\boldsymbol{x}_l$.</div></div>
-<div class="bc-d bc-case" id="lf-case2"><b>Case 2:</b><div>If the first property holds, but the second fails, then $\\mathcal{L}_{FF}$ is still nonsingular and the followers still converge, whatever their initial states, to the same limit $-\\left(\\mathcal{L}_{FF}^{-1}\\mathcal{L}_{FL}\\otimes\\mathbf{I}_n\\right)\\boldsymbol{x}_L$, which is fixed by the leaders alone; however, it is no longer a convex combination of $\\pm\\boldsymbol{x}_l$ in general.</div></div>
-<div class="bc-d bc-case" id="lf-case3"><b></b><div>If the first property fails, the result is inconclusive.</div></div>
+<div class="bc-d bc-pr"><p style="margin:0">Agent $j$ is an <i>ancestor</i> of agent $i$ if there is a directed path of communications from $j$ to $i$ (every agent is an ancestor of itself); a follower is <i>reachable</i> if the leader is one of its ancestors. An <i>isolated balanced group</i> is a set of followers that the leader cannot reach, that is strongly connected, that receives no communication from outside the set, and that is structurally balanced (a single follower that receives no communication at all is such a group). Consider the following properties of a follower $i$:</p><ol><li>$i$ is reachable.</li><li>Every ancestor of $i$ is the leader or reachable, and the agents that are ancestors of $i$ form a structurally balanced network (two camps, positive communications inside a camp, negative between camps).</li><li>Some isolated balanced group contains an ancestor of $i$.</li></ol></div>
+<div class="bc-d bc-case" id="lf-caseA"><b>Case A:</b><div>If property 2 holds, then whatever the initial states, $\\boldsymbol{x}_i(t)\\to\\boldsymbol{x}_o$ if $i$ is in the same camp as the leader, and $\\boldsymbol{x}_i(t)\\to-\\boldsymbol{x}_o$ if $i$ is in the opposite camp. If every follower is in this case, the MAS achieves a (bipartite) leader&ndash;following.</div></div>
+<div class="bc-d bc-case" id="lf-caseB"><b>Case B:</b><div>If property 1 holds but properties 2 and 3 fail, then whatever the initial states, $\\boldsymbol{x}_i(t)\\to c_i\\boldsymbol{x}_o$, where the number $c_i$ is fixed by the weights and signs alone and $|c_i|<1$: the follower ends on the line through the origin and $\\boldsymbol{x}_o$, strictly closer to the origin than $\\boldsymbol{x}_o$ (conflicting information makes it settle on a compromise, possibly at the origin).</div></div>
+<div class="bc-d bc-case" id="lf-caseC"><b>Case C:</b><div>If properties 1 and 3 hold, then $\\boldsymbol{x}_i(t)$ converges to a combination of $\\boldsymbol{x}_o$ and of the values of the isolated balanced groups that are ancestors of $i$. In general it depends on the initial states of the members of those groups, but not on the initial states of other followers.</div></div>
+<div class="bc-d bc-case" id="lf-caseD"><b>Case D:</b><div>If property 1 fails and property 3 holds, then $i$ never hears from the leader. Each isolated balanced group reaches a bipartite consensus $\\pm\\boldsymbol{y}$, where $\\boldsymbol{y}$ is a weighted average of the initial states of its members (aligned by camp), and $\\boldsymbol{x}_i(t)$ converges to a combination of these values. In general it depends on those initial states.</div></div>
+<div class="bc-d bc-case" id="lf-caseE"><b>Case E:</b><div>If properties 1 and 3 fail, then $\\boldsymbol{x}_i(t)\\to\\boldsymbol{0}$, whatever the initial states. &ldquo;In general&rdquo; in cases C and D means that special initial states or exact cancellations can give a different value, for instance the one of case B or E.</div></div>
 <div class="bc-grid"><div>
 <div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lfBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#lfBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lfHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="lfHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#lfHH)"/><circle cx="12" cy="12" r="7" fill="url(#lfHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
 <svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg>
@@ -1749,7 +1755,23 @@ const unreached=Fo.filter(i=>!seen[i]);
 const col=Array(N).fill(0);
 for(let s0=0;s0<N;s0++)if(!col[s0]){col[s0]=1;const Q2=[s0];while(Q2.length){const u=Q2.shift();for(let v=0;v<N;v++){const w=A[u][v]!==0?A[u][v]:A[v][u];if(w!==0&&!col[v]){col[v]=sg(w)*col[u];Q2.push(v)}}}}
 const balanced=edges.every(([j,i,w])=>col[i]===sg(w)*col[j]);
-return{N,A,Ld,Fo,unreached,reach:Ld.length>0&&Fo.length>0&&unreached.length===0,balanced,col};
+const o=Ld.length===1?Ld[0]:-1,cls=Array(N).fill(null),sgnA=Array(N).fill(0);
+if(o>=0){
+const anc=f=>{const s=new Set([f]),Q3=[f];while(Q3.length){const u=Q3.pop();for(let j=0;j<N;j++)if(j!==u&&A[u][j]!==0&&!s.has(j)){s.add(j);Q3.push(j)}}return s};
+const rm=Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=>i===j));edges.forEach(([j,i])=>{rm[j][i]=true});
+for(let k=0;k<N;k++)for(let i=0;i<N;i++)if(rm[i][k])for(let j=0;j<N;j++)if(rm[k][j])rm[i][j]=true;
+const BS=new Set(),U=Fo.filter(i=>!seen[i]);
+U.forEach(u=>{const C=U.filter(v=>rm[u][v]&&rm[v][u]);if(C[0]!==u)return;
+const inC=new Set(C);let src=true;C.forEach(v=>{for(let j=0;j<N;j++)if(j!==v&&A[v][j]!==0&&!inC.has(j))src=false});if(!src)return;
+const cc={};cc[u]=1;const Q4=[u];while(Q4.length){const x=Q4.shift();edges.forEach(([j,i,w])=>{if(inC.has(j)&&inC.has(i)&&(j===x||i===x)){const y=j===x?i:j;if(cc[y]===undefined){cc[y]=sg(w)*cc[x];Q4.push(y)}}})}
+if(edges.every(([j,i,w])=>!(inC.has(j)&&inC.has(i))||cc[i]===sg(w)*cc[j]))C.forEach(v=>BS.add(v))});
+Fo.forEach(f=>{const s=anc(f),hasBS=[...s].some(v=>BS.has(v));
+if(seen[f]){const allR=[...s].every(v=>v===o||seen[v]);let bal=false,c2={};
+if(allR){const es=edges.filter(([j,i])=>s.has(i)&&i!==o);c2[o]=1;const Q5=[o];while(Q5.length){const x=Q5.shift();es.forEach(([j,i,w])=>{if(j===x||i===x){const y=j===x?i:j;if(c2[y]===undefined){c2[y]=sg(w)*c2[x];Q5.push(y)}}})}
+bal=es.every(([j,i,w])=>c2[i]!==undefined&&c2[i]===sg(w)*c2[j])}
+if(bal){cls[f]="A";sgnA[f]=c2[f]}else cls[f]=hasBS?"C":"B"}
+else cls[f]=hasBS?"D":"E"})}
+return{N,A,Ld,Fo,unreached,reach:Ld.length>0&&Fo.length>0&&unreached.length===0,balanced,col,cls,sgn:sgnA};
 }
 const L=s=>s.length?s.map(i=>i+1).join(", "):" ";
 function fillEq(){
@@ -1767,17 +1789,20 @@ q(".bc-ea").addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.datas
 function verdict(){root.querySelectorAll(".bc-d").forEach(p=>{p.style.display=nodes.length>=2&&edges.length?"":"none"});fillEq();
 const a=an,N=a.N;
 if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication to analyse the MAS";return}
-if(!a.Ld.length){resEl.innerHTML="Mark at least one agent as a leader (Leader button, then click the agent) to analyse the MAS";return}
-if(!a.Fo.length){resEl.innerHTML="Every agent is a leader, so there are no followers: all states stay constant";return}
+if(!a.Ld.length){resEl.innerHTML="Mark one agent as the leader (Leader button, then click the agent) to analyse the MAS";return}
+if(!a.Fo.length){resEl.innerHTML="The only agent is the leader, so there are no followers";return}
 const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
-let h=ck(a.reach,"Every follower is reachable from at least one leader"+(a.reach?"":" &mdash; not reached: agent"+(a.unreached.length>1?"s ":" ")+L(a.unreached)))
+let h=ck(a.reach,"Every follower is reachable from the leader"+(a.reach?"":" &mdash; not reached: agent"+(a.unreached.length>1?"s ":" ")+L(a.unreached)))
 +ck(a.balanced,"MAS is structurally "+(a.balanced?"balanced with camp A = {"+L(a.col.map((c,i)=>c>0?i:-1).filter(i=>i>=0))+"} and camp B = {"+L(a.col.map((c,i)=>c<0?i:-1).filter(i=>i>=0))+"}":"unbalanced"));
-let cs,v;
-if(a.reach&&a.balanced){cs='<a href="#lf-case1">Case 1</a> applied';v="MAS achieves a (bipartite) leader&ndash;following."}
-else if(a.reach){cs='<a href="#lf-case2">Case 2</a> applied';v="Followers converge to values fixed by the leaders."}
-else{cs='<a href="#lf-case3">Others</a> applied';v="The result is inconclusive."}
+const g=k=>a.Fo.filter(i=>a.cls[i]===k),rows=[];
+const row=(k,t)=>{const s=g(k);if(s.length)rows.push('<div class="lf-cr"><a href="#lf-case'+k+'">Case '+k+'</a> applied to agent'+(s.length>1?"s ":" ")+L(s)+": "+t(s)+"</div>")};
+row("A",s=>{const p=s.filter(i=>a.sgn[i]>0),m=s.filter(i=>a.sgn[i]<0);return[p.length?"agent"+(p.length>1?"s ":" ")+L(p)+" &rarr; $\\boldsymbol{x}_o$":"",m.length?"agent"+(m.length>1?"s ":" ")+L(m)+" &rarr; $-\\boldsymbol{x}_o$":""].filter(Boolean).join("; ")});
+row("B",s=>"converge"+(s.length>1?"":"s")+" to $c_i\\boldsymbol{x}_o$ with $|c_i|<1$ (a compromise)");
+row("C",s=>"pulled by the leader and by an isolated balanced group");
+row("D",s=>"ignore"+(s.length>1?"":"s")+" the leader and follow"+(s.length>1?"":"s")+" an isolated balanced group");
+row("E",s=>"converge"+(s.length>1?"":"s")+" to $\\boldsymbol{0}$");
 const BR='<div class="bc-bw"><svg class="bc-bs" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q5 1 5 12L5 38Q5 50 10 50Q5 50 5 62L5 88Q5 99 0 99" vector-effect="non-scaling-stroke"/></svg></div>';
-resEl.innerHTML='<div class="bc-rw"><div class="bc-rl">'+h+'</div>'+BR+'<div class="bc-rc">'+cs+'</div>'+BR.replace('class="bc-bs"','class="bc-bs bc-bl"')+'<div class="bc-rr">'+v+'</div></div>'+(a.reach?'<div class="bc-lm"><span class="bc-al"></span></div>':'');window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([resEl]);
+resEl.innerHTML='<div class="bc-rw"><div class="bc-rl">'+h+'</div>'+BR+'<div class="bc-rr">'+rows.join("")+'</div></div><div class="bc-lm"><span class="bc-al"></span></div>';window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([resEl]);
 }
 function draw(){
 const has=(j,i)=>edges.some(e=>e[0]==j&&e[1]==i);
@@ -1810,7 +1835,7 @@ lab+=`<text class="bc-l" x="${mx+nx*(curved?9:10)}" y="${my+ny*(curved?9:10)}" f
 h+=lab;
 const colored=an&&an.N>=2&&an.balanced;
 nodes.forEach((n,k)=>{const b=false,ld=!!n.L;
-h+=`<g class="bc-n${k==sel&&mode=="edge"?" src":""}${b?" cb":""}">${ld?`<circle cx="${n.x}" cy="${n.y}" r="${R+12}" fill="url(#lfHalo)" pointer-events="none"/>`:""}<circle class="b" cx="${n.x}" cy="${n.y}" r="${R}" fill="url(#${ld?"lfHot":"lfBA"})" stroke="${ld?"#e0a21a":"#8a6410"}"/><text x="${n.x}" y="${n.y}">${k+1}</text></g>`});
+h+=`<g class="bc-n${k==sel&&mode=="edge"?" src":""}${b?" cb":""}">${ld?`<circle cx="${n.x}" cy="${n.y}" r="${R+12}" fill="url(#lfHalo)" pointer-events="none"/>`:""}<circle class="b" cx="${n.x}" cy="${n.y}" r="${R}" fill="url(#${ld?"lfHot":"lfBA"})" stroke="${ld?"#e0a21a":"#8a6410"}"/><text x="${n.x}" y="${n.y}">${k+1}</text></g>${an&&an.cls&&an.cls[k]?`<text class="lf-cs" x="${n.x}" y="${n.y+R+13}">${an.cls[k]}${an.cls[k]=="A"?(an.sgn[k]>0?"+":"−"):""}</text>`:""}`});
 if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;svg.innerHTML=h;
 hintEl.textContent=hint||HINT[mode];
 }
@@ -1822,7 +1847,7 @@ function parseW(s){s=s.trim();let v;const m=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(
 function delNode(k){nodes.splice(k,1);edges=edges.filter(e=>e[0]!=k&&e[1]!=k).map(e=>[e[0]>k?e[0]-1:e[0],e[1]>k?e[1]-1:e[1],e[2]])}
 function click(id,x,y){
 hint="";
-if(mode=="lead"){if(id>=0){const nd=nodes[id];nd.L=!nd.L;if(nd.L){edges=edges.filter(e=>e[1]!==id);hint="Agent "+(id+1)+" is now a leader: its state stays constant and incoming communications are ignored."}else hint="Agent "+(id+1)+" is now a follower."}}
+if(mode=="lead"){if(id>=0){const nd=nodes[id];if(nd.L){nd.L=false;hint="Agent "+(id+1)+" is now a follower."}else{nodes.forEach(m=>{m.L=false});nd.L=true;edges=edges.filter(e=>e[1]!==id);hint="Agent "+(id+1)+" is now the leader (there is only one leader): its state stays constant and incoming communications are ignored."}}}
 else if(mode=="del"){if(id>=0){delNode(id)}}
 else if(mode=="edge"){
 if(id<0)sel=-1;
@@ -1881,16 +1906,13 @@ TL.innerHTML=h;
 }
 const INIT=q(".bc-init"),OWN=q('[data-s="own"]');
 let initKey="";
+function limMat(){const N=nodes.length;if(!N)return null;let E=expm(negL(),1);for(let k=0;k<45;k++){const E2=matmul(E,E);let d=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++)d=Math.max(d,Math.abs(E2[i][j]-E[i][j]));E=E2;if(d<1e-13)break}return E}
 function limText(){
 const els=root.querySelectorAll(".bc-al");if(!els.length)return;const a=an;let out="";
-if(a&&a.N===nodes.length&&a.N>=2&&a.reach){
-const F=a.Fo,k=F.length,A=a.A,Lm=F.map(i=>F.map(j=>(i===j?A[i].reduce((s,x)=>s+Math.abs(x),0)-A[i][i]:-A[i][j])));
-const nn=Math.max(1,SIM.n),res=F.map(()=>[]);
-for(let c=0;c<nn;c++){const M=F.map((i,r)=>Lm[r].slice().concat([a.Ld.reduce((s,l)=>s+A[i][l]*st(nodes[l])[c],0)]));
-for(let p=0;p<k;p++){let m=p;for(let r=p+1;r<k;r++)if(Math.abs(M[r][p])>Math.abs(M[m][p]))m=r;[M[p],M[m]]=[M[m],M[p]];for(let r=0;r<k;r++)if(r!==p){const f=M[r][p]/M[p][p];for(let q2=p;q2<=k;q2++)M[r][q2]-=f*M[p][q2]}}
-for(let r=0;r<k;r++)res[r].push(M[r][k]/M[r][r])}
-const f=v=>String(+(Math.abs(v)<1e-12?0:v).toPrecision(4)).replace("-","{-}"),cv=r=>nn>1?"\\begin{bmatrix}"+r.map(f).join("&")+"\\end{bmatrix}^\\intercal":f(r[0]);
-out="For the current states of the leaders: "+F.map((i,r)=>"$\\boldsymbol{x}_{"+(i+1)+"}\\to "+cv(res[r])+"$").join(",&ensp;")+"."}
+if(a&&a.N===nodes.length&&a.N>=2&&a.Ld.length===1&&a.Fo.length){
+const E=limMat(),nn=Math.max(1,SIM.n),X0=nodes.map(nd=>st(nd));
+const f=v=>String(+(Math.abs(v)<1e-9?0:v).toPrecision(4)).replace("-","{-}"),cv=r=>nn>1?"\\begin{bmatrix}"+r.map(f).join("&")+"\\end{bmatrix}^\\intercal":f(r[0]);
+out="For the current initial states: "+a.Fo.map(i=>{const r=[];for(let c=0;c<nn;c++){let s=0;for(let j=0;j<a.N;j++)s+=E[i][j]*X0[j][c];r.push(s)}return "$\\boldsymbol{x}_{"+(i+1)+"}\\to "+cv(r)+"$"}).join(",&ensp;")+"."}
 els.forEach(el=>{if(el.dataset.sig!==out){el.dataset.sig=out;el.innerHTML=out;if(window.MathJax&&MathJax.typesetPromise&&out.indexOf("$")>=0)MathJax.typesetPromise([el])}})}
 window.__lfLim=limText;
 const fit=i=>{i.style.width=Math.max(1.6,i.value.length+0.6)+"ch"};
@@ -2043,7 +2065,8 @@ q('[data-p="rst"]').onclick=()=>{SIM.play=false;SIM.t=0;drawAll()};
 window.__lfSim=simRefresh;simRefresh();
 window.__lf={update:()=>update(),analyse:()=>analyse(),get nodes(){return nodes},get edges(){return edges},sim:SIM,pos:pos};
 })()}catch(e){console.error("[lfdemo]",e)}
-</script>  
+</script>
+
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
