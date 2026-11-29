@@ -1232,7 +1232,7 @@ root.innerHTML=`<div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="bcBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#bcBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="del">&#10005; Delete agent</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
 <svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg>
 <div class="bc-hint"></div>
-</div><div class="bc-right"><div class="bc-bar"><span class="bc-lab">Each agent's state space is $\\mathbb{R}^n$ with dimension $n$:</span><button type="button" data-n="1" class="on">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div><div class="bc-bar"><button type="button" data-s="rnd">Random initial states</button><button type="button" data-s="own">Enter initial states</button></div><div class="bc-init" hidden></div><div class="bc-spw"><svg class="bc-sp" viewBox="0 0 480 140" role="img" aria-label="State space"></svg><div class="bc-ov"></div><span class="bc-ra">$\\mathbb{R}$</span><span class="bc-rh">$x_{i,1}$</span><span class="bc-rv">$x_{i,2}$</span></div><div class="bc-tlw"><svg class="bc-tl" viewBox="0 0 480 58" role="img" aria-label="Time axis"></svg><span class="bc-ta">$t$</span><span class="bc-tr"><span>$t$</span><span class="bc-tv"></span></span></div><div class="bc-bar"><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="rst">&#8634; Reset</button></div><div class="bc-h2"></div></div></div>
+</div><div class="bc-right"><div class="bc-bar"><span class="bc-lab">Each agent's state space is $\\mathbb{R}^n$ with dimension $n$:</span><button type="button" data-n="1" class="on">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div><div class="bc-bar"><button type="button" data-s="rnd" class="on">Random initial states</button><button type="button" data-s="own">Enter initial states</button></div><div class="bc-init" hidden></div><div class="bc-spw"><svg class="bc-sp" viewBox="0 0 480 140" role="img" aria-label="State space"></svg><div class="bc-ov"></div><span class="bc-ra">$\\mathbb{R}$</span><span class="bc-rh">$x_{i,1}$</span><span class="bc-rv">$x_{i,2}$</span></div><div class="bc-tlw"><svg class="bc-tl" viewBox="0 0 480 58" role="img" aria-label="Time axis"></svg><span class="bc-ta">$t$</span><span class="bc-tr"><span>$t$</span><span class="bc-tv"></span></span></div><div class="bc-bar"><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="rst">&#8634; Reset</button></div><div class="bc-h2"></div></div></div>
 <div class="bc-res" aria-live="polite"></div></div>`;
 {const rs=root.querySelector(".bc-res");root.querySelectorAll(".bc-d").forEach(p=>rs.parentNode.appendChild(p))}{const g=root.querySelector(".bc-grid");g.parentNode.insertBefore(g.querySelector(".bc-bar"),g);g.parentNode.insertBefore(g.querySelector(".bc-hint"),g)}const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),resEl=q(".bc-res"),wIn=q(".bc-w"),bIn=q(".bc-b"),exSel=q(".bc-ex");
 exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
@@ -1356,7 +1356,7 @@ update();
 const SIM={n:1,t:0,T:2,M:null,play:false,last:0,raf:0,hd:-1,td:false,lay:[]};
 const RNG=5,DUR=10,PX=v=>240+v*36,SP=q(".bc-sp"),TL=q(".bc-tl"),H2=q(".bc-h2"),PB=q('[data-p="play"]');
 const rnd=()=>Math.round((Math.random()*2*RNG-RNG)*10)/10;
-const st=nd=>nd.s||(nd.s=[rnd(),rnd(),rnd()]);
+let ownMode=false;const st=nd=>nd.s||(nd.s=ownMode?[0,0,0]:[rnd(),rnd(),rnd()]);
 function matmul(A,B){const N=A.length,C=Array.from({length:N},()=>new Array(N).fill(0));for(let i=0;i<N;i++)for(let k=0;k<N;k++){const a=A[i][k];if(a!==0)for(let j=0;j<N;j++)C[i][j]+=a*B[k][j]}return C}
 function expm(M,t){
 const N=M.length;let nr=0;for(let i=0;i<N;i++){let s=0;for(let j=0;j<N;j++)s+=Math.abs(M[i][j]);nr=Math.max(nr,s)}nr*=t;
@@ -1485,11 +1485,11 @@ const N=nodes.length,key=N+"-"+SIM.n;
 if(key!==initKey){initKey=key;
 INIT.innerHTML=N?nodes.map((nd,i)=>`<label><span>$\\boldsymbol{x}_{${i+1}}(0)=$</span> <span class="${SIM.n>1?"bc-col":"bc-row"}">${[0,1,2].slice(0,SIM.n).map(c=>`<input data-i="${i}" data-c="${c}" size="4" aria-label="Initial state of agent ${i+1}, component ${c+1}">`).join("")}</span></label>`).join(""):"Add agents first";
 window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([INIT])}
-INIT.querySelectorAll("input").forEach(inp=>{if(inp===document.activeElement)return;const v=st(nodes[+inp.dataset.i])[+inp.dataset.c];inp.value=String(+v.toFixed(3));inp.classList.remove("bad");fit(inp)})}
-INIT.addEventListener("input",e=>{const inp=e.target;if(inp.tagName!=="INPUT")return;fit(inp);const v=parseW(inp.value);
+INIT.querySelectorAll("input").forEach(inp=>{if(inp===document.activeElement)return;const nd0=nodes[+inp.dataset.i],v=st(nd0)[+inp.dataset.c];inp.value=(ownMode&&!(nd0.u&&nd0.u[+inp.dataset.c])&&v===0)?"":String(+v.toFixed(3));inp.classList.remove("bad");fit(inp)})}
+INIT.addEventListener("input",e=>{const inp=e.target;if(inp.tagName!=="INPUT")return;fit(inp);const v=inp.value.trim()===""?0:parseW(inp.value);
 if(v===null){inp.classList.add("bad");return}
-inp.classList.remove("bad");st(nodes[+inp.dataset.i])[+inp.dataset.c]=v;SIM.play=false;SIM.t=0;drawAll()});
-OWN.onclick=()=>{INIT.hidden=!INIT.hidden;OWN.classList.toggle("on",!INIT.hidden);initKey="";syncInit()};
+inp.classList.remove("bad");st(nodes[+inp.dataset.i])[+inp.dataset.c]=v;{const nd1=nodes[+inp.dataset.i];nd1.u=nd1.u||[];nd1.u[+inp.dataset.c]=inp.value.trim()!==""}SIM.play=false;SIM.t=0;drawAll()});
+OWN.onclick=()=>{ownMode=true;nodes.forEach(nd=>{nd.s=[0,0,0];nd.u=[]});INIT.hidden=false;OWN.classList.add("on");q('[data-s="rnd"]').classList.remove("on");SIM.play=false;SIM.t=0;initKey="";syncInit();drawAll()};
 root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n]"))syncInit()});
 root.addEventListener("pointermove",()=>{if(SIM.hd>=0)syncInit()});
 function vr(){if(SIM.hd>=0&&SIM.vrf)return SIM.vrf;let m=0;nodes.forEach(nd=>{const s=st(nd);for(let c=0;c<Math.max(1,SIM.n);c++)m=Math.max(m,Math.abs(s[c]))});m=m>0?m*1.1:1;const g=Math.pow(10,Math.floor(Math.log10(m)));for(const c of [1,1.5,2,3,4,5,6,8,10])if(c*g>=m)return c*g;return 10*g}
@@ -1600,7 +1600,7 @@ TL.addEventListener("pointerdown",e=>{if(!nodes.length)return;SIM.td=true;SIM.pl
 TL.addEventListener("pointermove",e=>{if(SIM.td)setT(e)});
 TL.addEventListener("pointerup",()=>{SIM.td=false});TL.addEventListener("pointercancel",()=>{SIM.td=false});
 root.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{SIM.n=+b.dataset.n;root.querySelectorAll("[data-n]").forEach(c=>c.classList.toggle("on",c===b));drawSP()});
-q('[data-s="rnd"]').onclick=()=>{nodes.forEach(nd=>{nd.s=[rnd(),rnd(),rnd()]});SIM.play=false;SIM.t=0;drawAll()};
+q('[data-s="rnd"]').onclick=function(){ownMode=false;nodes.forEach(nd=>{nd.s=[rnd(),rnd(),rnd()];nd.u=[]});INIT.hidden=true;OWN.classList.remove("on");this.classList.add("on");SIM.play=false;SIM.t=0;drawAll()};
 PB.onclick=()=>{if(!nodes.length)return;if(SIM.play)SIM.play=false;else{if(SIM.t>=SIM.T)SIM.t=0;SIM.play=true;SIM.last=0;if(!SIM.raf)SIM.raf=requestAnimationFrame(tick)}drawAll()};
 q('[data-p="rst"]').onclick=()=>{SIM.play=false;SIM.t=0;drawAll()};
 window.__bcSim=simRefresh;simRefresh();
