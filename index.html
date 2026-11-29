@@ -359,7 +359,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .sub.fold{display:block;width:fit-content;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
-#demo[hidden],#bcdemo[hidden]{display:none!important}  
+#demo[hidden],#bcdemo[hidden]{display:none!important}
+.bc-bar button:disabled{opacity:.45;cursor:default}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1496,12 +1497,15 @@ let bcBusy=false;
 const bcWrap=fn=>function(){if(bcBusy)return fn.apply(this,arguments);const VI=bcVis(),OVe=q(".bc-ov");
 if(!VI){if(OVe.dataset.vk){OVe.dataset.vk="";SIM.lblN=-1}SIM.lm=null;return fn.apply(this,arguments)}
 bcBusy=true;const n0=nodes,p0=pos,t0=trajGet;let r;
-try{const FP=VI.length?p0(SIM.t):[],FT=VI.length?t0():[];nodes=VI.map(i=>n0[i]);pos=()=>VI.map(i=>FP[i]);trajGet=()=>FT.map(fr=>VI.map(i=>fr[i]));
-const key=VI.join();if(OVe.dataset.vk!==key)SIM.lblN=-1;
+try{const E=!VI.length;if(E&&(SIM.t>0||SIM.play)){SIM.t=0;SIM.play=false}
+const FP=E?[]:p0(SIM.t),FT=E?[]:t0();
+nodes=E?[{s:[0,0,0],u:[]}]:VI.map(i=>n0[i]);pos=E?()=>[[1e6,1e6,1e6]]:()=>VI.map(i=>FP[i]);trajGet=E?()=>[]:()=>FT.map(fr=>VI.map(i=>fr[i]));
+const key=E?"-":VI.join();if(OVe.dataset.vk!==key)SIM.lblN=-1;
 r=fn.apply(this,arguments);
-if(VI.length&&OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
-SIM.lm=VI}finally{nodes=n0;pos=p0;trajGet=t0;bcBusy=false}return r};
-function bcGate(){const VI=bcVis(),w1=ownMode&&(VI?VI.length===0:nodes.length===0),w2=ownMode&&(!!VI||nodes.length===0);[q(".bc-spw"),q(".bc-tlw")].forEach(e=>{e.style.display=w1?"none":""});[q(".bc-h2"),PB.parentNode].forEach(e=>{e.style.display=w2?"none":""})}
+if(E){OVe.innerHTML="";OVe.dataset.vk="";SIM.lblN=-1}
+else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
+SIM.lay=[];SIM.lm=null}finally{nodes=n0;pos=p0;trajGet=t0;bcBusy=false}return r};
+function bcGate(){const VI=bcVis(),w2=ownMode&&(!!VI||nodes.length===0);q(".bc-h2").style.display=w2?"none":"";PB.parentNode.querySelectorAll("button").forEach(b=>{b.disabled=w2})}
 drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
 {const d0=drawAll;drawAll=function(){d0();bcGate()}}
 {const s0=drawSP;drawSP=function(){s0();bcGate()}}
@@ -1611,7 +1615,7 @@ SP.addEventListener("pointerdown",e=>{if(SIM.n>2||SIM.t>0||SIM.play)return;const
 SP.addEventListener("pointermove",e=>{if(SIM.hd<0)return;if(!SIM.vrf)SIM.vrf=vr();const V=SIM.vrf,f=Math.pow(10,Math.max(0,1-Math.floor(Math.log10(V)))),p=vpt(SP,e),s=st(nodes[SIM.hd]),cl=v=>Math.max(-V,Math.min(V,Math.round(v*f)/f));if(SIM.n===1)s[0]=cl((p[0]-240)/216*V);else{const g=SIM.geo;s[0]=cl((p[0]-g.cx)/g.K);s[1]=cl((g.cy-p[1])/g.K)}drawSP()});
 SP.addEventListener("pointerup",()=>{SIM.hd=-1});SP.addEventListener("pointercancel",()=>{SIM.hd=-1});
 const setT=e=>{SIM.t=Math.max(0,Math.min(1,(vpt(TL,e)[0]-24)/408))*SIM.T;drawAll()};
-TL.addEventListener("pointerdown",e=>{if(!nodes.length)return;SIM.td=true;SIM.play=false;try{TL.setPointerCapture(e.pointerId)}catch(_){}setT(e)});
+TL.addEventListener("pointerdown",e=>{if(!nodes.length||bcVis())return;SIM.td=true;SIM.play=false;try{TL.setPointerCapture(e.pointerId)}catch(_){}setT(e)});
 TL.addEventListener("pointermove",e=>{if(SIM.td)setT(e)});
 TL.addEventListener("pointerup",()=>{SIM.td=false});TL.addEventListener("pointercancel",()=>{SIM.td=false});
 root.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{SIM.n=+b.dataset.n;root.querySelectorAll("[data-n]").forEach(c=>c.classList.toggle("on",c===b));drawSP()});
