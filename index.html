@@ -1278,7 +1278,7 @@ let h=ck(a.balanced,(a.balanced?"MAS is structurally balanced":"MAS is structura
 let cs,v;
 if(a.strong&&a.symm&&a.balanced){cs='<a href="#bc-case1">Case 1</a> applies';v="MAS achieves an asymptotic (bipartite) consensus. <span class='bc-al'></span>"}
 else if(a.strong&&a.symm){cs='<a href="#bc-case2">Case 2</a> applies';v="MAS achieves a consensus to the origin."}
-else{cs='<a href="#bc-case3">Others</a> applies';v="The result is inconclusive."}
+else{cs='<a href="#bc-case3">Other cases</a> applies';v="The result is inconclusive."}
 const BR='<div class="bc-bw"><svg class="bc-bs" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q5 1 5 12L5 38Q5 50 10 50Q5 50 5 62L5 88Q5 99 0 99" vector-effect="non-scaling-stroke"/></svg></div>';
 resEl.innerHTML='<div class="bc-rw"><div class="bc-rl">'+h+'</div>'+BR+'<div class="bc-rc">'+cs+'</div>'+BR.replace('class="bc-bs"','class="bc-bs bc-bl"')+'<div class="bc-rr">'+v+'</div></div>';window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([resEl]);
 }
