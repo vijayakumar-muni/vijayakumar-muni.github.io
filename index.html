@@ -450,7 +450,7 @@ window.addEventListener("pageshow",()=>window.scrollTo(0,0));
 <figure class="fig"><img src="assets/PhD_Award.jpg" alt="Receiving the PhD Degree" loading="lazy"><figcaption>IIST Convocation @VSSC, Thiruvananthapuram, 2019-07-05</figcaption></figure>
 <h3 class="sub">Timeline</h3><div id="tl"></div>
 </section>
-<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following coordination</h3><div id="lfdemo"></div></section>
+<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following coordination demo</h3><div id="lfdemo"></div></section>
 <section id="publications"><h2>Publications</h2><input class="srch" type="search" placeholder="Search publications…" aria-label="Search publications"><div class="bar" id="pubbar"></div><h3 class="sub" id="hpubs">Journal Articles</h3><div id="pubs"></div><h3 class="sub" id="hres">Scholarly and Educational Resources</h3><div id="res"></div></section>
 <section id="talks-and-media"><h2>Talks and Media</h2><h3 class="sub">Map</h3><div id="tmap"></div><input class="srch" type="search" placeholder="Search talks and media…" aria-label="Search talks and media"><div class="bar" id="tbar"></div><h3 class="sub" id="hinv">Invited Talks</h3><div id="talklist"></div><h3 class="sub" id="hconf">Conference Presentations</h3><div id="confs"></div><h3 class="sub" id="hmed">Media</h3><div id="media"></div></section>
 <section id="education-and-positions"><h2>Education and Positions</h2><h3 class="sub">Education</h3><div id="edu"></div><h3 class="sub">Positions</h3><div id="pos"></div></section>
@@ -1555,7 +1555,7 @@ drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
 {const d0=drawAll;drawAll=function(){d0();bcGate()}}
 {const s0=drawSP;drawSP=function(){s0();bcGate()}}
 const bcSVw=document.createElement("div");bcSVw.className="bc-svw";
-bcSVw.innerHTML='<button type="button" class="bc-svt" aria-expanded="false">State values at the current time</button><div class="bc-svl" hidden></div>';
+bcSVw.innerHTML='<button type="button" class="bc-svt" aria-expanded="false">State values at the current time:</button><div class="bc-svl" hidden></div>';
 q(".bc-h2").after(bcSVw);
 const bcSVt=bcSVw.querySelector(".bc-svt"),bcSVl=bcSVw.querySelector(".bc-svl");let bcSVk="";
 function bcSV(){if(bcSVl.hidden)return;const VI0=bcVis(),idx=VI0||nodes.map((_,i)=>i),n=Math.max(1,SIM.n);
@@ -1709,7 +1709,7 @@ if(location.hash&&p.querySelector(location.hash.replace(/[^#\w-]/g,"")))set(true
 </script>
 
 <script>
-/* Leader-following coordination demo (signed networks, constant leaders) */
+/*Leader-following coordination demo*/
 try{(()=>{
 const root=document.getElementById("lfdemo");if(!root)return;
 const W=480,H=300,R=18,MAXN=10;
@@ -1732,8 +1732,8 @@ root.innerHTML=`<div class="bc-p">
 <div class="bc-d dm-aeq bc-ea"></div>
 <p class="bc-d">Laplacian of the MAS (defined by $\\mathcal{L}\\triangleq\\mathcal{D}-\\mathcal{A}$, where $\\mathcal{D}\\triangleq\\mathrm{diag}\\!\\left(\\sum_{j\\in\\mathcal{N}_1}|\\mathsf{w}_{1j}|,\\quad\\sum_{j\\in\\mathcal{N}_2}|\\mathsf{w}_{2j}|,\\quad\\ldots,\\quad\\sum_{j\\in\\mathcal{N}_N}|\\mathsf{w}_{Nj}|\\right)$ and $\\mathcal{N}_i\\triangleq\\{j:\\,\\mathsf{w}_{ij}\\neq 0\\}$):</p>
 <div class="bc-d dm-aeq bc-el"></div>
-<p class="bc-d">Question: Under what condition(s) do the followers converge, and to what, if their dynamics is $\\dot{\\boldsymbol{x}}_F(t)=-(\\mathcal{L}_{FF}\\otimes\\mathbf{I}_n)\\boldsymbol{x}_F(t)-(\\mathcal{L}_{FL}\\otimes\\mathbf{I}_n)\\boldsymbol{x}_L$, where $\\mathcal{L}_{FF}$ and $\\mathcal{L}_{FL}$ are the sub-matrices of $\\mathcal{L}$ whose rows are the followers and whose columns are the followers and the leader, respectively.</p>
-<div class="bc-d bc-pr"><p style="margin:0">Consider the following three properties of a follower $i$:</p><ol><li>$i$ is reachable from the leader.</li><li>Every agent from which $i$ is reachable is either the leader or reachable from the leader; and all such agents constitute a structurally balanced network.</li><li>$i$ is reachable from a follower in some isolated balanced group; An isolated balanced group is a set of followers that is structurally balanced, strongly connected, but receives no communication from outside the set.</li></ol></div>
+<p class="bc-d">Question: Under what condition(s) do the followers converge, and to what, if their dynamics is $\\dot{\\boldsymbol{x}}_F(t)=-(\\mathcal{L}_{FF}\\otimes\\mathbf{I}_n)\\boldsymbol{x}_F(t)-(\\mathcal{L}_{FL}\\otimes\\mathbf{I}_n)\\boldsymbol{x}_L$, where $\\mathcal{L}_{FF}$ and $\\mathcal{L}_{FL}$ are the sub-matrices of $\\mathcal{L}$ whose rows are the followers and whose columns are the followers and the leader, respectively?</p>
+<div class="bc-d bc-pr"><p style="margin:0">Consider the following three properties of a follower $i$:</p><ol><li>$i$ is reachable from the leader.</li><li>Every agent from which $i$ is reachable is either the leader or reachable from the leader; and all such agents constitute a structurally balanced network.</li><li>$i$ is reachable from a follower in some isolated group of followers, where the group is structurally balanced, strongly connected, and receives no communication from outside of it.</li></ol></div>
 <div class="bc-d bc-case" id="lf-case1"><b>Case 1:</b><div>If property 2 holds, then whatever the initial states, $\\boldsymbol{x}_i(t)\\to\\boldsymbol{x}_L$ if $i$ is in the same camp as the leader, and $\\boldsymbol{x}_i(t)\\to-\\boldsymbol{x}_L$ if $i$ is in the opposite camp. If every follower is in this case, the MAS achieves a (bipartite) leader&ndash;following.</div></div>
 <div class="bc-d bc-case" id="lf-case2"><b>Case 2:</b><div>If property 1 holds but properties 2 and 3 fail, then whatever the initial states, $\\boldsymbol{x}_i(t)\\to c_i\\boldsymbol{x}_L$, where the number $c_i$ is fixed by the weights and signs alone and $|c_i|<1$: the follower ends on the line through the origin and $\\boldsymbol{x}_L$, strictly closer to the origin than $\\boldsymbol{x}_L$ (conflicting information makes it settle on a compromise, possibly at the origin).</div></div>
 <div class="bc-d bc-case" id="lf-case3"><b>Case 3:</b><div>If properties 1 and 3 hold, then $\\boldsymbol{x}_i(t)$ converges to a combination of $\\boldsymbol{x}_L$ and of the values of the isolated balanced groups that are ancestors of $i$. In general it depends on the initial states of the members of those groups, but not on the initial states of other followers.</div></div>
@@ -1949,7 +1949,7 @@ drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
 {const d0=drawAll;drawAll=function(){d0();bcGate()}}
 {const s0=drawSP;drawSP=function(){s0();bcGate()}}
 const bcSVw=document.createElement("div");bcSVw.className="bc-svw";
-bcSVw.innerHTML='<button type="button" class="bc-svt" aria-expanded="false">State values at the current time</button><div class="bc-svl" hidden></div>';
+bcSVw.innerHTML='<button type="button" class="bc-svt" aria-expanded="false">State values at the current time:</button><div class="bc-svl" hidden></div>';
 q(".bc-h2").after(bcSVw);
 const bcSVt=bcSVw.querySelector(".bc-svt"),bcSVl=bcSVw.querySelector(".bc-svl");let bcSVk="";
 function bcSV(){if(bcSVl.hidden)return;const VI0=bcVis(),idx=VI0||nodes.map((_,i)=>i),n=Math.max(1,SIM.n);
