@@ -316,8 +316,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dm-res li>.dm-ci{position:relative;top:-1px}
 .bc-grid~.bc-d{margin:.6rem 0}  
 @media(min-width:1100px){#bcdemo .bc-p>.bc-bar{gap:.3rem}#bcdemo .bc-p>.bc-bar button{padding-left:.6rem;padding-right:.6rem}#bcdemo .bc-p>.bc-bar .bc-ex{flex:0 1 auto;width:7.4rem}#bcdemo .bc-p>.bc-bar .bc-w{width:2.6rem}}
-#bcdemo .bc-p>.bc-hint{margin:.1rem 0 .7rem;min-height:2.9em}
-@media(max-width:700px){#bcdemo .bc-p>.bc-hint{min-height:4.4em}}
+#bcdemo .bc-p>.bc-hint{margin:.1rem 0 .7rem;min-height:3.3em}
+@media(max-width:700px){#bcdemo .bc-p>.bc-hint{min-height:5em}}
 .bc-eq{overflow-x:auto;overflow-y:hidden}
 .bc-eq mjx-container[display="true"]{margin:.4rem 0!important}
 .bc-case b{font-weight:600}
@@ -1187,7 +1187,9 @@ const EX=[
 ["Directed, different weights (structurally balanced)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,2],[2,1,0.5],[2,3,-1.5],[3,2,-1],[3,4,1],[4,1,-0.5]]],
 ["Directed, different weights (structurally unbalanced)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,2],[2,1,0.5],[2,3,-1.5],[3,2,-1],[3,4,1],[4,1,0.5]]],
 ["Leader&ndash;follower path (not strongly connected)",[[60,150],[180,150],[300,150]],[[1,2,1],[2,3,-1]]],
-["Opposite signs on a two-way communication (not covered)",[[180,60],[80,220],[280,220]],[[1,2,1],[2,1,-1],[2,3,1],[3,2,1],[3,1,1],[1,3,1]]]
+["Opposite signs on a two-way communication (not covered)",[[180,60],[80,220],[280,220]],[[1,2,1],[2,1,-1],[2,3,1],[3,2,1],[3,1,1],[1,3,1]]],
+["Positive self-loops (no effect; structurally balanced)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[1,1,0.8],[3,3,1.5]]],
+["Negative self-loop (structurally unbalanced)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[2,2,-1]]]
 ];
 const HINT={node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it.",del:"Click an agent to delete it."};
 const ex=a=>{nodes=a[1].map(p=>({x:240+(p[0]-180)*1.5,y:150+(p[1]-150)*1.2}));edges=a[2].map(e=>[e[0]-1,e[1]-1,e[2]]);sel=-1;hint=""};
@@ -1258,8 +1260,14 @@ resEl.innerHTML='<div class="bc-rw"><div class="bc-rl">'+h+'</div>'+BR+'<div cla
 }
 function draw(){
 const has=(j,i)=>edges.some(e=>e[0]==j&&e[1]==i);
-const loopGeom=k=>{const n=nodes[k];let sx=0,sy=0,m=0;nodes.forEach((o,q2)=>{if(q2!=k){sx+=o.x;sy+=o.y;m++}});let th=m?Math.atan2(n.y-sy/m,n.x-sx/m):-Math.PI/2;if(m&&Math.hypot(n.x-sx/m,n.y-sy/m)<1)th=-Math.PI/2;
-let best=th;for(const d of [0,.8,-.8,1.6,-1.6,2.4,-2.4,Math.PI]){const a=th+d,lx=n.x+Math.cos(a)*56,ly=n.y+Math.sin(a)*56;if(lx>16&&lx<W-16&&ly>16&&ly<H-16){best=a;break}}
+const loopGeom=k=>{const n=nodes[k],conn=new Set();edges.forEach(e=>{if(e[0]==k&&e[1]!=k)conn.add(e[1]);if(e[1]==k&&e[0]!=k)conn.add(e[0])});
+const ad=(a,b)=>{const d=Math.abs(a-b)%(2*Math.PI);return d>Math.PI?2*Math.PI-d:d};
+let best=-Math.PI/2,bs=null;
+for(let s=0;s<24;s++){const a=-Math.PI/2+s*Math.PI/12,lx=n.x+Math.cos(a)*56,ly=n.y+Math.sin(a)*56,tx=n.x+Math.cos(a)*38,ty=n.y+Math.sin(a)*38;
+const ov=Math.max(0,16-lx)+Math.max(0,lx-(W-16))+Math.max(0,16-ly)+Math.max(0,ly-(H-16))+Math.max(0,8-tx)+Math.max(0,tx-(W-8))+Math.max(0,8-ty)+Math.max(0,ty-(H-8));
+let s1=9,s2=9;nodes.forEach((o,q2)=>{if(q2==k)return;const d=ad(a,Math.atan2(o.y-n.y,o.x-n.x));if(conn.has(q2))s1=Math.min(s1,d);else s2=Math.min(s2,d)});
+const sc=[-Math.round(ov),Math.round(s1*100),Math.round(s2*100)];
+if(!bs||sc[0]>bs[0]||(sc[0]==bs[0]&&(sc[1]>bs[1]||(sc[1]==bs[1]&&sc[2]>bs[2])))){bs=sc;best=a}}
 const a=.55,r2=R+40,b=.75,P=(rr,t)=>[n.x+rr*Math.cos(best+t),n.y+rr*Math.sin(best+t)],p1=P(R,-a),c1=P(r2,-b),c2=P(r2,b),p2=P(R+1,a);
 return{d:`M${p1[0]} ${p1[1]}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`,lx:n.x+Math.cos(best)*47,ly:n.y+Math.sin(best)*47}};
 const ball=(id,a,b,c)=>`<radialGradient id="${id}" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
