@@ -399,13 +399,17 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #lfdemo .bc-p>.bc-bar .bc-w{width:2.6rem}
 #lfdemo .bc-p>.bc-hint{margin:.1rem 0 .7rem;min-height:2.9em}}
 #lfdemo .lf-cs{font:600 11px Inter,sans-serif;fill:var(--mute);text-anchor:middle;pointer-events:none}
-#lfdemo .lf-ck{margin-bottom:.5rem}
-#lfdemo .lf-cr{display:grid;grid-template-columns:minmax(0,1fr) 14px auto;align-items:center;gap:.6rem;padding:.4rem 0;border-top:1px solid var(--line)}
+#lfdemo .lf-cr{display:grid;grid-template-columns:minmax(0,1fr) 14px auto 14px minmax(0,1fr);align-items:center;gap:.6rem;padding:.5rem 0;border-top:1px solid var(--line)}
+#lfdemo .lf-cr:first-child{border-top:0}
+#lfdemo .lf-cl>div{margin-top:.15rem}
+#lfdemo .lf-rt{text-align:left}
 #lfdemo .lf-bw{position:relative;align-self:stretch;margin:.1rem 0}
+#lfdemo .lf-bwl{transform:scaleX(-1)}
 #lfdemo .lf-bw svg{position:absolute;left:0;top:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6}
-#lfdemo .lf-cc{font-weight:600;white-space:nowrap;color:var(--ink)}
+#lfdemo .lf-cc{font-weight:600;white-space:nowrap;text-align:center;color:var(--ink)}
 #lfdemo .lf-cc a{color:var(--ink);text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}
 @media(prefers-color-scheme:dark){#lfdemo .lf-cc a{color:#fff}}
+@media(max-width:640px){#lfdemo .lf-cr{grid-template-columns:minmax(0,1fr);gap:.4rem}#lfdemo .lf-bw{display:none}#lfdemo .lf-cc{text-align:left}}  
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1799,21 +1803,21 @@ q(".bc-ea").addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.datas
 q(".bc-ea").addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.i!==undefined&&!t.readOnly&&t.value.trim()===""){t.value="0";t.classList.remove("bad")}});
 function verdict(){root.querySelectorAll(".bc-d").forEach(p=>{p.style.display=nodes.length>=2&&edges.length?"":"none"});fillEq();
 const a=an,N=a.N;
-if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication to analyse the MAS.";return}
-if(!a.Ld.length){resEl.innerHTML="Mark one agent as the leader to analyse the MAS.";return}
+if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication to analyse the MAS";return}
+if(!a.Ld.length){resEl.innerHTML="Mark one agent as the leader (Leader button, then click the agent) to analyse the MAS";return}
 if(!a.Fo.length){resEl.innerHTML="The only agent is the leader, so there are no followers";return}
 const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
-let h=ck(a.reach,"Every follower is reachable from the leader"+(a.reach?"":" &mdash; not reached: agent"+(a.unreached.length>1?"s ":" ")+L(a.unreached)))
-+ck(a.balanced,"MAS is structurally "+(a.balanced?"balanced with camp A = {"+L(a.col.map((c,i)=>c>0?i:-1).filter(i=>i>=0))+"} and camp B = {"+L(a.col.map((c,i)=>c<0?i:-1).filter(i=>i>=0))+"}":"unbalanced"));
-const g=k=>a.Fo.filter(i=>a.cls[i]===k),rows=[];
-const BRK='<div class="lf-bw"><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q5 1 5 12L5 38Q5 50 10 50Q5 50 5 62L5 88Q5 99 0 99" vector-effect="non-scaling-stroke"/></svg></div>';
-const row=(k,t)=>{const s=g(k),nm="ABCDE".indexOf(k)+1;if(s.length)rows.push('<div class="lf-cr"><div class="lf-cl">'+(k==="A"?t(s):"agent"+(s.length>1?"s ":" ")+L(s)+" "+t(s))+'</div>'+BRK+'<div class="lf-cc"><a href="#lf-case'+nm+'">Case '+nm+'</a> applies</div></div>')};
-row("A",s=>{const p=s.filter(i=>a.sgn[i]>0),m=s.filter(i=>a.sgn[i]<0);return[p.length?"agent"+(p.length>1?"s ":" ")+L(p)+" &rarr; $\\boldsymbol{x}_o$":"",m.length?"agent"+(m.length>1?"s ":" ")+L(m)+" &rarr; $-\\boldsymbol{x}_o$":""].filter(Boolean).join("; ")});
-row("B",s=>"converge"+(s.length>1?"":"s")+" to $c_i\\boldsymbol{x}_o$ with $|c_i|<1$ (a compromise)");
-row("C",s=>(s.length>1?"are":"is")+" pulled by the leader and by an isolated balanced group");
-row("D",s=>"ignore"+(s.length>1?"":"s")+" the leader and follow"+(s.length>1?"":"s")+" an isolated balanced group");
-row("E",s=>"converge"+(s.length>1?"":"s")+" to $\\boldsymbol{0}$");
-resEl.innerHTML='<div class="lf-ck">'+h+'</div><div class="lf-rs">'+rows.join("")+'</div><div class="bc-lm"><span class="bc-al"></span></div>';window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([resEl]);
+const g=k=>a.Fo.filter(i=>a.cls[i]===k),sp=s=>"agent"+(s.length>1?"s ":" ")+L(s);
+const PR={A:[1,1,0],B:[1,0,0],C:[1,0,1],D:[0,0,1],E:[0,0,0]};
+const RS={A:s=>{const p=s.filter(i=>a.sgn[i]>0),m=s.filter(i=>a.sgn[i]<0);return[p.length?sp(p)+" &rarr; $\\boldsymbol{x}_L$":"",m.length?sp(m)+" &rarr; $-\\boldsymbol{x}_L$":""].filter(Boolean).join("<br>")},
+B:s=>sp(s)+" &rarr; $c_i\\boldsymbol{x}_L$ with $|c_i|<1$ (a compromise)",
+C:s=>sp(s)+" &rarr; a combination of $\\boldsymbol{x}_L$ and the values $\\boldsymbol{y}$ of isolated groups",
+D:s=>sp(s)+" &rarr; a combination of the values $\\boldsymbol{y}$ of isolated groups",
+E:s=>sp(s)+" &rarr; $\\boldsymbol{0}$"};
+const BR='<div class="lf-bw"><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q5 1 5 12L5 38Q5 50 10 50Q5 50 5 62L5 88Q5 99 0 99" vector-effect="non-scaling-stroke"/></svg></div>',BL=BR.replace('class="lf-bw"','class="lf-bw lf-bwl"');
+const rows=[];"ABCDE".split("").forEach((k,n)=>{const s=g(k);if(!s.length)return;const p=PR[k],t=sp(s);
+rows.push('<div class="lf-cr"><div class="lf-cl"><b>'+t.charAt(0).toUpperCase()+t.slice(1)+'</b>'+ck(p[0],"Property 1: reachable from the leader")+ck(p[1],"Property 2: all ancestors are reachable and form a balanced network")+ck(p[2],"Property 3: an isolated balanced group is among the ancestors")+'</div>'+BR+'<div class="lf-cc"><a href="#lf-case'+(n+1)+'">Case '+(n+1)+'</a> applies</div>'+BL+'<div class="lf-cl lf-rt">'+RS[k](s)+'</div></div>')});
+resEl.innerHTML='<div class="lf-rs">'+rows.join("")+'</div><div class="bc-lm"><span class="bc-al"></span></div>';window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([resEl]);
 }
 function draw(){
 const has=(j,i)=>edges.some(e=>e[0]==j&&e[1]==i);
