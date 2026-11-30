@@ -1698,10 +1698,11 @@ window.__bc={analyse:()=>analyse(),get nodes(){return nodes},get edges(){return 
 <script>
 (function(){const neg=s=>/^\s*[-\u2212]/.test(s);function f(r){r.querySelectorAll(".dm-amx input").forEach(i=>i.classList.toggle("dm-np",!neg(i.value)));r.querySelectorAll(".dm-amx td.dm-ro").forEach(c=>c.classList.toggle("dm-np",!neg(c.textContent)))}["demo","bcdemo"].forEach(id=>{const r=document.getElementById(id);if(!r)return;f(r);new MutationObserver(()=>f(r)).observe(r,{childList:true,subtree:true,characterData:true});r.addEventListener("input",()=>f(r))})})();
 </script>
-<script>
-(function(){["demo","bcdemo","lfdemo"].forEach(function(id){var p=document.getElementById(id),h=p&&p.previousElementSibling;if(!h||h.tagName!=="H3")return;
+<script>(function(){["demo","bcdemo","lfdemo"].forEach(function(id){var p=document.getElementById(id),h=p&&p.previousElementSibling;if(!h||h.tagName!=="H3")return;
 h.classList.add("fold");h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-controls",id);
-function set(o){h.setAttribute("aria-expanded",o?"true":"false");p.hidden=!o;if(o&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([p]).catch(function(){})}
+function reset(){var src=null;[].forEach.call(document.scripts,function(s){if(s.src)return;var t=s.textContent.slice(0,500);if(t.indexOf('getElementById("'+id+'")')>-1||t.indexOf('$("#'+id+'")')>-1)src=s.textContent});if(!src)return;var pb=p.querySelector('[data-p="play"]');if(pb&&/Pause|⏸/.test(pb.textContent))pb.click();
+var f=p.cloneNode(false);f.hidden=false;p.parentNode.replaceChild(f,p);p=f;var s=document.createElement("script");s.textContent=src;document.body.appendChild(s);s.remove();p.hidden=true}
+function set(o){h.setAttribute("aria-expanded",o?"true":"false");if(!o&&!p.hidden){p.hidden=true;reset()}else p.hidden=!o;if(o&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([p]).catch(function(){})}
 set(false);
 h.addEventListener("click",function(){set(p.hidden)});
 h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();set(p.hidden)}});
