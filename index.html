@@ -1700,9 +1700,16 @@ window.__bc={analyse:()=>analyse(),get nodes(){return nodes},get edges(){return 
 </script>
 <script>(function(){["demo","bcdemo","lfdemo"].forEach(function(id){var p=document.getElementById(id),h=p&&p.previousElementSibling;if(!h||h.tagName!=="H3")return;
 h.classList.add("fold");h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-controls",id);
-function reset(){var src=null;[].forEach.call(document.scripts,function(s){if(s.src)return;var t=s.textContent.slice(0,500);if(t.indexOf('getElementById("'+id+'")')>-1||t.indexOf('$("#'+id+'")')>-1)src=s.textContent});if(!src)return;var pb=p.querySelector('[data-p="play"]');if(pb&&/Pause|⏸/.test(pb.textContent))pb.click();
-var f=p.cloneNode(false);f.hidden=false;p.parentNode.replaceChild(f,p);p=f;var s=document.createElement("script");s.textContent=src;document.body.appendChild(s);s.remove();p.hidden=true}
-function set(o){h.setAttribute("aria-expanded",o?"true":"false");if(!o&&!p.hidden){p.hidden=true;reset()}else p.hidden=!o;if(o&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([p]).catch(function(){})}
+function grab(){var ks=['$("#'+id+'")','getElementById("'+id+'")'],r=null;
+[].forEach.call(document.scripts,function(s){if(s.src||r)return;var t=s.textContent,i=-1;
+ks.forEach(function(k){var j=t.indexOf(k);if(j>-1&&t.slice(Math.max(0,j-40),j).indexOf("root=")>-1)i=j});
+if(i<0)return;var a=t.lastIndexOf("try{(()=>{",i),m=t.slice(i).search(/\}\)\(\)\}catch\(\w+\)\{[^}]*\}/);
+if(a<0||m<0)return;r=t.slice(a,i+m).concat(t.slice(i+m).match(/^\}\)\(\)\}catch\(\w+\)\{[^}]*\}/)[0])});return r}
+function reset(){var src=grab();if(!src)return;var pb=p.querySelector('[data-p="play"]');if(pb&&/Pause|⏸/.test(pb.textContent))pb.click();
+try{if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear()}catch(e){}
+var f=p.cloneNode(false);f.hidden=false;p.parentNode.replaceChild(f,p);p=f;var s=document.createElement("script");s.textContent=src;document.body.appendChild(s);s.remove();p.hidden=true;heal()}
+function heal(){try{MathJax.startup.promise=MathJax.startup.promise.catch(function(){})}catch(e){}}
+function set(o){h.setAttribute("aria-expanded",o?"true":"false");if(!o&&!p.hidden){p.hidden=true;reset()}else p.hidden=!o;heal();if(o&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([p]).catch(function(){})}
 set(false);
 h.addEventListener("click",function(){set(p.hidden)});
 h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();set(p.hidden)}});
