@@ -360,6 +360,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
 #demo[hidden],#bcdemo[hidden]{display:none!important}
+#bcdemo .bc-lg{flex-direction:column;flex-wrap:wrap;align-items:flex-end;align-content:flex-end;gap:.25rem 1rem;max-width:62%;max-height:8.6rem;font-size:.92rem}
+#bcdemo .bc-lgi svg{width:24px}
+#bcdemo .bc-lgi mjx-container{font-size:100%!important}  
 .bc-bar button:disabled{opacity:.45;cursor:default}
 .bc-svt:disabled{opacity:.45;cursor:default}
 .bc-svw{margin-top:.5rem}
@@ -412,6 +415,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 @media(prefers-color-scheme:dark){#lfdemo .lf-cc a{color:#fff}}
 @media(max-width:640px){#lfdemo .lf-cr{grid-template-columns:minmax(0,1fr);gap:.4rem}#lfdemo .lf-bw{display:none}#lfdemo .lf-cc{text-align:left}}
 #lfdemo .lf-nt{display:block;margin-top:.35rem;font-size:.85rem;color:var(--mute)}
+#lfdemo .bc-lg{flex-direction:column;flex-wrap:wrap;align-items:flex-end;align-content:flex-end;gap:.25rem 1rem;max-width:62%;max-height:8.6rem;font-size:.92rem}
+#lfdemo .bc-lgi svg{width:24px}
+#lfdemo .bc-lgi mjx-container{font-size:100%!important}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1819,7 +1825,7 @@ D:s=>J(s,i=>lm(i)+"\\sum_m h_{"+(i+1)+"m}\\boldsymbol{y}_m$")+nt("$\\boldsymbol{
 E:s=>J(s,i=>lm(i)+"\\boldsymbol{0}$")};
 const BR='<div class="lf-bw"><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q5 1 5 12L5 38Q5 50 10 50Q5 50 5 62L5 88Q5 99 0 99" vector-effect="non-scaling-stroke"/></svg></div>',BL=BR.replace('class="lf-bw"','class="lf-bw lf-bwl"');
 const rows=[];"ABCDE".split("").forEach((k,n)=>{const s=g(k);if(!s.length)return;const p=PR[k],pr=s.length>1?"them":"it";
-rows.push('<div class="lf-cr"><div class="lf-cl"><b>Followers: '+L(s)+'</b>'+ck(p[0],"Property 1: The leader can reach "+pr)+ck(p[1],"Property 2: Every agent that reach "+pr+" is either the leader or reachable from the leader, and all such agents form a structurally balanced network")+ck(p[2],"Property 3: Existence of a structurally balanced &amp; strongly connected isolated group of followers, unreachable from outside, reach "+pr)+'</div>'+BR+'<div class="lf-cc"><a href="#lf-case'+(n+1)+'">Case '+(n+1)+'</a> applies</div>'+BL+'<div class="lf-cl lf-rt">'+RS[k](s)+'</div></div>')});
+rows.push('<div class="lf-cr"><div class="lf-cl"><b>Follower'+(s.length>1?'s':'')+': '+L(s)+'</b>'+ck(p[0],"Property 1: The leader can reach "+pr)+ck(p[1],"Property 2: Every agent that reach "+pr+" is either the leader or reachable from the leader, and all such agents form a structurally balanced network")+ck(p[2],"Property 3: Existence of a structurally balanced &amp; strongly connected isolated group of followers, unreachable from outside, reach "+pr)+'</div>'+BR+'<div class="lf-cc"><a href="#lf-case'+(n+1)+'">Case '+(n+1)+'</a> applies</div>'+BL+'<div class="lf-cl lf-rt">'+RS[k](s)+'</div></div>')});
 resEl.innerHTML='<div class="lf-rs">'+rows.join("")+'</div>';window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([resEl]);
 }
 function draw(){
