@@ -401,7 +401,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #lfdemo .lf-cs{font:600 11px Inter,sans-serif;fill:var(--mute);text-anchor:middle;pointer-events:none}
 #lfdemo .lf-cr{display:grid;grid-template-columns:minmax(0,1fr) 14px auto 14px minmax(0,1fr);align-items:center;gap:.6rem;padding:.5rem 0;border-top:1px solid var(--line)}
 #lfdemo .lf-cr:first-child{border-top:0}
-#lfdemo .lf-cl>div{margin-top:.15rem}
+#lfdemo .lf-cl>div{display:flex;gap:.4rem;align-items:flex-start;margin-top:.15rem}
+#lfdemo .lf-cl>div>span{flex:none}
 #lfdemo .lf-rt{text-align:left}
 #lfdemo .lf-bw{position:relative;align-self:stretch;margin:.1rem 0}
 #lfdemo .lf-bwl{transform:scaleX(-1)}
@@ -409,7 +410,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #lfdemo .lf-cc{font-weight:600;white-space:nowrap;text-align:center;color:var(--ink)}
 #lfdemo .lf-cc a{color:var(--ink);text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}
 @media(prefers-color-scheme:dark){#lfdemo .lf-cc a{color:#fff}}
-@media(max-width:640px){#lfdemo .lf-cr{grid-template-columns:minmax(0,1fr);gap:.4rem}#lfdemo .lf-bw{display:none}#lfdemo .lf-cc{text-align:left}}  
+@media(max-width:640px){#lfdemo .lf-cr{grid-template-columns:minmax(0,1fr);gap:.4rem}#lfdemo .lf-bw{display:none}#lfdemo .lf-cc{text-align:left}}
+#lfdemo .lf-nt{display:block;margin-top:.35rem;font-size:.85rem;color:var(--mute)}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1809,11 +1811,12 @@ if(!a.Fo.length){resEl.innerHTML="The only agent is the leader, so there are no 
 const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
 const g=k=>a.Fo.filter(i=>a.cls[i]===k),sp=s=>"agent"+(s.length>1?"s ":" ")+L(s);
 const PR={A:[1,1,0],B:[1,0,0],C:[1,0,1],D:[0,0,1],E:[0,0,0]};
-const RS={A:s=>{const p=s.filter(i=>a.sgn[i]>0),m=s.filter(i=>a.sgn[i]<0);return[p.length?sp(p)+" &rarr; $\\boldsymbol{x}_L$":"",m.length?sp(m)+" &rarr; $-\\boldsymbol{x}_L$":""].filter(Boolean).join("<br>")},
-B:s=>sp(s)+" &rarr; $c_i\\boldsymbol{x}_L$ with $|c_i|<1$ (a compromise)",
-C:s=>sp(s)+" &rarr; a combination of $\\boldsymbol{x}_L$ and the values $\\boldsymbol{y}$ of isolated groups",
-D:s=>sp(s)+" &rarr; a combination of the values $\\boldsymbol{y}$ of isolated groups",
-E:s=>sp(s)+" &rarr; $\\boldsymbol{0}$"};
+const lm=i=>"$\\displaystyle\\lim_{t\\to+\\infty}\\boldsymbol{x}_{"+(i+1)+"}(t)=",nt=t=>'<span class="lf-nt">'+t+'</span>',J=(s,f)=>s.map(f).join("<br>");
+const RS={A:s=>J(s,i=>lm(i)+(a.sgn[i]>0?"":"-")+"\\boldsymbol{x}_L$"),
+B:s=>J(s,i=>lm(i)+"c_{"+(i+1)+"}\\boldsymbol{x}_L,\\ c_{"+(i+1)+"}\\in(-1,1)$"),
+C:s=>J(s,i=>lm(i)+"c_{"+(i+1)+"}\\boldsymbol{x}_L+\\sum_m h_{"+(i+1)+"m}\\boldsymbol{y}_m$")+nt("$\\boldsymbol{y}_m$: values of the isolated groups that can reach "+(s.length>1?"these followers":"this follower")+"; $c,h$: real coefficients"),
+D:s=>J(s,i=>lm(i)+"\\sum_m h_{"+(i+1)+"m}\\boldsymbol{y}_m$")+nt("$\\boldsymbol{y}_m$: values of the isolated groups that can reach "+(s.length>1?"these followers":"this follower")+"; $h$: real coefficients"),
+E:s=>J(s,i=>lm(i)+"\\boldsymbol{0}$")};
 const BR='<div class="lf-bw"><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q5 1 5 12L5 38Q5 50 10 50Q5 50 5 62L5 88Q5 99 0 99" vector-effect="non-scaling-stroke"/></svg></div>',BL=BR.replace('class="lf-bw"','class="lf-bw lf-bwl"');
 const rows=[];"ABCDE".split("").forEach((k,n)=>{const s=g(k);if(!s.length)return;const p=PR[k],pr=s.length>1?"them":"it";
 rows.push('<div class="lf-cr"><div class="lf-cl"><b>Followers: '+L(s)+'</b>'+ck(p[0],"Property 1: The leader can reach "+pr)+ck(p[1],"Property 2: Every agent that reach "+pr+" is either the leader or reachable from the leader, and all such agents form a structurally balanced network")+ck(p[2],"Property 3: Existence of a structurally balanced &amp; strongly connected isolated group of followers, unreachable from outside, reach "+pr)+'</div>'+BR+'<div class="lf-cc"><a href="#lf-case'+(n+1)+'">Case '+(n+1)+'</a> applies</div>'+BL+'<div class="lf-cl lf-rt">'+RS[k](s)+'</div></div>')});
