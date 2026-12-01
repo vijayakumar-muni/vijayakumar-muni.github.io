@@ -1322,11 +1322,7 @@ const balanced=edges.every(([j,i,w])=>col[i]===sg(w)*col[j]);
 return{N,strong,symm:bad.length==0,bad,balanced,col};
 }
 const L=s=>s.length?s.map(i=>i+1).join(", "):" ";
-function fillEq(){
-const N=nodes.length,A=Array.from({length:N},()=>Array(N).fill(0));edges.forEach(([j,i,w])=>{A[i][j]=w});
-const Lm=A.map((r,i)=>r.map((v,j)=>i==j?r.reduce((s,x)=>s+Math.abs(x),0):-v));
-const bm=M=>"\\begin{bmatrix}"+M.map(r=>r.map(v=>"{"+fmt(v)+"}").join("&")).join("\\\\")+"\\end{bmatrix}";
-[[".bc-ea","\\mathcal{A}",A],[".bc-el","\\mathcal{L}",Lm]].forEach(([s,n,M])=>{const el=q(s);if(!el)return;const t=N>=2&&edges.length?"$$"+n+"="+bm(M)+"$$":"";if(el.dataset.s===t)return;el.dataset.s=t;el.innerHTML=t;if(t&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el])})}
+
 function fillEq(){
 const N=nodes.length,show=N>=2&&edges.length,ea=q(".bc-ea"),el=q(".bc-el");if(!ea||!el)return;
 const ty=e=>{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([e])};
@@ -1442,89 +1438,7 @@ function simTopo(){const N=nodes.length;SIM.M=N?negL():null;if(!N){SIM.T=2;retur
 let dm=0;for(let i=0;i<N;i++)dm=Math.max(dm,-SIM.M[i][i]);SIM.T=dm>0?horizon(SIM.M,dm):2}
 function pos(t){const N=nodes.length,P=expm(SIM.M,t),X0=nodes.map(nd=>st(nd));return X0.map((_,i)=>{const r=[0,0,0];for(let j=0;j<N;j++){const e=P[i][j];r[0]+=e*X0[j][0];r[1]+=e*X0[j][1];r[2]+=e*X0[j][2]}return r})}
 const tf=v=>SIM.T<10?v.toFixed(2):SIM.T<100?v.toFixed(1):v.toFixed(0);
-function drawSP_old(){
-const N=nodes.length;SIM.lay=[];
-if(SIM.n!==1){SP.setAttribute("viewBox","0 0 480 150");SP.innerHTML=`<text class="bc-ph" x="240" y="78">The view for n = ${SIM.n} comes in the next step</text>`;H2.textContent="The time axis already runs the simulation for any $n$";return}
-if(!N){SP.setAttribute("viewBox","0 0 480 150");SP.innerHTML=`<text class="bc-ph" x="240" y="78">Add agents on the left</text>`;H2.textContent="";return}
-const y0=34+N*22;SP.setAttribute("viewBox",`0 0 480 ${y0+32}`);
-const X=pos(SIM.t).map(r=>PX(r[0])),lane=[];
-for(let i=0;i<N;i++){let l=0;for(;;l++){let ok=true;for(let j=0;j<i;j++)if(lane[j]==l&&Math.abs(X[i]-X[j])<21){ok=false;break}if(ok)break}lane[i]=l}
-let h=`<defs><radialGradient id="bcBS" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs>`;
-h+=`<line class="bc-ax" x1="24" y1="${y0}" x2="456" y2="${y0}"/><path class="bc-ax" d="M30 ${y0-4}L24 ${y0}L30 ${y0+4}M450 ${y0-4}L456 ${y0}L450 ${y0+4}"/>`;
-for(let v=-6;v<=6;v++){h+=`<line class="bc-tk" x1="${PX(v)}" y1="${y0-4}" x2="${PX(v)}" y2="${y0+4}"/>`;if(v%2==0)h+=`<text class="bc-tt" x="${PX(v)}" y="${y0+18}">${v}</text>`}
-h+=`<text class="bc-tt" x="470" y="${y0+4}" style="font-style:italic">x</text>`;
-if(SIM.t>0)nodes.forEach(nd=>{h+=`<circle class="bc-i0" cx="${PX(st(nd)[0])}" cy="${y0}" r="4"/>`});
-const Y=lane.map(l=>y0-22-l*22);
-for(let i=0;i<N;i++)h+=`<line class="bc-cn" x1="${X[i]}" y1="${y0}" x2="${X[i]}" y2="${Y[i]}"/><circle class="bc-dot" cx="${X[i]}" cy="${y0}" r="2.5"/>`;
-const can=SIM.t==0&&!SIM.play;
-for(let i=0;i<N;i++){SIM.lay[i]={x:X[i],y:Y[i]};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${X[i]}" cy="${Y[i]}" r="10" fill="url(#bcBS)"/><text x="${X[i]}" y="${Y[i]}">${i+1}</text></g>`}
-SP.innerHTML=h;
-H2.textContent=can?"Drag an agent along the line to set its initial state, then press Play.":"Press Reset (or drag the time marker back to 0) to edit the initial states.";
-}
-function drawSP_old2(){
-const N=nodes.length;SIM.lay=[];
-if(SIM.n!==1){SP.setAttribute("viewBox","0 0 480 150");SP.innerHTML=`<text class="bc-ph" x="240" y="78">The view for n = ${SIM.n} comes in the next step</text>`;H2.textContent="The time axis already runs the simulation for any $n$";return}
-if(!N){SP.setAttribute("viewBox","0 0 480 150");SP.innerHTML=`<text class="bc-ph" x="240" y="78">Add agents on the left</text>`;H2.textContent="";return}
-const y0=38+N*16;SP.setAttribute("viewBox",`0 0 480 ${y0+32}`);
-const X=pos(SIM.t).map(r=>PX(r[0])),lane=[];
-for(let i=0;i<N;i++){let l=0;for(;;l++){let ok=true;for(let j=0;j<i;j++)if(lane[j]==l&&Math.abs(X[i]-X[j])<24){ok=false;break}if(ok)break}lane[i]=l}
-let h=`<line class="bc-ax" x1="24" y1="${y0}" x2="456" y2="${y0}"/><path class="bc-ax" d="M30 ${y0-4}L24 ${y0}L30 ${y0+4}M450 ${y0-4}L456 ${y0}L450 ${y0+4}"/>`;
-for(let v=-6;v<=6;v++){h+=`<line class="bc-tk" x1="${PX(v)}" y1="${y0-4}" x2="${PX(v)}" y2="${y0+4}"/>`;if(v%2==0)h+=`<text class="bc-tt" x="${PX(v)}" y="${y0+18}">${v}</text>`}
-h+=`<text class="bc-tt" x="470" y="${y0+4}" style="font-style:italic">x</text>`;
-if(SIM.t>0)nodes.forEach(nd=>{h+=`<circle class="bc-i0" cx="${PX(st(nd)[0])}" cy="${y0}" r="5.5"/>`});
-const Y=lane.map(l=>y0-30-l*16);
-for(let i=0;i<N;i++)h+=`<line class="bc-cn" x1="${X[i]}" y1="${y0}" x2="${X[i]}" y2="${Y[i]+6}"/><text class="bc-xl" x="${X[i]}" y="${Y[i]}"><tspan font-weight="700" font-style="italic">x</tspan><tspan dy="3" font-size="9">${i+1}</tspan></text>`;
-const can=SIM.t==0&&!SIM.play;
-for(let i=0;i<N;i++){SIM.lay[i]={x:X[i],y:y0};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${X[i]}" cy="${y0}" r="5" fill="#ffd400"/></g>`}
-SP.innerHTML=h;
-H2.textContent=can?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Press Reset (or drag the time marker back to 0) to edit the initial states.";
-}
-function drawSP(){
-const N=nodes.length,OV=q(".bc-ov");SIM.lay=[];
-if(SIM.n!==1||!N){OV.innerHTML="";SIM.lblN=-1;SP.setAttribute("viewBox","0 0 480 150");SP.innerHTML=`<text class="bc-ph" x="240" y="78">${SIM.n!==1?"The view for n = "+SIM.n+" comes in the next step":"Add agents on the left"}</text>`;H2.textContent=SIM.n!==1?"The time axis already runs the simulation for any $n$":"";return}
-const y0=40+N*20,HV=y0+32;SP.setAttribute("viewBox",`0 0 480 ${HV}`);
-const X=pos(SIM.t).map(r=>PX(r[0])),lane=[];
-for(let i=0;i<N;i++){let l=0;for(;;l++){let ok=true;for(let j=0;j<i;j++)if(lane[j]==l&&Math.abs(X[i]-X[j])<40){ok=false;break}if(ok)break}lane[i]=l}
-let h=`<line class="bc-ax" x1="24" y1="${y0}" x2="456" y2="${y0}"/><path class="bc-ax" d="M30 ${y0-4}L24 ${y0}L30 ${y0+4}M450 ${y0-4}L456 ${y0}L450 ${y0+4}"/>`;
-for(let v=-6;v<=6;v++){h+=`<line class="bc-tk" x1="${PX(v)}" y1="${y0-4}" x2="${PX(v)}" y2="${y0+4}"/>`;if(v%2==0)h+=`<text class="bc-tt" x="${PX(v)}" y="${y0+18}">${v}</text>`}
-h+=`<text class="bc-tt" x="470" y="${y0+4}" style="font-style:italic">x</text>`;
-if(SIM.t>0)nodes.forEach(nd=>{h+=`<circle class="bc-i0" cx="${PX(st(nd)[0])}" cy="${y0}" r="4"/>`});
-const Y=lane.map(l=>y0-14-l*20);
-for(let i=0;i<N;i++)h+=`<line class="bc-cn" x1="${X[i]}" y1="${y0}" x2="${X[i]}" y2="${Y[i]}"/>`;
-const can=SIM.t==0&&!SIM.play;
-for(let i=0;i<N;i++){SIM.lay[i]={x:X[i],y:y0};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${X[i]}" cy="${y0}" r="3" fill="#ffd400"/></g>`}
-SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
-[...OV.children].forEach((s,i)=>{s.style.left=(X[i]/480*100)+"%";s.style.top=(Y[i]/HV*100)+"%"});
-H2.textContent=can?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Press Reset (or drag the time marker back to 0) to edit the initial states.";
-}
-function drawTL(){
-const T=SIM.T,x0=24,w=408,tx=x0+SIM.t/T*w;
-let step=Math.pow(10,Math.floor(Math.log10(T/8)));for(const m of [1,2,5,10])if(step*m>=T/8){step*=m;break}
-let h=`<line class="bc-ax" x1="${x0}" y1="28" x2="456" y2="28"/><path class="bc-ax" d="M450 24L456 28L450 32"/>`;
-for(let k=0;k*step<=T*1.0001;k++){const x=x0+k*step/T*w;h+=`<line class="bc-tk" x1="${x}" y1="24" x2="${x}" y2="32"/><text class="bc-tt" x="${x}" y="46">${+(k*step).toPrecision(6)}</text>`}
-h+=`<text class="bc-tt" x="470" y="32" style="font-style:italic">t</text>`;
-h+=`<circle class="bc-pl" cx="${tx}" cy="28" r="6"/><text class="bc-tt" x="${Math.min(440,Math.max(50,tx))}" y="14" style="fill:var(--ink)">t = ${tf(SIM.t)}</text>`;
-TL.innerHTML=h;
-}
-function drawSP(){
-const N=nodes.length,OV=q(".bc-ov");SIM.lay=[];
-if(SIM.n!==1||!N){OV.innerHTML="";SIM.lblN=-1;q(".bc-ra").style.display="none";SP.setAttribute("viewBox","0 0 480 150");SP.innerHTML=`<text class="bc-ph" x="240" y="78">${SIM.n!==1?"The view for n = "+SIM.n+" comes in the next step":"Add agents on the left"}</text>`;H2.textContent=SIM.n!==1?"The time axis already runs the simulation for any $n$":"";return}
-const y0=40+N*20,HV=y0+32;SP.setAttribute("viewBox",`0 0 480 ${HV}`);
-const X=pos(SIM.t).map(r=>PX(r[0])),lane=[];
-for(let i=0;i<N;i++){let l=0;for(;;l++){let ok=true;for(let j=0;j<i;j++)if(lane[j]==l&&Math.abs(X[i]-X[j])<56){ok=false;break}if(ok)break}lane[i]=l}
-let h=`<line class="bc-ax" x1="24" y1="${y0}" x2="456" y2="${y0}"/><path class="bc-ax" d="M30 ${y0-4}L24 ${y0}L30 ${y0+4}M450 ${y0-4}L456 ${y0}L450 ${y0+4}"/>`;
-for(let v=-6;v<=6;v++){h+=`<line class="bc-tk" x1="${PX(v)}" y1="${y0-4}" x2="${PX(v)}" y2="${y0+4}"/>`;if(v%2==0)h+=`<text class="bc-tt" x="${PX(v)}" y="${y0+18}">${v}</text>`}
-{const RA=q(".bc-ra");RA.style.display="";RA.style.left=(470/480*100)+"%";RA.style.top=(y0/HV*100)+"%"}
-const Y=lane.map(l=>y0-14-l*20);
-for(let i=0;i<N;i++)h+=`<line class="bc-cn" x1="${X[i]}" y1="${y0}" x2="${X[i]}" y2="${Y[i]}"/>`;
-const can=SIM.t==0&&!SIM.play;
-for(let i=0;i<N;i++){SIM.lay[i]={x:X[i],y:y0};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${X[i]}" cy="${y0}" r="3" fill="#ffd400"/></g>`}
-SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
-[...OV.children].forEach((s,i)=>{s.style.left=(X[i]/480*100)+"%";s.style.top=(Y[i]/HV*100)+"%"});
-H2.textContent=can?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Press Reset (or drag the time marker back to 0) to edit the initial states.";
-}
+
 function drawTL(){
 const T=SIM.T,x0=24,w=408,tx=x0+SIM.t/T*w;
 let step=Math.pow(10,Math.floor(Math.log10(T/8)));for(const m of [1,2,5,10])if(step*m>=T/8){step*=m;break}
@@ -1607,25 +1521,7 @@ if(SIM.n===1){const y=(+el.getAttribute("y1"))+(idx.indexOf(i)-(idx.length-1)/2)
 root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n]"))syncInit()});
 root.addEventListener("pointermove",()=>{if(SIM.hd>=0)syncInit()});
 function vr(){if(SIM.hd>=0&&SIM.vrf)return SIM.vrf;let m=0;nodes.forEach(nd=>{const s=st(nd);for(let c=0;c<Math.max(1,SIM.n);c++)m=Math.max(m,Math.abs(s[c]))});m=m>0?m*1.1:1;const g=Math.pow(10,Math.floor(Math.log10(m)));for(const c of [1,1.5,2,3,4,5,6,8,10])if(c*g>=m)return c*g;return 10*g}
-function drawSP(){
-const N=nodes.length,OV=q(".bc-ov");SIM.lay=[];
-if(SIM.n!==1||!N){OV.innerHTML="";SIM.lblN=-1;q(".bc-ra").style.display="none";SP.setAttribute("viewBox","0 0 480 150");SP.innerHTML=`<text class="bc-ph" x="240" y="78">${SIM.n!==1?"The view for n = "+SIM.n+" comes in the next step":"Add agents on the left"}</text>`;H2.textContent=SIM.n!==1?"The time axis already runs the simulation for any $n$":"";return}
-const y0=40+N*20,HV=y0+32;SP.setAttribute("viewBox",`0 0 480 ${HV}`);
-const VR=vr(),px=v=>240+v*216/VR,X=pos(SIM.t).map(r=>px(r[0])),lane=[];
-for(let i=0;i<N;i++){let l=0;for(;;l++){let ok=true;for(let j=0;j<i;j++)if(lane[j]==l&&Math.abs(X[i]-X[j])<56){ok=false;break}if(ok)break}lane[i]=l}
-let h=`<line class="bc-ax" x1="24" y1="${y0}" x2="456" y2="${y0}"/><path class="bc-ax" d="M30 ${y0-4}L24 ${y0}L30 ${y0+4}M450 ${y0-4}L456 ${y0}L450 ${y0+4}"/>`;
-{const raw=VR/4,g=Math.pow(10,Math.floor(Math.log10(raw)));let stp=10*g,dv=2;for(const c of [[1,2],[2,2],[5,5]])if(c[0]*g>=raw){stp=c[0]*g;dv=c[1];break}
-const K=Math.floor(VR/(stp/dv)*1.000001);for(let k=-K;k<=K;k++){const v=k*stp/dv,x=px(v);h+=`<line class="bc-tk" x1="${x}" y1="${y0-4}" x2="${x}" y2="${y0+4}"/>`;if(k%dv==0)h+=`<text class="bc-tt" x="${x}" y="${y0+18}">${v===0?0:+v.toPrecision(8)}</text>`}}
-{const RA=q(".bc-ra");RA.style.display="";RA.style.left=(470/480*100)+"%";RA.style.top=(y0/HV*100)+"%"}
-const Y=lane.map(l=>y0-14-l*20);
-for(let i=0;i<N;i++)h+=`<line class="bc-cn" x1="${X[i]}" y1="${y0}" x2="${X[i]}" y2="${Y[i]}"/>`;
-const can=SIM.t==0&&!SIM.play;
-for(let i=0;i<N;i++){SIM.lay[i]={x:X[i],y:y0};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${X[i]}" cy="${y0}" r="3" fill="#ffd400"/></g>`}
-SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
-[...OV.children].forEach((s,i)=>{s.style.left=(X[i]/480*100)+"%";s.style.top=(Y[i]/HV*100)+"%"});
-H2.textContent=can?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Press Reset (or drag the time marker back to 0) to edit the initial states.";
-}
+
 root.addEventListener("pointerup",()=>{if(SIM.vrf){SIM.vrf=null;drawAll()}});root.addEventListener("pointercancel",()=>{if(SIM.vrf){SIM.vrf=null;drawAll()}});
 const TS=400;
 function trajGet(){const N=nodes.length,key=edges.map(e=>e.join(",")).join(";")+"|"+nodes.map(n=>st(n).join(",")).join(";");
@@ -2109,14 +2005,6 @@ window.__lfSim=simRefresh;simRefresh();
 window.__lf={update:()=>update(),analyse:()=>analyse(),get nodes(){return nodes},get edges(){return edges},sim:SIM,pos:pos};
 })()}catch(e){console.error("[lfdemo]",e)}
 </script>
-
-
-
-
-
-
-
-
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
