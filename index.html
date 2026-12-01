@@ -1358,7 +1358,7 @@ const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</s
 let h=ck(a.tree,"MAS has a directed spanning tree")+ck(a.balanced,"MAS is structurally balanced"+(a.balanced?" with camp $\\text{A}$ = {"+L(a.col.map((c,i)=>c>0?i:-1).filter(i=>i>=0))+"} and camp $\\text{B}$ = {"+L(a.col.map((c,i)=>c<0?i:-1).filter(i=>i>=0))+"}":""))
 +ck(a.p3,"Every strongly connected (isolated) group of agents, unreachable from outside, is structurally unbalanced"+(a.p3?"":" &mdash; structurally balanced: "+a.iso.filter(g=>g.balanced).map(g=>"{"+L(g.members)+"}").join(", ")));
 let cs,v;
-if(a.balanced&&a.tree){cs='<a href="#bc-case1">Case 1</a> applies';v="MAS achieve an asymptotic (bipartite) consensus <span class='bc-al'></span>"}
+if(a.balanced&&a.tree){cs='<a href="#bc-case1">Case 1</a> applies';v="MAS achieve an asymptotic (bipartite) consensus. <span class='bc-al'></span>"}
 else if(a.p3){cs='<a href="#bc-case2">Case 2</a> applies';v="MAS achieves an (asymptotic) consensus to the origin"}
 else{cs='<a href="#bc-case3">Case 3</a> applies';v="Each agent's state converges, but an asymptotic (bipartite) consensus is achieved only for special initial states"}
 const BR='<div class="bc-bw"><svg class="bc-bs" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q5 1 5 12L5 38Q5 50 10 50Q5 50 5 62L5 88Q5 99 0 99" vector-effect="non-scaling-stroke"/></svg></div>';
