@@ -1784,7 +1784,7 @@ function parseW(s){s=s.trim();let v;const m=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(
 function delNode(k){nodes.splice(k,1);edges=edges.filter(e=>e[0]!=k&&e[1]!=k).map(e=>[e[0]>k?e[0]-1:e[0],e[1]>k?e[1]-1:e[1],e[2]])}
 function click(id,x,y){
 hint="";
-if(mode=="lead"){if(id>=0){const nd=nodes[id];if(nd.L){nd.L=false;hint="Agent "+(id+1)+" is now a follower."}else{nodes.forEach(m=>{m.L=false});nd.L=true;edges=edges.filter(e=>e[1]!==id);hint="Agent "+(id+1)+" is now the leader (there is only one leader): its state stays constant and incoming communications are ignored."}}}
+if(mode=="lead"){if(id>=0){const nd=nodes[id],back=m=>{if(m.hid){const mi=nodes.indexOf(m);m.hid.forEach(h=>{const fi=nodes.indexOf(h.f);if(fi>=0&&fi!==mi&&!edges.some(e=>e[0]===fi&&e[1]===mi))edges.push([fi,mi,h.w])});m.hid=null}};if(nd.L){nd.L=false;back(nd);hint="Agent "+(id+1)+" is now a follower."}else{nodes.forEach(m=>{if(m.L){m.L=false;back(m)}});nd.hid=edges.filter(e=>e[1]===id).map(e=>({f:nodes[e[0]],w:e[2]}));nd.L=true;edges=edges.filter(e=>e[1]!==id);hint="Agent "+(id+1)+" is now the leader (there is only one leader): its state stays constant and incoming communications are ignored."}}}
 else if(mode=="del"){if(id>=0){delNode(id)}}
 else if(mode=="edge"){
 if(id<0)sel=-1;
