@@ -483,7 +483,7 @@ window.addEventListener("pageshow",()=>window.scrollTo(0,0));
 <figure class="fig"><img src="assets/PhD_Award.jpg" alt="Receiving the PhD Degree" loading="lazy"><figcaption>IIST Convocation @VSSC, Thiruvananthapuram, 2019-07-05</figcaption></figure>
 <h3 class="sub">Timeline</h3><div id="tl"></div>
 </section>
-<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following coordination demo</h3><div id="lfdemo"></div></section>
+<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following (asymptotic) coordination demo</h3><div id="lfdemo"></div></section>
 <section id="publications"><h2>Publications</h2><input class="srch" type="search" placeholder="Search publications…" aria-label="Search publications"><div class="bar" id="pubbar"></div><h3 class="sub" id="hpubs">Journal Articles</h3><div id="pubs"></div><h3 class="sub" id="hres">Scholarly and Educational Resources</h3><div id="res"></div></section>
 <section id="talks-and-media"><h2>Talks and Media</h2><h3 class="sub">Map</h3><div id="tmap"></div><input class="srch" type="search" placeholder="Search talks and media…" aria-label="Search talks and media"><div class="bar" id="tbar"></div><h3 class="sub" id="hinv">Invited Talks</h3><div id="talklist"></div><h3 class="sub" id="hconf">Conference Presentations</h3><div id="confs"></div><h3 class="sub" id="hmed">Media</h3><div id="media"></div></section>
 <section id="education-and-positions"><h2>Education and Positions</h2><h3 class="sub">Education</h3><div id="edu"></div><h3 class="sub">Positions</h3><div id="pos"></div></section>
@@ -1673,7 +1673,7 @@ if(location.hash&&p.querySelector(location.hash.replace(/[^#\w-]/g,"")))set(true
 /*Leader-following coordination demo*/
 try{(()=>{
 let root=document.getElementById("lfdemo");if(!root)return;
-{const host=root,m0=window.__lfTab==="m";window.__lfTab="c";host.innerHTML='<div class="dm-tab"><button type="button" data-lt="c" class="'+(m0?"":"on")+'" aria-pressed="'+!m0+'">Constant leader</button><button type="button" data-lt="m" class="'+(m0?"on":"")+'" aria-pressed="'+m0+'">Moving leader</button></div><div class="lf-p1"'+(m0?" hidden":"")+'></div><div class="lf-p2"'+(m0?"":" hidden")+'></div>';
+{const host=root,m0=window.__lfTab==="m";window.__lfTab="c";host.innerHTML='<div class="dm-tab"><button type="button" data-lt="c" class="'+(m0?"":"on")+'" aria-pressed="'+!m0+'">Leader with a static state</button><button type="button" data-lt="m" class="'+(m0?"on":"")+'" aria-pressed="'+m0+'">Leader with a dynamic state</button></div><div class="lf-p1"'+(m0?" hidden":"")+'></div><div class="lf-p2"'+(m0?"":" hidden")+'></div>';
 root=host.querySelector(".lf-p1");
 host.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lfTab=b.dataset.lt;const h=host.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}})}
 const W=480,H=300,R=18,MAXN=10;
