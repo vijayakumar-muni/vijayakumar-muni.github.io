@@ -367,7 +367,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
 #demo[hidden],#bcdemo[hidden]{display:none!important}
-#bcdemo .bc-lg{flex-direction:column;flex-wrap:wrap;align-items:flex-end;align-content:flex-end;gap:.25rem 1rem;max-width:62%;max-height:8.6rem;font-size:.92rem}
+#lfdemo .bc-lg,#bcdemo .bc-lg{display:grid;grid-auto-flow:column;justify-content:end;align-items:center;gap:.2rem 1.1rem;max-width:70%;max-height:none;font-size:.92rem}
+#lfdemo .bc-lgi,#bcdemo .bc-lgi{justify-content:flex-start;white-space:nowrap}
 #bcdemo .bc-lgi svg{width:24px}
 #bcdemo .bc-lgi mjx-container{font-size:100%!important}  
 .bc-bar button:disabled{opacity:.45;cursor:default}
@@ -421,7 +422,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 @media(prefers-color-scheme:dark){#lfdemo .lf-cc a{color:#fff}}
 @media(max-width:640px){#lfdemo .lf-cr{grid-template-columns:minmax(0,1fr);gap:.4rem}#lfdemo .lf-bw{display:none}#lfdemo .lf-cc{text-align:left}}
 #lfdemo .lf-nt{display:block;margin-top:.35rem;font-size:.85rem;color:var(--mute)}
-#lfdemo .bc-lg{flex-direction:column;flex-wrap:wrap;align-items:flex-end;align-content:flex-end;gap:.25rem 1rem;max-width:62%;max-height:8.6rem;font-size:.92rem}
+#lfdemo .bc-lg{display:grid;grid-auto-flow:column;justify-content:end;align-items:center;gap:.2rem 1.1rem;max-width:70%;max-height:none;font-size:.92rem}
+#lfdemo .bc-lgi{justify-content:flex-start;white-space:nowrap}
 #lfdemo .bc-lgi svg{width:24px}
 #lfdemo .bc-lgi mjx-container{font-size:100%!important}
 </style>
@@ -1593,7 +1595,7 @@ function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
 [...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".95rem"});
 bcLg.style.visibility=SIM.t===0&&!SIM.play?"hidden":"visible";                   
 const key=idx.join()+"|"+nodes.length;
-if(key!==bcLgk){bcLgk=key;bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.8"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
+if(key!==bcLgk){bcLgk=key;{const nn=idx.length,cc=nn>5?2:1;bcLg.style.gridTemplateRows="repeat("+Math.ceil(nn/cc)+",auto)"}bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
 const tl=[...SP.querySelectorAll(".bc-trl")];if(!tl.length||!idx.length)return;
 let who=idx;
 if(SIM.n===1){const tr=trajGet(),P=pos(SIM.t),kk=Math.min(TS,Math.floor(SIM.t/(SIM.T/TS)));who=idx.filter(i=>{let lo=P[i][0],hi=lo;for(let k=0;k<=kk;k++){const v=tr[k][i][0];if(v<lo)lo=v;if(v>hi)hi=v}return hi>lo})}
@@ -2000,11 +2002,11 @@ function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
 [...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".95rem"});
 bcLg.style.visibility=SIM.t===0&&!SIM.play?"hidden":"visible";                   
 const key=idx.join()+"|"+nodes.length+"|"+nodes.map(n=>n.L?1:0).join("");
-if(key!==bcLgk){bcLgk=key;bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.8"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$${nodes[i]&&nodes[i].L?'<span class="lf-ld">leader</span>':""}</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
+if(key!==bcLgk){bcLgk=key;{const nn=idx.length,cc=nn>5?2:1;bcLg.style.gridTemplateRows="repeat("+Math.ceil(nn/cc)+",auto)"}bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$${nodes[i]&&nodes[i].L?'<span class="lf-ld">leader</span>':""}</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
 const tl=[...SP.querySelectorAll(".bc-trl")];if(!tl.length||!idx.length)return;
 let who=idx;
 if(SIM.n===1){const tr=trajGet(),P=pos(SIM.t),kk=Math.min(TS,Math.floor(SIM.t/(SIM.T/TS)));who=idx.filter(i=>{let lo=P[i][0],hi=lo;for(let k=0;k<=kk;k++){const v=tr[k][i][0];if(v<lo)lo=v;if(v>hi)hi=v}return hi>lo})}
-tl.forEach((el,k)=>{const i=who[k];if(i===undefined)return;const c=BCP[i%10];el.style.stroke=c[0];el.style.strokeWidth="1.9";el.style.opacity="1";if(c[1])el.style.strokeDasharray=c[1];
+tl.forEach((el,k)=>{const i=who[k];if(i===undefined)return;const c=BCP[i%10];el.style.stroke=c[0];el.style.strokeWidth="1.2";el.style.opacity="1";if(c[1])el.style.strokeDasharray=c[1];
 if(SIM.n===1){const y=(+el.getAttribute("y1"))+(idx.indexOf(i)-(idx.length-1)/2)*3.2;el.setAttribute("y1",y);el.setAttribute("y2",y)}})}
 {const a0=drawSP;drawSP=function(){const r=a0.apply(this,arguments);bcPaint();return r}}
 {const b0=draw3D;draw3D=function(){const r=b0.apply(this,arguments);bcPaint();return r}}
