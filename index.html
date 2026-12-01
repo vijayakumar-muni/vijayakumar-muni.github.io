@@ -1482,7 +1482,7 @@ for(let i=0;i<N;i++)h+=`<line class="bc-cn" x1="${X[i]}" y1="${y0}" x2="${X[i]}"
 const can=SIM.t==0&&!SIM.play;
 for(let i=0;i<N;i++){SIM.lay[i]={x:X[i],y:y0};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${X[i]}" cy="${y0}" r="3" fill="#ffd400"/></g>`}
 SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((s,i)=>{s.style.left=(X[i]/480*100)+"%";s.style.top=(Y[i]/HV*100)+"%"});
 H2.textContent=can?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Press Reset (or drag the time marker back to 0) to edit the initial states.";
 }
@@ -1509,7 +1509,7 @@ for(let i=0;i<N;i++)h+=`<line class="bc-cn" x1="${X[i]}" y1="${y0}" x2="${X[i]}"
 const can=SIM.t==0&&!SIM.play;
 for(let i=0;i<N;i++){SIM.lay[i]={x:X[i],y:y0};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${X[i]}" cy="${y0}" r="3" fill="#ffd400"/></g>`}
 SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((s,i)=>{s.style.left=(X[i]/480*100)+"%";s.style.top=(Y[i]/HV*100)+"%"});
 H2.textContent=can?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Press Reset (or drag the time marker back to 0) to edit the initial states.";
 }
@@ -1560,7 +1560,7 @@ nodes=E?[{s:[0,0,0],u:[]}]:VI.map(i=>n0[i]);pos=E?()=>[[1e6,1e6,1e6]]:()=>VI.map
 const key=E?"-":VI.join();if(OVe.dataset.vk!==key)SIM.lblN=-1;
 r=fn.apply(this,arguments);
 if(E){OVe.innerHTML="";OVe.dataset.vk="";SIM.lblN=-1}
-else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
+else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
 SIM.lay=[];SIM.lm=null}finally{nodes=n0;pos=p0;trajGet=t0;bcBusy=false}return r};
 function bcGate(){const VI=bcVis(),w2=nodes.length===0||(ownMode&&!!VI);q(".bc-h2").style.display=w2?"none":"";PB.parentNode.querySelectorAll("button").forEach(b=>{b.disabled=w2});if(typeof bcSVt!=="undefined"){bcSVt.disabled=w2;if(w2){bcSVl.hidden=true;bcSVt.setAttribute("aria-expanded","false")}}}
 drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
@@ -1581,6 +1581,8 @@ root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n
 const BCP=[["#2563eb",""],["#7c3aed",""],["#c026d3",""],["#0891b2",""],["#92400e",""],["#475569","5 3"],["#1e3a8a","5 3"],["#818cf8","5 3"],["#701a75","5 3"],["var(--ink)","5 3"]];
 const bcLg=document.createElement("div");bcLg.className="bc-lg";q(".bc-spw").appendChild(bcLg);let bcLgk="";
 function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
+[...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".95rem"});
+bcLg.style.visibility=SIM.t===0&&!SIM.play?"hidden":"visible";                   
 const key=idx.join()+"|"+nodes.length;
 if(key!==bcLgk){bcLgk=key;bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.8"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
 const tl=[...SP.querySelectorAll(".bc-trl")];if(!tl.length||!idx.length)return;
@@ -1608,7 +1610,7 @@ for(let i=0;i<N;i++)h+=`<line class="bc-cn" x1="${X[i]}" y1="${y0}" x2="${X[i]}"
 const can=SIM.t==0&&!SIM.play;
 for(let i=0;i<N;i++){SIM.lay[i]={x:X[i],y:y0};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${X[i]}" cy="${y0}" r="3" fill="#ffd400"/></g>`}
 SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((s,i)=>{s.style.left=(X[i]/480*100)+"%";s.style.top=(Y[i]/HV*100)+"%"});
 H2.textContent=can?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Press Reset (or drag the time marker back to 0) to edit the initial states.";
 }
@@ -1647,7 +1649,7 @@ RH.style.display="block";RH.style.left=(468/480*100)+"%";RH.style.top=((cy-12)/H
 }
 for(let i=0;i<N;i++){SIM.lay[i]={x:PX_[i],y:PY_[i]};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${PX_[i]}" cy="${PY_[i]}" r="3" fill="#ffd400"/></g>`}
 SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((s,i)=>{s.style.left=(LX[i]/480*100)+"%";s.style.top=(LY[i]/HV*100)+"%"});
 H2.dataset.k="";H2.textContent=can?(SIM.n===1?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Drag a yellow point in the plane to set the initial state of that agent, then press Play."):"Press Reset (or drag the time marker back to 0) to edit the initial states.";
 }
@@ -1678,7 +1680,7 @@ if(!best)best=[Q[i][0],Q[i][1]-15,0];
 pl.push(best);LX[i]=best[0];LY[i]=best[1]+Hh/2;
 if(best[2]>0)h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(best[0])}" y2="${f1(best[1])}" style="stroke:var(--mute);stroke-width:.7;stroke-dasharray:1.5 2;stroke-opacity:.7"/>`})}
 SIM.lay=[];SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((sp,i)=>{sp.style.left=(LX[i]/480*100)+"%";sp.style.top=(LY[i]/HV*100)+"%"});
 if(!OV3.children.length){OV3.innerHTML=[1,2,3].map(k=>`<span class="bc-rh" style="display:block">$x_{i,${k}}$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV3])}
 [...OV3.children].forEach((sp,k)=>{sp.style.left=(lab[k][0]/480*100)+"%";sp.style.top=(lab[k][1]/HV*100)+"%"});
@@ -1962,7 +1964,7 @@ nodes=E?[{s:[0,0,0],u:[]}]:VI.map(i=>n0[i]);pos=E?()=>[[1e6,1e6,1e6]]:()=>VI.map
 const key=E?"-":VI.join();if(OVe.dataset.vk!==key)SIM.lblN=-1;
 r=fn.apply(this,arguments);
 if(E){OVe.innerHTML="";OVe.dataset.vk="";SIM.lblN=-1}
-else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
+else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
 SIM.lay=[];SIM.lm=null}finally{nodes=n0;pos=p0;trajGet=t0;bcBusy=false}return r};
 function bcGate(){const VI=bcVis(),w2=nodes.length===0||(ownMode&&!!VI);q(".bc-h2").style.display=w2?"none":"";PB.parentNode.querySelectorAll("button").forEach(b=>{b.disabled=w2});if(typeof bcSVt!=="undefined"){bcSVt.disabled=w2;if(w2){bcSVl.hidden=true;bcSVt.setAttribute("aria-expanded","false")}}}
 drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
@@ -1983,6 +1985,8 @@ root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n
 const BCP=[["#2563eb",""],["#7c3aed",""],["#c026d3",""],["#0891b2",""],["#92400e",""],["#475569","5 3"],["#1e3a8a","5 3"],["#818cf8","5 3"],["#701a75","5 3"],["var(--ink)","5 3"]];
 const bcLg=document.createElement("div");bcLg.className="bc-lg";q(".bc-spw").appendChild(bcLg);let bcLgk="";
 function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
+[...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".95rem"});
+bcLg.style.visibility=SIM.t===0&&!SIM.play?"hidden":"visible";                   
 const key=idx.join()+"|"+nodes.length+"|"+nodes.map(n=>n.L?1:0).join("");
 if(key!==bcLgk){bcLgk=key;bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.8"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$${nodes[i]&&nodes[i].L?'<span class="lf-ld">leader</span>':""}</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
 const tl=[...SP.querySelectorAll(".bc-trl")];if(!tl.length||!idx.length)return;
@@ -2031,7 +2035,7 @@ RH.style.display="block";RH.style.left=(468/480*100)+"%";RH.style.top=((cy-12)/H
 }
 for(let i=0;i<N;i++){SIM.lay[i]={x:PX_[i],y:PY_[i]};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${PX_[i]}" cy="${PY_[i]}" r="3" fill="#ffd400"/></g>`}
 SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((s,i)=>{s.style.left=(LX[i]/480*100)+"%";s.style.top=(LY[i]/HV*100)+"%"});
 H2.dataset.k="";H2.textContent=can?(SIM.n===1?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Drag a yellow point in the plane to set the initial state of that agent, then press Play."):"Press Reset (or drag the time marker back to 0) to edit the initial states.";
 }
@@ -2062,7 +2066,7 @@ if(!best)best=[Q[i][0],Q[i][1]-15,0];
 pl.push(best);LX[i]=best[0];LY[i]=best[1]+Hh/2;
 if(best[2]>0)h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(best[0])}" y2="${f1(best[1])}" style="stroke:var(--mute);stroke-width:.7;stroke-dasharray:1.5 2;stroke-opacity:.7"/>`})}
 SIM.lay=[];SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(t)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((sp,i)=>{sp.style.left=(LX[i]/480*100)+"%";sp.style.top=(LY[i]/HV*100)+"%"});
 if(!OV3.children.length){OV3.innerHTML=[1,2,3].map(k=>`<span class="bc-rh" style="display:block">$x_{i,${k}}$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV3])}
 [...OV3.children].forEach((sp,k)=>{sp.style.left=(lab[k][0]/480*100)+"%";sp.style.top=(lab[k][1]/HV*100)+"%"});
