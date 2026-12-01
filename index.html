@@ -1571,7 +1571,7 @@ r=fn.apply(this,arguments);
 if(E){OVe.innerHTML="";OVe.dataset.vk="";SIM.lblN=-1}
 else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
 SIM.lay=[];SIM.lm=null}finally{nodes=n0;pos=p0;trajGet=t0;bcBusy=false}return r};
-function bcGate(){const VI=bcVis(),w2=nodes.length===0||(ownMode&&!!VI);q(".bc-h2").style.display=w2?"none":"";PB.parentNode.querySelectorAll("button").forEach(b=>{b.disabled=w2});if(typeof bcSVt!=="undefined"){bcSVt.disabled=w2;if(w2){bcSVl.hidden=true;bcSVt.setAttribute("aria-expanded","false")}}}
+function bcGate(){const VI=bcVis(),nl=nodes.length>0&&!edges.length;if(nl&&(SIM.play||SIM.t>0)){SIM.play=false;SIM.t=0}const w2=nodes.length===0||nl||(ownMode&&!!VI);q(".bc-h2").style.display=w2?"none":"";PB.parentNode.querySelectorAll("button").forEach(b=>{b.disabled=w2});if(typeof bcSVt!=="undefined"){bcSVt.disabled=w2;if(w2){bcSVl.hidden=true;bcSVt.setAttribute("aria-expanded","false")}}}
 drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
 {const d0=drawAll;drawAll=function(){d0();bcGate()}}
 {const s0=drawSP;drawSP=function(){s0();bcGate()}}
@@ -1975,7 +1975,7 @@ r=fn.apply(this,arguments);
 if(E){OVe.innerHTML="";OVe.dataset.vk="";SIM.lblN=-1}
 else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
 SIM.lay=[];SIM.lm=null}finally{nodes=n0;pos=p0;trajGet=t0;bcBusy=false}return r};
-function bcGate(){const VI=bcVis(),nl=nodes.length>0&&!nodes.some(n=>n.L);if(nl&&(SIM.play||SIM.t>0)){SIM.play=false;SIM.t=0}const w2=nodes.length===0||nl||(ownMode&&!!VI);q(".bc-h2").style.display=w2?"none":"";PB.parentNode.querySelectorAll("button").forEach(b=>{b.disabled=w2});if(typeof bcSVt!=="undefined"){bcSVt.disabled=w2;if(w2){bcSVl.hidden=true;bcSVt.setAttribute("aria-expanded","false")}}}
+function bcGate(){const VI=bcVis(),nl=nodes.length>0&&(!nodes.some(n=>n.L)||!edges.length);if(nl&&(SIM.play||SIM.t>0)){SIM.play=false;SIM.t=0}const w2=nodes.length===0||nl||(ownMode&&!!VI);q(".bc-h2").style.display=w2?"none":"";PB.parentNode.querySelectorAll("button").forEach(b=>{b.disabled=w2});if(typeof bcSVt!=="undefined"){bcSVt.disabled=w2;if(w2){bcSVl.hidden=true;bcSVt.setAttribute("aria-expanded","false")}}}
 drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
 {const d0=drawAll;drawAll=function(){d0();bcGate()}}
 {const s0=drawSP;drawSP=function(){s0();bcGate()}}
