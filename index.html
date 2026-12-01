@@ -1323,7 +1323,12 @@ const bad=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(A[i][j]!==0&&A[j][i]!=
 const col=Array(N).fill(0);
 for(let s=0;s<N;s++)if(!col[s]){col[s]=1;const Q=[s];while(Q.length){const u=Q.shift();for(let v=0;v<N;v++){const w=A[u][v]!==0?A[u][v]:A[v][u];if(w!==0&&!col[v]){col[v]=sg(w)*col[u];Q.push(v)}}}}
 const balanced=edges.every(([j,i,w])=>col[i]===sg(w)*col[j]);
-return{N,strong,symm:bad.length==0,bad,balanced,col};
+const tree=N>0&&r.some((_,j)=>r.every(row=>row[j]));
+const comp=Array(N).fill(-1),groups=[];
+for(let i=0;i<N;i++)if(comp[i]<0){const m=[];for(let j=0;j<N;j++)if(r[i][j]&&r[j][i]){comp[j]=groups.length;m.push(j)}groups.push({members:m})}
+groups.forEach(g=>{g.src=g.members.every(i=>A[i].every((v,j)=>v===0||comp[j]===comp[i]));const gc={},s0=g.members[0];gc[s0]=1;const Q=[s0];while(Q.length){const u=Q.shift();g.members.forEach(v=>{const w=A[u][v]!==0?A[u][v]:A[v][u];if(w!==0&&gc[v]===undefined){gc[v]=sg(w)*gc[u];Q.push(v)}})}g.balanced=g.members.every(i=>g.members.every(j=>A[i][j]===0||gc[i]===sg(A[i][j])*gc[j]))});
+const iso=groups.filter(g=>g.src);
+return{N,strong,symm:bad.length==0,bad,balanced,col,tree,iso,p3:iso.every(g=>!g.balanced)};
 }
 const L=s=>s.length?s.map(i=>i+1).join(", "):" ";
 
@@ -1343,13 +1348,12 @@ function verdict(){root.querySelectorAll(".bc-d").forEach(p=>{p.style.display=no
 const a=an,N=a.N;
 if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication to analyse the MAS.";return}
 const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
-let h=ck(a.balanced,"MAS is structurally balanced"+(a.balanced?" with camp $\\text{A}$ = {"+L(a.col.map((c,i)=>c>0?i:-1).filter(i=>i>=0))+"} and camp $\\text{B}$ = {"+L(a.col.map((c,i)=>c<0?i:-1).filter(i=>i>=0))+"}":""))
-+ck(a.strong,"MAS is strongly connected")
-+ck(a.symm,"If both $(j,\\,i)$ and $(i,\\,j)$ communications exist, then $\\mathsf{w}_{ij}\\mathsf{w}_{ji}>0$"+(a.symm?"":" &mdash; violated for agents "+a.bad.map(p=>"$\\{"+(p[0]+1)+",\\,"+(p[1]+1)+"\\}$").join(", ")));
+let h=ck(a.tree,"MAS has a directed spanning tree")+ck(a.balanced,"MAS is structurally balanced"+(a.balanced?" with camp $\\text{A}$ = {"+L(a.col.map((c,i)=>c>0?i:-1).filter(i=>i>=0))+"} and camp $\\text{B}$ = {"+L(a.col.map((c,i)=>c<0?i:-1).filter(i=>i>=0))+"}":""))
++ck(a.p3,"Every isolated group of agents is structurally unbalanced"+(a.p3?"":" &mdash; balanced isolated group: "+a.iso.filter(g=>g.balanced).map(g=>"{"+L(g.members)+"}").join(", ")));
 let cs,v;
-if(a.strong&&a.symm&&a.balanced){cs='<a href="#bc-case1">Case 1</a> applies';v="MAS achieve an asymptotic (bipartite) consensus. <span class='bc-al'></span>"}
-else if(a.strong&&a.symm){cs='<a href="#bc-case2">Case 2</a> applies';v="MAS achieves an asymptotic consensus to the origin."}
-else{cs='<a href="#bc-case3">Other cases</a> apply';v="The result is inconclusive."}
+if(a.balanced&&a.tree){cs='<a href="#bc-case1">Case 1</a> applies';v="MAS achieve an asymptotic (bipartite) consensus. <span class='bc-al'></span>"}
+else if(a.p3){cs='<a href="#bc-case2">Case 2</a> applies';v="MAS achieves an asymptotic consensus to the origin."}
+else{cs='<a href="#bc-case3">Case 3</a> applies';v="Each agent's state converges, but an asymptotic (bipartite) consensus is achieved only for special initial states."}
 const BR='<div class="bc-bw"><svg class="bc-bs" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q5 1 5 12L5 38Q5 50 10 50Q5 50 5 62L5 88Q5 99 0 99" vector-effect="non-scaling-stroke"/></svg></div>';
 resEl.innerHTML='<div class="bc-rw"><div class="bc-rl">'+h+'</div>'+BR+'<div class="bc-rc">'+cs+'</div>'+BR.replace('class="bc-bs"','class="bc-bs bc-bl"')+'<div class="bc-rr">'+v+'</div></div>';window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([resEl]);
 }
@@ -1456,13 +1460,13 @@ const INIT=q(".bc-init"),OWN=q('[data-s="own"]');
 let initKey="";
 function limText(){
 const els=root.querySelectorAll(".bc-al");if(!els.length)return;const a=an;let out="";
-if(a&&a.N===nodes.length&&a.N>=2&&a.strong&&a.symm&&a.balanced){
-const N=a.N,A=Array.from({length:N},()=>Array(N).fill(0));edges.forEach(([j,i,w])=>{A[i][j]=Math.abs(w)});
+if(a&&a.N===nodes.length&&a.N>=2&&a.balanced&&a.tree&&a.iso.length===1){
+const gm=a.iso[0].members,N=gm.length,A0=Array.from({length:a.N},()=>Array(a.N).fill(0));edges.forEach(([j,i,w])=>{A0[i][j]=Math.abs(w)});const A=gm.map(i=>gm.map(j=>A0[i][j]));
 const M=[];for(let r=0;r<N;r++){const row=[];for(let c=0;c<N;c++)row.push((c==r?A[c].reduce((s,v)=>s+v,0):0)-A[c][r]);row.push(0);M.push(row)}
 M[N-1]=Array(N).fill(1).concat([1]);
 for(let c=0;c<N;c++){let p=c;for(let r=c+1;r<N;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];for(let r=0;r<N;r++)if(r!=c){const f=M[r][c]/M[c][c];for(let k=c;k<=N;k++)M[r][k]-=f*M[c][k]}}
 const cv=a=>a.length>1?"$["+a.map(x=>"{"+x+"}").join("\\quad ")+"]^\\intercal$":a[0];const cvOld=a=>a.length>1?"["+a.join("\u2002")+"]<sup class=\"bc-tp\">\u22A4</sup>":a[0];const w=M.map((r,i)=>r[N]/r[i]),al=[];
-for(let k=0;k<Math.max(1,SIM.n);k++){let s=0;for(let j=0;j<N;j++)s+=w[j]*a.col[j]*st(nodes[j])[k];al.push(s)}
+for(let k=0;k<Math.max(1,SIM.n);k++){let s=0;for(let j=0;j<N;j++)s+=w[j]*a.col[gm[j]]*st(nodes[gm[j]])[k];al.push(s)}
 const f=v=>String(+(Math.abs(v)<1e-12?0:v).toPrecision(4)).replace("-","−"),g=v=>f(-v);
 out="For the current initial states, <b>α</b> = "+cv(al.map(f))+": camp $\\text{A}$ converges to "+cv(al.map(f))+" and camp $\\text{B}$ converges to "+cv(al.map(g))+"."}
 out=out.replace(/<b>[^<]*<\/b>/,"$\\sum_{j=1}^{N}w_j\\sigma_j\\boldsymbol{x}_j(0)$");els.forEach(el=>{if(el.dataset.sig!==out){el.dataset.sig=out;el.innerHTML=out;if(window.MathJax&&MathJax.typesetPromise&&out.indexOf("$")>=0)MathJax.typesetPromise([el])}})}
