@@ -408,7 +408,6 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #lfdemo .bc-p>.bc-bar .bc-ex{flex:0 1 auto;width:7.4rem}
 #lfdemo .bc-p>.bc-bar .bc-w{width:2.6rem}
 #lfdemo .bc-p>.bc-hint{margin:.1rem 0 .7rem;min-height:2.9em}}
-#lfdemo .lf-cs{font:600 11px Inter,sans-serif;fill:var(--mute);text-anchor:middle;pointer-events:none}
 #lfdemo .lf-cr{display:grid;grid-template-columns:minmax(0,1fr) 14px auto 14px minmax(0,1fr);align-items:center;gap:.6rem;padding:.5rem 0;border-top:1px solid var(--line)}
 #lfdemo .lf-cr:first-child{border-top:0}
 #lfdemo .lf-cl>div{display:flex;gap:.4rem;align-items:flex-start;margin-top:.15rem}
@@ -1871,7 +1870,7 @@ lab+=`<text class="bc-l" x="${mx+nx*(curved?9:10)}" y="${my+ny*(curved?9:10)}" f
 h+=lab;
 const colored=an&&an.N>=2&&an.balanced;
 nodes.forEach((n,k)=>{const b=false,ld=!!n.L;
-h+=`<g class="bc-n${k==sel&&mode=="edge"?" src":""}${b?" cb":""}">${ld?`<circle cx="${n.x}" cy="${n.y}" r="${R+12}" fill="url(#lfHalo)" pointer-events="none"/>`:""}<circle class="b" cx="${n.x}" cy="${n.y}" r="${R}" fill="url(#${ld?"lfHot":"lfBA"})" stroke="${ld?"#e0a21a":"#8a6410"}"/><text x="${n.x}" y="${n.y}">${k+1}</text></g>${an&&an.cls&&an.cls[k]?`<text class="lf-cs" x="${n.x}" y="${n.y+R+13}">${"ABCDE".indexOf(an.cls[k])+1}${an.cls[k]=="A"?(an.sgn[k]>0?"+":"−"):""}</text>`:""}`});
+h+=`<g class="bc-n${k==sel&&mode=="edge"?" src":""}${b?" cb":""}">${ld?`<circle cx="${n.x}" cy="${n.y}" r="${R+12}" fill="url(#lfHalo)" pointer-events="none"/>`:""}<circle class="b" cx="${n.x}" cy="${n.y}" r="${R}" fill="url(#${ld?"lfHot":"lfBA"})" stroke="${ld?"#e0a21a":"#8a6410"}"/><text x="${n.x}" y="${n.y}">${k+1}</text></g>`});
 if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;svg.innerHTML=h;
 hintEl.textContent=hint||HINT[mode];
 }
