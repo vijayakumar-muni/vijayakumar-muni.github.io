@@ -1813,7 +1813,7 @@ q(".bc-ea").addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.datas
 q(".bc-ea").addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.i!==undefined&&!t.readOnly&&t.value.trim()===""){t.value="0";t.classList.remove("bad")}});
 function verdict(){root.querySelectorAll(".bc-d").forEach(p=>{p.style.display=nodes.length>=2&&edges.length?"":"none"});fillEq();
 const a=an,N=a.N;
-if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication to analyse the MAS";return}
+if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication to analyse the MAS.";return}
 if(!a.Ld.length){resEl.innerHTML="Mark one agent as the leader (Leader button, then click the agent) to analyse the MAS";return}
 if(!a.Fo.length){resEl.innerHTML="The only agent is the leader, so there are no followers";return}
 const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
