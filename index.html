@@ -1349,7 +1349,7 @@ const a=an,N=a.N;
 if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication to analyse the MAS.";return}
 const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
 let h=ck(a.tree,"MAS has a directed spanning tree")+ck(a.balanced,"MAS is structurally balanced"+(a.balanced?" with camp $\\text{A}$ = {"+L(a.col.map((c,i)=>c>0?i:-1).filter(i=>i>=0))+"} and camp $\\text{B}$ = {"+L(a.col.map((c,i)=>c<0?i:-1).filter(i=>i>=0))+"}":""))
-+ck(a.p3,"Every isolated group of agents is structurally unbalanced"+(a.p3?"":" &mdash; balanced isolated group: "+a.iso.filter(g=>g.balanced).map(g=>"{"+L(g.members)+"}").join(", ")));
++ck(a.p3,"Every strongly connected (isolated) group of agents, unreachable from outside, is structurally unbalanced"+(a.p3?"":" &mdash; structurally balanced: "+a.iso.filter(g=>g.balanced).map(g=>"{"+L(g.members)+"}").join(", ")));
 let cs,v;
 if(a.balanced&&a.tree){cs='<a href="#bc-case1">Case 1</a> applies';v="MAS achieve an asymptotic (bipartite) consensus. <span class='bc-al'></span>"}
 else if(a.p3){cs='<a href="#bc-case2">Case 2</a> applies';v="MAS achieves an asymptotic consensus to the origin."}
