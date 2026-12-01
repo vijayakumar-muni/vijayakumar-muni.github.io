@@ -436,7 +436,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #bcdemo .bc-rl>div>span:first-child{position:absolute;left:0;top:0}
 .dm-bm,.dm-st{background:none;border-radius:0;text-shadow:0 0 2px var(--bg),0 0 2px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg),0 0 6px var(--bg),0 0 9px var(--bg)}
 .dm-bmn{color:var(--ink);opacity:.85}
-.tl-c .meta,.tl-c .tl-tt,.tl-note{text-align:left}  
+.tl-c .meta,.tl-c .tl-tt,.tl-note{text-align:left}
+.bc-sb path{stroke:#ffd400;stroke-width:1.3;stroke-linecap:round;fill:none}
+.bc-sb.dg path{cursor:grab}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1937,7 +1939,7 @@ function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
 [...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".74rem"});
 bcLg.style.visibility=SIM.t===0&&!SIM.play?"hidden":"visible";                   
 const key=idx.join()+"|"+nodes.length+"|"+nodes.map(n=>n.L?1:0).join("");
-if(key!==bcLgk){bcLgk=key;{const nn=idx.length,cc=nn>5?2:1;bcLg.style.gridTemplateRows="repeat("+Math.ceil(nn/cc)+",auto)"}bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$${nodes[i]&&nodes[i].L?'<span class="lf-ld">leader</span>':""}</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
+if(key!==bcLgk){bcLgk=key;{const nn=idx.length,cc=nn>5?2:1;bcLg.style.gridTemplateRows="repeat("+Math.ceil(nn/cc)+",auto)"}bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi">${nodes[i]&&nodes[i].L?`<svg viewBox="0 0 20 12" style="height:12px"><path d="M6.8 6h6.4M8.4 3.23l3.2 5.54M8.4 8.77l3.2 -5.54" style="stroke:#ffd400;stroke-width:1.3;stroke-linecap:round;fill:none"/></svg>`:`<svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>`}$\\boldsymbol{x}_{${i+1}}(t)$${nodes[i]&&nodes[i].L?'<span class="lf-ld">leader</span>':""}</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
 const tl=[...SP.querySelectorAll(".bc-trl")];if(!tl.length||!idx.length)return;
 let who=idx;
 if(SIM.n===1){const tr=trajGet(),P=pos(SIM.t),kk=Math.min(TS,Math.floor(SIM.t/(SIM.T/TS)));who=idx.filter(i=>{let lo=P[i][0],hi=lo;for(let k=0;k<=kk;k++){const v=tr[k][i][0];if(v<lo)lo=v;if(v>hi)hi=v}return hi>lo})}
@@ -1982,7 +1984,7 @@ for(let i=0;i<N;i++){PX_[i]=cx+P[i][0]*K;PY_[i]=cy-P[i][1]*K;let l=0;for(;;l++){
 if(SIM.t>0)for(let i=0;i<N;i++){let d="M"+f1(cx+tr[0][i][0]*K)+" "+f1(cy-tr[0][i][1]*K);for(let k=1;k<=kk;k++)d+="L"+f1(cx+tr[k][i][0]*K)+" "+f1(cy-tr[k][i][1]*K);d+="L"+f1(PX_[i])+" "+f1(PY_[i]);h+=`<path class="bc-trl" d="${d}"/>`}
 RH.style.display="block";RH.style.left=(468/480*100)+"%";RH.style.top=((cy-12)/HV*100)+"%";RV.style.display="block";RV.style.left=((cx+22)/480*100)+"%";RV.style.top=(10/HV*100)+"%";
 }
-for(let i=0;i<N;i++){SIM.lay[i]={x:PX_[i],y:PY_[i]};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${PX_[i]}" cy="${PY_[i]}" r="2.7" fill="#ffd400"/></g>`}
+for(let i=0;i<N;i++){SIM.lay[i]={x:PX_[i],y:PY_[i]};h+=`<g class="bc-sb${can?" dg":""}">${nodes[i].L?`<path d="M${PX_[i]-3.2} ${PY_[i]}h6.4M${PX_[i]-1.6} ${PY_[i]-2.77}l3.2 5.54M${PX_[i]-1.6} ${PY_[i]+2.77}l3.2 -5.54"/>`:`<circle cx="${PX_[i]}" cy="${PY_[i]}" r="3" fill="#ffd400"/>`}</g>`}
 SP.innerHTML=h;
 if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((s,i)=>{s.style.left=(LX[i]/480*100)+"%";s.style.top=(LY[i]/HV*100)+"%"});
@@ -2007,7 +2009,7 @@ tk.forEach(t=>{const q3=pj(u.map(c=>c*t.v));h+=`<line class="bc-tk" x1="${f1(q3[
 lab.push([b[0]+12*ux,b[1]+12*uy])});
 if(SIM.t>0)for(let i=0;i<N;i++){let d="";for(let k=0;k<=kk;k++){const q3=pj(tr[k][i]);d+=(k?"L":"M")+f1(q3[0])+" "+f1(q3[1])}const e3=pj(P[i]);d+="L"+f1(e3[0])+" "+f1(e3[1]);h+=`<path class="bc-trl" d="${d}"/>`}
 const Q=P.map(pj),ord=Q.map((_,i)=>i).sort((i,j)=>Q[j][2]-Q[i][2]),LX=[],LY=[];
-ord.forEach(i=>{const g0=pj([P[i][0],P[i][1],0]);h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(g0[0])}" y2="${f1(g0[1])}" style="stroke:var(--mute);stroke-width:.8;stroke-dasharray:2 2;stroke-opacity:.6"/><circle cx="${f1(g0[0])}" cy="${f1(g0[1])}" r="1.6" style="fill:var(--mute);fill-opacity:.7"/>`;h+=`<g class="bc-sb"><circle cx="${f1(Q[i][0])}" cy="${f1(Q[i][1])}" r="2.7" fill="#ffd400"/></g>`});
+ord.forEach(i=>{const g0=pj([P[i][0],P[i][1],0]);h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(g0[0])}" y2="${f1(g0[1])}" style="stroke:var(--mute);stroke-width:.8;stroke-dasharray:2 2;stroke-opacity:.6"/><circle cx="${f1(g0[0])}" cy="${f1(g0[1])}" r="1.6" style="fill:var(--mute);fill-opacity:.7"/>`;h+=`<g class="bc-sb">${nodes[i].L?`<path d="M${f1(Q[i][0]-3.2)} ${f1(Q[i][1])}h6.4M${f1(Q[i][0]-1.6)} ${f1(Q[i][1]-2.77)}l3.2 5.54M${f1(Q[i][0]-1.6)} ${f1(Q[i][1]+2.77)}l3.2 -5.54"/>`:`<circle cx="${f1(Q[i][0])}" cy="${f1(Q[i][1])}" r="3" fill="#ffd400"/>`}</g>`});
 {const W=48,Hh=16,pl=[],free=(x,y)=>{if(x<W/2+4||x>476-W/2||y<Hh/2+2||y>HV-Hh/2-2)return false;for(let j=0;j<pl.length;j++)if(Math.abs(x-pl[j][0])<W&&Math.abs(y-pl[j][1])<Hh+1)return false;for(let j=0;j<N;j++)if(Math.abs(x-Q[j][0])<W/2+7&&Math.abs(y-Q[j][1])<Hh/2+7)return false;return true},an=[-90,-45,-135,0,180,45,135,90];
 Q.map((_,i)=>i).sort((a,b)=>Q[a][2]-Q[b][2]).forEach(i=>{let best=null;
 for(let k=0;k<9&&!best;k++){const rad=15+k*15;for(const a of an){const r=a*Math.PI/180,x=Q[i][0]+Math.cos(r)*rad*1.9,y=Q[i][1]+Math.sin(r)*rad;if(free(x,y)){best=[x,y,k];break}}}
