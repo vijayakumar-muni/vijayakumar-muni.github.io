@@ -1409,9 +1409,10 @@ const hit=(x,y)=>{for(let k=nodes.length-1;k>=0;k--)if(Math.hypot(nodes[k].x-x,n
 const setEdge=(j,i,w)=>{edges=edges.filter(e=>!(e[0]==j&&e[1]==i));if(w!==0)edges.push([j,i,w])};
 function parseW(s){s=s.trim();let v;const m=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);if(m)v=+m[1]/+m[2];else if(/^-?\d*\.?\d+$/.test(s))v=+s;else return null;return isFinite(v)?v:null}
 function delNode(k){nodes.splice(k,1);edges=edges.filter(e=>e[0]!=k&&e[1]!=k).map(e=>[e[0]>k?e[0]-1:e[0],e[1]>k?e[1]-1:e[1],e[2]])}
+const flash=m=>{hint=m;clearTimeout(flash.t);flash.t=setTimeout(()=>{if(hint===m){hint="";draw()}},4000)};
 function click(id,x,y){
 hint="";
-if(mode=="del"){if(id>=0){delNode(id)}}
+if(mode=="del"){if(id>=0){const k=id+1;delNode(id);flash("Deleted agent "+k+" with its communications. The other agents were renumbered.")}}
 else if(mode=="deled"){
 if(id<0)sel=-1;
 else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the agent that receives the communication."}
@@ -1422,15 +1423,15 @@ sel=-1;{const m=hint;clearTimeout(click.t);click.t=setTimeout(()=>{if(hint===m){
 }
 else if(mode=="edge"){
 if(id<0)sel=-1;
-else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the target agent."}
+else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the agent that receives the communication."}
 else if(0){}
 else{const w=parseW(wIn.value);
-if(w===null){hint="Enter a number or a fraction such as -1.5 or 1/2 as the weight.";wIn.classList.add("bad")}
-else{wIn.classList.remove("bad");setEdge(sel,id,w);if(bIn.checked)setEdge(id,sel,w)}
+if(w===null){flash("Enter a number or a fraction such as -1.5 or 1/2 as the weight, then try again.");wIn.classList.add("bad")}
+else{wIn.classList.remove("bad");const j=sel,s0=wIn.value.trim(),pe=edges.find(e=>e[0]==j&&e[1]==id),had=!!pe,both=bIn.checked&&j!==id,A_=(j+1)+" to agent "+(id+1);setEdge(j,id,w);if(bIn.checked)setEdge(id,j,w);flash((w===0?(had?"Removed the communication from agent "+A_+".":"There was no communication from agent "+A_+" to remove."):(had?(pe[2]===w?"The communication from agent "+A_+" already has weight "+s0+".":"Changed the weight of the communication from agent "+A_+" to "+s0+"."):"Added a communication from agent "+A_+" with weight "+s0+(id===j?" (a self-loop)":"")+"."))+(both?" The same weight was also set from agent "+(id+1)+" to agent "+(j+1)+".":""))}
 sel=-1}
 }else if(id<0){
-if(nodes.length>=MAXN)hint="At most "+MAXN+" agents are allowed.";
-else nodes.push({x:Math.max(R+2,Math.min(W-R-2,x)),y:Math.max(R+2,Math.min(H-R-2,y))});
+if(nodes.length>=MAXN)flash("At most "+MAXN+" agents are allowed. Use Delete agent to remove one first.");
+else{nodes.push({x:Math.max(R+2,Math.min(W-R-2,x)),y:Math.max(R+2,Math.min(H-R-2,y))});flash("Added agent "+nodes.length+". Click empty space to add more, or drag an agent to move it.")}
 }
 update();
 }
@@ -1443,8 +1444,8 @@ if(pend.drag){const[x,y]=pt(e),n=nodes[pend.id];n.x=Math.max(R+2,Math.min(W-R-2,
 svg.addEventListener("pointerup",e=>{if(!pend)return;const p=pend;pend=null;if(!p.drag)click(p.id,p.x,p.y)});
 svg.addEventListener("pointercancel",()=>{pend=null});
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;sel=-1;hint="";root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));draw()});
-root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";update()};
-exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;ex(EX[+exSel.value]);exSel.selectedIndex=0;update()};
+root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose Agent, then click empty space to add agents.");update()};
+exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;const k=+exSel.value;ex(EX[k]);exSel.selectedIndex=0;flash("Loaded the example “"+EX[k][0]+"”. You can edit it freely.");update()};
 update();
 /* ===== Step 2: exact simulation (matrix exponential), real-line view, time axis ===== */
 const SIM={n:1,t:0,T:2,M:null,play:false,last:0,raf:0,hd:-1,td:false,lay:[]};
@@ -1809,10 +1810,11 @@ const hit=(x,y)=>{for(let k=nodes.length-1;k>=0;k--)if(Math.hypot(nodes[k].x-x,n
 const setEdge=(j,i,w)=>{edges=edges.filter(e=>!(e[0]==j&&e[1]==i));if(w!==0)edges.push([j,i,w])};
 function parseW(s){s=s.trim();let v;const m=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);if(m)v=+m[1]/+m[2];else if(/^-?\d*\.?\d+$/.test(s))v=+s;else return null;return isFinite(v)?v:null}
 function delNode(k){nodes.splice(k,1);edges=edges.filter(e=>e[0]!=k&&e[1]!=k).map(e=>[e[0]>k?e[0]-1:e[0],e[1]>k?e[1]-1:e[1],e[2]])}
+const flash=m=>{hint=m;clearTimeout(flash.t);flash.t=setTimeout(()=>{if(hint===m){hint="";draw()}},4000)};
 function click(id,x,y){
 hint="";
 if(mode=="lead"){if(id>=0){const nd=nodes[id],back=m=>{if(m.hid){const mi=nodes.indexOf(m);m.hid.forEach(h=>{const fi=nodes.indexOf(h.f);if(fi>=0&&fi!==mi&&!edges.some(e=>e[0]===fi&&e[1]===mi))edges.push([fi,mi,h.w])});m.hid=null}};if(nd.L){nd.L=false;back(nd);hint="Agent "+(id+1)+" is now a follower."}else{nodes.forEach(m=>{if(m.L){m.L=false;back(m)}});nd.hid=edges.filter(e=>e[1]===id).map(e=>({f:nodes[e[0]],w:e[2]}));nd.L=true;edges=edges.filter(e=>e[1]!==id);hint="Agent "+(id+1)+" is now the leader (there is only one leader): its state stays constant and incoming communications are ignored."}}}
-else if(mode=="del"){if(id>=0){delNode(id)}}
+else if(mode=="del"){if(id>=0){const k=id+1;delNode(id);flash("Deleted agent "+k+" with its communications. The other agents were renumbered.")}}
 else if(mode=="deled"){
 if(id<0)sel=-1;
 else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the agent that receives the communication."}
@@ -1823,16 +1825,16 @@ sel=-1;{const m=hint;clearTimeout(click.t);click.t=setTimeout(()=>{if(hint===m){
 }
 else if(mode=="edge"){
 if(id<0)sel=-1;
-else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the target agent."}
+else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the agent that receives the communication."}
 else if(0){}
 else if(nodes[id].L){hint="Agent "+(id+1)+" is a leader; leaders ignore incoming communications.";sel=-1}
 else{const w=parseW(wIn.value);
-if(w===null){hint="Enter a number or a fraction such as -1.5 or 1/2 as the weight.";wIn.classList.add("bad")}
-else{wIn.classList.remove("bad");setEdge(sel,id,w);if(bIn.checked)setEdge(id,sel,w)}
+if(w===null){flash("Enter a number or a fraction such as -1.5 or 1/2 as the weight, then try again.");wIn.classList.add("bad")}
+else{wIn.classList.remove("bad");const j=sel,s0=wIn.value.trim(),pe=edges.find(e=>e[0]==j&&e[1]==id),had=!!pe,both=bIn.checked&&j!==id,A_=(j+1)+" to agent "+(id+1);setEdge(j,id,w);if(bIn.checked)setEdge(id,j,w);flash((w===0?(had?"Removed the communication from agent "+A_+".":"There was no communication from agent "+A_+" to remove."):(had?(pe[2]===w?"The communication from agent "+A_+" already has weight "+s0+".":"Changed the weight of the communication from agent "+A_+" to "+s0+"."):"Added a communication from agent "+A_+" with weight "+s0+(id===j?" (a self-loop)":"")+"."))+(both?" The same weight was also set from agent "+(id+1)+" to agent "+(j+1)+".":""))}
 sel=-1}
 }else if(id<0){
-if(nodes.length>=MAXN)hint="At most "+MAXN+" agents are allowed.";
-else nodes.push({x:Math.max(R+2,Math.min(W-R-2,x)),y:Math.max(R+2,Math.min(H-R-2,y))});
+if(nodes.length>=MAXN)flash("At most "+MAXN+" agents are allowed. Use Delete agent to remove one first.");
+else{nodes.push({x:Math.max(R+2,Math.min(W-R-2,x)),y:Math.max(R+2,Math.min(H-R-2,y))});flash("Added agent "+nodes.length+". Click empty space to add more, or drag an agent to move it.")}
 }
 update();
 }
@@ -1845,8 +1847,8 @@ if(pend.drag){const[x,y]=pt(e),n=nodes[pend.id];n.x=Math.max(R+2,Math.min(W-R-2,
 svg.addEventListener("pointerup",e=>{if(!pend)return;const p=pend;pend=null;if(!p.drag)click(p.id,p.x,p.y)});
 svg.addEventListener("pointercancel",()=>{pend=null});
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;sel=-1;hint="";root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));draw()});
-root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";update()};
-exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;ex(EX[+exSel.value]);exSel.selectedIndex=0;update()};
+root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose Agent, then click empty space to add agents.");update()};
+exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;const k=+exSel.value;ex(EX[k]);exSel.selectedIndex=0;flash("Loaded the example “"+EX[k][0]+"”. You can edit it freely.");update()};
 update();
 /* ===== Step 2: exact simulation (matrix exponential), real-line view, time axis ===== */
 const SIM={n:1,t:0,T:2,M:null,play:false,last:0,raf:0,hd:-1,td:false,lay:[]};
