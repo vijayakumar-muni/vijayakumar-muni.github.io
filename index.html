@@ -1300,7 +1300,7 @@ const EX=[
 ["Directed spanning tree, structurally unbalanced",[[60,150],[220,70],[220,230]],[[1,2,1],[1,3,1],[2,3,-1],[3,2,-1]]],
 ["Structurally unbalanced isolated group (not strongly connected)",[[120,60],[60,200],[200,200],[280,60]],[[1,2,1],[2,1,1],[2,3,1],[3,2,1],[3,1,-1],[1,3,-1],[1,4,1]]]
 ];
-const HINT={node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it.",del:"Click an agent to delete it."};
+const HINT={node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match)."};
 const ex=a=>{nodes=a[1].map(p=>({x:240+(p[0]-180)*1.5,y:150+(p[1]-150)*1.2}));edges=a[2].map(e=>[e[0]-1,e[1]-1,e[2]]);sel=-1;hint=""};
 root.innerHTML=`<div class="bc-p">
 <p class="bc-d">$N$: The number of agents in the MAS; $\\boldsymbol{x}_i(t)\\in\\mathbb{R}^n$: The state of agent $i$ at time $t$; $\\boldsymbol{x}(t)\\triangleq\\begin{bmatrix}\\boldsymbol{x}_1(t)^\\intercal&\\boldsymbol{x}_2(t)^\\intercal&\\ldots&\\boldsymbol{x}_N(t)^\\intercal\\end{bmatrix}^\\intercal$: The state of the MAS at time $t$; Communication topology of the MAS: Time-invariant.</p>
@@ -1314,7 +1314,7 @@ root.innerHTML=`<div class="bc-p">
 <div class="bc-d bc-case" id="bc-case2"><b>Case 2:</b><div>If and only if property 3 holds, then the MAS achieves an asymptotic consensus to the origin. That is, for each agent $i$, $$\\lim_{t\\to+\\infty}\\boldsymbol{x}_i(t)=\\boldsymbol{0}.$$</div></div>
 <div class="bc-d bc-case" id="bc-case3"><b>Case 3:</b><div>In all other cases, each agent's state converges, but the MAS achieves an symptotic (bipartite) consensus only for special initial states.</div></div>
 <div class="bc-grid"><div>
-<div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="bcBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#bcBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="del">&#10005; Delete agent</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
+<div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="bcBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#bcBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="del">&#10005; Delete agent</button><button type="button" data-m="deled">&#10005; Delete communication</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
 <svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg>
 <div class="bc-hint"></div>
 </div><div class="bc-right"><div class="bc-bar"><span class="bc-lab">Each agent's state space is $\\mathbb{R}^n$ with dimension $n$:</span><button type="button" data-n="1" class="on">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div><div class="bc-bar"><button type="button" data-s="rnd" class="on">Random initial states</button><button type="button" data-s="own">Enter initial states</button></div><div class="bc-init" hidden></div><div class="bc-spw"><svg class="bc-sp" viewBox="0 0 480 140" role="img" aria-label="State space"></svg><div class="bc-ov"></div><span class="bc-ra">$\\mathbb{R}$</span><span class="bc-rh">$x_{i,1}$</span><span class="bc-rv">$x_{i,2}$</span></div><div class="bc-tlw"><svg class="bc-tl" viewBox="0 0 480 58" role="img" aria-label="Time axis"></svg><span class="bc-ta">$t$</span><span class="bc-tr"><span>$t$</span><span class="bc-tv"></span></span></div><div class="bc-bar"><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="rst">&#8634; Reset</button></div><div class="bc-h2"></div></div></div>
@@ -1398,7 +1398,7 @@ lab+=`<text class="bc-l" x="${mx+nx*(curved?9:10)}" y="${my+ny*(curved?9:10)}" f
 h+=lab;
 const colored=an&&an.N>=2&&an.balanced;
 nodes.forEach((n,k)=>{const b=false;
-h+=`<g class="bc-n${k==sel&&mode=="edge"?" src":""}${b?" cb":""}"><circle class="b" cx="${n.x}" cy="${n.y}" r="${R}" fill="url(#${b?"bcBB":"bcBA"})" stroke="${b?"#1d4f96":"#8a6410"}"/><text x="${n.x}" y="${n.y}">${k+1}</text></g>`});
+h+=`<g class="bc-n${k==sel&&(mode=="edge"||mode=="deled")?" src":""}${b?" cb":""}"><circle class="b" cx="${n.x}" cy="${n.y}" r="${R}" fill="url(#${b?"bcBB":"bcBA"})" stroke="${b?"#1d4f96":"#8a6410"}"/><text x="${n.x}" y="${n.y}">${k+1}</text></g>`});
 if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;svg.innerHTML=h;
 hintEl.textContent=hint||HINT[mode];
 }
@@ -1411,6 +1411,14 @@ function delNode(k){nodes.splice(k,1);edges=edges.filter(e=>e[0]!=k&&e[1]!=k).ma
 function click(id,x,y){
 hint="";
 if(mode=="del"){if(id>=0){delNode(id)}}
+else if(mode=="deled"){
+if(id<0)sel=-1;
+else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the agent that receives the communication."}
+else{const j=sel,e=edges.find(e=>e[0]==j&&e[1]==id);
+if(e){edges=edges.filter(x=>x!==e);hint="Deleted the communication from agent "+(j+1)+" to agent "+(id+1)+"."}
+else{const r=edges.some(x=>x[0]==id&&x[1]==j);hint="There is no communication from agent "+(j+1)+" to agent "+(id+1)+(r?", but there is one from agent "+(id+1)+" to agent "+(j+1)+": click agent "+(id+1)+" first, then agent "+(j+1)+".":".")}
+sel=-1;{const m=hint;clearTimeout(click.t);click.t=setTimeout(()=>{if(hint===m){hint="";draw()}},4000)}}
+}
 else if(mode=="edge"){
 if(id<0)sel=-1;
 else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the target agent."}
@@ -1674,7 +1682,7 @@ const EX=[
 ["Reachable follower fed by an isolated group",[[60,150],[180,150],[300,150],[300,60]],[[1,2,1],[4,2,1],[3,4,1],[4,3,1]],[1]],
 ["Isolated group that is not structurally balanced",[[60,150],[180,150],[300,150],[300,60]],[[1,2,1],[4,2,1],[3,4,1],[4,3,-1]],[1]]
 ];
-const HINT={lead:"Click an agent to make it the leader (there is only one; click it again to make it a follower). The leader keeps its state constant and ignores incoming communications.",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it.",del:"Click an agent to delete it."};
+const HINT={lead:"Click an agent to make it the leader (there is only one; click it again to make it a follower). The leader keeps its state constant and ignores incoming communications.",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match)."};
 const ex=a=>{nodes=a[1].map((p,k)=>({x:240+(p[0]-180)*1.5,y:150+(p[1]-150)*1.2,L:a[3].indexOf(k+1)>=0}));edges=a[2].map(e=>[e[0]-1,e[1]-1,e[2]]);sel=-1;hint=""};
 root.innerHTML=`<div class="bc-p">
 <p class="bc-d">$N$: The number of agents in the MAS; $\\boldsymbol{x}_i(t)\\in\\mathbb{R}^n$: The state of agent $i$ at time $t$; Communication topology of the MAS: Time-invariant; $N-1$: The number of followers; $\\boldsymbol{x}_F(t)\\in\\mathbb{R}^{n(N-1)}$: The stacked states of all followers at time $t$; Single leader with a constant state $\\boldsymbol{x}_L(t)\\equiv\\boldsymbol{x}_L\\in\\mathbb{R}^n$ having ignored all incoming communications.</p>
@@ -1690,7 +1698,7 @@ root.innerHTML=`<div class="bc-p">
 <div class="bc-d bc-case" id="lf-case4"><b>Case 4:</b><div>If property 1 fails but property 3 holds, then, as every isolated group that can reach $i$ settles on an (asymptotic) bipartite consensus $\\pm\\boldsymbol{y}$, so $$\\lim_{t\\to+\\infty}\\boldsymbol{x}_i(t)=\\text{a linear combination of such }\\boldsymbol{y}\\text{ of these groups}.$$ If $i$ belongs to such a group, the limit is $+\\boldsymbol{y}$ or $-\\boldsymbol{y}$ according to its camp.</div></div>
 <div class="bc-d bc-case" id="lf-case5"><b>Case 5:</b><div>If properties 1 and 3 fail, then whatever the initial state of $i$ is, $$\\lim_{t\\to+\\infty}\\boldsymbol{x}_i(t)=\\boldsymbol{0}.$$</div></div>
 <div class="bc-grid"><div>
-<div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lfBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#lfBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lfHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="lfHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#lfHH)"/><circle cx="12" cy="12" r="7" fill="url(#lfHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
+<div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lfBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#lfBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lfHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="lfHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#lfHH)"/><circle cx="12" cy="12" r="7" fill="url(#lfHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><button type="button" data-m="deled">&#10005; Delete communication</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
 <svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg>
 <div class="bc-hint"></div>
 </div><div class="bc-right"><div class="bc-bar"><span class="bc-lab">Each agent's state space is $\\mathbb{R}^n$ with dimension $n$:</span><button type="button" data-n="1" class="on">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div><div class="bc-bar"><button type="button" data-s="rnd" class="on">Random initial states</button><button type="button" data-s="own">Enter initial states</button></div><div class="bc-init" hidden></div><div class="bc-spw"><svg class="bc-sp" viewBox="0 0 480 140" role="img" aria-label="State space"></svg><div class="bc-ov"></div><span class="bc-ra">$\\mathbb{R}$</span><span class="bc-rh">$x_{i,1}$</span><span class="bc-rv">$x_{i,2}$</span></div><div class="bc-tlw"><svg class="bc-tl" viewBox="0 0 480 58" role="img" aria-label="Time axis"></svg><span class="bc-ta">$t$</span><span class="bc-tr"><span>$t$</span><span class="bc-tv"></span></span></div><div class="bc-bar"><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="rst">&#8634; Reset</button></div><div class="bc-h2"></div></div></div>
@@ -1790,7 +1798,7 @@ lab+=`<text class="bc-l" x="${mx+nx*(curved?9:10)}" y="${my+ny*(curved?9:10)}" f
 h+=lab;
 const colored=an&&an.N>=2&&an.balanced;
 nodes.forEach((n,k)=>{const b=false,ld=!!n.L;
-h+=`<g class="bc-n${k==sel&&mode=="edge"?" src":""}${b?" cb":""}">${ld?`<circle cx="${n.x}" cy="${n.y}" r="${R+12}" fill="url(#lfHalo)" pointer-events="none"/>`:""}<circle class="b" cx="${n.x}" cy="${n.y}" r="${R}" fill="url(#${ld?"lfHot":"lfBA"})" stroke="${ld?"#e0a21a":"#8a6410"}"/><text x="${n.x}" y="${n.y}">${k+1}</text></g>`});
+h+=`<g class="bc-n${k==sel&&(mode=="edge"||mode=="deled")?" src":""}${b?" cb":""}">${ld?`<circle cx="${n.x}" cy="${n.y}" r="${R+12}" fill="url(#lfHalo)" pointer-events="none"/>`:""}<circle class="b" cx="${n.x}" cy="${n.y}" r="${R}" fill="url(#${ld?"lfHot":"lfBA"})" stroke="${ld?"#e0a21a":"#8a6410"}"/><text x="${n.x}" y="${n.y}">${k+1}</text></g>`});
 if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;svg.innerHTML=h;
 hintEl.textContent=hint||HINT[mode];
 }
@@ -1804,6 +1812,14 @@ function click(id,x,y){
 hint="";
 if(mode=="lead"){if(id>=0){const nd=nodes[id],back=m=>{if(m.hid){const mi=nodes.indexOf(m);m.hid.forEach(h=>{const fi=nodes.indexOf(h.f);if(fi>=0&&fi!==mi&&!edges.some(e=>e[0]===fi&&e[1]===mi))edges.push([fi,mi,h.w])});m.hid=null}};if(nd.L){nd.L=false;back(nd);hint="Agent "+(id+1)+" is now a follower."}else{nodes.forEach(m=>{if(m.L){m.L=false;back(m)}});nd.hid=edges.filter(e=>e[1]===id).map(e=>({f:nodes[e[0]],w:e[2]}));nd.L=true;edges=edges.filter(e=>e[1]!==id);hint="Agent "+(id+1)+" is now the leader (there is only one leader): its state stays constant and incoming communications are ignored."}}}
 else if(mode=="del"){if(id>=0){delNode(id)}}
+else if(mode=="deled"){
+if(id<0)sel=-1;
+else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the agent that receives the communication."}
+else{const j=sel,e=edges.find(e=>e[0]==j&&e[1]==id);
+if(e){edges=edges.filter(x=>x!==e);hint="Deleted the communication from agent "+(j+1)+" to agent "+(id+1)+"."}
+else{const r=edges.some(x=>x[0]==id&&x[1]==j);hint="There is no communication from agent "+(j+1)+" to agent "+(id+1)+(r?", but there is one from agent "+(id+1)+" to agent "+(j+1)+": click agent "+(id+1)+" first, then agent "+(j+1)+".":".")}
+sel=-1;{const m=hint;clearTimeout(click.t);click.t=setTimeout(()=>{if(hint===m){hint="";draw()}},4000)}}
+}
 else if(mode=="edge"){
 if(id<0)sel=-1;
 else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the target agent."}
