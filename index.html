@@ -1761,7 +1761,7 @@ if(!a.Fo.length){resEl.innerHTML="The only agent is the leader, so there are no 
 const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
 const g=k=>a.Fo.filter(i=>a.cls[i]===k),sp=s=>"agent"+(s.length>1?"s ":" ")+L(s);
 const PR={A:[1,1,0],B:[1,0,0],C:[1,0,1],D:[0,0,1],E:[0,0,0]};
-const LD=()=>"\\boldsymbol{x}_{"+(nodes.findIndex(n=>n.L)+1)+"}(0)",lm=i=>"$\\displaystyle\\lim_{t\\to+\\infty}\\boldsymbol{x}_{"+(i+1)+"}(t)=",nt=t=>'<span class="lf-nt">'+t+'</span>',J=(s,f)=>s.map(f).join("<br>");
+const LD=()=>"\\boldsymbol{x}_{"+(nodes.findIndex(n=>n.L)+1)+"}(t)",lm=i=>"$\\displaystyle\\lim_{t\\to+\\infty}\\boldsymbol{x}_{"+(i+1)+"}(t)=",nt=t=>'<span class="lf-nt">'+t+'</span>',J=(s,f)=>s.map(f).join("<br>");
 const RS={A:s=>J(s,i=>lm(i)+(a.sgn[i]>0?"":"-")+LD()+"$"),
 B:s=>J(s,i=>lm(i)+"c_{"+(i+1)+"}"+LD()+",\\ c_{"+(i+1)+"}\\in(-1,1)$"),
 C:s=>J(s,i=>lm(i)+"c_{"+(i+1)+"}"+LD()+"+\\sum_m h_{"+(i+1)+"m}\\boldsymbol{y}_m$")+nt("$\\boldsymbol{y}_m$: values of the isolated groups that can reach "+(s.length>1?"these followers":"this follower")+"; $c,h$: real coefficients"),
