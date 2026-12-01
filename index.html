@@ -1722,7 +1722,7 @@ const Lm=A.map((r,i)=>r.map((v,j)=>i==j?r.reduce((s,x)=>s+Math.abs(x),0)-v:-v)),
 if(el.dataset.sig!==t){el.dataset.sig=t;el.innerHTML='<span class="dm-aeqa">$\\mathcal{L}=$</span><div class="dm-sc dm-amx"><table class="dm-t">'+Lm.map(r=>"<tr>"+r.map(v=>'<td class="dm-ro">'+fmt(v)+"</td>").join("")+"</tr>").join("")+"</table></div>";ty(el)}}
 q(".bc-ea").addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.i===undefined||t.readOnly)return;const s=t.value.trim(),w=s===""?0:parseW(s);if(w===null){t.classList.add("bad");return}t.classList.remove("bad");setEdge(+t.dataset.j,+t.dataset.i,w);update()});
 q(".bc-ea").addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.i!==undefined&&!t.readOnly&&t.value.trim()===""){t.value="0";t.classList.remove("bad")}});
-function verdict(){root.querySelectorAll(".bc-d").forEach(p=>{p.style.display=nodes.length>=2&&edges.length?"":"none"});fillEq();
+function verdict(){root.querySelectorAll(".bc-d").forEach(p=>{p.style.display=nodes.length>=2&&edges.length&&nodes.some(n=>n.L)?"":"none"});fillEq();
 const a=an,N=a.N;
 if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication to analyse the MAS.";return}
 if(!a.Ld.length){resEl.innerHTML="Mark one agent as the leader to analyse the MAS.";return}
