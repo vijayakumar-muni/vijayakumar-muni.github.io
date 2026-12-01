@@ -1055,17 +1055,18 @@ return `<option value="${k}">${lab}</option>`}).join("")}
 const full=()=>{hl=[];io=null;drawG();drawMat();drawRes();tex()};
 function addNode(x,y){const n=nodes.length;S.forEach(r=>r.push(""));S.push(Array(n+1).fill(""));nodes.push({x,y})}
 function delNode(i){nodes.splice(i,1);S.splice(i,1);S.forEach(r=>r.splice(i,1));sel=new Set([...sel].filter(x=>x!==i).map(x=>x>i?x-1:x))}
-function link(j,i){const w=q(".dm-w").value.trim(),p=parseRat(w);if(w===""||!p){q(".dm-w").classList.add("bad");return}q(".dm-w").classList.remove("bad");const v=p[0]===0n?"":w;S[i][j]=v;if(q(".dm-bi").checked&&i!==j)S[j][i]=v}
+function link(j,i){const w=q(".dm-w").value.trim(),p=parseRat(w);if(w===""||!p){q(".dm-w").classList.add("bad");say("Enter a number or a fraction such as -1.5 or 1/2 as the weight, then try again.");return}q(".dm-w").classList.remove("bad");const v=p[0]===0n?"":w,prev=S[i][j],had=prev!==""&&parseRat(prev)&&parseRat(prev)[0]!==0n,both=q(".dm-bi").checked&&i!==j,A_=(j+1)+" to agent "+(i+1);S[i][j]=v;if(both)S[j][i]=v;
+say(p[0]===0n?(had?"Removed the communication from agent "+A_+".":"There was no communication from agent "+A_+" to remove."):(had?(prev===w?"The communication from agent "+A_+" already has weight "+w+".":"Changed the weight of the communication from agent "+A_+" to "+w+"."):"Added a communication from agent "+A_+" with weight "+w+(i===j?" (a self-loop)":"")+".")+(both?" The same weight was also set from agent "+(i+1)+" to agent "+(j+1)+".":""))}
 const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,VY+(e.clientY-r.top)*VH/r.height]};
 let pend=null,sdrag=-1;
 const say=m=>{const h=q(".dm-hint");h.textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>{h.textContent=HINT[mode]},4000)};
-const act=i=>{if(mode=="deled"){if(src<0){src=i;drawG();return}const j=src,s=S[i][j],p=s===""?null:parseRat(s);src=-1;if(!p||p[0]===0n){const r=S[j][i]!==""&&S[j][i]!=null&&parseRat(S[j][i])&&parseRat(S[j][i])[0]!==0n;say("There is no communication from agent "+(j+1)+" to agent "+(i+1)+(r?", but there is one from agent "+(i+1)+" to agent "+(j+1)+": click agent "+(i+1)+" first, then agent "+(j+1)+".":"."));drawG();return}S[i][j]="";say("Deleted the communication from agent "+(j+1)+" to agent "+(i+1)+".")}else if(mode=="edge"){if(src<0)src=i;else{link(src,i);src=-1}}else if(mode=="drv"){sel.has(i)?sel.delete(i):sel.add(i)}else if(mode=="del")delNode(i);full()};
+const act=i=>{if(mode=="deled"){if(src<0){src=i;drawG();return}const j=src,s=S[i][j],p=s===""?null:parseRat(s);src=-1;if(!p||p[0]===0n){const r=S[j][i]!==""&&S[j][i]!=null&&parseRat(S[j][i])&&parseRat(S[j][i])[0]!==0n;say("There is no communication from agent "+(j+1)+" to agent "+(i+1)+(r?", but there is one from agent "+(i+1)+" to agent "+(j+1)+": click agent "+(i+1)+" first, then agent "+(j+1)+".":"."));drawG();return}S[i][j]="";say("Deleted the communication from agent "+(j+1)+" to agent "+(i+1)+".")}else if(mode=="edge"){if(src<0){src=i;say("Agent "+(i+1)+" is the source. Now click the agent that receives the communication.")}else{link(src,i);src=-1}}else if(mode=="drv"){const had=sel.has(i);had?sel.delete(i):sel.add(i);say("Agent "+(i+1)+(had?" removed from":" added to")+" your set of "+(obs?"sensors":"leaders/drivers")+(had?".":" (click it again to remove it)."))}else if(mode=="del"){delNode(i);say("Deleted agent "+(i+1)+" with its communications. The other agents were renumbered.")}full()};
 const grab=e=>{try{svg.setPointerCapture(e.pointerId)}catch(_){}};
 svg.addEventListener("pointerdown",e=>{const[x,y]=pt(e),s=e.target.closest(".dm-src"),g=e.target.closest(".dm-n");
 if(s&&io){sdrag=+s.dataset.k;if(!io.pos)io.pos=io.auto.map(p=>p.slice());grab(e);return}
 if(g){const i=+g.dataset.i;if(mode=="node"){drag=i}else{pend={i,x,y}}grab(e);return}
 if(y<0)return;
-if(mode=="node"&&nodes.length<MAXN){addNode(cl(x,R,W-R),cl(y,R+14,H-R));full()}else if(mode=="edge"||mode=="deled"){src=-1;drawG()}});
+if(mode=="node"&&nodes.length<MAXN){addNode(cl(x,R,W-R),cl(y,R+14,H-R));say("Added agent "+nodes.length+(nodes.length<MAXN?". Click empty space to add more, or drag an agent to move it.":". This is the maximum ("+MAXN+" agents)."));full()}else if(mode=="node"){say("At most "+MAXN+" agents are allowed. Use Delete agent to remove one first.")}else if(mode=="edge"||mode=="deled"){src=-1;drawG()}});
 svg.addEventListener("pointermove",e=>{const[x,y]=pt(e);
 if(sdrag>=0){io.pos[sdrag]=[cl(x,15,W-15),cl(y,VY+15,H-15)];drawG();return}
 if(pend&&Math.hypot(x-pend.x,y-pend.y)>6){drag=pend.i;pend=null}
@@ -1074,9 +1075,9 @@ svg.addEventListener("pointerup",()=>{if(pend){const i=pend.i;pend=null;act(i)}d
 svg.addEventListener("pointercancel",()=>{pend=null;drag=null;sdrag=-1});
 mat.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.i&&t.value.trim()===""){t.value="0";t.classList.remove("bad")}});mat.addEventListener("input",e=>{const t=e.target;if(!t.dataset.i)return;S[+t.dataset.i][+t.dataset.j]=t.value;t.classList.toggle("bad",parseRat(t.value)===null);hl=[];io=null;drawG();drawRes();tex()});
 q(".dm-bar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m;
-if(m=="clr"){nodes=[];S=[];sel=new Set();src=-1;full();return}
+if(m=="clr"){nodes=[];S=[];sel=new Set();src=-1;full();say("Everything cleared. Choose Agent, then click empty space to add agents.");return}
 mode=m;src=-1;q(".dm-bar").querySelectorAll("[data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m));q(".dm-hint").textContent=HINT[m];drawG()});
-q(".dm-ex").addEventListener("change",e=>{const ex=EX[e.target.value];if(!ex)return;nodes=ex.n.map(([x,y])=>({x,y}));S=Array.from({length:nodes.length},()=>Array(nodes.length).fill(""));ex.e.forEach(([j,i,w])=>S[i-1][j-1]=String(w));sel=new Set();src=-1;full();e.target.selectedIndex=0});
+q(".dm-ex").addEventListener("change",e=>{const ex=EX[e.target.value];if(!ex)return;nodes=ex.n.map(([x,y])=>({x,y}));S=Array.from({length:nodes.length},()=>Array(nodes.length).fill(""));ex.e.forEach(([j,i,w])=>S[i-1][j-1]=String(w));sel=new Set();src=-1;full();say("Loaded the example \u201c"+e.target.value+"\u201d. You can edit it freely.");e.target.selectedIndex=0});
 q(".dm-tab").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.dataset.t)return;obs=b.dataset.t=="o";
 q(".dm-tab").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
 q(".dm-lt").textContent=obs?"Sensor":"Leader/Driver";
