@@ -279,7 +279,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .bc-ra mjx-container,.bc-ta mjx-container,.bc-tr mjx-container{margin:0!important}
 .bc-pl{fill:#1e88e5}
 .bc-sb circle{stroke:none}
-.bc-sb circle{r:2.2px}  
+.bc-sb circle{r:2.7px}  
 .bc-init{display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:center;font-size:.8rem;color:var(--mute);margin-bottom:.45rem}
 .bc-init[hidden]{display:none}
 .bc-init label{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
@@ -1555,7 +1555,7 @@ for(let i=0;i<N;i++){PX_[i]=cx+P[i][0]*K;PY_[i]=cy-P[i][1]*K;let l=0;for(;;l++){
 if(SIM.t>0)for(let i=0;i<N;i++){let d="M"+f1(cx+tr[0][i][0]*K)+" "+f1(cy-tr[0][i][1]*K);for(let k=1;k<=kk;k++)d+="L"+f1(cx+tr[k][i][0]*K)+" "+f1(cy-tr[k][i][1]*K);d+="L"+f1(PX_[i])+" "+f1(PY_[i]);h+=`<path class="bc-trl" d="${d}"/>`}
 RH.style.display="block";RH.style.left=(468/480*100)+"%";RH.style.top=((cy-12)/HV*100)+"%";RV.style.display="block";RV.style.left=((cx+22)/480*100)+"%";RV.style.top=(10/HV*100)+"%";
 }
-for(let i=0;i<N;i++){SIM.lay[i]={x:PX_[i],y:PY_[i]};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${PX_[i]}" cy="${PY_[i]}" r="3" fill="#ffd400"/></g>`}
+for(let i=0;i<N;i++){SIM.lay[i]={x:PX_[i],y:PY_[i]};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${PX_[i]}" cy="${PY_[i]}" r="2.7" fill="#ffd400"/></g>`}
 SP.innerHTML=h;
 if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((s,i)=>{s.style.left=(LX[i]/480*100)+"%";s.style.top=(LY[i]/HV*100)+"%"});
@@ -1580,7 +1580,7 @@ tk.forEach(t=>{const q3=pj(u.map(c=>c*t.v));h+=`<line class="bc-tk" x1="${f1(q3[
 lab.push([b[0]+12*ux,b[1]+12*uy])});
 if(SIM.t>0)for(let i=0;i<N;i++){let d="";for(let k=0;k<=kk;k++){const q3=pj(tr[k][i]);d+=(k?"L":"M")+f1(q3[0])+" "+f1(q3[1])}const e3=pj(P[i]);d+="L"+f1(e3[0])+" "+f1(e3[1]);h+=`<path class="bc-trl" d="${d}"/>`}
 const Q=P.map(pj),ord=Q.map((_,i)=>i).sort((i,j)=>Q[j][2]-Q[i][2]),LX=[],LY=[];
-ord.forEach(i=>{const g0=pj([P[i][0],P[i][1],0]);h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(g0[0])}" y2="${f1(g0[1])}" style="stroke:var(--mute);stroke-width:.8;stroke-dasharray:2 2;stroke-opacity:.6"/><circle cx="${f1(g0[0])}" cy="${f1(g0[1])}" r="1.6" style="fill:var(--mute);fill-opacity:.7"/>`;h+=`<g class="bc-sb"><circle cx="${f1(Q[i][0])}" cy="${f1(Q[i][1])}" r="3" fill="#ffd400"/></g>`});
+ord.forEach(i=>{const g0=pj([P[i][0],P[i][1],0]);h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(g0[0])}" y2="${f1(g0[1])}" style="stroke:var(--mute);stroke-width:.8;stroke-dasharray:2 2;stroke-opacity:.6"/><circle cx="${f1(g0[0])}" cy="${f1(g0[1])}" r="1.6" style="fill:var(--mute);fill-opacity:.7"/>`;h+=`<g class="bc-sb"><circle cx="${f1(Q[i][0])}" cy="${f1(Q[i][1])}" r="2.7" fill="#ffd400"/></g>`});
 {const W=48,Hh=16,pl=[],free=(x,y)=>{if(x<W/2+4||x>476-W/2||y<Hh/2+2||y>HV-Hh/2-2)return false;for(let j=0;j<pl.length;j++)if(Math.abs(x-pl[j][0])<W&&Math.abs(y-pl[j][1])<Hh+1)return false;for(let j=0;j<N;j++)if(Math.abs(x-Q[j][0])<W/2+7&&Math.abs(y-Q[j][1])<Hh/2+7)return false;return true},an=[-90,-45,-135,0,180,45,135,90];
 Q.map((_,i)=>i).sort((a,b)=>Q[a][2]-Q[b][2]).forEach(i=>{let best=null;
 for(let k=0;k<9&&!best;k++){const rad=15+k*15;for(const a of an){const r=a*Math.PI/180,x=Q[i][0]+Math.cos(r)*rad*1.9,y=Q[i][1]+Math.sin(r)*rad;if(free(x,y)){best=[x,y,k];break}}}
@@ -1944,7 +1944,7 @@ for(let i=0;i<N;i++){PX_[i]=cx+P[i][0]*K;PY_[i]=cy-P[i][1]*K;let l=0;for(;;l++){
 if(SIM.t>0)for(let i=0;i<N;i++){let d="M"+f1(cx+tr[0][i][0]*K)+" "+f1(cy-tr[0][i][1]*K);for(let k=1;k<=kk;k++)d+="L"+f1(cx+tr[k][i][0]*K)+" "+f1(cy-tr[k][i][1]*K);d+="L"+f1(PX_[i])+" "+f1(PY_[i]);h+=`<path class="bc-trl" d="${d}"/>`}
 RH.style.display="block";RH.style.left=(468/480*100)+"%";RH.style.top=((cy-12)/HV*100)+"%";RV.style.display="block";RV.style.left=((cx+22)/480*100)+"%";RV.style.top=(10/HV*100)+"%";
 }
-for(let i=0;i<N;i++){SIM.lay[i]={x:PX_[i],y:PY_[i]};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${PX_[i]}" cy="${PY_[i]}" r="3" fill="#ffd400"/></g>`}
+for(let i=0;i<N;i++){SIM.lay[i]={x:PX_[i],y:PY_[i]};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${PX_[i]}" cy="${PY_[i]}" r="2.7" fill="#ffd400"/></g>`}
 SP.innerHTML=h;
 if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((s,i)=>{s.style.left=(LX[i]/480*100)+"%";s.style.top=(LY[i]/HV*100)+"%"});
@@ -1969,7 +1969,7 @@ tk.forEach(t=>{const q3=pj(u.map(c=>c*t.v));h+=`<line class="bc-tk" x1="${f1(q3[
 lab.push([b[0]+12*ux,b[1]+12*uy])});
 if(SIM.t>0)for(let i=0;i<N;i++){let d="";for(let k=0;k<=kk;k++){const q3=pj(tr[k][i]);d+=(k?"L":"M")+f1(q3[0])+" "+f1(q3[1])}const e3=pj(P[i]);d+="L"+f1(e3[0])+" "+f1(e3[1]);h+=`<path class="bc-trl" d="${d}"/>`}
 const Q=P.map(pj),ord=Q.map((_,i)=>i).sort((i,j)=>Q[j][2]-Q[i][2]),LX=[],LY=[];
-ord.forEach(i=>{const g0=pj([P[i][0],P[i][1],0]);h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(g0[0])}" y2="${f1(g0[1])}" style="stroke:var(--mute);stroke-width:.8;stroke-dasharray:2 2;stroke-opacity:.6"/><circle cx="${f1(g0[0])}" cy="${f1(g0[1])}" r="1.6" style="fill:var(--mute);fill-opacity:.7"/>`;h+=`<g class="bc-sb"><circle cx="${f1(Q[i][0])}" cy="${f1(Q[i][1])}" r="3" fill="#ffd400"/></g>`});
+ord.forEach(i=>{const g0=pj([P[i][0],P[i][1],0]);h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(g0[0])}" y2="${f1(g0[1])}" style="stroke:var(--mute);stroke-width:.8;stroke-dasharray:2 2;stroke-opacity:.6"/><circle cx="${f1(g0[0])}" cy="${f1(g0[1])}" r="1.6" style="fill:var(--mute);fill-opacity:.7"/>`;h+=`<g class="bc-sb"><circle cx="${f1(Q[i][0])}" cy="${f1(Q[i][1])}" r="2.7" fill="#ffd400"/></g>`});
 {const W=48,Hh=16,pl=[],free=(x,y)=>{if(x<W/2+4||x>476-W/2||y<Hh/2+2||y>HV-Hh/2-2)return false;for(let j=0;j<pl.length;j++)if(Math.abs(x-pl[j][0])<W&&Math.abs(y-pl[j][1])<Hh+1)return false;for(let j=0;j<N;j++)if(Math.abs(x-Q[j][0])<W/2+7&&Math.abs(y-Q[j][1])<Hh/2+7)return false;return true},an=[-90,-45,-135,0,180,45,135,90];
 Q.map((_,i)=>i).sort((a,b)=>Q[a][2]-Q[b][2]).forEach(i=>{let best=null;
 for(let k=0;k<9&&!best;k++){const rad=15+k*15;for(const a of an){const r=a*Math.PI/180,x=Q[i][0]+Math.cos(r)*rad*1.9,y=Q[i][1]+Math.sin(r)*rad;if(free(x,y)){best=[x,y,k];break}}}
