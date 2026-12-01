@@ -1028,10 +1028,12 @@ cap.innerHTML=obs?`<b>N<sub>O</sub> = ${m}</b> distinct output signal${m>1?"s":"
 :`<b>N<sub>I</sub> = ${m}</b> distinct control input${m>1?"s":""} (blue signals) acting on the <b>N<sub>L/D</sub> = ${L}</b> leaders/drivers (glowing agents). An input is an external signal; a leader is an agent that receives at least one input. ${m<L?"Here one input acts on several leaders/drivers.":"Here each leader receives its own control input."} Every arrow has a nonzero gain, chosen so that the MAS is controllable.`;
 bm.innerHTML=bmx(cols,m);tex();drawG();return true};
 res.querySelectorAll("[data-io]").forEach(b=>b.onclick=()=>{const tg=b.dataset.io;if(io&&io.dyn===tg){hl=[];offIO();mark(tg,null);drawG();return}
+if(sel.size){sel.clear();st.innerHTML="";st.parentNode.classList.remove("dm-hs")}
 const cur=hl.length&&hlD===tg&&RS[tg].good.some(s=>same(s,hl))?hl.slice().sort((a,c)=>a-c):RS[tg].good[0];
 if(showIO(tg,cur)){res.querySelectorAll("[data-io]").forEach(x=>{const on=x.dataset.io===tg;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});mark(tg,cur)}});
 res.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const tg=b.dataset.d,s=RS[tg].good[+b.dataset.s];
 if(hlD===tg&&same(hl,s)&&hl.length){hl=[];offIO();mark(tg,null);drawG();return}
+if(sel.size){sel.clear();st.innerHTML="";st.parentNode.classList.remove("dm-hs")}
 if(io){showIO(tg,s);res.querySelectorAll("[data-io]").forEach(x=>{const on=x.dataset.io===tg;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}else{hl=s.slice();hlD=tg;drawG()}
 mark(tg,s)})}  
 function fillEx(){const sl=q(".dm-ex");sl.innerHTML="<option>Examples…</option>"+Object.keys(EX).map(k=>{const ex=EX[k],n=ex.n.length,S0=Array.from({length:n},()=>Array(n).fill(""));ex.e.forEach(([j,i,w])=>S0[i-1][j-1]=String(w));
