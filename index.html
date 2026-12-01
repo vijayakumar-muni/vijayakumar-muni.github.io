@@ -1592,7 +1592,7 @@ root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n
 const BCP=[["#2563eb",""],["#7c3aed",""],["#c026d3",""],["#0891b2",""],["#92400e",""],["#475569","5 3"],["#1e3a8a","5 3"],["#818cf8","5 3"],["#701a75","5 3"],["var(--ink)","5 3"]];
 const bcLg=document.createElement("div");bcLg.className="bc-lg";q(".bc-spw").appendChild(bcLg);let bcLgk="";
 function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
-[...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".95rem"});
+[...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".74rem"});
 bcLg.style.visibility=SIM.t===0&&!SIM.play?"hidden":"visible";                   
 const key=idx.join()+"|"+nodes.length;
 if(key!==bcLgk){bcLgk=key;{const nn=idx.length,cc=nn>5?2:1;bcLg.style.gridTemplateRows="repeat("+Math.ceil(nn/cc)+",auto)"}bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
@@ -1999,7 +1999,7 @@ root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n
 const BCP=[["#2563eb",""],["#7c3aed",""],["#c026d3",""],["#0891b2",""],["#92400e",""],["#475569","5 3"],["#1e3a8a","5 3"],["#818cf8","5 3"],["#701a75","5 3"],["var(--ink)","5 3"]];
 const bcLg=document.createElement("div");bcLg.className="bc-lg";q(".bc-spw").appendChild(bcLg);let bcLgk="";
 function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
-[...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".95rem"});
+[...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".74rem"});
 bcLg.style.visibility=SIM.t===0&&!SIM.play?"hidden":"visible";                   
 const key=idx.join()+"|"+nodes.length+"|"+nodes.map(n=>n.L?1:0).join("");
 if(key!==bcLgk){bcLgk=key;{const nn=idx.length,cc=nn>5?2:1;bcLg.style.gridTemplateRows="repeat("+Math.ceil(nn/cc)+",auto)"}bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$${nodes[i]&&nodes[i].L?'<span class="lf-ld">leader</span>':""}</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
