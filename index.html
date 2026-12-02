@@ -1994,7 +1994,7 @@ const vals=J(s,i=>{const q=i+1,sg=A?a.sgn[i]:1,t1=sg*C.d1[i],t2=sg*C.d2[i];
 if(A)return"$\\sigma_{"+q+"}="+fm(sg)+(m=="settle"||m=="slow"?"":",\\ \\tau_{"+q+"}"+(m=="acc"?"^{(1)}":"")+"="+fm(t1)+(m=="acc"?",\\ \\tau_{"+q+"}^{(2)}="+fm(t2):""))+"$";
 return"$c_{"+q+"}="+fm(C.c[i])+(m=="settle"||m=="slow"?"":m=="vel"?",\\ \\delta_{"+q+"}^{(1)}="+fm(C.d1[i]):m=="sin"?",\\ \\kappa_{"+q+"}="+fm(C.kp[i]):",\\ \\delta_{"+q+"}^{(1)}="+fm(C.d1[i])+",\\ \\delta_{"+q+"}^{(2)}="+fm(C.d2[i]))+"$"});
 const ex=m=="sin"?"; $V="+fm(I.V)+"$: the maximal speed of the leader":"";
-const rd=Cc?"":nt("Distance now: "+J(s,i=>{const cf=A?a.sgn[i]:C.c[i],tm=(cf>=0?"&minus; ":"+ ")+(Math.abs(cf)==1?"":fv(Math.abs(cf))+" ")+"x<sub>"+l+"</sub>(t)";return"&Vert;x<sub>"+(i+1)+"</sub>(t) "+tm+"&Vert; = <b class=\"lf-rd\" data-i=\""+i+"\" data-c=\""+cf+"\"></b>"}));
+const rd=Cc?"":nt("Distance now:<br>"+J(s,i=>{const cf=A?a.sgn[i]:C.c[i],tm=(cf>=0?"-":"+")+(Math.abs(cf)==1?"":fm(Math.abs(cf)))+XL+"(t)";return"$\\big\\|"+X(i)+"(t)"+tm+"\\big\\|=$ <b class=\"lf-rd\" data-i=\""+i+"\" data-c=\""+cf+"\"></b>"}));
 return rows+nt(vals+ex)+(Cc?yn:"")+rd};
 root.__mvH=()=>{const I=info(),X=bx("x_{"+(I.l+1)+"}"),s=fm(I.s);let d;
 if(I.m=="settle")d="$"+X+"(t)="+X+"^{\\infty}+("+X+"(0)-"+X+"^{\\infty})e^{-"+s+"t},\\ "+X+"^{\\infty}="+vec(PT)+"$";
