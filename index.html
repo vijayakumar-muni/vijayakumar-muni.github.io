@@ -335,6 +335,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .bc-case ul{grid-column:2;list-style:none;margin:.25rem 0 0;padding-left:0}
 .bc-case li{position:relative;padding-left:1.1em;margin:.2rem 0}
 .bc-case li::before{content:"";position:absolute;left:0;top:.62em;width:.4em;height:.4em;border-radius:50%;background:currentColor}
+.bc-case ol.lf-al{list-style:none;counter-reset:lfa;margin:.25rem 0 0;padding-left:0}
+.bc-case ol.lf-al>li{counter-increment:lfa;padding-left:1.7em}
+.bc-case ol.lf-al>li::before{content:"(" counter(lfa,lower-alpha) ")";width:auto;height:auto;border-radius:0;background:none;top:0}  
 .bc-pr ol{margin:.25rem 0 0;padding-left:1.5rem}
 .bc-pr li{margin:.2rem 0;padding-left:.2rem}
 .bc-case mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
@@ -1668,13 +1671,39 @@ h.addEventListener("click",function(){set(p.hidden)});
 h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();set(p.hidden)}});
 if(location.hash&&p.querySelector(location.hash.replace(/[^#\w-]/g,"")))set(true)})})();
 </script>
-
+<template id="lf-mtpl"><div class="bc-p">
+<p class="bc-d">$N$: The number of agents in the MAS; $\boldsymbol{x}_i(t)\in\mathbb{R}^n$: The state of agent $i$ at time $t$; Communication topology of the MAS: Time-invariant; $N-1$: The number of followers; $\boldsymbol{x}_F(t)\in\mathbb{R}^{n(N-1)}$: The stacked states of all followers at time $t$; Single leader with a prescribed, continuously differentiable state $\boldsymbol{x}_L(t)\in\mathbb{R}^n$ (it may move in any way), having ignored all incoming communications.</p>
+<p class="bc-d">Question: Under what condition(s) do the followers converge or follow the leader, and to what, if their dynamics is $\dot{\boldsymbol{x}}_F(t)=-(\mathcal{L}_{FF}\otimes\mathbf{I}_n)\boldsymbol{x}_F(t)-(\mathcal{L}_{FL}\otimes\mathbf{I}_n)\boldsymbol{x}_L(t)$, where $\mathcal{L}_{FF}$ and $\mathcal{L}_{FL}$ are the sub-matrices of $\mathcal{L}$ whose rows are the followers and whose columns are the followers and the leader, respectively?</p>
+<div class="bc-d bc-pr"><p style="margin:0">Consider the following three properties for a follower $i$:</p><ol><li>The leader can reach $i$.</li><li>Every agent that reach $i$ is either the leader or reachable from the leader; and all such agents form a structurally balanced network.</li><li>Existence of a structurally balanced &amp; strongly connected isolated group of followers, unreachable from outside, reach $i$.</li></ol><p style="margin:.5rem 0 0">and the following two properties of the leader&rsquo;s motion:</p><ol start="4"><li>The velocity of the leader tends to zero: $\dot{\boldsymbol{x}}_L(t)\to\boldsymbol{0}$.</li><li>The state of the leader converges: $\boldsymbol{x}_L(t)\to\boldsymbol{x}_L^{\infty}$.</li></ol></div>
+<p class="bc-d">In what follows, &ldquo;speed&rdquo; means $\|\dot{\boldsymbol{x}}_L(t)\|$; $\sigma_i=+1$ if $i$ is in the same camp as the leader and $\sigma_i=-1$ otherwise (this is meaningful when property 2 holds); the numbers $\tau_i^{(k)}>0$ (the <i>delays</i> of $i$, with $\tau_i\triangleq\tau_i^{(1)}$) depend only on the absolute values of the weights of the communications received by $i$ &amp; by the agents that can reach $i$; the numbers $c_i$, $\delta_i^{(k)}$, $\kappa_i$ depend only on the weights (with signs) of these communications. All statements hold for each coordinate of the state separately.</p>
+<div class="bc-d bc-case"><b>Case 1:</b><div>If property 2 holds, then, whatever the initial state of $i$ is,
+<ol class="lf-al">
+<li>if property 5 holds, then $\boldsymbol{x}_i(t)\to\sigma_i\boldsymbol{x}_L^{\infty}$;</li>
+<li>if property 4 holds, then $\boldsymbol{x}_i(t)-\sigma_i\boldsymbol{x}_L(t)\to\boldsymbol{0}$, i.e. $i$ follows the leader even if the leader never stops;</li>
+<li>if the speed never exceeds $V$, then $\limsup_{t\to+\infty}\|\boldsymbol{x}_i(t)-\sigma_i\boldsymbol{x}_L(t)\|\le\tau_iV$;</li>
+<li>for any motion, $\|\boldsymbol{x}_i(t)-\sigma_i\boldsymbol{x}_L(t)\|$ is at most a weighted average (total weight $\tau_i$) of the speeds of the leader in the past, plus a term that vanishes exponentially fast;</li>
+<li>if the velocity is constant, $\boldsymbol{x}_L(t)=\boldsymbol{x}_0+\boldsymbol{v}t$, then $\boldsymbol{x}_i(t)-\sigma_i\boldsymbol{x}_L(t)\to-\sigma_i\tau_i\boldsymbol{v}$, i.e. $i$ trails the leader by the constant delay $\tau_i$;</li>
+<li>if the acceleration never exceeds $\Lambda$, then $\boldsymbol{x}_i(t)=\sigma_i\big[\boldsymbol{x}_L(t)-\tau_i\dot{\boldsymbol{x}}_L(t)\big]+\boldsymbol{e}(t)$ with $\limsup_{t\to+\infty}\|\boldsymbol{e}(t)\|\le\tau_i^{(2)}\Lambda$ (for a constant acceleration, the lag is $\tau_i$ times the current speed and grows without bound);</li>
+<li>if $\boldsymbol{x}_L(t)$ is a polynomial of degree $m$, then $\boldsymbol{x}_i(t)-\sigma_i\sum_{k=0}^{m}(-1)^k\tau_i^{(k)}\boldsymbol{x}_L^{(k)}(t)\to\boldsymbol{0}$, where $\tau_i^{(0)}\triangleq1$ and $\boldsymbol{x}_L^{(k)}$ is the $k$-th derivative.</li></ol>If every follower is in this case and the speed tends to zero, the MAS achieves a (bipartite) leader&ndash;following consensus.</div></div>
+<div class="bc-d bc-case"><b>Case 2:</b><div>If property 1 holds but properties 2 and 3 fail, then, whatever the initial state of $i$ is, with $c_i\in(-1,\,1)$,
+<ol class="lf-al">
+<li>if property 5 holds, then $\boldsymbol{x}_i(t)\to c_i\boldsymbol{x}_L^{\infty}$;</li>
+<li>if property 4 holds, then $\boldsymbol{x}_i(t)-c_i\boldsymbol{x}_L(t)\to\boldsymbol{0}$;</li>
+<li>if the speed never exceeds $V$, then $\limsup_{t\to+\infty}\|\boldsymbol{x}_i(t)-c_i\boldsymbol{x}_L(t)\|\le\kappa_iV$;</li>
+<li>if the velocity is constant, $\boldsymbol{x}_L(t)=\boldsymbol{x}_0+\boldsymbol{v}t$, then $\boldsymbol{x}_i(t)-c_i\boldsymbol{x}_L(t)\to-\delta_i^{(1)}\boldsymbol{v}$;</li>
+<li>if $\boldsymbol{x}_L(t)$ is a polynomial of degree $m$, then $\boldsymbol{x}_i(t)-\sum_{k=0}^{m}(-1)^k\delta_i^{(k)}\boldsymbol{x}_L^{(k)}(t)\to\boldsymbol{0}$, where $\delta_i^{(0)}\triangleq c_i$;</li>
+<li>if the influence of the leader on $i$ through the different paths cancels exactly (so that $c_i=0$ and $\delta_i^{(k)}=0$), then $i$ is not affected by the motion of the leader at all, and $\boldsymbol{x}_i(t)\to\boldsymbol{0}$ whatever the leader does.</li></ol></div></div>
+<div class="bc-d bc-case"><b>Case 3:</b><div>If properties 1 and 3 hold, then, as every isolated group that can reach $i$ settles on an (asymptotic) bipartite consensus $\pm\boldsymbol{y}$, statements (a)&ndash;(e) of Case 2 hold with $c_i\boldsymbol{x}_L$ replaced by $c_i\boldsymbol{x}_L+\text{(a linear combination of such }\boldsymbol{y}\text{ of these groups)}$, and $c_i\in(-1,\,1)$. The coefficients depend only on the weights (with signs) of the communications received by $i$ &amp; by the agents that can reach $i$.</div></div>
+<div class="bc-d bc-case"><b>Case 4:</b><div>If property 1 fails but property 3 holds, then, whatever the motion of the leader is, $$\lim_{t\to+\infty}\boldsymbol{x}_i(t)=\text{a linear combination of such }\boldsymbol{y}\text{ of the isolated groups that can reach }i.$$ If $i$ belongs to such a group, the limit is $+\boldsymbol{y}$ or $-\boldsymbol{y}$ according to its camp.</div></div>
+<div class="bc-d bc-case"><b>Case 5:</b><div>If properties 1 and 3 fail, then, whatever the motion of the leader is and whatever the initial state of $i$ is, $$\lim_{t\to+\infty}\boldsymbol{x}_i(t)=\boldsymbol{0}.$$</div></div>
+<div class="bc-d bc-case"><b>Remarks:</b><div>(i) Whatever the motion of the leader is, if the state of the leader stays bounded, then the states of all followers stay bounded. (ii) If the velocity of the leader is bounded and uniformly continuous, then all followers in Cases 1&ndash;3 converge if and only if the state of the leader converges; and the differences in (b) of Cases 1 and 2 all tend to zero if and only if the velocity of the leader tends to zero. (iii) If the leader is only piecewise continuous or jumps, the followers keep following the leader, and they converge if the leader is eventually constant.</div></div>
+</div></template>
 <script>
 /*Leader-following coordination demo*/
 try{(()=>{
 let root=document.getElementById("lfdemo");if(!root)return;
 {const host=root,m0=window.__lfTab==="m";window.__lfTab="c";host.innerHTML='<div class="dm-tab"><button type="button" data-lt="c" class="'+(m0?"":"on")+'" aria-pressed="'+!m0+'">Leader with a static state</button><button type="button" data-lt="m" class="'+(m0?"on":"")+'" aria-pressed="'+m0+'">Leader with a dynamic state</button></div><div class="lf-p1"'+(m0?" hidden":"")+'></div><div class="lf-p2"'+(m0?"":" hidden")+'></div>';
-root=host.querySelector(".lf-p1");
+root=host.querySelector(".lf-p1");{const t=document.getElementById("lf-mtpl"),p2=host.querySelector(".lf-p2");if(t&&p2){p2.innerHTML=t.innerHTML;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([p2])}}
 host.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lfTab=b.dataset.lt;const h=host.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}})}
 const W=480,H=300,R=18,MAXN=10;
 let nodes=[],edges=[],mode="node",sel=-1,hint="",pend=null,an=null;
