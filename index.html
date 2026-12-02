@@ -338,7 +338,6 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .bc-case ol.lf-al{list-style:none;counter-reset:lfa;margin:.25rem 0 0;padding-left:0}
 .bc-case ol.lf-al>li{counter-increment:lfa;padding-left:1.7em}
 .bc-case ol.lf-al>li::before{content:"(" counter(lfa,lower-alpha) ")";width:auto;height:auto;border-radius:0;background:none;top:0}
-.lf-p2 .bc-res{display:none}
 .lf-mo select{max-width:15rem} 
 .bc-pr ol{margin:.25rem 0 0;padding-left:1.5rem}
 .bc-pr li{margin:.2rem 0;padding-left:.2rem}
@@ -1800,8 +1799,8 @@ D:s=>J(s,i=>lm(i)+"\\sum_m h_{"+(i+1)+"m}\\boldsymbol{y}_m$")+nt("$\\boldsymbol{
 E:s=>J(s,i=>lm(i)+"\\boldsymbol{0}$")};
 const BR='<div class="lf-bw"><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q5 1 5 12L5 38Q5 50 10 50Q5 50 5 62L5 88Q5 99 0 99" vector-effect="non-scaling-stroke"/></svg></div>',BL=BR.replace('class="lf-bw"','class="lf-bw lf-bwl"');
 const rows=[];"ABCDE".split("").forEach((k,n)=>{const s=g(k);if(!s.length)return;const p=PR[k],pr=s.length>1?"them":"it";
-rows.push('<div class="lf-cr"><div class="lf-cl"><b>Follower'+(s.length>1?'s':'')+': '+L(s)+'</b>'+ck(p[0],"Property 1: The leader can reach "+pr)+ck(p[1],"Property 2: Every agent that reach "+pr+" is either the leader or reachable from the leader, and all such agents form a structurally balanced network")+ck(p[2],"Property 3: Existence of a structurally balanced &amp; strongly connected (isolated) group of followers, unreachable from outside, reach "+pr)+'</div>'+BR+'<div class="lf-cc"><a href="#lf-case'+(n+1)+'">Case '+(n+1)+'</a> applies</div>'+BL+'<div class="lf-cl lf-rt">'+RS[k](s)+'</div></div>')});
-resEl.innerHTML='<div class="lf-rs">'+rows.join("")+'</div>';window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([resEl]);
+rows.push('<div class="lf-cr"><div class="lf-cl"><b>Follower'+(s.length>1?'s':'')+': '+L(s)+'</b>'+ck(p[0],"Property 1: The leader can reach "+pr)+ck(p[1],"Property 2: Every agent that reach "+pr+" is either the leader or reachable from the leader, and all such agents form a structurally balanced network")+ck(p[2],"Property 3: Existence of a structurally balanced &amp; strongly connected (isolated) group of followers, unreachable from outside, reach "+pr)+'</div>'+BR+'<div class="lf-cc"><a href="#lf-case'+(n+1)+'">Case '+(n+1)+'</a> applies</div>'+BL+'<div class="lf-cl lf-rt">'+(root.__mvR?root.__mvR(k,s):RS[k](s))+'</div></div>')});
+resEl.innerHTML='<div class="lf-rs">'+(root.__mvH?root.__mvH():"")+rows.join("")+'</div>';window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([resEl]);
 }
 function draw(){
 const has=(j,i)=>edges.some(e=>e[0]==j&&e[1]==i);
@@ -1955,6 +1954,61 @@ const ms=bar.querySelector(".lf-ms"),mp=bar.querySelector(".lf-mp"),mpl=bar.quer
 const sync=()=>{mpl.textContent=MOT[MO.m][1]+" =";mp.value=String(MO.s);mp.classList.remove("bad")};sync();
 ms.onchange=()=>{MO.m=ms.value;MO.s=MOT[MO.m][2];sync();simRefresh()};
 mp.oninput=()=>{const v=parseW(mp.value);if(v===null||v<=0){mp.classList.add("bad");return}mp.classList.remove("bad");MO.s=v;simRefresh()};
+{/*Result panel of the moving leader*/
+const nn=()=>Math.max(1,SIM.n),fv=v=>String(+(Math.abs(v)<1e-9?0:v).toPrecision(3)),fm=v=>fv(v).replace("-","{-}");
+const vec=r=>{const n=nn();return n>1?"\\begin{bmatrix}"+r.slice(0,n).map(fm).join("&")+"\\end{bmatrix}^\\intercal":fm(r[0])};
+const nt=t=>'<span class="lf-nt">'+t+'</span>',J=(s,f)=>s.map(f).join("<br>"),bx=s=>"\\boldsymbol{"+s+"}";
+const ck=(b,t)=>'<div><span class="'+(b?"ok":"no")+'">'+(b?"&#10003;":"&#10007;")+"</span> "+t+"</div>";
+const solve=(M,B)=>{const n=M.length,A=M.map((r,i)=>r.concat([B[i]]));for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];const d=A[c][c];if(Math.abs(d)<1e-12)return null;for(let r=0;r<n;r++)if(r!=c){const f=A[r][c]/d;if(f)for(let k=c;k<=n;k++)A[r][k]-=f*A[c][k]}}return A.map((r,i)=>r[n]/r[i])};
+const info=()=>{const n=nn(),l=lead(),s=MO.s,m=MO.m,w=DIR.slice(0,n).map(v=>v*s),u0=st(nodes[l]).slice();
+const sp=t=>{const h=1e-5,a=U(t-h,u0.slice()),b=U(t+h,u0.slice());let q2=0;for(let k=0;k<n;k++)q2+=((b[k]-a[k])/(2*h))**2;return Math.sqrt(q2)};
+let V=0;if(m=="acc")V=Infinity;else if(m=="vel")V=Math.hypot(...w);else{const Tw=m=="sin"?2*Math.PI/s:0,K=Tw?400:0;for(let k=0;k<=K;k++)V=Math.max(V,sp(K?k/K*Tw:0))}
+const stat=V<1e-9,xinf=m=="settle"?PT.slice(0,n):u0.slice(0,n);
+return{n,l,s,m,w,u0,V,stat,xinf,p4:m=="settle"||m=="slow"||stat,p5:m=="settle"||stat}};
+let cache={k:"",v:null};
+const cons=()=>{const a=an,l=lead(),key=JSON.stringify(edges)+"|"+l+"|"+nodes.length;if(cache.k===key)return cache.v;
+const R=a.Fo.filter(i=>"ABC".indexOf(a.cls[i])>=0),out={c:{},d1:{},d2:{},kp:{}};
+if(R.length){const NL=negL(),M=R.map(i=>R.map(j=>-NL[i][j])),b=R.map(i=>NL[i][l]),c=solve(M,b),d1=c&&solve(M,c),d2=d1&&solve(M,d1);
+if(c&&d1&&d2){R.forEach((i,k)=>{out.c[i]=c[k];out.d1[i]=d1[k];out.d2[i]=d2[k]});
+const Em=expm(M.map(r=>r.map(v=>-v)),.05);let v=c.slice(),ki=v.map(()=>0);
+for(let it=0;it<40000;it++){const nv=Em.map(r=>r.reduce((s,e,j)=>s+e*v[j],0));ki=ki.map((q2,k)=>q2+.025*(Math.abs(v[k])+Math.abs(nv[k])));v=nv;if(Math.max(...v.map(Math.abs))<1e-9)break}
+R.forEach((i,k)=>out.kp[i]=ki[k])}}
+cache={k:key,v:out};return out};
+root.__mvR=(k,s)=>{const a=an,I=info(),C=cons(),l=lead()+1,m=MO.m,XL=bx("x_{"+l+"}"),X=i=>bx("x_{"+(i+1)+"}");
+const lm="$\\displaystyle\\lim_{t\\to+\\infty}",ls="$\\displaystyle\\limsup_{t\\to+\\infty}";
+const yn=nt("$"+bx("y")+"_m$: values of the isolated groups that can reach "+(s.length>1?"these followers":"this follower")+"; $h$: real coefficients");
+if(k=="E")return J(s,i=>lm+X(i)+"(t)="+bx("0")+"$");
+if(k=="D")return J(s,i=>lm+X(i)+"(t)=\\sum_m h_{"+(i+1)+"m}"+bx("y")+"_m$")+yn;
+const A=k=="A",Cc=k=="C";
+const rows=J(s,i=>{const q=i+1,sg=A?a.sgn[i]:1,cf=A?sg:C.c[i],cs=A?"\\sigma_{"+q+"}":"c_{"+q+"}",
+Y=Cc?"\\sum_m h_{"+q+"m}"+bx("y")+"_m":"",YP=Cc?"+"+Y:"",YM=Cc?"-"+Y:"",
+lag=A?"\\sigma_{"+q+"}\\tau_{"+q+"}":"\\delta_{"+q+"}^{(1)}",
+D1=A?"\\tau_{"+q+"}^{(1)}":"\\delta_{"+q+"}^{(1)}",D2=A?"\\tau_{"+q+"}^{(2)}":"\\delta_{"+q+"}^{(2)}",
+dif="\\big("+X(i)+"(t)-"+cs+XL+"(t)\\big)";
+if(m=="settle")return lm+X(i)+"(t)="+cs+XL+"^{\\infty}"+YP+(Cc?"":"="+vec(I.xinf.map(v=>cf*v)))+"$";
+if(m=="slow")return lm+dif+"="+(Cc?Y:bx("0"))+"$";
+if(m=="vel")return lm+dif+"=-"+lag+bx("v")+YP+(Cc?"":"="+vec(I.w.map(v=>-C.d1[i]*v)))+"$";
+if(m=="sin")return ls+"\\big\\|"+X(i)+"(t)-"+cs+XL+"(t)"+YM+"\\big\\|\\le "+(A?"\\tau_{"+q+"}":"\\kappa_{"+q+"}")+"V="+fv((A?(sg*C.d1[i]):C.kp[i])*I.V)+"$";
+return lm+"\\Big("+X(i)+"(t)-"+(A?"\\sigma_{"+q+"}\\big[":cs)+XL+"(t)-"+D1+"\\dot{"+XL+"}(t)+"+D2+"\\ddot{"+XL+"}(t)"+(A?"\\big]":"")+YM+"\\Big)="+bx("0")+"$"});
+const vals=J(s,i=>{const q=i+1,sg=A?a.sgn[i]:1,t1=sg*C.d1[i],t2=sg*C.d2[i];
+if(A)return"$\\sigma_{"+q+"}="+fm(sg)+(m=="settle"||m=="slow"?"":",\\ \\tau_{"+q+"}"+(m=="acc"?"^{(1)}":"")+"="+fm(t1)+(m=="acc"?",\\ \\tau_{"+q+"}^{(2)}="+fm(t2):""))+"$";
+return"$c_{"+q+"}="+fm(C.c[i])+(m=="settle"||m=="slow"?"":m=="vel"?",\\ \\delta_{"+q+"}^{(1)}="+fm(C.d1[i]):m=="sin"?",\\ \\kappa_{"+q+"}="+fm(C.kp[i]):",\\ \\delta_{"+q+"}^{(1)}="+fm(C.d1[i])+",\\ \\delta_{"+q+"}^{(2)}="+fm(C.d2[i]))+"$"});
+const ex=m=="sin"?"; $V="+fm(I.V)+"$: the maximal speed of the leader":"";
+const rd=Cc?"":nt("Distance now: "+J(s,i=>{const cf=A?a.sgn[i]:C.c[i],tm=(cf>=0?"&minus; ":"+ ")+(Math.abs(cf)==1?"":fv(Math.abs(cf))+" ")+"x<sub>"+l+"</sub>(t)";return"&Vert;x<sub>"+(i+1)+"</sub>(t) "+tm+"&Vert; = <b class=\"lf-rd\" data-i=\""+i+"\" data-c=\""+cf+"\"></b>"}));
+return rows+nt(vals+ex)+(Cc?yn:"")+rd};
+root.__mvH=()=>{const I=info(),X=bx("x_{"+(I.l+1)+"}"),s=fm(I.s);let d;
+if(I.m=="settle")d="$"+X+"(t)="+X+"^{\\infty}+("+X+"(0)-"+X+"^{\\infty})e^{-"+s+"t},\\ "+X+"^{\\infty}="+vec(PT)+"$";
+else if(I.m=="slow")d="$"+X+"(t)="+X+"(0)+\\ln(1+t)\\,"+bx("w")+",\\ "+bx("w")+"="+vec(I.w)+"$";
+else if(I.m=="vel")d="$"+X+"(t)="+X+"(0)+"+bx("v")+"t,\\ "+bx("v")+"="+vec(I.w)+"$";
+else if(I.m=="acc")d="$"+X+"(t)="+X+"(0)+\\tfrac12"+bx("a")+"t^2,\\ "+bx("a")+"="+vec(I.w)+"$";
+else d=I.n==1?"$x_{"+(I.l+1)+"}(t)=x_{"+(I.l+1)+"}(0)\\cos("+s+"t)$":"$"+X+"(t)$ rotates in the plane of its first two coordinates with the angular frequency $"+s+"$ (a third coordinate is multiplied by $\\cos("+s+"t)$)";
+Promise.resolve().then(rdUpd);
+return'<div class="lf-cr"><div class="lf-cl"><b>Motion of the leader: '+MOT[I.m][0]+'</b>'+ck(I.p4,"Property 4: The velocity of the leader tends to zero")+ck(I.p5,"Property 5: The state of the leader converges")+'</div><div class="lf-rt">'+d+'</div></div>'};
+function rdUpd(){const els=resEl.querySelectorAll(".lf-rd");if(!els.length||lead()<0)return;const P=pos(SIM.t),l=lead(),n=nn();els.forEach(e=>{const i=+e.dataset.i,cf=+e.dataset.c;let s=0;for(let k=0;k<n;k++){const d=P[i][k]-cf*P[l][k];s+=d*d}e.textContent=fv(Math.sqrt(s))})}
+let sig="";
+{const d0=drawSP;drawSP=function(){const r=d0.apply(this,arguments);if(lead()>=0&&SIM.hd<0){const sg2=[MO.m,MO.s,lead(),nn(),st(nodes[lead()]).join(",")].join("|");if(sg2!==sig){sig=sg2;if(resEl.querySelector(".lf-rs"))verdict()}}rdUpd();return r}}
+resEl.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest(".lf-cc a");if(!a)return;e.preventDefault();const c=root.querySelectorAll(".bc-case")[+a.getAttribute("href").slice(8)-1];c&&c.scrollIntoView({behavior:"smooth",block:"start"})});
+}  
 })()}  
 const fit=i=>{i.style.width=Math.max(1.6,i.value.length+0.6)+"ch"};
 function syncInit(){limText();
