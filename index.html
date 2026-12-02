@@ -1703,7 +1703,7 @@ if(location.hash&&p.querySelector(location.hash.replace(/[^#\w-]/g,"")))set(true
 try{(()=>{
 let root=document.getElementById("lfdemo");if(!root)return;
 {const host=root,m0=window.__lfTab==="m";window.__lfTab="c";host.innerHTML='<div class="dm-tab"><button type="button" data-lt="c" class="'+(m0?"":"on")+'" aria-pressed="'+!m0+'">Leader with a static state</button><button type="button" data-lt="m" class="'+(m0?"on":"")+'" aria-pressed="'+m0+'">Leader with a dynamic state</button></div><div class="lf-p1"'+(m0?" hidden":"")+'></div><div class="lf-p2"'+(m0?"":" hidden")+'></div>';
-root=host.querySelector(".lf-p1");
+root=host.querySelector(".lf-p1");if(m0){const t=document.getElementById("lf-mtpl"),p2=host.querySelector(".lf-p2");if(t&&p2){p2.innerHTML=t.innerHTML;const M=window.MathJax;if(M&&M.startup&&M.startup.promise&&M.typesetPromise)M.startup.promise.then(()=>M.typesetPromise([p2])).catch(()=>{})}}
 host.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lfTab=b.dataset.lt;const h=host.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}})}
 const W=480,H=300,R=18,MAXN=10;
 let nodes=[],edges=[],mode="node",sel=-1,hint="",pend=null,an=null;
