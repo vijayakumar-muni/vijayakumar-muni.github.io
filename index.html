@@ -370,6 +370,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 @media(max-width:700px){.dm-st{white-space:normal;font-size:.72rem}.dm-sw.dm-hs .dm-bm{bottom:3.4rem}}
 #djdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem}
 #djdemo[hidden]{display:none!important}
+#djdemo{--tr:#7c3aed}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #djdemo{--tr:#a78bfa}}
+:root[data-theme=dark] #djdemo{--tr:#a78bfa}
 #djdemo>.bc-p{margin-bottom:.4rem}
 #djdemo .bc-p>.bc-bar{gap:.3rem}
 #djdemo .bc-p>.bc-bar button{padding-left:.6rem;padding-right:.6rem}
@@ -380,27 +383,28 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 @media(max-width:760px){.dj-main{grid-template-columns:minmax(0,1fr)}}
 .dj-ep,.dj-et,.dj-eh{fill:none;stroke-linecap:round}
 .dj-ep{stroke:#f08c00;stroke-width:1.8;stroke-dasharray:5 4}
-.dj-et{stroke:var(--blue);stroke-width:1.2}
+.dj-et{stroke:var(--tr);stroke-width:1.2}
 .dj-eh{stroke:#f08c00;stroke-width:1.2}
 .dj-v{stroke-width:1;cursor:pointer}
 .dj-v.pd{stroke:var(--blue);stroke-width:4}
-.dj-rs{fill:none;stroke:var(--blue);stroke-width:.8;pointer-events:none}
+.dj-rs{fill:none;stroke:var(--tr);stroke-width:.8;pointer-events:none}
 .dj-rf{fill:none;stroke:#f08c00;stroke-width:.8;stroke-dasharray:4 3;pointer-events:none}
 .dj-rc{fill:none;stroke:#f08c00;stroke-width:1.2;pointer-events:none}
 .dj-nl{fill:#2a1c00;font:400 17px MJXTEX,"Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,246,214,.75);stroke-width:2px}
-.dj-inf{fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
-.dj-dl{font:400 12px Inter,sans-serif;text-anchor:middle;fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
+.dj-inf{fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.dj-dl{font:400 12px Inter,sans-serif;text-anchor:middle;fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
 .dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute)}
 .dj-low{display:flex;flex-direction:column;justify-content:flex-start;gap:.7rem}
 .dj-lg span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
 .dj-k{display:inline-block;width:.85rem;height:.85rem;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fffbe8,#f2b92c 45%,#a8780f);border:1px solid #8a6410}
 .dj-k.so{background:radial-gradient(circle at 34% 32%,#fff,#ffd54a 45%,#d9981a);border-color:#e0a21a;box-shadow:0 0 6px 3px #ffd24a}
 .dj-k.cu{box-shadow:0 0 0 2px var(--bg),0 0 0 3px #f08c00}
-.dj-k.st{box-shadow:0 0 0 2px var(--bg),0 0 0 2.7px var(--blue)}
+.dj-k.st{box-shadow:0 0 0 2px var(--bg),0 0 0 2.7px var(--tr)}
 .dj-k.fr{outline:1px dashed #f08c00;outline-offset:2px}
 .dj-k.eh,.dj-k.et{border:0;border-radius:2px;width:1.1rem;height:2px}
 .dj-k.eh{background:#f08c00}
-.dj-k.et{background:var(--blue)}
+.dj-k.et{background:var(--tr)}
+.dj-k.cu,.dj-k.st,.dj-k.fr{margin-left:3px}
 .dj-S{font-size:.84rem;margin-bottom:.4rem}
 .dj-tb{width:100%;border-collapse:collapse;font-size:.84rem}
 .dj-tb th,.dj-tb td{border-bottom:1px solid var(--line);padding:.22rem .45rem;text-align:left}
@@ -2288,7 +2292,7 @@ const bl=(id,a,b,c)=>`<radialGradient id="${id}" cx=".5" cy=".5" r=".5" fx=".34"
 const mk=(id,c,m)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${m}" markerHeight="${m}" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`;
 const INFP="M55 217Q55 305 111 373T254 442Q342 442 419 381Q457 350 493 303L507 284L514 294Q618 442 747 442Q833 442 888 374T944 214Q944 128 889 59T743 -11Q657 -11 580 50Q542 81 506 128L492 147L485 137Q381 -11 252 -11Q166 -11 111 57T55 217ZM907 217Q907 285 869 341T761 397Q740 397 720 392T682 378T648 359T619 335T594 310T574 285T559 263T548 246L543 238L574 198Q605 158 622 138T664 94T714 61T765 51Q827 51 867 100T907 217ZM92 214Q92 145 131 89T239 33Q357 33 456 193L425 233Q364 312 334 337Q285 380 233 380Q171 380 132 331T92 214Z";
 function draw(){const s=steps[step],rd=ready(),GR="#1f9d55";
-let h="<defs>"+mk("djG",GR,5)+mk("djH","#f08c00",5)+mk("djT","var(--blue)",5)+bl("djBA","#fffbe8","#f2b92c","#a8780f")+bl("djHot","#ffffff","#ffd54a","#d9981a")+'<radialGradient id="djHalo"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs>';
+let h="<defs>"+mk("djG",GR,5)+mk("djH","#f08c00",5)+mk("djT","var(--tr)",5)+bl("djBA","#fffbe8","#f2b92c","#a8780f")+bl("djHot","#ffffff","#ffd54a","#d9981a")+'<radialGradient id="djHalo"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs>';
 const G=edges.map((e,k)=>geom(k));
 edges.forEach((e,k)=>{if(rd&&s&&(k===s.ce||(s.pe[e.b]===k&&s.S[e.b])))return;h+=`<path d="${G[k].d}" fill="none" stroke="${GR}" stroke-width="1.2" marker-end="url(#djG)"/>`});
 if(rd&&s){edges.forEach((e,k)=>{const v=e.b;if(s.pe[v]===k&&k!==s.ce)h+=s.S[v]?`<path d="${G[k].d}" class="dj-et" marker-end="url(#djT)"/>`:`<path d="${G[k].d}" class="dj-ep"/>`});
