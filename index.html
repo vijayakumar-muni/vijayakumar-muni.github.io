@@ -388,6 +388,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-rf{fill:none;stroke:#f08c00;stroke-width:1.2;stroke-dasharray:4 3;pointer-events:none}
 .dj-rc{fill:none;stroke:#f08c00;stroke-width:1.2;pointer-events:none}
 .dj-nl{fill:#2a1c00;font:400 17px MJXTEX,"Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,246,214,.75);stroke-width:2px}
+.dj-inf{fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .dj-dl{font:600 12px Inter,sans-serif;text-anchor:middle;fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;pointer-events:none}
 .dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);margin-top:.35rem}
 .dj-lg span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
@@ -2220,10 +2221,10 @@ const W=520,H=320,R=18,MAXN=10,LET="ABCDEFGHIJ",INF=Infinity;
 let nodes=[],edges=[],mode="node",src=0,pend=null,step=0,steps=[],timer=0,drag=null,ftm=0;
 const EX=[
 ["Undirected network",[[70,160],[200,80],[200,240],[380,80],[380,240]],[[0,1,4,1],[0,2,2,1],[1,3,5,1],[2,3,8,1],[2,4,10,1],[3,4,2,1],[1,2,1,1]],0],
-["Directed network with a self-communication",[[70,250],[380,250],[380,70],[70,70]],[[0,1,3],[0,2,.5],[0,3,1],[1,2,2],[2,3,1],[3,2,1],[2,1,.4],[1,1,1]],0],
+["Directed network with a self-loop",[[70,250],[380,250],[380,70],[70,70]],[[0,1,3],[0,2,.5],[0,3,1],[1,2,2],[2,3,1],[3,2,1],[2,1,.4],[1,1,1]],0],
 ["A tie between two shortest paths",[[60,160],[190,70],[190,250],[350,160],[470,160]],[[0,1,1],[0,2,1],[1,3,2],[2,3,2],[3,4,1]],0],
 ["An agent that cannot be reached",[[70,160],[210,80],[360,160],[210,250]],[[0,1,1],[1,2,2],[3,0,1]],0],
-["Fewer communications is not shorter",[[70,160],[200,70],[330,70],[460,160]],[[0,3,10,1],[0,1,1,1],[1,2,1,1],[2,3,1,1]],0]
+["Fewer communictions is not shorter",[[70,160],[200,70],[330,70],[460,160]],[[0,3,10,1],[0,1,1,1],[1,2,1,1],[2,3,1,1]],0]
 ];
 const HINT={lead:"Click an agent to make it the leader. The shortest paths are computed from the leader to every other agent.",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it, and negative weights are not allowed. Tick \u201cboth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cboth ways\u201d ticked both directions are deleted)."};
 root.innerHTML=String.raw`<div class="bc-p">
@@ -2281,10 +2282,11 @@ const mx=curved?.25*x1+.5*cx+.25*x2:(x1+x2)/2,my=curved?.25*y1+.5*cy+.25*y2:(y1+
 return{d:curved?`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`:`M${x1} ${y1}L${x2} ${y2}`,lx:mx+nx*(curved?9:10),ly:my+ny*(curved?9:10)}}
 const bl=(id,a,b,c)=>`<radialGradient id="${id}" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
 const mk=(id,c,m)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${m}" markerHeight="${m}" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`;
+const INFP="M55 217Q55 305 111 373T254 442Q342 442 419 381Q457 350 493 303L507 284L514 294Q618 442 747 442Q833 442 888 374T944 214Q944 128 889 59T743 -11Q657 -11 580 50Q542 81 506 128L492 147L485 137Q381 -11 252 -11Q166 -11 111 57T55 217ZM907 217Q907 285 869 341T761 397Q740 397 720 392T682 378T648 359T619 335T594 310T574 285T559 263T548 246L543 238L574 198Q605 158 622 138T664 94T714 61T765 51Q827 51 867 100T907 217ZM92 214Q92 145 131 89T239 33Q357 33 456 193L425 233Q364 312 334 337Q285 380 233 380Q171 380 132 331T92 214Z";
 function draw(){const s=steps[step],rd=ready(),GR="#1f9d55";
 let h="<defs>"+mk("djG",GR,5)+mk("djH","#f08c00",5)+mk("djT","var(--blue)",5)+bl("djBA","#fffbe8","#f2b92c","#a8780f")+bl("djHot","#ffffff","#ffd54a","#d9981a")+'<radialGradient id="djHalo"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs>';
 const G=edges.map((e,k)=>geom(k));
-edges.forEach((e,k)=>{h+=`<path d="${G[k].d}" fill="none" stroke="${GR}" stroke-width="1.2" marker-end="url(#djG)"/>`});
+edges.forEach((e,k)=>{if(rd&&s&&(k===s.ce||(s.pe[e.b]===k&&s.S[e.b])))return;h+=`<path d="${G[k].d}" fill="none" stroke="${GR}" stroke-width="1.2" marker-end="url(#djG)"/>`});
 if(rd&&s){edges.forEach((e,k)=>{const v=e.b;if(s.pe[v]===k&&k!==s.ce)h+=s.S[v]?`<path d="${G[k].d}" class="dj-et" marker-end="url(#djT)"/>`:`<path d="${G[k].d}" class="dj-ep"/>`});
 if(s.ce>=0)h+=`<path d="${G[s.ce].d}" class="dj-eh" marker-end="url(#djH)"/>`}
 edges.forEach((e,k)=>{h+=`<text class="bc-l" x="${G[k].lx}" y="${G[k].ly}" fill="${GR}" dominant-baseline="central">${fmt(e.w)}</text>`});
@@ -2294,7 +2296,7 @@ if(cu)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rc"/>`;
 else if(stl)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rs"/>`;
 else if(fr)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rf"/>`;
 h+=`<circle class="dj-v${pend===i?" pd":""}" cx="${p.x}" cy="${p.y}" r="${R}" fill="url(#${so?"djHot":"djBA"})" stroke="${so?"#e0a21a":"#8a6410"}"/><text x="${p.x}" y="${p.y+6}" class="dj-nl">${Lt(i)}</text>`;
-if(rd&&s)h+=`<text x="${p.x}" y="${Math.min(p.y+R+16,H-4)}" class="dj-dl">${fmt(s.d[i])}</text>`});
+if(rd&&s){const ly=Math.min(p.y+R+16,H-4);h+=s.d[i]===INF?`<path class="dj-inf" transform="translate(${p.x-8.5} ${ly+2}) scale(.017 -.017)" d="${INFP}"/>`:`<text x="${p.x}" y="${ly}" class="dj-dl">${fmt(s.d[i])}</text>`}});
 if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;svg.innerHTML=h;
 /* right side */
 const ok=rd&&s;
