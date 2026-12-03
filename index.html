@@ -814,7 +814,7 @@ function ticks(){const w=track.clientWidth||600,y0=yy(T0),y1=yy(T1),ppy=w/(y1-y0
 ticks();try{new ResizeObserver(ticks).observe(track)}catch(_){addEventListener("resize",ticks)}
 const card=(e,n)=>`<div class="tl-c${n?" n":""}" style="--c:${TY[e.ty][1]}"><span class="tl-ty">${TY[e.ty][0]}</span><span class="tl-dt">${e.date.replace("/","/<wbr>")}</span><div class="tl-tt">${e.title}</div><div class="meta">${e.place}</div></div>`;
 const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let cur=reduced?Math.min(T1,Date.now()):T0,playing=!reduced,vis=true,drag=false,hold=0,last=0,key="",lm=-1,pc=0,pp=true;
+let cur=reduced?Math.min(T1,Date.now()):T0,playing=false,vis=true,drag=false,hold=0,last=0,key="",lm=-1,pc=0,pp=true;
 const active=t=>{const W=45*DAY;return EV.filter(e=>e.lane<2?(t>=e.s&&t<=e.e):(t>=e.s-W&&t<=e.e+W)).sort((a,b)=>a.lane-b.lane||a.s-b.s)};
 function draw(){const f=(cur-T0)/SPAN;head.style.left=f*100+"%";
 const D=new Date(cur),mi=D.getUTCFullYear()*12+D.getUTCMonth();
@@ -837,7 +837,7 @@ track.addEventListener("keydown",e=>{const m={ArrowLeft:-30*DAY,ArrowDown:-30*DA
 if(e.key=="Home")cur=T0;else if(e.key=="End")cur=T1;else if(m)cur=Math.min(T1,Math.max(T0,cur+(e.shiftKey?12:1)*m));else return;e.preventDefault();playing=false;setBtn()});
 try{new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(root)}catch(_){}
 function tick(ts){const dt=Math.min(ts-last,60);last=ts;
-if(playing&&vis&&!document.hidden&&!drag){if(hold){if(ts>hold){hold=0;cur=T0}}else{cur+=SPAN*dt/DUR;if(cur>=T1){cur=T1;hold=ts+2500}}}
+if(playing&&vis&&!document.hidden&&!drag){cur+=SPAN*dt/DUR;if(cur>=T1){cur=T1;playing=false;setBtn()}}
 draw();requestAnimationFrame(tick)}
 setBtn();requestAnimationFrame(tick)})()}catch(e){console.error("[timeline]",e)}
 try{(()=>{
@@ -2224,7 +2224,7 @@ const EX=[
 ["An agent that cannot be reached",[[70,160],[210,80],[360,160],[210,250]],[[0,1,1],[1,2,2],[3,0,1]],0],
 ["Fewer edges is not shorter",[[70,160],[200,70],[330,70],[460,160]],[[0,3,10,1],[0,1,1,1],[1,2,1,1],[2,3,1,1]],0]
 ];
-const HINT={lead:"Click an agent to make it the leader. The shortest paths are computed from the leader to every other agent.",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it, and negative weights are not allowed. Tick \u201cboth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cboth ways\u201d ticked both directions are deleted)."};
+const HINT={lead:"Click an agent to make it the leader (there is only one). The shortest paths are computed from the leader to every other agent.",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it, and negative weights are not allowed. Tick \u201cboth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cboth ways\u201d ticked both directions are deleted)."};
 root.innerHTML=String.raw`<div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#djBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="djHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#djHH)"/><circle cx="12" cy="12" r="7" fill="url(#djHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><button type="button" data-m="deled">&#10005; Delete communication</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-m="clr">Clear</button></div>
 <div class="bc-hint"></div>
