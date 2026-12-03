@@ -400,7 +400,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-k.eh,.dj-k.et{border:0;border-radius:2px;width:1.1rem;height:2px}
 .dj-k.eh{background:#f08c00}
 .dj-k.et{background:var(--blue)}
-.dj-S{font-size:.86rem;margin-bottom:.4rem}
+.dj-S{font-size:.84rem;margin-bottom:.4rem}
 .dj-tb{width:100%;border-collapse:collapse;font-size:.84rem}
 .dj-tb th,.dj-tb td{border-bottom:1px solid var(--line);padding:.22rem .45rem;text-align:left}
 .dj-tb th{color:var(--mute);font-weight:600}
@@ -411,7 +411,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-res{font-size:.85rem;color:var(--mute)}
 .dj-right{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;display:flex;flex-direction:column}
 .dj-rt{flex:1}
-.dj-msg{margin-top:.7rem;padding-top:.55rem;border-top:1px solid var(--line);font-size:.86rem;line-height:1.55;text-align:justify}
+.dj-msg{margin-top:.7rem;padding-top:.55rem;border-top:1px solid var(--line);font-size:.84rem;line-height:1.55;text-align:justify;font-weight:400}
+.dj-msg b{font-weight:400}
 .dj-msg:empty{display:none}
 .dj-alg ol{margin:.35rem 0 0;padding-left:1.5rem}
 .dj-alg li{margin:.2rem 0;padding:.15rem .4rem;border-radius:6px}
@@ -2305,7 +2306,7 @@ if(!ok){rightEl.innerHTML='<div class="dj-res">Add at least two agents and a com
 const last=steps.length-1;
 q('[data-p="back"]').disabled=step===0;q('[data-p="rst"]').disabled=step===0;["next","iter","end"].forEach(a=>q('[data-p="'+a+'"]').disabled=step===last);
 const path=i=>{const a=[];for(let v=i;v>=0;v=s.pr[v])a.push(Lt(v));return a.reverse().join(" &rarr; ")};
-let t='<div class="dj-S">$S=\\{'+s.ord.map(Lt).join(",\\ ")+'\\}$</div><table class="dj-tb"><thead><tr><th>agent</th><th>$d$</th><th>pred</th><th>shortest path</th></tr></thead><tbody>';
+let t='<div class="dj-S">$S=\\{'+(s.ord.length?s.ord.map(Lt).join(",\\ "):"\\ ")+'\\}$</div><table class="dj-tb"><thead><tr><th>agent</th><th>$d$</th><th>pred</th><th>shortest path</th></tr></thead><tbody>';
 nodes.forEach((p,i)=>{const cl=s.cur===i?"cu":s.S[i]?"st":s.d[i]<INF?"fr":"";
 t+=`<tr class="${cl}"><td>${Lt(i)}${i===src?' <small>(leader)</small>':""}</td><td${s.imp&&s.ce>=0&&edges[s.ce].b===i?' class="hot"':""}>${s.d[i]===INF?"$\\infty$":fmt(s.d[i])}</td><td>${s.pr[i]<0?"&ndash;":Lt(s.pr[i])}</td><td>${s.S[i]?path(i):""}</td></tr>`});
 rightEl.innerHTML=t+"</tbody></table>";
