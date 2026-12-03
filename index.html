@@ -1785,7 +1785,7 @@ q(".bc-ea").addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.datas
 q(".bc-ea").addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.i!==undefined&&!t.readOnly&&t.value.trim()===""){t.value="0";t.classList.remove("bad")}});
 function verdict(){if(root.classList.contains("lf-p2")&&!root.dataset.mv){root.dataset.mv="1";const t=document.getElementById("lf-mtpl"),ds=[...root.querySelectorAll(".bc-d")];if(t&&ds.length>=12){const nw=[...t.content.querySelector(".bc-p").children].map(e=>e.cloneNode(true));ds[0].replaceWith(nw[0]);ds[5].replaceWith(...nw.slice(1));ds.slice(6).forEach(e=>e.remove())}}root.querySelectorAll(".bc-d").forEach(p=>{p.style.display=nodes.length>=2&&edges.length&&nodes.some(n=>n.L)?"":"none"});fillEq();
 const a=an,N=a.N;
-if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication to analyse the MAS.";return}
+if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication, and mark one agent as a leader to analyse the MAS.";return}
 if(!a.Ld.length){resEl.innerHTML="Mark one agent as the leader to analyse the MAS.";return}
 if(!a.Fo.length){resEl.innerHTML="The only agent is the leader, so there are no followers.";return}
 const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
