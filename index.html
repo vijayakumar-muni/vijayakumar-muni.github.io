@@ -2226,11 +2226,11 @@ let root=document.getElementById("djdemo");if(!root)return;
 const W=520,H=320,R=18,MAXN=10,LET="ABCDEFGHIJ",INF=Infinity;
 let nodes=[],edges=[],mode="node",src=0,pend=null,step=0,steps=[],timer=0,drag=null,ftm=0;
 const EX=[
-["Undirected graph (lecture example)",[[70,160],[200,80],[200,240],[380,80],[380,240]],[[0,1,4,1],[0,2,2,1],[1,3,5,1],[2,3,8,1],[2,4,10,1],[3,4,2,1],[1,2,1,1]],0],
-["Directed graph with a self-loop",[[70,250],[380,250],[380,70],[70,70]],[[0,1,3],[0,2,.5],[0,3,1],[1,2,2],[2,3,1],[3,2,1],[2,1,.4],[1,1,1]],0],
+["Undirected network",[[70,160],[200,80],[200,240],[380,80],[380,240]],[[0,1,4,1],[0,2,2,1],[1,3,5,1],[2,3,8,1],[2,4,10,1],[3,4,2,1],[1,2,1,1]],0],
+["Directed network with a self-communication",[[70,250],[380,250],[380,70],[70,70]],[[0,1,3],[0,2,.5],[0,3,1],[1,2,2],[2,3,1],[3,2,1],[2,1,.4],[1,1,1]],0],
 ["A tie between two shortest paths",[[60,160],[190,70],[190,250],[350,160],[470,160]],[[0,1,1],[0,2,1],[1,3,2],[2,3,2],[3,4,1]],0],
 ["An agent that cannot be reached",[[70,160],[210,80],[360,160],[210,250]],[[0,1,1],[1,2,2],[3,0,1]],0],
-["Fewer edges is not shorter",[[70,160],[200,70],[330,70],[460,160]],[[0,3,10,1],[0,1,1,1],[1,2,1,1],[2,3,1,1]],0]
+["Fewer communications is not shorter",[[70,160],[200,70],[330,70],[460,160]],[[0,3,10,1],[0,1,1,1],[1,2,1,1],[2,3,1,1]],0]
 ];
 const HINT={lead:"Click an agent to make it the leader. The shortest paths are computed from the leader to every other agent.",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it, and negative weights are not allowed. Tick \u201cboth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cboth ways\u201d ticked both directions are deleted)."};
 root.innerHTML=String.raw`<div class="bc-p">
@@ -2239,7 +2239,7 @@ root.innerHTML=String.raw`<div class="bc-p">
 <div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg></div>
 <div class="dj-right"><div class="dj-rt"></div></div>
 <div class="dj-low"><div class="dj-lg"><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled</span><span><i class="dj-k fr"></i><span>finite $d$, not settled</span></span><span><i class="dj-k"></i>$d=\infty$</span><span><i class="dj-k eh"></i>communication being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div>
-<div class="bc-bar dj-ctl"><button type="button" data-p="rst">&#8634; Reset</button><button type="button" data-p="back">&#9664; Back</button><button type="button" data-p="next">Next &#9654;</button><button type="button" data-p="iter">Next agent &#9197;</button><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="end">Run to end</button><label>speed <select class="dj-sp"><option value="1700">slow</option><option value="1000" selected>normal</option><option value="450">fast</option></select></label></div></div>
+<div class="bc-bar dj-ctl"><button type="button" data-p="rst">&#8634; Reset</button><button type="button" data-p="back">&#9664; Back</button><button type="button" data-p="next">Next &#9654;</button><button type="button" data-p="iter">Next agent &#9197;</button><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="end">Run to end</button><label>speed <select class="dj-sp"><option value="1700">Slow</option><option value="1000" selected>Normal</option><option value="450">Fast</option></select></label></div></div>
 <div class="dj-msg" aria-live="polite"></div></div>
 </div>`;
 const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".dj-rt"),msgEl=q(".dj-msg"),wIn=q(".bc-w"),bIn=q(".bc-b"),exSel=q(".bc-ex"),spSel=q(".dj-sp"),ctl=q(".dj-ctl");
@@ -2317,7 +2317,7 @@ let t='<div class="dj-S">$S=\\{'+(s.ord.length?s.ord.map(Lt).join(",\\ "):"\\ ")
 nodes.forEach((p,i)=>{const cl=s.cur===i?"cu":s.S[i]?"st":s.d[i]<INF?"fr":"";
 t+=`<tr class="${cl}"><td>${"$"+Lt(i)+"$"}${i===src?' <small>(leader)</small>':""}</td><td${s.imp&&s.ce>=0&&edges[s.ce].b===i?' class="hot"':""}>${s.d[i]===INF?"$\\infty$":fmt(s.d[i])}</td><td>${s.pr[i]<0?"&ndash;":"$"+Lt(s.pr[i])+"$"}</td><td>${s.S[i]?path(i):""}</td></tr>`});
 rightEl.innerHTML=t+"</tbody></table>";
-msgEl.innerHTML="<b>Step "+step+" of "+last+":</b> "+s.msg;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([rightEl,msgEl]).catch(()=>{})}catch(_){}}
+msgEl.innerHTML="<b>Step "+step+":</b> "+s.msg;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([rightEl,msgEl]).catch(()=>{})}catch(_){}}
 root.querySelectorAll(".dj-alg li").forEach(l=>l.classList.toggle("on",+l.dataset.l===s.line))}
 function stop(){clearInterval(timer);timer=0;const b=q('[data-p="play"]');if(b)b.innerHTML="&#9654; Play"}
 function changed(){stop();steps=ready()?build():[];step=0;draw()}
