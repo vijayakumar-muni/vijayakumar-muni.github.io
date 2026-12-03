@@ -434,7 +434,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #lrdemo .bc-p>.bc-bar button{padding-left:.6rem;padding-right:.6rem}
 #lrdemo .bc-p>.bc-bar .bc-ex{flex:0 1 auto;width:7.4rem}
 #lrdemo .bc-p>.bc-hint{margin:.1rem 0 .7rem;min-height:2.9em}
-.lr-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.6rem 1rem;align-items:stretch;margin-top:.3rem}
+.lr-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.6rem 1rem;align-items:center;margin-top:.3rem}
 @media(max-width:760px){.lr-main{grid-template-columns:minmax(0,1fr)}}
 .lr-gl{stroke:var(--line);stroke-width:1}
 .lr-ax{stroke:var(--mute);stroke-width:1}
@@ -442,17 +442,15 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-tt.lr-tl{text-anchor:end}
 .lr-al{font:italic 400 14px "Times New Roman",serif;fill:var(--mute);pointer-events:none}
 .lr-pt{stroke:#8a6410;stroke-width:.5;cursor:pointer}
-.lr-ln{stroke:var(--ln);stroke-width:1.6;pointer-events:none}
+.lr-ln{stroke:var(--ln);stroke-width:1.2;pointer-events:none}
 .lr-rd{stroke:#f08c00;stroke-width:1.1;stroke-dasharray:3 2;pointer-events:none}
 .lr-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);padding-left:2px;margin-top:.35rem}
 .lr-lg>span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
 .lr-k{display:inline-block}
-.lr-k.pt{width:.6rem;height:.6rem;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fffbe8,#f2b92c 45%,#a8780f);border:1px solid #8a6410}
+.lr-k.pt{width:var(--pd,5px);height:var(--pd,5px);box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fffbe8,#f2b92c 45%,#a8780f);border:.5px solid #8a6410}
 .lr-k.ln{width:1.1rem;height:2px;background:var(--ln)}
 .lr-k.rd{width:1.1rem;height:0;border-top:1.5px dashed #f08c00}
-.lr-right{position:relative;background:var(--chip);border:1px solid var(--line);border-radius:10px;min-width:0}
-.lr-ri{position:absolute;inset:0;overflow:auto;padding:.7rem .9rem;font-size:.84rem}
-@media(max-width:760px){.lr-ri{position:static}}
+.lr-right{align-self:center;text-align:left;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:.6rem .9rem;font-size:.84rem;min-width:0}
 .lr-ri mjx-container[display=true]{margin:.3em 0!important}
 .lr-p{margin:.4rem 0 0}
 .lr-in.lr-pp{padding-left:calc(.35rem + var(--mw,.4em))}
@@ -2412,19 +2410,19 @@ setHint(HINT.node);changed();
 /*Linear regression (least squares) demo, simple regression*/
 try{(()=>{
 let root=document.getElementById("lrdemo");if(!root)return;
-const W=520,H=440,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=30;
+const W=520,H=520,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=30;
 let pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0;
 const DEL=[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]];
 const EX=[
 ["Delivery times (25 observations)",{x0:0,x1:35,y0:0,y1:85},DEL],
-["Points exactly on a line",{x0:0,x1:6,y0:0,y1:12},[[1,3],[2,5],[3,7],[4,9],[5,11]]],
-["Only two points",{x0:0,x1:10,y0:0,y1:10},[[2,3],[8,9]]],
-["All points have the same x",{x0:0,x1:10,y0:0,y1:10},[[5,2],[5,4],[5,7],[5,9]]],
+["Data points exactly on a line",{x0:0,x1:6,y0:0,y1:12},[[1,3],[2,5],[3,7],[4,9],[5,11]]],
+["Only two data points",{x0:0,x1:10,y0:0,y1:10},[[2,3],[8,9]]],
+["All data points have the same x",{x0:0,x1:10,y0:0,y1:10},[[5,2],[5,4],[5,7],[5,9]]],
 ["No visible trend",{x0:0,x1:8,y0:0,y1:8},[[1,5.2],[2,4.1],[3,5.8],[4,4.6],[5,5.1],[6,4.3],[7,5.5]]]
 ];
-const HINT={add:"Click on the plot to add a point (up to "+MAXN+"); drag a point to move it. Use Zoom out to reach other regions of the plane. The table below can be edited as well.",del:"Click a point to delete it."};
+const HINT={add:"Click on the plot to add a data point (up to "+MAXN+"); drag a data point to move it. Use Zoom out to reach other regions of the plane. The table below can be edited as well.",del:"Click a data point to delete it."};
 root.innerHTML=String.raw`<div class="bc-p">
-<div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#lrBI)" stroke="#8a6410" stroke-width=".8"/></svg> Point</button><button type="button" data-m="del">&#10005; Delete point</button><select class="bc-ex" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs" checked> residuals</label><button type="button" data-a="clr">Clear</button></div>
+<div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#lrBI)" stroke="#8a6410" stroke-width=".8"/></svg> Data point</button><button type="button" data-m="del">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs" checked> residuals</label><button type="button" data-a="clr">Clear</button></div>
 <div class="bc-hint"></div>
 <div class="lr-main"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg>
 <div class="lr-right"><div class="lr-ri"></div></div>
@@ -2465,9 +2463,9 @@ if(!vp().length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to ad
 svg.innerHTML=h}
 function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}}
 function panel(){const f=fit();let h;
-if(!f){h='<div class="lr-res">Add at least two points to fit a straight line by least squares.</div>'}
+if(!f){h='<div class="lr-res">Add at least two data points to fit a straight line by least squares.</div>'}
 else{const bv="\\begin{bmatrix}"+M(f.b0)+"\\\\"+M(f.b1)+"\\end{bmatrix}",a=Math.abs(r4(f.b1)),eq="y="+M(f.b0)+(f.b1<0&&r4(f.b1)!==0?"-":"+")+a+"\\,x",bs="\\boldsymbol{\\beta}";
-h='Least-squares normal equation ($n='+f.n+'$ observations):$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
+h='For the given data points,$$\\mathbf{X}=\\begin{bmatrix}1&1&1&\\cdots&1\\\\x_1&x_2&x_3&\\cdots&x_n\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}y_1&y_2&y_3&\\cdots&y_n\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation ($n='+f.n+'$ observations):$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.same)h+='which has infinitely many solutions here: all $x_i$ are equal, so the two columns of $\\mathbf{X}$ are linearly dependent and every line through $('+M(f.c)+',\\,'+M(f.sy/f.n)+')$ is equally good. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best straight line fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^2}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>'}
@@ -2486,13 +2484,13 @@ const toData=(sx,sy)=>[V.x0+(sx-ML)/PW*(V.x1-V.x0),V.y0+(H-MB-sy)/PH*(V.y1-V.y0)
 const hit=(sx,sy)=>{let b=-1,bd=120;pts.forEach((p,i)=>{if(!ok(p)||p.x<V.x0||p.x>V.x1||p.y<V.y0||p.y>V.y1)return;const d=(X(p.x)-sx)**2+(Y(p.y)-sy)**2;if(d<bd){bd=d;b=i}});return b};
 svg.addEventListener("pointerdown",e=>{const[sx,sy]=pos(e),i=hit(sx,sy);
 if(mode==="del"){if(i>=0){pts.splice(i,1);all(true)}return}
-if(i>=0)drag=i;else{if(sx<ML||sx>W-MR||sy<MT||sy>H-MB)return;if(pts.length>=MAXN){flash("At most "+MAXN+" points.");return}const[x,y]=toData(sx,sy);pts.push({x:r2(x),y:r2(y)});drag=pts.length-1;all(true)}
+if(i>=0)drag=i;else{if(sx<ML||sx>W-MR||sy<MT||sy>H-MB)return;if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}const[x,y]=toData(sx,sy);pts.push({x:r2(x),y:r2(y)});drag=pts.length-1;all(true)}
 try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
 svg.addEventListener("pointermove",e=>{if(drag<0)return;const[sx,sy]=pos(e),[x,y]=toData(Math.max(ML,Math.min(W-MR,sx)),Math.max(MT,Math.min(H-MB,sy)));pts[drag].x=r2(x);pts[drag].y=r2(y);plot();panel();sync()});
 const up=()=>{drag=-1};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));setHint()});
 q('[data-a="clr"]').onclick=()=>{pts=[];V={x0:0,x1:10,y0:0,y1:10};setHint();all(true)};
-q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" points.");return}pts.push({x:null,y:null});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
+q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,y:null});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
 exSel.onchange=()=>{const k=exSel.selectedIndex-1;if(k<0)return;const e=EX[k];pts=e[2].map(p=>({x:p[0],y:p[1]}));V=Object.assign({},e[1]);exSel.selectedIndex=0;setHint();all(true)};
 rsBox.onchange=()=>plot();
 body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");return}}t.classList.remove("bad");pts[+t.dataset.i][t.dataset.k]=v;grow();plot();panel();sync()});
@@ -2501,6 +2499,7 @@ const niceV=(x0,x1,y0,y1)=>{const a=stepFor(x1-x0),b=stepFor(y1-y0);return{x0:Ma
 function zoom(k){const cx=(V.x0+V.x1)/2,cy=(V.y0+V.y1)/2,hx=(V.x1-V.x0)/2*k,hy=(V.y1-V.y0)/2*k;V=niceV(cx-hx,cx+hx,cy-hy,cy+hy)}
 function fitView(){const P=vp();if(!P.length){V={x0:0,x1:10,y0:0,y1:10};return}const xs=P.map(p=>p.x),ys=P.map(p=>p.y);let a=Math.min(0,...xs),b=Math.max(0,...xs),c=Math.min(0,...ys),d=Math.max(0,...ys);if(b-a<1e-9){a-=1;b+=1}if(d-c<1e-9){c-=1;d+=1}const px=(b-a)*.05,py=(d-c)*.05;V=niceV(a<0?a-px:a,b>0?b+px:b,c<0?c-py:c,d>0?d+py:d)}
 root.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z==="out")zoom(2);else if(z==="in")zoom(.5);else fitView();all(false)});
+const setPd=()=>{const w=svg.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(svg)}catch(_){}
 setHint();all(true);
 })()}catch(e){console.error("[lrdemo]",e)}
 </script>  
