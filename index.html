@@ -393,9 +393,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-nl{fill:#2a1c00;font:400 17px MJXTEX,"Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,246,214,.75);stroke-width:2px}
 .dj-inf{fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .dj-dl{font:400 12px Inter,sans-serif;text-anchor:middle;fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
-.dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute)}
+.dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);padding-left:2px}
 .dj-low{display:flex;flex-direction:column;justify-content:flex-start;gap:.7rem}
-.dj-lg span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
+.dj-lg>span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
 .dj-k{display:inline-block;width:.85rem;height:.85rem;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fffbe8,#f2b92c 45%,#a8780f);border:1px solid #8a6410}
 .dj-k.so{background:radial-gradient(circle at 34% 32%,#fff,#ffd54a 45%,#d9981a);border-color:#e0a21a;box-shadow:0 0 6px 3px #ffd24a}
 .dj-k.cu{box-shadow:0 0 0 2px var(--bg),0 0 0 3px #f08c00}
@@ -2238,7 +2238,7 @@ root.innerHTML=String.raw`<div class="bc-p">
 <div class="bc-hint"></div>
 <div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg></div>
 <div class="dj-right"><div class="dj-rt"></div></div>
-<div class="dj-low"><div class="dj-lg"><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled</span><span><i class="dj-k fr"></i>finite $d$, not settled</span><span><i class="dj-k"></i>$d=\infty$</span><span><i class="dj-k eh"></i>communication being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div>
+<div class="dj-low"><div class="dj-lg"><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled</span><span><i class="dj-k fr"></i><span>finite $d$, not settled</span></span><span><i class="dj-k"></i>$d=\infty$</span><span><i class="dj-k eh"></i>communication being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div>
 <div class="bc-bar dj-ctl"><button type="button" data-p="rst">&#8634; Reset</button><button type="button" data-p="back">&#9664; Back</button><button type="button" data-p="next">Next &#9654;</button><button type="button" data-p="iter">Next agent &#9197;</button><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="end">Run to end</button><label>speed <select class="dj-sp"><option value="1700">slow</option><option value="1000" selected>normal</option><option value="450">fast</option></select></label></div></div>
 <div class="dj-msg" aria-live="polite"></div></div>
 </div>`;
@@ -2317,7 +2317,7 @@ let t='<div class="dj-S">$S=\\{'+(s.ord.length?s.ord.map(Lt).join(",\\ "):"\\ ")
 nodes.forEach((p,i)=>{const cl=s.cur===i?"cu":s.S[i]?"st":s.d[i]<INF?"fr":"";
 t+=`<tr class="${cl}"><td>${"$"+Lt(i)+"$"}${i===src?' <small>(leader)</small>':""}</td><td${s.imp&&s.ce>=0&&edges[s.ce].b===i?' class="hot"':""}>${s.d[i]===INF?"$\\infty$":fmt(s.d[i])}</td><td>${s.pr[i]<0?"&ndash;":"$"+Lt(s.pr[i])+"$"}</td><td>${s.S[i]?path(i):""}</td></tr>`});
 rightEl.innerHTML=t+"</tbody></table>";
-msgEl.innerHTML="<b>Step "+step+" of "+last+".</b> "+s.msg;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([rightEl,msgEl]).catch(()=>{})}catch(_){}}
+msgEl.innerHTML="<b>Step "+step+" of "+last+":</b> "+s.msg;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([rightEl,msgEl]).catch(()=>{})}catch(_){}}
 root.querySelectorAll(".dj-alg li").forEach(l=>l.classList.toggle("on",+l.dataset.l===s.line))}
 function stop(){clearInterval(timer);timer=0;const b=q('[data-p="play"]');if(b)b.innerHTML="&#9654; Play"}
 function changed(){stop();steps=ready()?build():[];step=0;draw()}
