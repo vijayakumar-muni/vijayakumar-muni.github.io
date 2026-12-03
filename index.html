@@ -408,8 +408,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-tb tr.cu td{color:var(--ink);background:rgba(255,212,0,.22)}
 .dj-tb td.hot{background:rgba(240,140,0,.3);font-weight:700}
 .dj-res{font-size:.85rem;color:var(--mute)}
-.dj-right{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem}
-.dj-msg{margin-top:.5rem;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--chip);font-size:.86rem;line-height:1.55}
+.dj-right{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;display:flex;flex-direction:column}
+.dj-rt{flex:1}
+.dj-msg{margin-top:.7rem;padding-top:.55rem;border-top:1px solid var(--line);font-size:.86rem;line-height:1.55}
 .dj-msg:empty{display:none}
 .dj-alg ol{margin:.35rem 0 0;padding-left:1.5rem}
 .dj-alg li{margin:.2rem 0;padding:.15rem .4rem;border-radius:6px}
@@ -2229,11 +2230,10 @@ root.innerHTML=String.raw`<div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#djBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="djHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#djHH)"/><circle cx="12" cy="12" r="7" fill="url(#djHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><button type="button" data-m="deled">&#10005; Delete communication</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-m="clr">Clear</button></div>
 <div class="bc-hint"></div>
 <div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg><div class="dj-lg"><span><i class="dj-k so"></i>leader</span><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled (blue ring)</span><span><i class="dj-k fr"></i>finite d, not settled (dashed ring)</span><span><i class="dj-k"></i>d = &infin;</span><span><i class="dj-k eh"></i>communication being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div></div>
-<div class="dj-right"></div></div>
+<div class="dj-right"><div class="dj-rt"></div><div class="dj-msg" aria-live="polite"></div></div></div>
 <div class="bc-bar dj-ctl"><button type="button" data-p="rst">&#8634; Reset</button><button type="button" data-p="back">&#9664; Back</button><button type="button" data-p="next">Next &#9654;</button><button type="button" data-p="iter">Next agent &#9197;</button><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="end">Run to end</button><label>speed <select class="dj-sp"><option value="1700">slow</option><option value="1000" selected>normal</option><option value="450">fast</option></select></label></div>
-<div class="dj-msg" aria-live="polite"></div>
 </div>`;
-const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".dj-right"),msgEl=q(".dj-msg"),wIn=q(".bc-w"),bIn=q(".bc-b"),exSel=q(".bc-ex"),spSel=q(".dj-sp"),ctl=q(".dj-ctl");
+const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".dj-rt"),msgEl=q(".dj-msg"),wIn=q(".bc-w"),bIn=q(".bc-b"),exSel=q(".bc-ex"),spSel=q(".dj-sp"),ctl=q(".dj-ctl");
 exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
 const fmt=x=>x===INF?"∞":String(+(+x).toFixed(6)),r9=x=>Math.round(x*1e9)/1e9,Lt=i=>String(i+1);
 const parseW=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
