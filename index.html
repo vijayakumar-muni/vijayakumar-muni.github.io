@@ -2349,30 +2349,12 @@ setHint(HINT.node);changed();
 })()}catch(e){console.error("[djdemo]",e)}
 </script>
 <script>
-(function(){var T={
-m:{node:"Add an agent",edge:"Add a communication",lead:"Choose the leader",drv:"Choose the leader/driver",del:"Delete an agent",deled:"Delete a communication",clr:"Remove all agents and communications"},
-a:{clr:"Remove all agents and communications"},
-t:{c:"Show the controllability analysis",o:"Show the observability analysis"},
-lt:{c:"Leader whose state stays constant",m:"Leader whose state changes with time"},
-s:{rnd:"Use random initial states",own:"Type the initial states yourself"},
-p:{rst:"Reset to the beginning",back:"Previous step",next:"Next step",iter:"Jump to the next agent selection",end:"Run to the end"}};
-function one(b){var r=b.closest("#demo,#bcdemo,#lfdemo,#djdemo"),h=b.matches("h3.fold");
-if(h){b.title=b.getAttribute("aria-expanded")==="true"?"Click to collapse":"Click to expand";return}
-if(!r||b.title&&!b.dataset.tt)return;var t="",d=b.dataset;
-if(b.tagName=="BUTTON"){if(d.p=="play")t=/Pause|\u23F8/.test(b.textContent)?"Pause":"Play";
-else if(d.p=="rst"&&r.id!="djdemo")t="Reset the simulation to t = 0";
-else if(d.n)t="State dimension n = "+d.n;
-else if(b.classList.contains("bc-svt"))t=b.getAttribute("aria-expanded")==="true"?"Hide the state values":"Show the state values";
-else for(var k in T){var x=d[k];if(x&&T[k][x]){t=T[k][x];break}}
-if(r.id=="djdemo"&&d.m=="lead")t="Choose the source (leader) agent"}
-else if(b.tagName=="SELECT")t=b.classList.contains("dj-sp")?"Speed of the automatic play":"Load an example";
-else if(b.tagName=="INPUT"&&(b.classList.contains("bc-w")||b.classList.contains("dm-w")))t=r.id=="djdemo"?"Weight of the communication (positive; 0 means no communication)":"Weight of the communication to be added";
-else if(b.tagName=="LABEL"&&/both ways/.test(b.textContent))t="Add the communication in both directions";
-if(t){b.title=t;b.dataset.tt=1}}
-var busy=0;function scan(){busy=0;document.querySelectorAll("h3.fold,#demo button,#demo select,#demo input,#demo label,#bcdemo button,#bcdemo select,#bcdemo input,#bcdemo label,#lfdemo button,#lfdemo select,#lfdemo input,#lfdemo label,#djdemo button,#djdemo select,#djdemo input,#djdemo label").forEach(one)}
+(function(){function one(b){if(b.matches("h3.fold"))b.title=b.getAttribute("aria-expanded")==="true"?"Click to collapse":"Click to expand";
+else if(b.dataset.m==="clr"||b.dataset.a==="clr")b.title="Clear all agents and communications"}
+var busy=0;function scan(){busy=0;document.querySelectorAll("h3.fold,#demo [data-m=clr],#bcdemo [data-a=clr],#lfdemo [data-a=clr],#djdemo [data-m=clr]").forEach(one)}
 function sched(){if(!busy){busy=1;requestAnimationFrame(scan)}}
 scan();new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-expanded"]})})();
-</script>  
+</script>
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
