@@ -463,7 +463,12 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-in{width:5.2rem;font:400 .82rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.1rem .35rem}
 .lr-in.bad{border-color:#d63030;background:rgba(214,48,48,.12)}
 .lr-x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:.8rem}
-.lr-ad{margin-top:.6rem} 
+.lr-ad{margin-top:.6rem}
+.lr-z{stroke:var(--mute);stroke-width:1.2;opacity:.6;pointer-events:none}
+.lr-zm{margin:.35rem 0 0}
+.lr-zl{font-size:.8rem;color:var(--mute)}
+.lr-ph{visibility:hidden}
+.lr-tb th:nth-child(4),.lr-tb th:nth-child(5),.lr-tb td.lr-f,.lr-tb td.lr-e{text-align:right}
 .sub.fold{display:block;width:fit-content;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
@@ -2412,42 +2417,44 @@ const EX=[
 ["All points have the same x",{x0:0,x1:10,y0:0,y1:10},[[5,2],[5,4],[5,7],[5,9]]],
 ["No visible trend",{x0:0,x1:8,y0:0,y1:8},[[1,5.2],[2,4.1],[3,5.8],[4,4.6],[5,5.1],[6,4.3],[7,5.5]]]
 ];
-const HINT={add:"Click on the plot to add a point (up to "+MAXN+"); drag a point to move it. The table below can be edited as well.",del:"Click a point to delete it."};
+const HINT={add:"Click on the plot to add a point (up to "+MAXN+"); drag a point to move it. Use Zoom out to reach other regions of the plane. The table below can be edited as well.",del:"Click a point to delete it."};
 root.innerHTML=String.raw`<div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#lrBI)" stroke="#8a6410" stroke-width=".8"/></svg> Point</button><button type="button" data-m="del">&#10005; Delete point</button><select class="bc-ex" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs" checked> residuals</label><button type="button" data-a="clr">Clear</button></div>
 <div class="bc-hint"></div>
-<div class="lr-main"><div class="lr-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k ln"></i>best straight line</span><span><i class="lr-k rd"></i>residual</span></div></div>
+<div class="lr-main"><div class="lr-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k ln"></i>best straight line</span><span><i class="lr-k rd"></i>residual</span></div></div>
 <div class="lr-right"></div></div>
 <div class="lr-tw" hidden><table class="lr-tb"><thead><tr><th>$i$ (observation)</th><th>$x_i$ (regressor-1)</th><th>$y_i$ (response-1)</th><th>$\tilde{y}_i$ (predicted response)</th><th>$e_i=y_i-\tilde{y}_i$ (residual)</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
 </div>`;
 const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".lr-right"),tw=q(".lr-tw"),body=q(".lr-tb tbody"),exSel=q(".bc-ex"),rsBox=q(".lr-rs");
 exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
+const ok=p=>p.x!==null&&p.y!==null,vp=()=>pts.filter(ok);
 const r2=v=>Math.round(v*100)/100||0,r4=v=>{const t=+(+v).toFixed(4);return Object.is(t,-0)?0:t},M=v=>String(r4(v)).replace("-","{-}");
 const parseN=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
 const X=x=>ML+(x-V.x0)/(V.x1-V.x0)*PW,Y=y=>H-MB-(y-V.y0)/(V.y1-V.y0)*PH;
 const stepFor=r=>{const raw=r/6,e=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
 const nceil=(v,lo)=>{const s=stepFor(Math.max(v-lo,1e-9));return Math.ceil(v/s-1e-9)*s},nfloor=(v,hi)=>{const s=stepFor(Math.max(hi-v,1e-9));return Math.floor(v/s+1e-9)*s};
-function grow(){for(const p of pts){if(p.x>V.x1)V.x1=nceil(p.x+.05*(p.x-V.x0),V.x0);if(p.x<V.x0)V.x0=nfloor(p.x-.05*(V.x1-p.x),V.x1);if(p.y>V.y1)V.y1=nceil(p.y+.05*(p.y-V.y0),V.y0);if(p.y<V.y0)V.y0=nfloor(p.y-.05*(V.y1-p.y),V.y1)}}
+function grow(){for(const p of vp()){if(p.x>V.x1)V.x1=nceil(p.x+.05*(p.x-V.x0),V.x0);if(p.x<V.x0)V.x0=nfloor(p.x-.05*(V.x1-p.x),V.x1);if(p.y>V.y1)V.y1=nceil(p.y+.05*(p.y-V.y0),V.y0);if(p.y<V.y0)V.y0=nfloor(p.y-.05*(V.y1-p.y),V.y1)}}
 function flash(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);ftm=setTimeout(()=>{hintEl.style.color="";hintEl.textContent=HINT[mode]},3800)}
 function setHint(){clearTimeout(ftm);hintEl.style.color="";hintEl.textContent=HINT[mode]}
 /* least squares: normal equation X^T X beta = X^T y with X=[1 x] */
-function fit(){const n=pts.length;if(n<2)return null;let sx=0,sy=0,sxx=0,sxy=0;for(const p of pts){sx+=p.x;sy+=p.y;sxx+=p.x*p.x;sxy+=p.x*p.y}
-const mx=sx/n,my=sy/n,same=pts.every(p=>p.x===pts[0].x);let b0,b1;
+function fit(){const P=vp(),n=P.length;if(n<2)return null;let sx=0,sy=0,sxx=0,sxy=0;for(const p of P){sx+=p.x;sy+=p.y;sxx+=p.x*p.x;sxy+=p.x*p.y}
+const mx=sx/n,my=sy/n,same=P.every(p=>p.x===P[0].x);let b0,b1;
 if(same){const d=1+mx*mx;b0=my/d;b1=my*mx/d}
-else{let Sxx=0,Sxy=0;for(const p of pts){Sxx+=(p.x-mx)*(p.x-mx);Sxy+=(p.x-mx)*(p.y-my)}b1=Sxy/Sxx;b0=my-b1*mx}
-let se=0,sse=0,syt=0;for(const p of pts){const t=b0+b1*p.x,e=p.y-t;se+=e;sse+=e*e;syt+=t}
-return{n,sx,sy,sxx,sxy,b0,b1,same,c:pts[0].x,se,sse,syt}}
+else{let Sxx=0,Sxy=0;for(const p of P){Sxx+=(p.x-mx)*(p.x-mx);Sxy+=(p.x-mx)*(p.y-my)}b1=Sxy/Sxx;b0=my-b1*mx}
+let se=0,sse=0,syt=0;for(const p of P){const t=b0+b1*p.x,e=p.y-t;se+=e;sse+=e*e;syt+=t}
+return{n,sx,sy,sxx,sxy,b0,b1,same,c:P[0].x,se,sse,syt}}
 function plot(){const f=fit();let h='<defs><radialGradient id="lrBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
 const sx=stepFor(V.x1-V.x0),sy=stepFor(V.y1-V.y0);
 for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,x=X(v);h+='<line class="lr-gl" x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'"/><text class="lr-tt" x="'+x+'" y="'+(H-MB+13)+'">'+String(+v.toFixed(6))+'</text>'}
 for(let k=Math.ceil(V.y0/sy-1e-9);k<=Math.floor(V.y1/sy+1e-9);k++){const v=k*sy,y=Y(v);h+='<line class="lr-gl" x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'"/><text class="lr-tt lr-tl" x="'+(ML-5)+'" y="'+(y+3.5)+'">'+String(+v.toFixed(6))+'</text>'}
+if(V.x0<0&&V.x1>0)h+='<line class="lr-z" x1="'+X(0)+'" y1="'+MT+'" x2="'+X(0)+'" y2="'+(H-MB)+'"/>';if(V.y0<0&&V.y1>0)h+='<line class="lr-z" x1="'+ML+'" y1="'+Y(0)+'" x2="'+(W-MR)+'" y2="'+Y(0)+'"/>';
 h+='<line class="lr-ax" x1="'+ML+'" y1="'+(H-MB)+'" x2="'+(W-MR)+'" y2="'+(H-MB)+'"/><line class="lr-ax" x1="'+ML+'" y1="'+MT+'" x2="'+ML+'" y2="'+(H-MB)+'"/>';
 h+='<text class="lr-al" x="'+(W-MR-4)+'" y="'+(H-MB-6)+'" text-anchor="end">x</text><text class="lr-al" x="'+(ML+7)+'" y="'+(MT+11)+'">y</text>';
-if(f){h+='<g clip-path="url(#lrClip)">';if(rsBox.checked)for(const p of pts){h+='<line class="lr-rd" x1="'+X(p.x)+'" y1="'+Y(p.y)+'" x2="'+X(p.x)+'" y2="'+Y(f.b0+f.b1*p.x)+'"/>'}
+if(f){h+='<g clip-path="url(#lrClip)">';if(rsBox.checked)for(const p of vp()){h+='<line class="lr-rd" x1="'+X(p.x)+'" y1="'+Y(p.y)+'" x2="'+X(p.x)+'" y2="'+Y(f.b0+f.b1*p.x)+'"/>'}
 h+='<line class="lr-ln" x1="'+X(V.x0)+'" y1="'+Y(f.b0+f.b1*V.x0)+'" x2="'+X(V.x1)+'" y2="'+Y(f.b0+f.b1*V.x1)+'"/></g>'}
-pts.forEach((p,i)=>{h+='<circle class="lr-pt" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="2.8" fill="url(#lrBall)"/>'});
-if(!pts.length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to add data points</text>';
+h+='<g clip-path="url(#lrClip)">';vp().forEach(p=>{h+='<circle class="lr-pt" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="2.8" fill="url(#lrBall)"/>'});h+='</g>';
+if(!vp().length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to add data points</text>';
 svg.innerHTML=h}
 function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}}
 function panel(){const f=fit();let h;
@@ -2461,13 +2468,15 @@ h+='<div class="lr-m">$'+eq+'$</div><div class="lr-h">Checks</div><div class="lr
 rightEl.innerHTML=h;tex(rightEl)}
 function tb(){let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input class="lr-in" data-i="'+i+'" data-k="x" inputmode="decimal" aria-label="x of observation '+(i+1)+'"></td><td><input class="lr-in" data-i="'+i+'" data-k="y" inputmode="decimal" aria-label="y of observation '+(i+1)+'"></td><td class="lr-f"></td><td class="lr-e"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
 body.innerHTML=h;tw.hidden=!pts.length;sync()}
-function sync(){const f=fit();[...body.rows].forEach((tr,i)=>{const p=pts[i];if(!p)return;const ins=tr.querySelectorAll("input");if(document.activeElement!==ins[0]){ins[0].value=p.x;ins[0].classList.remove("bad")}if(document.activeElement!==ins[1]){ins[1].value=p.y;ins[1].classList.remove("bad")}
-tr.querySelector(".lr-f").textContent=f?r4(f.b0+f.b1*p.x):"–";tr.querySelector(".lr-e").textContent=f?r4(p.y-(f.b0+f.b1*p.x)):"–"})}
+function sync(){const f=fit();const rows=[...body.rows],F=[],E=[];pts.forEach(p=>{if(f&&ok(p)){const t=f.b0+f.b1*p.x;F.push(t);E.push(p.y-t)}else{F.push(null);E.push(null)}});
+const neg=a=>a.some(v=>v!==null&&+v.toFixed(4)<0),nf=neg(F),ne=neg(E),fx=(v,n)=>{if(v===null)return"–";const t=v.toFixed(4),m=+t<0,u=t.replace("-","");return(m?"\u2212":n?'<span class="lr-ph">\u2212</span>':"")+u};
+rows.forEach((tr,i)=>{const p=pts[i];if(!p)return;const ins=tr.querySelectorAll("input");if(document.activeElement!==ins[0]){ins[0].value=p.x===null?"":p.x;ins[0].classList.remove("bad")}if(document.activeElement!==ins[1]){ins[1].value=p.y===null?"":p.y;ins[1].classList.remove("bad")}
+tr.querySelector(".lr-f").innerHTML=fx(F[i],nf);tr.querySelector(".lr-e").innerHTML=fx(E[i],ne)})}
 function all(rebuild){grow();plot();panel();if(rebuild)tb();else sync()}
 /* editing the plot */
 const pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const toData=(sx,sy)=>[V.x0+(sx-ML)/PW*(V.x1-V.x0),V.y0+(H-MB-sy)/PH*(V.y1-V.y0)];
-const hit=(sx,sy)=>{let b=-1,bd=120;pts.forEach((p,i)=>{const d=(X(p.x)-sx)**2+(Y(p.y)-sy)**2;if(d<bd){bd=d;b=i}});return b};
+const hit=(sx,sy)=>{let b=-1,bd=120;pts.forEach((p,i)=>{if(!ok(p)||p.x<V.x0||p.x>V.x1||p.y<V.y0||p.y>V.y1)return;const d=(X(p.x)-sx)**2+(Y(p.y)-sy)**2;if(d<bd){bd=d;b=i}});return b};
 svg.addEventListener("pointerdown",e=>{const[sx,sy]=pos(e),i=hit(sx,sy);
 if(mode==="del"){if(i>=0){pts.splice(i,1);all(true)}return}
 if(i>=0)drag=i;else{if(sx<ML||sx>W-MR||sy<MT||sy>H-MB)return;if(pts.length>=MAXN){flash("At most "+MAXN+" points.");return}const[x,y]=toData(sx,sy);pts.push({x:r2(x),y:r2(y)});drag=pts.length-1;all(true)}
@@ -2476,11 +2485,15 @@ svg.addEventListener("pointermove",e=>{if(drag<0)return;const[sx,sy]=pos(e),[x,y
 const up=()=>{drag=-1};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));setHint()});
 q('[data-a="clr"]').onclick=()=>{pts=[];V={x0:0,x1:10,y0:0,y1:10};setHint();all(true)};
-q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" points.");return}const f=fit(),x=pts.length?r2(Math.max(...pts.map(p=>p.x))+1):1,y=f?r2(f.b0+f.b1*x):pts.length?pts[0].y:1;pts.push({x,y});all(true)};
+q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" points.");return}pts.push({x:null,y:null});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
 exSel.onchange=()=>{const k=exSel.selectedIndex-1;if(k<0)return;const e=EX[k];pts=e[2].map(p=>({x:p[0],y:p[1]}));V=Object.assign({},e[1]);exSel.selectedIndex=0;setHint();all(true)};
 rsBox.onchange=()=>plot();
-body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const v=parseN(t.value);if(v===null){t.classList.add("bad");return}t.classList.remove("bad");pts[+t.dataset.i][t.dataset.k]=v;grow();plot();panel();sync()});
+body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");return}}t.classList.remove("bad");pts[+t.dataset.i][t.dataset.k]=v;grow();plot();panel();sync()});
 body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;pts.splice(+b.dataset.i,1);all(true)});
+const niceV=(x0,x1,y0,y1)=>{const a=stepFor(x1-x0),b=stepFor(y1-y0);return{x0:Math.floor(x0/a+1e-9)*a,x1:Math.ceil(x1/a-1e-9)*a,y0:Math.floor(y0/b+1e-9)*b,y1:Math.ceil(y1/b-1e-9)*b}};
+function zoom(k){const cx=(V.x0+V.x1)/2,cy=(V.y0+V.y1)/2,hx=(V.x1-V.x0)/2*k,hy=(V.y1-V.y0)/2*k;V=niceV(cx-hx,cx+hx,cy-hy,cy+hy)}
+function fitView(){const P=vp();if(!P.length){V={x0:0,x1:10,y0:0,y1:10};return}const xs=P.map(p=>p.x),ys=P.map(p=>p.y);let a=Math.min(0,...xs),b=Math.max(0,...xs),c=Math.min(0,...ys),d=Math.max(0,...ys);if(b-a<1e-9){a-=1;b+=1}if(d-c<1e-9){c-=1;d+=1}const px=(b-a)*.05,py=(d-c)*.05;V=niceV(a<0?a-px:a,b>0?b+px:b,c<0?c-py:c,d>0?d+py:d)}
+root.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z==="out")zoom(2);else if(z==="in")zoom(.5);else fitView();all(false)});
 setHint();all(true);
 })()}catch(e){console.error("[lrdemo]",e)}
 </script>  
