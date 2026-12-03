@@ -2258,11 +2258,11 @@ const D=i=>"d("+Lt(i)+")",setM=l=>"$\\{"+l.map(Lt).join(",\\ ")+"\\}$";
 d[src]=0;snap({line:1,msg:"Initialisation: $d("+Lt(src)+")=0$ for the leader "+Lt(src)+", and $d(v)=\\infty$ for every other agent. Nothing is settled yet."});
 for(;;){let u=-1;for(let i=0;i<n;i++)if(!S[i]&&d[i]<INF&&(u<0||d[i]<d[u]))u=i;
 if(u<0){const rest=[];for(let i=0;i<n;i++)if(!S[i])rest.push(i);
-snap({line:4,msg:rest.length?"Every agent that is not settled, "+setM(rest)+", has $d=\\infty$: it cannot be reached from "+Lt(src)+". The algorithm stops. The blue communications form the shortest-path tree."
-:"Every agent is settled. The algorithm stops. The blue communications form the shortest-path tree, and the table lists a shortest path to every agent."});break}
+snap({line:4,msg:rest.length?"Every agent that is not settled, "+setM(rest)+", has $d=\\infty$: it cannot be reached from "+Lt(src)+". The algorithm stops. The violet communications form the shortest-path tree."
+:"Every agent is settled. The algorithm stops. The violet communications form the shortest-path tree, and the table lists a shortest path to every agent."});break}
 S[u]=true;ord.push(u);
 const act=out[u].filter(k=>!S[edges[k].b]),skip=out[u].filter(k=>S[edges[k].b]);
-let m="Select the unsettled agent with the smallest $d$: <b>"+Lt(u)+"</b>, with $"+D(u)+"="+fmtM(d[u])+"$. This value is final (see the proof below), so "+Lt(u)+" joins $S$.";
+let m="Select the unsettled agent with the smallest $d$: <b>"+Lt(u)+"</b>, with $"+D(u)+"="+fmtM(d[u])+"$. This value is final, so "+Lt(u)+" joins $S$.";
 if(skip.length)m+=" Communications from "+Lt(u)+" to settled agents ("+[...new Set(skip.map(k=>Lt(edges[k].b)))].join(", ")+(skip.some(k=>edges[k].b===u)?", including the self-loop":"")+") are skipped, because those distances are already final.";
 m+=act.length?" Next, its "+act.length+" remaining outgoing communication"+(act.length>1?"s are":" is")+" relaxed.":" No communication leaves "+Lt(u)+" to an unsettled agent, so there is nothing to relax.";
 snap({cur:u,line:2,msg:m});
