@@ -381,15 +381,15 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-v.pd{stroke:var(--blue);stroke-width:4}
 .dj-rs{fill:none;stroke:var(--blue);stroke-width:3;pointer-events:none}
 .dj-rf{fill:none;stroke:#f08c00;stroke-width:2.2;stroke-dasharray:4 3;pointer-events:none}
-.dj-sb{fill:var(--blue);pointer-events:none}
-.dj-st{fill:var(--card);font:700 10px Inter,sans-serif;text-anchor:middle;pointer-events:none}
+.dj-rc{fill:none;stroke:#f08c00;stroke-width:3.4;pointer-events:none}
 .dj-nl{fill:#2a1c00;font:400 17px MJXTEX,"Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,246,214,.75);stroke-width:2px}
 .dj-dl{font:600 12px Inter,sans-serif;text-anchor:middle;fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;pointer-events:none}
 #djdemo .bc-w{width:3rem}
 .dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);margin-top:.35rem}
 .dj-lg span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
 .dj-k{display:inline-block;width:.85rem;height:.85rem;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fffbe8,#f2b92c 45%,#a8780f);border:1px solid #8a6410}
-.dj-k.cu{box-shadow:0 0 6px 3px #ffd24a}
+.dj-k.so{background:radial-gradient(circle at 34% 32%,#fff,#ffd54a 45%,#d9981a);border-color:#e0a21a;box-shadow:0 0 6px 3px #ffd24a}
+.dj-k.cu{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #f08c00}
 .dj-k.st{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blue)}
 .dj-k.fr{outline:2px dashed #f08c00;outline-offset:2px}
 .dj-k.eh,.dj-k.et{border:0;border-radius:2px;width:1.1rem;height:.25rem}
@@ -2222,14 +2222,15 @@ const EX=[
 const HINT={node:"Click empty space to add a vertex (up to 10). Drag a vertex to move it.",edge:"Click the tail vertex, then the head vertex (the same vertex twice makes a self-loop). The edge gets the weight typed above, which must be non-negative (0 is allowed). Tick “both ways” for an undirected edge. An existing edge gets the new weight.",src:"Click a vertex to make it the source s.",deln:"Click a vertex to delete it together with its edges.",dele:"Click the tail vertex, then the head vertex of the edge to delete (the direction must match; with “both ways” ticked both directions are deleted)."};
 root.innerHTML=String.raw`<div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="node" class="on">Vertex</button><button type="button" data-m="edge">Edge</button><button type="button" data-m="src">Source</button><button type="button" data-m="deln">&times; Delete vertex</button><button type="button" data-m="dele">&times; Delete edge</button><label>weight <input class="bc-w" value="1" inputmode="decimal" aria-label="Edge weight"></label><label><input type="checkbox" class="dj-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-m="clr">Clear</button></div>
-<div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph drawing area"></svg><div class="bc-hint"></div><div class="dj-lg"><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled (blue ring)</span><span><i class="dj-k fr"></i>finite d, not settled (dashed ring)</span><span><i class="dj-k"></i>d = &infin;</span><span><i class="dj-k eh"></i>edge being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div></div>
+<div class="bc-hint"></div>
+<div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph drawing area"></svg><div class="dj-lg"><span><i class="dj-k so"></i>source</span><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled (blue ring)</span><span><i class="dj-k fr"></i>finite d, not settled (dashed ring)</span><span><i class="dj-k"></i>d = &infin;</span><span><i class="dj-k eh"></i>edge being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div></div>
 <div class="dj-right"></div></div>
 <div class="bc-bar dj-ctl"><button type="button" data-p="rst">&#8634; Reset</button><button type="button" data-p="back">&#9664; Back</button><button type="button" data-p="next">Next &#9654;</button><button type="button" data-p="iter">Next vertex &#9197;</button><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="end">Run to end</button><label>speed <select class="dj-sp"><option value="1700">slow</option><option value="1000" selected>normal</option><option value="450">fast</option></select></label></div>
 <div class="dj-msg" aria-live="polite"></div>
 </div>`;
 const q=s=>root.querySelector(s),svg=q("svg"),hintEl=q(".bc-hint"),rightEl=q(".dj-right"),msgEl=q(".dj-msg"),wIn=q(".bc-w"),bIn=q(".dj-b"),exSel=q(".bc-ex"),spSel=q(".dj-sp"),ctl=q(".dj-ctl");
 exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
-const fmt=x=>x===INF?"∞":String(+(+x).toFixed(6)),r9=x=>Math.round(x*1e9)/1e9,Lt=i=>LET[i];
+const fmt=x=>x===INF?"∞":String(+(+x).toFixed(6)),r9=x=>Math.round(x*1e9)/1e9,Lt=i=>String(i+1);
 const parseW=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
 const eIdx=(a,b)=>edges.findIndex(e=>e.a===a&&e.b===b);
 const ready=()=>nodes.length>=2&&edges.length>0;
@@ -2271,12 +2272,12 @@ edges.forEach((e,k)=>{const o=partner(k);if(o>=0&&o<k)return;const g=geom(k);h+=
 if(s)edges.forEach((e,k)=>{const v=e.b;if(s.pe[v]===k&&k!==s.ce)h+=`<path d="${geom(k).d}" class="${s.S[v]?"dj-et":"dj-ep"}" marker-end="url(#djT)"/>`});
 if(s&&s.ce>=0)h+=`<path d="${geom(s.ce).d}" class="dj-eh" marker-end="url(#djH)"/>`;
 edges.forEach((e,k)=>{const o=partner(k);if(o>=0&&o<k)return;const g=geom(k);h+=`<text class="dj-wl" x="${g.lx}" y="${g.ly+4}">${fmt(e.w)}</text>`});
-nodes.forEach((p,i)=>{const cu=rd&&s&&s.cur===i,stl=rd&&s&&s.S[i]&&!cu,fr=rd&&s&&!s.S[i]&&s.d[i]<INF;
-if(cu)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+12}" fill="url(#djHalo)" pointer-events="none"/>`;
-if(stl)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rs"/>`;
-if(fr)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rf"/>`;
-h+=`<circle class="dj-v${pend===i?" pd":""}" cx="${p.x}" cy="${p.y}" r="${R}" fill="url(#${cu?"djHot":"djBA"})" stroke="${cu?"#e0a21a":"#8a6410"}"/><text x="${p.x}" y="${p.y+6}" class="dj-nl">${Lt(i)}</text>`;
-if(i===src)h+=`<circle cx="${p.x-R+1}" cy="${p.y-R+1}" r="7.5" class="dj-sb"/><text x="${p.x-R+1}" y="${p.y-R+4.5}" class="dj-st">s</text>`;
+nodes.forEach((p,i)=>{const cu=rd&&s&&s.cur===i,stl=rd&&s&&s.S[i]&&!cu,fr=rd&&s&&!s.S[i]&&s.d[i]<INF,so=i===src;
+if(so)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+12}" fill="url(#djHalo)" pointer-events="none"/>`;
+if(cu)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rc"/>`;
+else if(stl)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rs"/>`;
+else if(fr)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rf"/>`;
+h+=`<circle class="dj-v${pend===i?" pd":""}" cx="${p.x}" cy="${p.y}" r="${R}" fill="url(#${so?"djHot":"djBA"})" stroke="${so?"#e0a21a":"#8a6410"}"/><text x="${p.x}" y="${p.y+6}" class="dj-nl">${Lt(i)}</text>`;
 if(rd&&s)h+=`<text x="${p.x}" y="${Math.min(p.y+R+16,H-4)}" class="dj-dl">${fmt(s.d[i])}</text>`});
 svg.innerHTML=h;
 /* right side */
