@@ -450,7 +450,12 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-k.pt{width:.6rem;height:.6rem;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fffbe8,#f2b92c 45%,#a8780f);border:1px solid #8a6410}
 .lr-k.ln{width:1.1rem;height:2px;background:var(--ln)}
 .lr-k.rd{width:1.1rem;height:0;border-top:1.5px dashed #f08c00}
-.lr-right{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-size:.84rem;min-width:0;overflow-x:auto}
+.lr-right{position:relative;background:var(--chip);border:1px solid var(--line);border-radius:10px;min-width:0}
+.lr-ri{position:absolute;inset:0;overflow:auto;padding:.7rem .9rem;font-size:.84rem}
+@media(max-width:760px){.lr-ri{position:static}}
+.lr-ri mjx-container[display=true]{margin:.3em 0!important}
+.lr-p{margin:.4rem 0 0}
+.lr-in.lr-pp{padding-left:calc(.35rem + var(--mw,.4em))}
 .lr-res{color:var(--mute)}
 .lr-h{color:var(--mute);font-weight:600;margin:.55rem 0 .15rem}
 .lr-h:first-child{margin-top:0}
@@ -2407,7 +2412,7 @@ setHint(HINT.node);changed();
 /*Linear regression (least squares) demo, simple regression*/
 try{(()=>{
 let root=document.getElementById("lrdemo");if(!root)return;
-const W=520,H=340,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=30;
+const W=520,H=440,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=30;
 let pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0;
 const DEL=[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]];
 const EX=[
@@ -2421,12 +2426,14 @@ const HINT={add:"Click on the plot to add a point (up to "+MAXN+"); drag a point
 root.innerHTML=String.raw`<div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#lrBI)" stroke="#8a6410" stroke-width=".8"/></svg> Point</button><button type="button" data-m="del">&#10005; Delete point</button><select class="bc-ex" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs" checked> residuals</label><button type="button" data-a="clr">Clear</button></div>
 <div class="bc-hint"></div>
-<div class="lr-main"><div class="lr-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k ln"></i>best straight line</span><span><i class="lr-k rd"></i>residual</span></div></div>
-<div class="lr-right"></div></div>
+<div class="lr-main"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg>
+<div class="lr-right"><div class="lr-ri"></div></div>
+<div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k ln"></i>best straight line</span><span><i class="lr-k rd"></i>residual</span></div></div></div>
 <div class="lr-tw" hidden><table class="lr-tb"><thead><tr><th>$i$ (observation)</th><th>$x_i$ (regressor-1)</th><th>$y_i$ (response-1)</th><th>$\tilde{y}_i$ (predicted response)</th><th>$e_i=y_i-\tilde{y}_i$ (residual)</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
 </div>`;
-const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".lr-right"),tw=q(".lr-tw"),body=q(".lr-tb tbody"),exSel=q(".bc-ex"),rsBox=q(".lr-rs");
+const mwEl=document.createElement('span');mwEl.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:400 .82rem Inter,sans-serif';mwEl.textContent='-';root.appendChild(mwEl);const MW=mwEl.getBoundingClientRect().width;mwEl.remove();
+const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".lr-ri"),tw=q(".lr-tw"),body=q(".lr-tb tbody"),exSel=q(".bc-ex"),rsBox=q(".lr-rs");
 exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
 const ok=p=>p.x!==null&&p.y!==null,vp=()=>pts.filter(ok);
 const r2=v=>Math.round(v*100)/100||0,r4=v=>{const t=+(+v).toFixed(4);return Object.is(t,-0)?0:t},M=v=>String(r4(v)).replace("-","{-}");
@@ -2459,18 +2466,18 @@ svg.innerHTML=h}
 function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}}
 function panel(){const f=fit();let h;
 if(!f){h='<div class="lr-res">Add at least two points to fit a straight line by least squares.</div>'}
-else{const mat="\\begin{bmatrix}"+f.n+"&"+M(f.sx)+"\\\\"+M(f.sx)+"&"+M(f.sxx)+"\\end{bmatrix}",rhs="\\begin{bmatrix}"+M(f.sy)+"\\\\"+M(f.sxy)+"\\end{bmatrix}",bv="\\begin{bmatrix}"+M(f.b0)+"\\\\"+M(f.b1)+"\\end{bmatrix}";
-const a=Math.abs(r4(f.b1)),eq="y="+M(f.b0)+(f.b1<0&&r4(f.b1)!==0?"-":"+")+a+"\\,x";
-h='<div class="lr-h">Least-squares normal equation ($n='+f.n+'$ observations)</div><div class="lr-m">$\\mathbf{X}^\\intercal\\mathbf{X}\\boldsymbol{\\beta}=\\mathbf{X}^\\intercal\\boldsymbol{y}$</div><div class="lr-m">$\\displaystyle '+mat+'\\boldsymbol{\\beta}='+rhs+'$</div>';
-if(f.same)h+='<div class="lr-h">Solution</div><div class="lr-note">All $x_i$ are equal, so the two columns of $\\mathbf{X}$ are linearly dependent and $\\mathbf{X}^\\intercal\\mathbf{X}$ is singular: infinitely many lines are equally good (all pass through $('+M(f.c)+',\\,'+M(f.sy/f.n)+')$). The line shown is the one with the smallest $\\|\\boldsymbol{\\beta}\\|_2$.</div><div class="lr-m">$\\displaystyle\\boldsymbol{\\beta}^o='+bv+'$</div>';
-else h+='<div class="lr-h">Solution</div><div class="lr-m">$\\displaystyle\\boldsymbol{\\beta}^o=(\\mathbf{X}^\\intercal\\mathbf{X})^{-1}\\mathbf{X}^\\intercal\\boldsymbol{y}='+bv+'$</div>';
-h+='<div class="lr-m">$'+eq+'$</div><div class="lr-h">Checks</div><div class="lr-m">$\\sum e_i='+M(f.se)+'$, $\\ \\sum\\tilde{y}_i=\\sum y_i='+M(f.sy)+'$</div><div class="lr-m">$\\sum e_i^2='+M(f.sse)+'$</div><div class="lr-note">the least possible value of $f(\\boldsymbol{\\beta})=\\|\\boldsymbol{y}-\\mathbf{X}\\boldsymbol{\\beta}\\|_2^2$</div>'}
+else{const bv="\\begin{bmatrix}"+M(f.b0)+"\\\\"+M(f.b1)+"\\end{bmatrix}",a=Math.abs(r4(f.b1)),eq="y="+M(f.b0)+(f.b1<0&&r4(f.b1)!==0?"-":"+")+a+"\\,x",bs="\\boldsymbol{\\beta}";
+h='Least-squares normal equation ($n='+f.n+'$ observations):$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
+if(f.same)h+='which has infinitely many solutions here: all $x_i$ are equal, so the two columns of $\\mathbf{X}$ are linearly dependent and every line through $('+M(f.c)+',\\,'+M(f.sy/f.n)+')$ is equally good. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
+else h+='whose solution is$$'+bs+'='+bv+',$$';
+h+='thus giving the best straight line fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^2}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>'}
 rightEl.innerHTML=h;tex(rightEl)}
 function tb(){let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input class="lr-in" data-i="'+i+'" data-k="x" inputmode="decimal" aria-label="x of observation '+(i+1)+'"></td><td><input class="lr-in" data-i="'+i+'" data-k="y" inputmode="decimal" aria-label="y of observation '+(i+1)+'"></td><td class="lr-f"></td><td class="lr-e"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
 body.innerHTML=h;tw.hidden=!pts.length;sync()}
 function sync(){const f=fit();const rows=[...body.rows],F=[],E=[];pts.forEach(p=>{if(f&&ok(p)){const t=f.b0+f.b1*p.x;F.push(t);E.push(p.y-t)}else{F.push(null);E.push(null)}});
 const neg=a=>a.some(v=>v!==null&&+v.toFixed(4)<0),nf=neg(F),ne=neg(E),fx=(v,n)=>{if(v===null)return"–";const t=v.toFixed(4),m=+t<0,u=t.replace("-","");return(m?"\u2212":n?'<span class="lr-ph">\u2212</span>':"")+u};
-rows.forEach((tr,i)=>{const p=pts[i];if(!p)return;const ins=tr.querySelectorAll("input");if(document.activeElement!==ins[0]){ins[0].value=p.x===null?"":p.x;ins[0].classList.remove("bad")}if(document.activeElement!==ins[1]){ins[1].value=p.y===null?"":p.y;ins[1].classList.remove("bad")}
+const negX=pts.some(p=>p.x!==null&&p.x<0),negY=pts.some(p=>p.y!==null&&p.y<0);tw.style.setProperty('--mw',MW+'px');
+rows.forEach((tr,i)=>{const p=pts[i];if(!p)return;const ins=tr.querySelectorAll("input");ins[0].classList.toggle('lr-pp',negX&&!(p.x!==null&&p.x<0));ins[1].classList.toggle('lr-pp',negY&&!(p.y!==null&&p.y<0));if(document.activeElement!==ins[0]){ins[0].value=p.x===null?"":p.x;ins[0].classList.remove("bad")}if(document.activeElement!==ins[1]){ins[1].value=p.y===null?"":p.y;ins[1].classList.remove("bad")}
 tr.querySelector(".lr-f").innerHTML=fx(F[i],nf);tr.querySelector(".lr-e").innerHTML=fx(E[i],ne)})}
 function all(rebuild){grow();plot();panel();if(rebuild)tb();else sync()}
 /* editing the plot */
