@@ -424,6 +424,46 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-alg li.on{background:rgba(240,140,0,.2)}
 .dj-q{margin:.3rem 0 0;padding-left:1.2rem}
 .dj-q li{margin:.35rem 0}
+/*Linear regression demo*/
+#lrdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;--ln:#e03131}
+#lrdemo[hidden]{display:none!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #lrdemo{--ln:#ff8787}}
+:root[data-theme=dark] #lrdemo{--ln:#ff8787}
+#lrdemo>.bc-p{margin-bottom:.4rem}
+#lrdemo .bc-p>.bc-bar{gap:.3rem}
+#lrdemo .bc-p>.bc-bar button{padding-left:.6rem;padding-right:.6rem}
+#lrdemo .bc-p>.bc-bar .bc-ex{flex:0 1 auto;width:7.4rem}
+#lrdemo .bc-p>.bc-hint{margin:.1rem 0 .7rem;min-height:2.9em}
+.lr-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.6rem 1rem;align-items:stretch;margin-top:.3rem}
+@media(max-width:760px){.lr-main{grid-template-columns:minmax(0,1fr)}}
+.lr-gl{stroke:var(--line);stroke-width:1}
+.lr-ax{stroke:var(--mute);stroke-width:1}
+.lr-tt{font:400 10px Inter,sans-serif;fill:var(--mute);text-anchor:middle;pointer-events:none}
+.lr-tt.lr-tl{text-anchor:end}
+.lr-al{font:italic 400 14px "Times New Roman",serif;fill:var(--mute);pointer-events:none}
+.lr-pt{fill:var(--blue);stroke:var(--bg);stroke-width:1;cursor:pointer}
+.lr-ln{stroke:var(--ln);stroke-width:1.6;pointer-events:none}
+.lr-rd{stroke:#f08c00;stroke-width:1.1;stroke-dasharray:3 2;pointer-events:none}
+.lr-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);padding-left:2px;margin-top:.35rem}
+.lr-lg>span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
+.lr-k{display:inline-block}
+.lr-k.pt{width:.6rem;height:.6rem;border-radius:50%;background:var(--blue)}
+.lr-k.ln{width:1.1rem;height:2px;background:var(--ln)}
+.lr-k.rd{width:1.1rem;height:0;border-top:1.5px dashed #f08c00}
+.lr-right{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-size:.84rem;min-width:0;overflow-x:auto}
+.lr-res{color:var(--mute)}
+.lr-h{color:var(--mute);font-weight:600;margin:.55rem 0 .15rem}
+.lr-h:first-child{margin-top:0}
+.lr-m{margin:.15rem 0}
+.lr-note{color:var(--mute);margin:.15rem 0;line-height:1.5}
+.lr-tw{margin-top:.8rem;max-height:15rem;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.lr-tb{width:100%;border-collapse:collapse;font-size:.84rem}
+.lr-tb th{position:sticky;top:0;background:var(--chip);color:var(--mute);font-weight:600;text-align:left;padding:.3rem .5rem;border-bottom:1px solid var(--line)}
+.lr-tb td{padding:.15rem .5rem;border-bottom:1px solid var(--line);color:var(--ink);font-variant-numeric:tabular-nums}
+.lr-in{width:5.2rem;font:400 .82rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.1rem .35rem}
+.lr-in.bad{border-color:#d63030;background:rgba(214,48,48,.12)}
+.lr-x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:.8rem}
+.lr-ad{margin-top:.6rem}  
 .sub.fold{display:block;width:fit-content;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
@@ -543,7 +583,7 @@ window.addEventListener("pageshow",()=>window.scrollTo(0,0));
 <figure class="fig"><img src="assets/PhD_Award.jpg" alt="Receiving the PhD Degree" loading="lazy"><figcaption>IIST Convocation @VSSC, Thiruvananthapuram, 2019-07-05</figcaption></figure>
 <h3 class="sub">Timeline</h3><div id="tl"></div>
 </section>
-<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following asymptotic coordination demo</h3><div id="lfdemo"></div><h3 class="sub">Shortest path (Dijkstra) demo</h3><div id="djdemo"></div></section>
+<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following asymptotic coordination demo</h3><div id="lfdemo"></div><h3 class="sub">Shortest path (Dijkstra) demo</h3><div id="djdemo"></div><h3 class="sub">Linear regression (least-squares) demo</h3><div id="lrdemo"></div></section>
 <section id="publications"><h2>Publications</h2><input class="srch" type="search" placeholder="Search publications…" aria-label="Search publications"><div class="bar" id="pubbar"></div><h3 class="sub" id="hpubs">Journal Articles</h3><div id="pubs"></div><h3 class="sub" id="hres">Scholarly and Educational Resources</h3><div id="res"></div></section>
 <section id="talks-and-media"><h2>Talks and Media</h2><h3 class="sub">Map</h3><div id="tmap"></div><input class="srch" type="search" placeholder="Search talks and media…" aria-label="Search talks and media"><div class="bar" id="tbar"></div><h3 class="sub" id="hinv">Invited Talks</h3><div id="talklist"></div><h3 class="sub" id="hconf">Conference Presentations</h3><div id="confs"></div><h3 class="sub" id="hmed">Media</h3><div id="media"></div></section>
 <section id="education-and-positions"><h2>Education and Positions</h2><h3 class="sub">Education</h3><div id="edu"></div><h3 class="sub">Positions</h3><div id="pos"></div></section>
@@ -1711,7 +1751,7 @@ window.__bc={analyse:()=>analyse(),get nodes(){return nodes},get edges(){return 
 <script>
 (function(){const neg=s=>/^\s*[-\u2212]/.test(s);function f(r){r.querySelectorAll(".dm-amx input").forEach(i=>i.classList.toggle("dm-np",!neg(i.value)));r.querySelectorAll(".dm-amx td.dm-ro").forEach(c=>c.classList.toggle("dm-np",!neg(c.textContent)))}["demo","bcdemo"].forEach(id=>{const r=document.getElementById(id);if(!r)return;f(r);new MutationObserver(()=>f(r)).observe(r,{childList:true,subtree:true,characterData:true});r.addEventListener("input",()=>f(r))})})();
 </script>
-<script>(function(){["demo","bcdemo","lfdemo","djdemo"].forEach(function(id){var p=document.getElementById(id),h=p&&p.previousElementSibling;if(!h||h.tagName!=="H3")return;
+<script>(function(){["demo","bcdemo","lfdemo","djdemo","lrdemo"].forEach(function(id){var p=document.getElementById(id),h=p&&p.previousElementSibling;if(!h||h.tagName!=="H3")return;
 h.classList.add("fold");h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-controls",id);
 function grab(){var ks=['$("#'+id+'")','getElementById("'+id+'")'],r=null;
 [].forEach.call(document.scripts,function(s){if(s.src||r)return;var t=s.textContent,i=-1;
@@ -2358,6 +2398,92 @@ nodes=a[1].map(p=>({x:p[0],y:p[1]}));edges=[];a[2].forEach(t=>{edges.push({a:t[0
 setHint(HINT.node);changed();
 })()}catch(e){console.error("[djdemo]",e)}
 </script>
+<script>
+/*Linear regression (least squares) demo, simple regression*/
+try{(()=>{
+let root=document.getElementById("lrdemo");if(!root)return;
+const W=520,H=340,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=30;
+let pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0;
+const DEL=[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]];
+const EX=[
+["Delivery times (25 observations)",{x0:0,x1:35,y0:0,y1:85},DEL],
+["Points exactly on a line",{x0:0,x1:6,y0:0,y1:12},[[1,3],[2,5],[3,7],[4,9],[5,11]]],
+["Only two points",{x0:0,x1:10,y0:0,y1:10},[[2,3],[8,9]]],
+["All points have the same x",{x0:0,x1:10,y0:0,y1:10},[[5,2],[5,4],[5,7],[5,9]]],
+["No visible trend",{x0:0,x1:8,y0:0,y1:8},[[1,5.2],[2,4.1],[3,5.8],[4,4.6],[5,5.1],[6,4.3],[7,5.5]]]
+];
+const HINT={add:"Click on the plot to add a point (up to "+MAXN+"); drag a point to move it. The table below can be edited as well.",del:"Click a point to delete it."};
+root.innerHTML=String.raw`<div class="bc-p">
+<div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="var(--blue)"/></svg> Point</button><button type="button" data-m="del">&#10005; Delete point</button><select class="bc-ex" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs" checked> residuals</label><button type="button" data-a="clr">Clear</button></div>
+<div class="bc-hint"></div>
+<div class="lr-main"><div class="lr-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k ln"></i>best straight line</span><span><i class="lr-k rd"></i>residual</span></div></div>
+<div class="lr-right"></div></div>
+<div class="lr-tw" hidden><table class="lr-tb"><thead><tr><th>$i$</th><th>$x_i$</th><th>$y_i$</th><th>$\tilde{y}_i$</th><th>$e_i=y_i-\tilde{y}_i$</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
+</div>`;
+const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".lr-right"),tw=q(".lr-tw"),body=q(".lr-tb tbody"),exSel=q(".bc-ex"),rsBox=q(".lr-rs");
+exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
+const r2=v=>Math.round(v*100)/100||0,r4=v=>{const t=+(+v).toFixed(4);return Object.is(t,-0)?0:t},M=v=>String(r4(v)).replace("-","{-}");
+const parseN=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
+const X=x=>ML+(x-V.x0)/(V.x1-V.x0)*PW,Y=y=>H-MB-(y-V.y0)/(V.y1-V.y0)*PH;
+const stepFor=r=>{const raw=r/6,e=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
+const nceil=(v,lo)=>{const s=stepFor(Math.max(v-lo,1e-9));return Math.ceil(v/s-1e-9)*s},nfloor=(v,hi)=>{const s=stepFor(Math.max(hi-v,1e-9));return Math.floor(v/s+1e-9)*s};
+function grow(){for(const p of pts){if(p.x>V.x1)V.x1=nceil(p.x+.05*(p.x-V.x0),V.x0);if(p.x<V.x0)V.x0=nfloor(p.x-.05*(V.x1-p.x),V.x1);if(p.y>V.y1)V.y1=nceil(p.y+.05*(p.y-V.y0),V.y0);if(p.y<V.y0)V.y0=nfloor(p.y-.05*(V.y1-p.y),V.y1)}}
+function flash(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);ftm=setTimeout(()=>{hintEl.style.color="";hintEl.textContent=HINT[mode]},3800)}
+function setHint(){clearTimeout(ftm);hintEl.style.color="";hintEl.textContent=HINT[mode]}
+/* least squares: normal equation X^T X beta = X^T y with X=[1 x] */
+function fit(){const n=pts.length;if(n<2)return null;let sx=0,sy=0,sxx=0,sxy=0;for(const p of pts){sx+=p.x;sy+=p.y;sxx+=p.x*p.x;sxy+=p.x*p.y}
+const mx=sx/n,my=sy/n,same=pts.every(p=>p.x===pts[0].x);let b0,b1;
+if(same){const d=1+mx*mx;b0=my/d;b1=my*mx/d}
+else{let Sxx=0,Sxy=0;for(const p of pts){Sxx+=(p.x-mx)*(p.x-mx);Sxy+=(p.x-mx)*(p.y-my)}b1=Sxy/Sxx;b0=my-b1*mx}
+let se=0,sse=0,syt=0;for(const p of pts){const t=b0+b1*p.x,e=p.y-t;se+=e;sse+=e*e;syt+=t}
+return{n,sx,sy,sxx,sxy,b0,b1,same,c:pts[0].x,se,sse,syt}}
+function plot(){const f=fit();let h='<defs><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
+const sx=stepFor(V.x1-V.x0),sy=stepFor(V.y1-V.y0);
+for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,x=X(v);h+='<line class="lr-gl" x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'"/><text class="lr-tt" x="'+x+'" y="'+(H-MB+13)+'">'+String(+v.toFixed(6))+'</text>'}
+for(let k=Math.ceil(V.y0/sy-1e-9);k<=Math.floor(V.y1/sy+1e-9);k++){const v=k*sy,y=Y(v);h+='<line class="lr-gl" x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'"/><text class="lr-tt lr-tl" x="'+(ML-5)+'" y="'+(y+3.5)+'">'+String(+v.toFixed(6))+'</text>'}
+h+='<line class="lr-ax" x1="'+ML+'" y1="'+(H-MB)+'" x2="'+(W-MR)+'" y2="'+(H-MB)+'"/><line class="lr-ax" x1="'+ML+'" y1="'+MT+'" x2="'+ML+'" y2="'+(H-MB)+'"/>';
+h+='<text class="lr-al" x="'+(W-MR-4)+'" y="'+(H-MB-6)+'" text-anchor="end">x</text><text class="lr-al" x="'+(ML+7)+'" y="'+(MT+11)+'">y</text>';
+if(f){h+='<g clip-path="url(#lrClip)">';if(rsBox.checked)for(const p of pts){h+='<line class="lr-rd" x1="'+X(p.x)+'" y1="'+Y(p.y)+'" x2="'+X(p.x)+'" y2="'+Y(f.b0+f.b1*p.x)+'"/>'}
+h+='<line class="lr-ln" x1="'+X(V.x0)+'" y1="'+Y(f.b0+f.b1*V.x0)+'" x2="'+X(V.x1)+'" y2="'+Y(f.b0+f.b1*V.x1)+'"/></g>'}
+pts.forEach((p,i)=>{h+='<circle class="lr-pt" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="4.5"/>'});
+if(!pts.length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to add data points</text>';
+svg.innerHTML=h}
+function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}}
+function panel(){const f=fit();let h;
+if(!f){h='<div class="lr-res">Add at least two points to fit a straight line by least squares.</div>'}
+else{const mat="\\begin{bmatrix}"+f.n+"&"+M(f.sx)+"\\\\"+M(f.sx)+"&"+M(f.sxx)+"\\end{bmatrix}",rhs="\\begin{bmatrix}"+M(f.sy)+"\\\\"+M(f.sxy)+"\\end{bmatrix}",bv="\\begin{bmatrix}"+M(f.b0)+"\\\\"+M(f.b1)+"\\end{bmatrix}";
+const a=Math.abs(r4(f.b1)),eq="y="+M(f.b0)+(f.b1<0&&r4(f.b1)!==0?"-":"+")+a+"\\,x";
+h='<div class="lr-h">Least-squares normal equation ($n='+f.n+'$ observations)</div><div class="lr-m">$\\mathbf{X}^\\intercal\\mathbf{X}\\boldsymbol{\\beta}=\\mathbf{X}^\\intercal\\boldsymbol{y}$</div><div class="lr-m">$\\displaystyle '+mat+'\\boldsymbol{\\beta}='+rhs+'$</div>';
+if(f.same)h+='<div class="lr-h">Solution</div><div class="lr-note">All $x_i$ are equal, so the two columns of $\\mathbf{X}$ are linearly dependent and $\\mathbf{X}^\\intercal\\mathbf{X}$ is singular: infinitely many lines are equally good (all pass through $('+M(f.c)+',\\,'+M(f.sy/f.n)+')$). The line shown is the one with the smallest $\\|\\boldsymbol{\\beta}\\|_2$.</div><div class="lr-m">$\\displaystyle\\boldsymbol{\\beta}^o='+bv+'$</div>';
+else h+='<div class="lr-h">Solution</div><div class="lr-m">$\\displaystyle\\boldsymbol{\\beta}^o=(\\mathbf{X}^\\intercal\\mathbf{X})^{-1}\\mathbf{X}^\\intercal\\boldsymbol{y}='+bv+'$</div>';
+h+='<div class="lr-m">$'+eq+'$</div><div class="lr-h">Checks</div><div class="lr-m">$\\sum e_i='+M(f.se)+'$, $\\ \\sum\\tilde{y}_i=\\sum y_i='+M(f.sy)+'$</div><div class="lr-m">$\\sum e_i^2='+M(f.sse)+'$</div><div class="lr-note">the least possible value of $f(\\boldsymbol{\\beta})=\\|\\boldsymbol{y}-\\mathbf{X}\\boldsymbol{\\beta}\\|_2^2$</div>'}
+rightEl.innerHTML=h;tex(rightEl)}
+function tb(){let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input class="lr-in" data-i="'+i+'" data-k="x" inputmode="decimal" aria-label="x of observation '+(i+1)+'"></td><td><input class="lr-in" data-i="'+i+'" data-k="y" inputmode="decimal" aria-label="y of observation '+(i+1)+'"></td><td class="lr-f"></td><td class="lr-e"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
+body.innerHTML=h;tw.hidden=!pts.length;sync()}
+function sync(){const f=fit();[...body.rows].forEach((tr,i)=>{const p=pts[i];if(!p)return;const ins=tr.querySelectorAll("input");if(document.activeElement!==ins[0]){ins[0].value=p.x;ins[0].classList.remove("bad")}if(document.activeElement!==ins[1]){ins[1].value=p.y;ins[1].classList.remove("bad")}
+tr.querySelector(".lr-f").textContent=f?r4(f.b0+f.b1*p.x):"–";tr.querySelector(".lr-e").textContent=f?r4(p.y-(f.b0+f.b1*p.x)):"–"})}
+function all(rebuild){grow();plot();panel();if(rebuild)tb();else sync()}
+/* editing the plot */
+const pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+const toData=(sx,sy)=>[V.x0+(sx-ML)/PW*(V.x1-V.x0),V.y0+(H-MB-sy)/PH*(V.y1-V.y0)];
+const hit=(sx,sy)=>{let b=-1,bd=120;pts.forEach((p,i)=>{const d=(X(p.x)-sx)**2+(Y(p.y)-sy)**2;if(d<bd){bd=d;b=i}});return b};
+svg.addEventListener("pointerdown",e=>{const[sx,sy]=pos(e),i=hit(sx,sy);
+if(mode==="del"){if(i>=0){pts.splice(i,1);all(true)}return}
+if(i>=0)drag=i;else{if(sx<ML||sx>W-MR||sy<MT||sy>H-MB)return;if(pts.length>=MAXN){flash("At most "+MAXN+" points.");return}const[x,y]=toData(sx,sy);pts.push({x:r2(x),y:r2(y)});drag=pts.length-1;all(true)}
+try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+svg.addEventListener("pointermove",e=>{if(drag<0)return;const[sx,sy]=pos(e),[x,y]=toData(Math.max(ML,Math.min(W-MR,sx)),Math.max(MT,Math.min(H-MB,sy)));pts[drag].x=r2(x);pts[drag].y=r2(y);plot();panel();sync()});
+const up=()=>{drag=-1};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));setHint()});
+q('[data-a="clr"]').onclick=()=>{pts=[];V={x0:0,x1:10,y0:0,y1:10};setHint();all(true)};
+q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" points.");return}const f=fit(),x=pts.length?r2(Math.max(...pts.map(p=>p.x))+1):1,y=f?r2(f.b0+f.b1*x):pts.length?pts[0].y:1;pts.push({x,y});all(true)};
+exSel.onchange=()=>{const k=exSel.selectedIndex-1;if(k<0)return;const e=EX[k];pts=e[2].map(p=>({x:p[0],y:p[1]}));V=Object.assign({},e[1]);exSel.selectedIndex=0;setHint();all(true)};
+rsBox.onchange=()=>plot();
+body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const v=parseN(t.value);if(v===null){t.classList.add("bad");return}t.classList.remove("bad");pts[+t.dataset.i][t.dataset.k]=v;grow();plot();panel();sync()});
+body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;pts.splice(+b.dataset.i,1);all(true)});
+setHint();all(true);
+})()}catch(e){console.error("[lrdemo]",e)}
+</script>  
 <script>
 (function(){var busy=0;function scan(){busy=0;document.querySelectorAll("h3.fold").forEach(function(h){h.title=h.getAttribute("aria-expanded")==="true"?"Click to reset and collapse":"Click to expand"})}
 function sched(){if(!busy){busy=1;requestAnimationFrame(scan)}}
