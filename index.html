@@ -376,7 +376,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #djdemo .bc-p>.bc-bar .bc-ex{flex:0 1 auto;width:7.4rem}
 #djdemo .bc-p>.bc-bar .bc-w{width:2.6rem}
 #djdemo .bc-p>.bc-hint{margin:.1rem 0 .7rem;min-height:2.9em}
-.dj-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:start;margin-top:.3rem}
+.dj-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:stretch;margin-top:.3rem}
 @media(max-width:760px){.dj-main{grid-template-columns:minmax(0,1fr)}}
 .dj-ep,.dj-et,.dj-eh{fill:none;stroke-linecap:round}
 .dj-ep{stroke:#f08c00;stroke-width:1.8;stroke-dasharray:5 4}
@@ -407,7 +407,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-tb tr.st td,.dj-tb tr.fr td{color:var(--ink)}
 .dj-tb tr.cu td{color:var(--ink);background:rgba(255,212,0,.22)}
 .dj-tb td.hot{background:rgba(240,140,0,.3);font-weight:700}
-.dj-res{font-size:.85rem;color:var(--mute);padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--chip)}
+.dj-res{font-size:.85rem;color:var(--mute)}
+.dj-right{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem}
 .dj-msg{margin-top:.5rem;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--chip);font-size:.86rem;line-height:1.55}
 .dj-msg:empty{display:none}
 .dj-alg ol{margin:.35rem 0 0;padding-left:1.5rem}
@@ -2219,11 +2220,11 @@ let nodes=[],edges=[],mode="node",src=0,pend=null,step=0,steps=[],timer=0,drag=n
 const EX=[
 ["Undirected graph (lecture example)",[[70,160],[200,80],[200,240],[380,80],[380,240]],[[0,1,4,1],[0,2,2,1],[1,3,5,1],[2,3,8,1],[2,4,10,1],[3,4,2,1],[1,2,1,1]],0],
 ["Directed graph with a self-loop",[[70,250],[380,250],[380,70],[70,70]],[[0,1,3],[0,2,.5],[0,3,1],[1,2,2],[2,3,1],[3,2,1],[2,1,.4],[1,1,1]],0],
-["Zero weights and a tie",[[60,160],[190,70],[190,250],[350,70],[350,250]],[[0,1,0],[0,2,2],[1,2,2],[1,3,3],[2,3,1],[3,4,0],[2,4,4]],0],
+["A tie between two shortest paths",[[60,160],[190,70],[190,250],[350,160],[470,160]],[[0,1,1],[0,2,1],[1,3,2],[2,3,2],[3,4,1]],0],
 ["An agent that cannot be reached",[[70,160],[210,80],[360,160],[210,250]],[[0,1,1],[1,2,2],[3,0,1]],0],
 ["Fewer edges is not shorter",[[70,160],[200,70],[330,70],[460,160]],[[0,3,10,1],[0,1,1,1],[1,2,1,1],[2,3,1,1]],0]
 ];
-const HINT={lead:"Click an agent to make it the leader. The shortest paths are computed from the leader to every other agent.",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above, which must be non-negative (0 is allowed); an existing communication gets the new weight. Tick \u201cboth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cboth ways\u201d ticked both directions are deleted)."};
+const HINT={lead:"Click an agent to make it the leader. The shortest paths are computed from the leader to every other agent.",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it, and negative weights are not allowed. Tick \u201cboth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cboth ways\u201d ticked both directions are deleted)."};
 root.innerHTML=String.raw`<div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#djBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="djHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#djHH)"/><circle cx="12" cy="12" r="7" fill="url(#djHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><button type="button" data-m="deled">&#10005; Delete communication</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-m="clr">Clear</button></div>
 <div class="bc-hint"></div>
@@ -2238,7 +2239,7 @@ const fmt=x=>x===INF?"∞":String(+(+x).toFixed(6)),r9=x=>Math.round(x*1e9)/1e9,
 const parseW=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
 const eIdx=(a,b)=>edges.findIndex(e=>e.a===a&&e.b===b);
 const ready=()=>nodes.length>=2&&edges.length>0;
-function flash(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);ftm=setTimeout(()=>{hintEl.style.color="";hintEl.textContent=HINT[mode]},3800)}
+function flash(t,keep){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);if(!keep)ftm=setTimeout(()=>{hintEl.style.color="";hintEl.textContent=HINT[mode]},3800)}
 function setHint(t){clearTimeout(ftm);hintEl.style.color="";hintEl.textContent=t}
 /* the steps of the algorithm, computed in advance */
 function build(){const n=nodes.length,out=nodes.map(()=>[]);edges.forEach((e,k)=>out[e.a].push(k));out.forEach(l=>l.sort((p,q2)=>edges[p].b-edges[q2].b));
@@ -2249,7 +2250,7 @@ d[src]=0;snap({line:1,msg:"Initialisation: <i>d</i>("+Lt(src)+") = 0 for the lea
 for(;;){let u=-1;for(let i=0;i<n;i++)if(!S[i]&&d[i]<INF&&(u<0||d[i]<d[u]))u=i;
 if(u<0){const rest=[];for(let i=0;i<n;i++)if(!S[i])rest.push(i);
 snap({line:4,msg:rest.length?"Every agent that is not settled, "+set(rest)+", has <i>d</i> = &infin;: it cannot be reached from "+Lt(src)+". The algorithm stops. The bold communications form the shortest-path tree."
-:"Every agent is settled. The algorithm stops. The bold communications form the shortest-path tree, and the table lists a shortest path to every vertex."});break}
+:"Every agent is settled. The algorithm stops. The bold communications form the shortest-path tree, and the table lists a shortest path to every agent."});break}
 S[u]=true;ord.push(u);
 const act=out[u].filter(k=>!S[edges[k].b]),skip=out[u].filter(k=>S[edges[k].b]);
 let m="Select the unsettled agent with the smallest <i>d</i>: <b>"+Lt(u)+"</b>, with "+D(u)+" = "+fmt(d[u])+". This value is final (see the proof below), so "+Lt(u)+" joins <i>S</i>.";
@@ -2321,6 +2322,7 @@ q('[data-p="play"]').onclick=()=>{if(timer){stop();return}if(step>=steps.length-
 spSel.onchange=()=>{if(timer){stop();start()}};
 /* editing */
 function delNode(i){edges=edges.filter(e=>e.a!==i&&e.b!==i).map(e=>({a:e.a>i?e.a-1:e.a,b:e.b>i?e.b-1:e.b,w:e.w}));nodes.splice(i,1);src=src===i?0:src>i?src-1:src;if(src>=nodes.length)src=0}
+function rmEdge(a,b){let d=false;const k=eIdx(a,b);if(k>=0){edges.splice(k,1);d=true}if(bIn.checked&&a!==b){const k2=eIdx(b,a);if(k2>=0){edges.splice(k2,1);d=true}}return d}
 function addEdge(a,b,w){const f=(x,y)=>{const k=eIdx(x,y);if(k>=0)edges[k].w=w;else edges.push({a:x,b:y,w})};f(a,b);if(bIn.checked&&a!==b)f(b,a)}
 const svgPt=ev=>{const b=svg.getBoundingClientRect();return[(ev.clientX-b.left)*W/b.width,(ev.clientY-b.top)*H/b.height]};
 const nodeAt=(x,y)=>{for(let i=nodes.length-1;i>=0;i--)if(Math.hypot(nodes[i].x-x,nodes[i].y-y)<=R+5)return i;return-1};
@@ -2334,13 +2336,13 @@ if(mode==="lead"){src=i;changed();return}
 if(mode==="del"){delNode(i);pend=null;changed();return}
 if(pend===null){pend=i;setHint("Now click the target agent"+(mode==="edge"?" of the new communication":" of the communication to delete")+" from "+Lt(i)+" (click "+Lt(i)+" again for a self-loop"+(mode==="deled"?"; the loop is deleted":"")+").");draw();return}
 const a=pend;pend=null;
-if(mode==="edge"){const w=parseW(wIn.value);if(w===null||w<0||w>1e6){flash(w!==null&&w<0?"A negative weight is not allowed: Dijkstra’s algorithm needs weights ≥ 0.":"Enter a non-negative number as the weight.");draw();return}addEdge(a,i,w);setHint(HINT[mode]);changed()}
-else{const k=eIdx(a,i);let del=false;if(k>=0){edges.splice(k,1);del=true}if(bIn.checked&&a!==i){const k2=eIdx(i,a);if(k2>=0){edges.splice(k2,1);del=true}}if(!del)flash("There is no such communication.");else setHint(HINT[mode]);changed()}});
+if(mode==="edge"){const w=parseW(wIn.value);if(w===null||w<0||w>1e6){flash(w!==null&&w<0?"Negative weights are not allowed.":"Enter a positive number as the weight (0 removes the communication).");draw();return}if(w===0){if(!rmEdge(a,i))flash("There is no such communication to remove.");else setHint(HINT[mode]);changed();return}addEdge(a,i,w);setHint(HINT[mode]);changed()}
+else{if(!rmEdge(a,i))flash("There is no such communication.");else setHint(HINT[mode]);changed()}});
 svg.addEventListener("pointermove",ev=>{if(!drag)return;const[x,y]=svgPt(ev),[cx,cy]=clamp(x-drag.dx,y-drag.dy);drag.mv=true;nodes[drag.i].x=cx;nodes[drag.i].y=cy;draw()});
 const dend=()=>{drag=null};svg.addEventListener("pointerup",dend);svg.addEventListener("pointercancel",dend);
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="clr"){nodes=[];edges=[];src=0;pend=null;exSel.selectedIndex=0;setHint(HINT[mode]);changed();return}
 mode=m;pend=null;root.querySelectorAll(".bc-bar [data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m));setHint(HINT[m]);draw()});
-wIn.addEventListener("input",()=>{const w=parseW(wIn.value);wIn.classList.toggle("bad",w===null||w<0);if(w!==null&&w<0)flash("A negative weight is not allowed: Dijkstra’s algorithm needs weights ≥ 0.");else if(w===null&&wIn.value.trim()!=="")flash("Enter a non-negative number as the weight.");else setHint(HINT[mode])});
+wIn.addEventListener("input",()=>{const w=parseW(wIn.value);wIn.classList.toggle("bad",w===null||w<0);if(w!==null&&w<0)flash("Negative weights are not allowed.",true);else if(w===null&&wIn.value.trim()!=="")flash("Enter a positive number as the weight (0 removes the communication).",true);else setHint(HINT[mode])});
 exSel.onchange=()=>{const a=EX[+exSel.value];if(!a){return}
 nodes=a[1].map(p=>({x:p[0],y:p[1]}));edges=[];a[2].forEach(t=>{edges.push({a:t[0],b:t[1],w:t[2]});if(t[3])edges.push({a:t[1],b:t[0],w:t[2]})});src=a[3];pend=null;changed()};
 setHint(HINT.node);changed();
