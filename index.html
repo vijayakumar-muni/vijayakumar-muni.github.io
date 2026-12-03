@@ -368,6 +368,51 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dm-st .dm-no{color:#d63030;font-weight:700}
 .dm-sw.dm-hs .dm-bm{bottom:2rem}
 @media(max-width:700px){.dm-st{white-space:normal;font-size:.72rem}.dm-sw.dm-hs .dm-bm{bottom:3.4rem}}
+#djdemo[hidden]{display:none!important}
+.dj-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:start;margin-top:.3rem}
+@media(max-width:760px){.dj-main{grid-template-columns:minmax(0,1fr)}}
+.dj-e,.dj-ep,.dj-et,.dj-eh{fill:none;stroke-linecap:round}
+.dj-e{stroke:var(--mute);stroke-width:1.6}
+.dj-ep{stroke:#f08c00;stroke-width:1.8;stroke-dasharray:5 4}
+.dj-et{stroke:var(--blue);stroke-width:3.4}
+.dj-eh{stroke:#f08c00;stroke-width:3.4}
+.dj-wl{font:600 12px Inter,sans-serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.dj-v{fill:var(--chip);stroke:var(--mute);stroke-width:1.6;cursor:pointer}
+.dj-v.fr{stroke:#f08c00;stroke-width:2.8}
+.dj-v.st{fill:var(--blue);stroke:var(--blue)}
+.dj-v.cu{fill:#ffd400;stroke:#f08c00;stroke-width:3}
+.dj-v.pd{stroke:var(--blue);stroke-width:3.2}
+.dj-sr{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:3 3;pointer-events:none}
+.dj-nl{font:600 15px Inter,sans-serif;text-anchor:middle;fill:var(--ink);pointer-events:none}
+.dj-nl.w{fill:var(--card)}
+.dj-v.cu+.dj-nl{fill:#1c2433}
+.dj-dl{font:600 12px Inter,sans-serif;text-anchor:middle;fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;pointer-events:none}
+#djdemo .bc-w{width:3rem}
+.dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);margin-top:.35rem}
+.dj-lg span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
+.dj-k{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;border:1.6px solid var(--mute);background:var(--chip)}
+.dj-k.cu{background:#ffd400;border-color:#f08c00}
+.dj-k.st{background:var(--blue);border-color:var(--blue)}
+.dj-k.fr{border-color:#f08c00}
+.dj-k.eh,.dj-k.et{border:0;border-radius:2px;width:1.1rem;height:.25rem}
+.dj-k.eh{background:#f08c00}
+.dj-k.et{background:var(--blue)}
+.dj-S{font-size:.86rem;margin-bottom:.4rem}
+.dj-tb{width:100%;border-collapse:collapse;font-size:.84rem}
+.dj-tb th,.dj-tb td{border-bottom:1px solid var(--line);padding:.22rem .45rem;text-align:left}
+.dj-tb th{color:var(--mute);font-weight:600}
+.dj-tb td{color:var(--mute)}
+.dj-tb tr.st td,.dj-tb tr.fr td{color:var(--ink)}
+.dj-tb tr.cu td{color:var(--ink);background:rgba(255,212,0,.22)}
+.dj-tb td.hot{background:rgba(240,140,0,.3);font-weight:700}
+.dj-res{font-size:.85rem;color:var(--mute);padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--chip)}
+.dj-msg{margin-top:.5rem;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--chip);font-size:.86rem;line-height:1.55}
+.dj-msg:empty{display:none}
+.dj-alg ol{margin:.35rem 0 0;padding-left:1.5rem}
+.dj-alg li{margin:.2rem 0;padding:.15rem .4rem;border-radius:6px}
+.dj-alg li.on{background:rgba(240,140,0,.2)}
+.dj-q{margin:.3rem 0 0;padding-left:1.2rem}
+.dj-q li{margin:.35rem 0}
 .sub.fold{display:block;width:fit-content;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
@@ -487,7 +532,7 @@ window.addEventListener("pageshow",()=>window.scrollTo(0,0));
 <figure class="fig"><img src="assets/PhD_Award.jpg" alt="Receiving the PhD Degree" loading="lazy"><figcaption>IIST Convocation @VSSC, Thiruvananthapuram, 2019-07-05</figcaption></figure>
 <h3 class="sub">Timeline</h3><div id="tl"></div>
 </section>
-<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following asymptotic coordination demo</h3><div id="lfdemo"></div></section>
+<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following asymptotic coordination demo</h3><div id="lfdemo"></div><h3 class="sub">Shortest path (Dijkstra) demo</h3><div id="djdemo"></div></section>
 <section id="publications"><h2>Publications</h2><input class="srch" type="search" placeholder="Search publications…" aria-label="Search publications"><div class="bar" id="pubbar"></div><h3 class="sub" id="hpubs">Journal Articles</h3><div id="pubs"></div><h3 class="sub" id="hres">Scholarly and Educational Resources</h3><div id="res"></div></section>
 <section id="talks-and-media"><h2>Talks and Media</h2><h3 class="sub">Map</h3><div id="tmap"></div><input class="srch" type="search" placeholder="Search talks and media…" aria-label="Search talks and media"><div class="bar" id="tbar"></div><h3 class="sub" id="hinv">Invited Talks</h3><div id="talklist"></div><h3 class="sub" id="hconf">Conference Presentations</h3><div id="confs"></div><h3 class="sub" id="hmed">Media</h3><div id="media"></div></section>
 <section id="education-and-positions"><h2>Education and Positions</h2><h3 class="sub">Education</h3><div id="edu"></div><h3 class="sub">Positions</h3><div id="pos"></div></section>
@@ -1655,7 +1700,7 @@ window.__bc={analyse:()=>analyse(),get nodes(){return nodes},get edges(){return 
 <script>
 (function(){const neg=s=>/^\s*[-\u2212]/.test(s);function f(r){r.querySelectorAll(".dm-amx input").forEach(i=>i.classList.toggle("dm-np",!neg(i.value)));r.querySelectorAll(".dm-amx td.dm-ro").forEach(c=>c.classList.toggle("dm-np",!neg(c.textContent)))}["demo","bcdemo"].forEach(id=>{const r=document.getElementById(id);if(!r)return;f(r);new MutationObserver(()=>f(r)).observe(r,{childList:true,subtree:true,characterData:true});r.addEventListener("input",()=>f(r))})})();
 </script>
-<script>(function(){["demo","bcdemo","lfdemo"].forEach(function(id){var p=document.getElementById(id),h=p&&p.previousElementSibling;if(!h||h.tagName!=="H3")return;
+<script>(function(){["demo","bcdemo","lfdemo","djdemo"].forEach(function(id){var p=document.getElementById(id),h=p&&p.previousElementSibling;if(!h||h.tagName!=="H3")return;
 h.classList.add("fold");h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-controls",id);
 function grab(){var ks=['$("#'+id+'")','getElementById("'+id+'")'],r=null;
 [].forEach.call(document.scripts,function(s){if(s.src||r)return;var t=s.textContent,i=-1;
@@ -2162,6 +2207,143 @@ q('[data-p="rst"]').onclick=()=>{SIM.play=false;SIM.t=0;drawAll()};
 window.__lfSim=simRefresh;simRefresh();
 window.__lf={update:()=>update(),analyse:()=>analyse(),get nodes(){return nodes},get edges(){return edges},sim:SIM,pos:pos};
 })()}catch(e){console.error("[lfdemo]",e)}
+</script>
+<script>
+/*Dijkstra shortest path demo*/
+try{(()=>{
+let root=document.getElementById("djdemo");if(!root)return;
+const W=520,H=320,R=19,MAXN=10,LET="ABCDEFGHIJ",INF=Infinity;
+let nodes=[],edges=[],mode="node",src=0,pend=null,step=0,steps=[],timer=0,drag=null,ftm=0;
+const EX=[
+["Undirected graph (lecture example)",[[70,160],[200,80],[200,240],[380,80],[380,240]],[[0,1,4,1],[0,2,2,1],[1,3,5,1],[2,3,8,1],[2,4,10,1],[3,4,2,1],[1,2,1,1]],0],
+["Directed graph with a self-loop",[[70,250],[380,250],[380,70],[70,70]],[[0,1,3],[0,2,.5],[0,3,1],[1,2,2],[2,3,1],[3,2,1],[2,1,.4],[1,1,1]],0],
+["Zero weights and a tie",[[60,160],[190,70],[190,250],[350,70],[350,250]],[[0,1,0],[0,2,2],[1,2,2],[1,3,3],[2,3,1],[3,4,0],[2,4,4]],0],
+["A vertex that cannot be reached",[[70,160],[210,80],[360,160],[210,250]],[[0,1,1],[1,2,2],[3,0,1]],0],
+["Fewer edges is not shorter",[[70,160],[200,70],[330,70],[460,160]],[[0,3,10,1],[0,1,1,1],[1,2,1,1],[2,3,1,1]],0]
+];
+const HINT={node:"Click empty space to add a vertex (up to 10). Drag a vertex to move it.",edge:"Click the tail vertex, then the head vertex (the same vertex twice makes a self-loop). The edge gets the weight typed above, which must be non-negative (0 is allowed). Tick “both ways” for an undirected edge. An existing edge gets the new weight.",src:"Click a vertex to make it the source s.",deln:"Click a vertex to delete it together with its edges.",dele:"Click the tail vertex, then the head vertex of the edge to delete (the direction must match; with “both ways” ticked both directions are deleted)."};
+root.innerHTML=String.raw`<div class="bc-p">
+<div class="bc-d"><b>Dijkstra's algorithm</b> finds, for a given source vertex $s$, the length $\delta(s,v)=\min\sum_{e\in\text{path}}\mathsf{w}(e)$ of a shortest path to every vertex $v$ of a weighted graph $\mathcal{G}=(\mathcal{V},\mathcal{E},\mathsf{w})$, together with a shortest path itself. Build a graph below (or pick an example), choose the source, and step through the algorithm. The demo accepts only <b>non-negative</b> weights, which is exactly the condition under which the algorithm is correct (see the questions below the demo).</div>
+<div class="bc-bar"><button type="button" data-m="node" class="on">Vertex</button><button type="button" data-m="edge">Edge</button><button type="button" data-m="src">Source</button><button type="button" data-m="deln">&times; Delete vertex</button><button type="button" data-m="dele">&times; Delete edge</button><label>weight <input class="bc-w" value="1" inputmode="decimal" aria-label="Edge weight"></label><label><input type="checkbox" class="dj-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-m="clr">Clear</button></div>
+<div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph drawing area"></svg><div class="bc-hint"></div><div class="dj-lg"><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled</span><span><i class="dj-k fr"></i>has a finite d</span><span><i class="dj-k"></i>d = &infin;</span><span><i class="dj-k eh"></i>edge being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div></div>
+<div class="dj-right"></div></div>
+<div class="bc-bar dj-ctl"><button type="button" data-p="rst">&#8634; Reset</button><button type="button" data-p="back">&#9664; Back</button><button type="button" data-p="next">Next &#9654;</button><button type="button" data-p="iter">Next vertex &#9197;</button><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="end">Run to end</button><label>speed <select class="dj-sp"><option value="1700">slow</option><option value="1000" selected>normal</option><option value="450">fast</option></select></label></div>
+<div class="dj-msg" aria-live="polite"></div>
+</div>
+<div class="bc-d dj-alg"><b>The algorithm.</b> Keep a number $d(v)$ for every vertex (the best length found so far) and a set $S$ of settled vertices.<ol><li data-l="1"><b>Initialise:</b> $d(s)=0$, $d(v)=\infty$ for $v\ne s$, $S=\emptyset$.</li><li data-l="2"><b>Select:</b> among the vertices not in $S$ take one, $u$, with the smallest $d(u)$ (ties: the first letter). If all remaining $d$ are $\infty$, stop. Otherwise put $u$ into $S$; $d(u)$ is now final.</li><li data-l="3"><b>Relax:</b> for every edge $u\to v$ of weight $w$ with $v\notin S$: if $d(u)+w&lt;d(v)$, set $d(v)=d(u)+w$ and remember the predecessor $\mathrm{pred}(v)=u$.</li><li data-l="4"><b>Repeat</b> from <i>Select</i> until every vertex is settled or the remaining ones have $d=\infty$ (they are unreachable from $s$). The edges $\mathrm{pred}(v)\to v$ form the shortest-path tree, and following $\mathrm{pred}$ backwards from $v$ gives a shortest path.</li></ol></div>
+<div class="bc-d"><b>Which graphs can Dijkstra's algorithm handle?</b>
+<ul class="dj-q">
+<li><i>Directed or undirected?</i> Both. The algorithm only follows an edge from a vertex $u$ to its head $v$. An undirected edge $\{u,v\}$ of weight $w$ is the same thing as the two directed edges $u\to v$ and $v\to u$, both of weight $w$ (tick &ldquo;both ways&rdquo;; two opposite edges of equal weight are drawn as one plain line). So the rule is not &ldquo;directed graphs only&rdquo;.</li>
+<li><i>Which weights?</i> $\mathsf{w}(e)\ge0$ for every edge (non-negative, i.e. unsigned). Zero is allowed; strictly positive weights are sufficient but not necessary.</li>
+<li><i>Self-loops?</i> Allowed. A loop $u\to u$ of weight $w\ge0$ can never improve anything, since $d(u)+w\ge d(u)$, and a path never repeats a vertex, so no shortest path uses a loop.</li>
+<li><i>Two edges between the same vertices?</i> Only the lightest one in each direction can matter (the demo keeps one edge per ordered pair of vertices).</li>
+<li><i>A negative weight?</i> Not allowed (the demo rejects it), because a settled vertex could later be improved. Example: $s\to a$ of weight $1$, $s\to b$ of weight $3$, $b\to a$ of weight $-5$. The algorithm settles $a$ with $d(a)=1$, but $s\to b\to a$ has length $-2$. In an undirected graph a negative edge $\{u,v\}$ is even a negative cycle $u\to v\to u$. Use the Bellman&ndash;Ford algorithm for negative weights (it requires that no negative cycle can be reached).</li>
+<li><i>A vertex that cannot be reached from $s$?</i> Its $d$ stays $\infty$, and the algorithm stops when only such vertices remain (try the example &ldquo;A vertex that cannot be reached&rdquo;).</li>
+<li><i>Ties?</i> If several unsettled vertices have the same smallest $d$, any of them may be selected (the demo takes the first letter); the lengths found are the same. Because an update needs a <i>strict</i> inequality, a vertex keeps its first predecessor if an equally long route appears later, and a shortest path need not be unique (try the example with zero weights).</li>
+<li><i>Does a shortest path have the fewest edges?</i> No: the last example has a shortest path of three edges although a one-edge path exists.</li>
+</ul></div>
+<div class="bc-d"><b>Why the settled values are final.</b> Let $\mathsf{w}\ge0$. Always $d(v)\ge\delta(s,v)$, because every finite $d(v)$ is the length of an actual path from $s$ to $v$. <i>Claim:</i> when a vertex $u$ is put into $S$, $d(u)=\delta(s,u)$. Suppose $u$ is the first vertex for which this fails, and let $P$ be a shortest $s$&ndash;$u$ path. Since $s\in S$ and $u\notin S$ at that moment, $P$ has a first edge $(x,y)$ with $x\in S$ and $y\notin S$ (possibly $y=u$). As $x$ was settled correctly, $d(x)=\delta(s,x)$, and the edge $(x,y)$ was relaxed when $x$ was settled, so $d(y)\le\delta(s,x)+\mathsf{w}(x,y)=\delta(s,y)$, the last equality because the part of a shortest path up to $y$ is itself a shortest path. Hence $d(y)=\delta(s,y)$. Since the weights are non-negative and $y$ lies on $P$ before (or at) $u$, $\delta(s,y)\le\delta(s,u)$. As $u$ has the smallest $d$ among the vertices outside $S$,
+$$d(u)\le d(y)=\delta(s,y)\le\delta(s,u)\le d(u),$$
+so $d(u)=\delta(s,u)$, a contradiction. Hence every settled value is final. The non-negativity of the weights is used exactly once, in $\delta(s,y)\le\delta(s,u)$; this is where the negative-weight example above breaks. <i>Cost:</i> with $n$ vertices and $m$ edges, each of the $n$ rounds scans at most $n$ vertices and each edge is relaxed once, giving $O(n^2+m)$; a binary heap gives $O((n+m)\log n)$.</div>`;
+const q=s=>root.querySelector(s),svg=q("svg"),hintEl=q(".bc-hint"),rightEl=q(".dj-right"),msgEl=q(".dj-msg"),wIn=q(".bc-w"),bIn=q(".dj-b"),exSel=q(".bc-ex"),spSel=q(".dj-sp"),ctl=q(".dj-ctl");
+exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
+const fmt=x=>x===INF?"∞":String(+(+x).toFixed(6)),r9=x=>Math.round(x*1e9)/1e9,Lt=i=>LET[i];
+const parseW=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
+const eIdx=(a,b)=>edges.findIndex(e=>e.a===a&&e.b===b);
+const ready=()=>nodes.length>=2&&edges.length>0;
+function flash(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);ftm=setTimeout(()=>{hintEl.style.color="";hintEl.textContent=HINT[mode]},3800)}
+function setHint(t){clearTimeout(ftm);hintEl.style.color="";hintEl.textContent=t}
+/* the steps of the algorithm, computed in advance */
+function build(){const n=nodes.length,out=nodes.map(()=>[]);edges.forEach((e,k)=>out[e.a].push(k));out.forEach(l=>l.sort((p,q2)=>edges[p].b-edges[q2].b));
+const d=Array(n).fill(INF),pr=Array(n).fill(-1),pe=Array(n).fill(-1),S=Array(n).fill(false),ord=[],st=[];
+const snap=o=>st.push(Object.assign({d:d.slice(),pr:pr.slice(),pe:pe.slice(),S:S.slice(),ord:ord.slice(),cur:-1,ce:-1,imp:false,line:0,msg:""},o));
+const D=i=>"<i>d</i>("+Lt(i)+")",set=l=>"{"+l.map(Lt).join(", ")+"}";
+d[src]=0;snap({line:1,msg:"Initialisation: <i>d</i>("+Lt(src)+") = 0 for the source "+Lt(src)+", and <i>d</i>(<i>v</i>) = &infin; for every other vertex. Nothing is settled yet."});
+for(;;){let u=-1;for(let i=0;i<n;i++)if(!S[i]&&d[i]<INF&&(u<0||d[i]<d[u]))u=i;
+if(u<0){const rest=[];for(let i=0;i<n;i++)if(!S[i])rest.push(i);
+snap({line:4,msg:rest.length?"Every vertex that is not settled, "+set(rest)+", has <i>d</i> = &infin;: it cannot be reached from "+Lt(src)+". The algorithm stops. The bold edges form the shortest-path tree."
+:"Every vertex is settled. The algorithm stops. The bold edges form the shortest-path tree, and the table lists a shortest path to every vertex."});break}
+S[u]=true;ord.push(u);
+const act=out[u].filter(k=>!S[edges[k].b]),skip=out[u].filter(k=>S[edges[k].b]);
+let m="Select the unsettled vertex with the smallest <i>d</i>: <b>"+Lt(u)+"</b>, with "+D(u)+" = "+fmt(d[u])+". This value is final (see the proof below), so "+Lt(u)+" joins <i>S</i>.";
+if(skip.length)m+=" Edges from "+Lt(u)+" into settled vertices ("+[...new Set(skip.map(k=>Lt(edges[k].b)))].join(", ")+(skip.some(k=>edges[k].b===u)?", including the self-loop":"")+") are skipped, because those distances are already final.";
+m+=act.length?" Next, its "+act.length+" remaining outgoing edge"+(act.length>1?"s are":" is")+" relaxed.":" No edge leaves "+Lt(u)+" to an unsettled vertex, so there is nothing to relax.";
+snap({cur:u,line:2,msg:m});
+for(const k of act){const e=edges[k],v=e.b,c=r9(d[u]+e.w),dv=d[v],base="Relax "+Lt(u)+" &rarr; "+Lt(v)+" (weight "+fmt(e.w)+"): "+D(u)+" + "+fmt(e.w)+" = "+fmt(c)+" compared with "+D(v)+" = "+fmt(dv)+". ";
+if(c<dv){d[v]=c;pr[v]=u;pe[v]=k;snap({cur:u,ce:k,imp:true,line:3,msg:base+"Smaller, so "+D(v)+" becomes "+fmt(c)+" and pred("+Lt(v)+") = "+Lt(u)+"."})}
+else snap({cur:u,ce:k,line:3,msg:base+(c===dv?"Equal, not strictly smaller, so nothing changes (pred("+Lt(v)+") stays "+(pr[v]<0?"undefined":Lt(pr[v]))+").":"Not smaller, so nothing changes.")})}}
+return st}
+/* geometry */
+function geom(k){const e=edges[k],A=nodes[e.a],B=nodes[e.b];
+if(e.a===e.b){const x=A.x,y=A.y;return{d:`M${x-9} ${y-R+2}C${x-30} ${y-R-38} ${x+30} ${y-R-38} ${x+9} ${y-R+2}`,lx:x,ly:y-R-28}}
+const dx=B.x-A.x,dy=B.y-A.y,Ln=Math.hypot(dx,dy)||1,ux=dx/Ln,uy=dy/Ln,o=eIdx(e.b,e.a),cv=o>=0&&edges[o].w!==e.w;
+if(!cv)return{d:`M${A.x+ux*R} ${A.y+uy*R}L${B.x-ux*(R+3)} ${B.y-uy*(R+3)}`,lx:(A.x+B.x)/2,ly:(A.y+B.y)/2};
+const cx=(A.x+B.x)/2-uy*34,cy=(A.y+B.y)/2+ux*34,a1=Math.hypot(cx-A.x,cy-A.y),b1=Math.hypot(cx-B.x,cy-B.y);
+return{d:`M${A.x+(cx-A.x)/a1*R} ${A.y+(cy-A.y)/a1*R}Q${cx} ${cy} ${B.x+(cx-B.x)/b1*(R+3)} ${B.y+(cy-B.y)/b1*(R+3)}`,lx:.25*A.x+.5*cx+.25*B.x,ly:.25*A.y+.5*cy+.25*B.y}}
+const partner=k=>{const e=edges[k],o=eIdx(e.b,e.a);return o>=0&&e.a!==e.b&&edges[o].w===e.w?o:-1};
+const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`;
+function draw(){const s=steps[step],rd=ready();
+let h="<defs>"+mk("djA","var(--mute)")+mk("djH","#f08c00")+mk("djT","var(--blue)")+"</defs>";
+edges.forEach((e,k)=>{const o=partner(k);if(o>=0&&o<k)return;const g=geom(k);h+=`<path d="${g.d}" class="dj-e"${o>=0?"":' marker-end="url(#djA)"'}/>`});
+if(s)edges.forEach((e,k)=>{const v=e.b;if(s.pe[v]===k&&k!==s.ce)h+=`<path d="${geom(k).d}" class="${s.S[v]?"dj-et":"dj-ep"}" marker-end="url(#djT)"/>`});
+if(s&&s.ce>=0)h+=`<path d="${geom(s.ce).d}" class="dj-eh" marker-end="url(#djH)"/>`;
+edges.forEach((e,k)=>{const o=partner(k);if(o>=0&&o<k)return;const g=geom(k);h+=`<text class="dj-wl" x="${g.lx}" y="${g.ly+4}">${fmt(e.w)}</text>`});
+nodes.forEach((p,i)=>{let c="dj-v";if(rd&&s){if(s.cur===i)c+=" cu";else if(s.S[i])c+=" st";else if(s.d[i]<INF)c+=" fr"}
+if(pend===i)c+=" pd";
+if(i===src)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+5}" class="dj-sr"/>`;
+h+=`<circle cx="${p.x}" cy="${p.y}" r="${R}" class="${c}"/><text x="${p.x}" y="${p.y+5}" class="dj-nl${s&&s.S[i]&&s.cur!==i?" w":""}">${Lt(i)}</text>`;
+if(rd&&s)h+=`<text x="${p.x}" y="${Math.min(p.y+R+16,H-4)}" class="dj-dl">${fmt(s.d[i])}</text>`});
+svg.innerHTML=h;
+/* right side */
+const ok=rd&&s;
+[...ctl.querySelectorAll("button,select")].forEach(b=>b.disabled=!ok);
+if(!ok){rightEl.innerHTML='<div class="dj-res">Add at least two vertices and one edge to run Dijkstra’s algorithm.</div>';msgEl.innerHTML="";root.querySelectorAll(".dj-alg li").forEach(l=>l.classList.remove("on"));return}
+const last=steps.length-1;
+q('[data-p="back"]').disabled=step===0;q('[data-p="rst"]').disabled=step===0;["next","iter","end"].forEach(a=>q('[data-p="'+a+'"]').disabled=step===last);
+const path=i=>{const a=[];for(let v=i;v>=0;v=s.pr[v])a.push(Lt(v));return a.reverse().join(" &rarr; ")};
+let t='<div class="dj-S"><i>S</i> = {'+s.ord.map(Lt).join(", ")+'}</div><table class="dj-tb"><thead><tr><th>vertex</th><th><i>d</i></th><th>pred</th><th>shortest path</th></tr></thead><tbody>';
+nodes.forEach((p,i)=>{const cl=s.cur===i?"cu":s.S[i]?"st":s.d[i]<INF?"fr":"";
+t+=`<tr class="${cl}"><td>${Lt(i)}${i===src?' <small>(source)</small>':""}</td><td${s.imp&&s.ce>=0&&edges[s.ce].b===i?' class="hot"':""}>${fmt(s.d[i])}</td><td>${s.pr[i]<0?"&ndash;":Lt(s.pr[i])}</td><td>${s.S[i]?path(i):""}</td></tr>`});
+rightEl.innerHTML=t+"</tbody></table>";
+msgEl.innerHTML="<b>Step "+step+" of "+last+".</b> "+s.msg;
+root.querySelectorAll(".dj-alg li").forEach(l=>l.classList.toggle("on",+l.dataset.l===s.line))}
+function stop(){clearInterval(timer);timer=0;const b=q('[data-p="play"]');if(b)b.innerHTML="&#9654; Play"}
+function changed(){stop();steps=ready()?build():[];step=0;draw()}
+function go(k){step=Math.max(0,Math.min(steps.length-1,k));draw()}
+function start(){const b=q('[data-p="play"]');b.innerHTML="&#9208; Pause";timer=setInterval(()=>{if(step>=steps.length-1){stop();return}go(step+1);if(step>=steps.length-1)stop()},+spSel.value)}
+q('[data-p="next"]').onclick=()=>{stop();go(step+1)};
+q('[data-p="back"]').onclick=()=>{stop();go(step-1)};
+q('[data-p="rst"]').onclick=()=>{stop();go(0)};
+q('[data-p="end"]').onclick=()=>{stop();go(steps.length-1)};
+q('[data-p="iter"]').onclick=()=>{stop();let j=step+1;while(j<steps.length-1&&steps[j].line!==2)j++;go(j)};
+q('[data-p="play"]').onclick=()=>{if(timer){stop();return}if(step>=steps.length-1)go(0);start()};
+spSel.onchange=()=>{if(timer){stop();start()}};
+/* editing */
+function delNode(i){edges=edges.filter(e=>e.a!==i&&e.b!==i).map(e=>({a:e.a>i?e.a-1:e.a,b:e.b>i?e.b-1:e.b,w:e.w}));nodes.splice(i,1);src=src===i?0:src>i?src-1:src;if(src>=nodes.length)src=0}
+function addEdge(a,b,w){const f=(x,y)=>{const k=eIdx(x,y);if(k>=0)edges[k].w=w;else edges.push({a:x,b:y,w})};f(a,b);if(bIn.checked&&a!==b)f(b,a)}
+const svgPt=ev=>{const b=svg.getBoundingClientRect();return[(ev.clientX-b.left)*W/b.width,(ev.clientY-b.top)*H/b.height]};
+const nodeAt=(x,y)=>{for(let i=nodes.length-1;i>=0;i--)if(Math.hypot(nodes[i].x-x,nodes[i].y-y)<=R+5)return i;return-1};
+const clamp=(x,y)=>[Math.max(R+8,Math.min(W-R-8,x)),Math.max(R+40,Math.min(H-R-22,y))];
+svg.addEventListener("pointerdown",ev=>{const[x,y]=svgPt(ev),i=nodeAt(x,y);
+if(mode==="node"){if(i>=0){drag={i,mv:false,dx:x-nodes[i].x,dy:y-nodes[i].y};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
+else if(nodes.length>=MAXN)flash("At most "+MAXN+" vertices.");
+else{const[cx,cy]=clamp(x,y);nodes.push({x:cx,y:cy});if(nodes.length===1)src=0;changed()}return}
+if(i<0){if(pend!==null){pend=null;setHint(HINT[mode]);draw()}return}
+if(mode==="src"){src=i;changed();return}
+if(mode==="deln"){delNode(i);pend=null;changed();return}
+if(pend===null){pend=i;setHint("Now click the head vertex"+(mode==="edge"?" of the new edge":" of the edge to delete")+" from "+Lt(i)+" (click "+Lt(i)+" again for a self-loop"+(mode==="dele"?"; the loop is deleted":"")+").");draw();return}
+const a=pend;pend=null;
+if(mode==="edge"){const w=parseW(wIn.value);if(w===null||w<0||w>1e6){flash(w!==null&&w<0?"A negative weight is not allowed: Dijkstra’s algorithm needs weights ≥ 0.":"Enter a non-negative number as the weight.");draw();return}addEdge(a,i,w);setHint(HINT[mode]);changed()}
+else{const k=eIdx(a,i);let del=false;if(k>=0){edges.splice(k,1);del=true}if(bIn.checked&&a!==i){const k2=eIdx(i,a);if(k2>=0){edges.splice(k2,1);del=true}}if(!del)flash("There is no such edge.");else setHint(HINT[mode]);changed()}});
+svg.addEventListener("pointermove",ev=>{if(!drag)return;const[x,y]=svgPt(ev),[cx,cy]=clamp(x-drag.dx,y-drag.dy);drag.mv=true;nodes[drag.i].x=cx;nodes[drag.i].y=cy;draw()});
+const dend=()=>{drag=null};svg.addEventListener("pointerup",dend);svg.addEventListener("pointercancel",dend);
+root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="clr"){nodes=[];edges=[];src=0;pend=null;exSel.selectedIndex=0;setHint(HINT[mode]);changed();return}
+mode=m;pend=null;root.querySelectorAll(".bc-bar [data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m));setHint(HINT[m]);draw()});
+wIn.addEventListener("input",()=>{const w=parseW(wIn.value);wIn.classList.toggle("bad",w===null||w<0);if(w!==null&&w<0)flash("A negative weight is not allowed: Dijkstra’s algorithm needs weights ≥ 0.");else if(w===null&&wIn.value.trim()!=="")flash("Enter a non-negative number as the weight.");else setHint(HINT[mode])});
+exSel.onchange=()=>{const a=EX[+exSel.value];if(!a){return}
+nodes=a[1].map(p=>({x:p[0],y:p[1]}));edges=[];a[2].forEach(t=>{edges.push({a:t[0],b:t[1],w:t[2]});if(t[3])edges.push({a:t[1],b:t[0],w:t[2]})});src=a[3];pend=null;changed()};
+setHint(HINT.node);changed();
+})()}catch(e){console.error("[djdemo]",e)}
 </script>
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
