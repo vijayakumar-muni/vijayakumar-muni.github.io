@@ -380,8 +380,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 @media(max-width:760px){.dj-main{grid-template-columns:minmax(0,1fr)}}
 .dj-ep,.dj-et,.dj-eh{fill:none;stroke-linecap:round}
 .dj-ep{stroke:#f08c00;stroke-width:1.8;stroke-dasharray:5 4}
-.dj-et{stroke:var(--blue);stroke-width:2.8}
-.dj-eh{stroke:#f08c00;stroke-width:2.8}
+.dj-et{stroke:var(--blue);stroke-width:1.2}
+.dj-eh{stroke:#f08c00;stroke-width:1.2}
 .dj-v{stroke-width:1;cursor:pointer}
 .dj-v.pd{stroke:var(--blue);stroke-width:4}
 .dj-rs{fill:none;stroke:var(--blue);stroke-width:3;pointer-events:none}
@@ -396,7 +396,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-k.cu{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #f08c00}
 .dj-k.st{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blue)}
 .dj-k.fr{outline:2px dashed #f08c00;outline-offset:2px}
-.dj-k.eh,.dj-k.et{border:0;border-radius:2px;width:1.1rem;height:.25rem}
+.dj-k.eh,.dj-k.et{border:0;border-radius:2px;width:1.1rem;height:2px}
 .dj-k.eh{background:#f08c00}
 .dj-k.et{background:var(--blue)}
 .dj-S{font-size:.86rem;margin-bottom:.4rem}
@@ -2229,7 +2229,7 @@ const HINT={lead:"Click an agent to make it the leader (there is only one). The 
 root.innerHTML=String.raw`<div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#djBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="djHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#djHH)"/><circle cx="12" cy="12" r="7" fill="url(#djHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><button type="button" data-m="deled">&#10005; Delete communication</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-m="clr">Clear</button></div>
 <div class="bc-hint"></div>
-<div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg><div class="dj-lg"><span><i class="dj-k so"></i>leader</span><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled (blue ring)</span><span><i class="dj-k fr"></i>finite d, not settled (dashed ring)</span><span><i class="dj-k"></i>d = &infin;</span><span><i class="dj-k eh"></i>communication being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div></div>
+<div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg><div class="dj-lg"><span><i class="dj-k so"></i>leader</span><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled</span><span><i class="dj-k fr"></i>finite d, not settled</span><span><i class="dj-k"></i>d = &infin;</span><span><i class="dj-k eh"></i>communication being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div></div>
 <div class="dj-right"><div class="dj-rt"></div><div class="dj-msg" aria-live="polite"></div></div></div>
 <div class="bc-bar dj-ctl"><button type="button" data-p="rst">&#8634; Reset</button><button type="button" data-p="back">&#9664; Back</button><button type="button" data-p="next">Next &#9654;</button><button type="button" data-p="iter">Next agent &#9197;</button><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="end">Run to end</button><label>speed <select class="dj-sp"><option value="1700">slow</option><option value="1000" selected>normal</option><option value="450">fast</option></select></label></div>
 </div>`;
@@ -2249,8 +2249,8 @@ const D=i=>"<i>d</i>("+Lt(i)+")",set=l=>"{"+l.map(Lt).join(", ")+"}";
 d[src]=0;snap({line:1,msg:"Initialisation: <i>d</i>("+Lt(src)+") = 0 for the leader "+Lt(src)+", and <i>d</i>(<i>v</i>) = &infin; for every other agent. Nothing is settled yet."});
 for(;;){let u=-1;for(let i=0;i<n;i++)if(!S[i]&&d[i]<INF&&(u<0||d[i]<d[u]))u=i;
 if(u<0){const rest=[];for(let i=0;i<n;i++)if(!S[i])rest.push(i);
-snap({line:4,msg:rest.length?"Every agent that is not settled, "+set(rest)+", has <i>d</i> = &infin;: it cannot be reached from "+Lt(src)+". The algorithm stops. The bold communications form the shortest-path tree."
-:"Every agent is settled. The algorithm stops. The bold communications form the shortest-path tree, and the table lists a shortest path to every agent."});break}
+snap({line:4,msg:rest.length?"Every agent that is not settled, "+set(rest)+", has <i>d</i> = &infin;: it cannot be reached from "+Lt(src)+". The algorithm stops. The blue communications form the shortest-path tree."
+:"Every agent is settled. The algorithm stops. The blue communications form the shortest-path tree, and the table lists a shortest path to every agent."});break}
 S[u]=true;ord.push(u);
 const act=out[u].filter(k=>!S[edges[k].b]),skip=out[u].filter(k=>S[edges[k].b]);
 let m="Select the unsettled agent with the smallest <i>d</i>: <b>"+Lt(u)+"</b>, with "+D(u)+" = "+fmt(d[u])+". This value is final (see the proof below), so "+Lt(u)+" joins <i>S</i>.";
@@ -2282,7 +2282,7 @@ return{d:curved?`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`:`M${x1} ${y1}L${x2} ${y2}
 const bl=(id,a,b,c)=>`<radialGradient id="${id}" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
 const mk=(id,c,m)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${m}" markerHeight="${m}" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`;
 function draw(){const s=steps[step],rd=ready(),GR="#1f9d55";
-let h="<defs>"+mk("djG",GR,5)+mk("djH","#f08c00",2.3)+mk("djT","var(--blue)",2.3)+bl("djBA","#fffbe8","#f2b92c","#a8780f")+bl("djHot","#ffffff","#ffd54a","#d9981a")+'<radialGradient id="djHalo"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs>';
+let h="<defs>"+mk("djG",GR,5)+mk("djH","#f08c00",5)+mk("djT","var(--blue)",5)+bl("djBA","#fffbe8","#f2b92c","#a8780f")+bl("djHot","#ffffff","#ffd54a","#d9981a")+'<radialGradient id="djHalo"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs>';
 const G=edges.map((e,k)=>geom(k));
 edges.forEach((e,k)=>{h+=`<path d="${G[k].d}" fill="none" stroke="${GR}" stroke-width="1.2" marker-end="url(#djG)"/>`});
 if(rd&&s){edges.forEach((e,k)=>{const v=e.b;if(s.pe[v]===k&&k!==s.ce)h+=s.S[v]?`<path d="${G[k].d}" class="dj-et" marker-end="url(#djT)"/>`:`<path d="${G[k].d}" class="dj-ep"/>`});
