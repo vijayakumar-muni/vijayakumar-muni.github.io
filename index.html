@@ -384,18 +384,18 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-eh{stroke:#f08c00;stroke-width:1.2}
 .dj-v{stroke-width:1;cursor:pointer}
 .dj-v.pd{stroke:var(--blue);stroke-width:4}
-.dj-rs{fill:none;stroke:var(--blue);stroke-width:3;pointer-events:none}
-.dj-rf{fill:none;stroke:#f08c00;stroke-width:2.2;stroke-dasharray:4 3;pointer-events:none}
-.dj-rc{fill:none;stroke:#f08c00;stroke-width:3.4;pointer-events:none}
+.dj-rs{fill:none;stroke:var(--blue);stroke-width:1.2;pointer-events:none}
+.dj-rf{fill:none;stroke:#f08c00;stroke-width:1.2;stroke-dasharray:4 3;pointer-events:none}
+.dj-rc{fill:none;stroke:#f08c00;stroke-width:1.2;pointer-events:none}
 .dj-nl{fill:#2a1c00;font:400 17px MJXTEX,"Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,246,214,.75);stroke-width:2px}
 .dj-dl{font:600 12px Inter,sans-serif;text-anchor:middle;fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;pointer-events:none}
 .dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);margin-top:.35rem}
 .dj-lg span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
 .dj-k{display:inline-block;width:.85rem;height:.85rem;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fffbe8,#f2b92c 45%,#a8780f);border:1px solid #8a6410}
 .dj-k.so{background:radial-gradient(circle at 34% 32%,#fff,#ffd54a 45%,#d9981a);border-color:#e0a21a;box-shadow:0 0 6px 3px #ffd24a}
-.dj-k.cu{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #f08c00}
-.dj-k.st{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blue)}
-.dj-k.fr{outline:2px dashed #f08c00;outline-offset:2px}
+.dj-k.cu{box-shadow:0 0 0 2px var(--bg),0 0 0 3px #f08c00}
+.dj-k.st{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--blue)}
+.dj-k.fr{outline:1px dashed #f08c00;outline-offset:2px}
 .dj-k.eh,.dj-k.et{border:0;border-radius:2px;width:1.1rem;height:2px}
 .dj-k.eh{background:#f08c00}
 .dj-k.et{background:var(--blue)}
@@ -410,7 +410,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-res{font-size:.85rem;color:var(--mute)}
 .dj-right{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;display:flex;flex-direction:column}
 .dj-rt{flex:1}
-.dj-msg{margin-top:.7rem;padding-top:.55rem;border-top:1px solid var(--line);font-size:.86rem;line-height:1.55}
+.dj-msg{margin-top:.7rem;padding-top:.55rem;border-top:1px solid var(--line);font-size:.86rem;line-height:1.55;text-align:justify}
 .dj-msg:empty{display:none}
 .dj-alg ol{margin:.35rem 0 0;padding-left:1.5rem}
 .dj-alg li{margin:.2rem 0;padding:.15rem .4rem;border-radius:6px}
@@ -2219,23 +2219,23 @@ let root=document.getElementById("djdemo");if(!root)return;
 const W=520,H=320,R=18,MAXN=10,LET="ABCDEFGHIJ",INF=Infinity;
 let nodes=[],edges=[],mode="node",src=0,pend=null,step=0,steps=[],timer=0,drag=null,ftm=0;
 const EX=[
-["Undirected graph (lecture example)",[[70,160],[200,80],[200,240],[380,80],[380,240]],[[0,1,4,1],[0,2,2,1],[1,3,5,1],[2,3,8,1],[2,4,10,1],[3,4,2,1],[1,2,1,1]],0],
-["Directed graph with a self-loop",[[70,250],[380,250],[380,70],[70,70]],[[0,1,3],[0,2,.5],[0,3,1],[1,2,2],[2,3,1],[3,2,1],[2,1,.4],[1,1,1]],0],
+["Undirected network",[[70,160],[200,80],[200,240],[380,80],[380,240]],[[0,1,4,1],[0,2,2,1],[1,3,5,1],[2,3,8,1],[2,4,10,1],[3,4,2,1],[1,2,1,1]],0],
+["Directed network with a self-communication",[[70,250],[380,250],[380,70],[70,70]],[[0,1,3],[0,2,.5],[0,3,1],[1,2,2],[2,3,1],[3,2,1],[2,1,.4],[1,1,1]],0],
 ["A tie between two shortest paths",[[60,160],[190,70],[190,250],[350,160],[470,160]],[[0,1,1],[0,2,1],[1,3,2],[2,3,2],[3,4,1]],0],
 ["An agent that cannot be reached",[[70,160],[210,80],[360,160],[210,250]],[[0,1,1],[1,2,2],[3,0,1]],0],
-["Fewer edges is not shorter",[[70,160],[200,70],[330,70],[460,160]],[[0,3,10,1],[0,1,1,1],[1,2,1,1],[2,3,1,1]],0]
+["Fewer communications is not shorter",[[70,160],[200,70],[330,70],[460,160]],[[0,3,10,1],[0,1,1,1],[1,2,1,1],[2,3,1,1]],0]
 ];
-const HINT={lead:"Click an agent to make it the leader (there is only one). The shortest paths are computed from the leader to every other agent.",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it, and negative weights are not allowed. Tick \u201cboth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cboth ways\u201d ticked both directions are deleted)."};
+const HINT={lead:"Click an agent to make it the leader. The shortest paths are computed from the leader to every other agent.",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above; weight 0 removes it, and negative weights are not allowed. Tick \u201cboth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cboth ways\u201d ticked both directions are deleted)."};
 root.innerHTML=String.raw`<div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#djBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="djHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#djHH)"/><circle cx="12" cy="12" r="7" fill="url(#djHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><button type="button" data-m="deled">&#10005; Delete communication</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-m="clr">Clear</button></div>
 <div class="bc-hint"></div>
-<div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg><div class="dj-lg"><span><i class="dj-k so"></i>leader</span><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled</span><span><i class="dj-k fr"></i>finite d, not settled</span><span><i class="dj-k"></i>d = &infin;</span><span><i class="dj-k eh"></i>communication being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div></div>
+<div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg><div class="dj-lg"><span><i class="dj-k so"></i>leader</span><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled (blue ring)</span><span><i class="dj-k fr"></i>finite $d$, not settled (dashed ring)</span><span><i class="dj-k"></i>$d=\infty$</span><span><i class="dj-k eh"></i>communication being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div></div>
 <div class="dj-right"><div class="dj-rt"></div><div class="dj-msg" aria-live="polite"></div></div></div>
 <div class="bc-bar dj-ctl"><button type="button" data-p="rst">&#8634; Reset</button><button type="button" data-p="back">&#9664; Back</button><button type="button" data-p="next">Next &#9654;</button><button type="button" data-p="iter">Next agent &#9197;</button><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="end">Run to end</button><label>speed <select class="dj-sp"><option value="1700">slow</option><option value="1000" selected>normal</option><option value="450">fast</option></select></label></div>
 </div>`;
 const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".dj-rt"),msgEl=q(".dj-msg"),wIn=q(".bc-w"),bIn=q(".bc-b"),exSel=q(".bc-ex"),spSel=q(".dj-sp"),ctl=q(".dj-ctl");
 exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
-const fmt=x=>x===INF?"∞":String(+(+x).toFixed(6)),r9=x=>Math.round(x*1e9)/1e9,Lt=i=>String(i+1);
+const fmt=x=>x===INF?"∞":String(+(+x).toFixed(6)),r9=x=>Math.round(x*1e9)/1e9,Lt=i=>String(i+1),fmtM=x=>x===INF?"\\infty":fmt(x);
 const parseW=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
 const eIdx=(a,b)=>edges.findIndex(e=>e.a===a&&e.b===b);
 const ready=()=>nodes.length>=2&&edges.length>0;
@@ -2245,21 +2245,21 @@ function setHint(t){clearTimeout(ftm);hintEl.style.color="";hintEl.textContent=t
 function build(){const n=nodes.length,out=nodes.map(()=>[]);edges.forEach((e,k)=>out[e.a].push(k));out.forEach(l=>l.sort((p,q2)=>edges[p].b-edges[q2].b));
 const d=Array(n).fill(INF),pr=Array(n).fill(-1),pe=Array(n).fill(-1),S=Array(n).fill(false),ord=[],st=[];
 const snap=o=>st.push(Object.assign({d:d.slice(),pr:pr.slice(),pe:pe.slice(),S:S.slice(),ord:ord.slice(),cur:-1,ce:-1,imp:false,line:0,msg:""},o));
-const D=i=>"<i>d</i>("+Lt(i)+")",set=l=>"{"+l.map(Lt).join(", ")+"}";
-d[src]=0;snap({line:1,msg:"Initialisation: <i>d</i>("+Lt(src)+") = 0 for the leader "+Lt(src)+", and <i>d</i>(<i>v</i>) = &infin; for every other agent. Nothing is settled yet."});
+const D=i=>"d("+Lt(i)+")",setM=l=>"$\\{"+l.map(Lt).join(",\\ ")+"\\}$";
+d[src]=0;snap({line:1,msg:"Initialisation: $d("+Lt(src)+")=0$ for the leader "+Lt(src)+", and $d(v)=\\infty$ for every other agent. Nothing is settled yet."});
 for(;;){let u=-1;for(let i=0;i<n;i++)if(!S[i]&&d[i]<INF&&(u<0||d[i]<d[u]))u=i;
 if(u<0){const rest=[];for(let i=0;i<n;i++)if(!S[i])rest.push(i);
-snap({line:4,msg:rest.length?"Every agent that is not settled, "+set(rest)+", has <i>d</i> = &infin;: it cannot be reached from "+Lt(src)+". The algorithm stops. The blue communications form the shortest-path tree."
+snap({line:4,msg:rest.length?"Every agent that is not settled, "+setM(rest)+", has $d=\\infty$: it cannot be reached from "+Lt(src)+". The algorithm stops. The blue communications form the shortest-path tree."
 :"Every agent is settled. The algorithm stops. The blue communications form the shortest-path tree, and the table lists a shortest path to every agent."});break}
 S[u]=true;ord.push(u);
 const act=out[u].filter(k=>!S[edges[k].b]),skip=out[u].filter(k=>S[edges[k].b]);
-let m="Select the unsettled agent with the smallest <i>d</i>: <b>"+Lt(u)+"</b>, with "+D(u)+" = "+fmt(d[u])+". This value is final (see the proof below), so "+Lt(u)+" joins <i>S</i>.";
+let m="Select the unsettled agent with the smallest $d$: <b>"+Lt(u)+"</b>, with $"+D(u)+"="+fmtM(d[u])+"$. This value is final (see the proof below), so "+Lt(u)+" joins $S$.";
 if(skip.length)m+=" Communications from "+Lt(u)+" to settled agents ("+[...new Set(skip.map(k=>Lt(edges[k].b)))].join(", ")+(skip.some(k=>edges[k].b===u)?", including the self-loop":"")+") are skipped, because those distances are already final.";
 m+=act.length?" Next, its "+act.length+" remaining outgoing communication"+(act.length>1?"s are":" is")+" relaxed.":" No communication leaves "+Lt(u)+" to an unsettled agent, so there is nothing to relax.";
 snap({cur:u,line:2,msg:m});
-for(const k of act){const e=edges[k],v=e.b,c=r9(d[u]+e.w),dv=d[v],base="Relax "+Lt(u)+" &rarr; "+Lt(v)+" (weight "+fmt(e.w)+"): "+D(u)+" + "+fmt(e.w)+" = "+fmt(c)+" compared with "+D(v)+" = "+fmt(dv)+". ";
-if(c<dv){d[v]=c;pr[v]=u;pe[v]=k;snap({cur:u,ce:k,imp:true,line:3,msg:base+"Smaller, so "+D(v)+" becomes "+fmt(c)+" and pred("+Lt(v)+") = "+Lt(u)+"."})}
-else snap({cur:u,ce:k,line:3,msg:base+(c===dv?"Equal, not strictly smaller, so nothing changes (pred("+Lt(v)+") stays "+(pr[v]<0?"undefined":Lt(pr[v]))+").":"Not smaller, so nothing changes.")})}}
+for(const k of act){const e=edges[k],v=e.b,c=r9(d[u]+e.w),dv=d[v],base="Relax $"+Lt(u)+"\\to "+Lt(v)+"$ (weight "+fmt(e.w)+"): $"+D(u)+"+"+fmt(e.w)+"="+fmtM(c)+"$ compared with $"+D(v)+"="+fmtM(dv)+"$. ";
+if(c<dv){d[v]=c;pr[v]=u;pe[v]=k;snap({cur:u,ce:k,imp:true,line:3,msg:base+"Smaller, so $"+D(v)+"$ becomes "+fmt(c)+" and $\\mathrm{pred}("+Lt(v)+")="+Lt(u)+"$."})}
+else snap({cur:u,ce:k,line:3,msg:base+(c===dv?"Equal, not strictly smaller, so nothing changes ($\\mathrm{pred}("+Lt(v)+")$ stays "+(pr[v]<0?"undefined":Lt(pr[v]))+").":"Not smaller, so nothing changes.")})}}
 return st}
 /* geometry: the same as in the earlier demos */
 const loopGeom=k=>{const n=nodes[k],conn=new Set();edges.forEach(e=>{if(e.a==k&&e.b!=k)conn.add(e.b);if(e.b==k&&e.a!=k)conn.add(e.a)});
@@ -2295,7 +2295,7 @@ else if(stl)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rs"/>`;
 else if(fr)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rf"/>`;
 h+=`<circle class="dj-v${pend===i?" pd":""}" cx="${p.x}" cy="${p.y}" r="${R}" fill="url(#${so?"djHot":"djBA"})" stroke="${so?"#e0a21a":"#8a6410"}"/><text x="${p.x}" y="${p.y+6}" class="dj-nl">${Lt(i)}</text>`;
 if(rd&&s)h+=`<text x="${p.x}" y="${Math.min(p.y+R+16,H-4)}" class="dj-dl">${fmt(s.d[i])}</text>`});
-if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a graph</text>`;svg.innerHTML=h;
+if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;svg.innerHTML=h;
 /* right side */
 const ok=rd&&s;
 [...ctl.querySelectorAll("button,select")].forEach(b=>b.disabled=!ok);
@@ -2303,11 +2303,11 @@ if(!ok){rightEl.innerHTML='<div class="dj-res">Add at least two agents and a com
 const last=steps.length-1;
 q('[data-p="back"]').disabled=step===0;q('[data-p="rst"]').disabled=step===0;["next","iter","end"].forEach(a=>q('[data-p="'+a+'"]').disabled=step===last);
 const path=i=>{const a=[];for(let v=i;v>=0;v=s.pr[v])a.push(Lt(v));return a.reverse().join(" &rarr; ")};
-let t='<div class="dj-S"><i>S</i> = {'+s.ord.map(Lt).join(", ")+'}</div><table class="dj-tb"><thead><tr><th>agent</th><th><i>d</i></th><th>pred</th><th>shortest path</th></tr></thead><tbody>';
+let t='<div class="dj-S">$S=\\{'+s.ord.map(Lt).join(",\\ ")+'\\}$</div><table class="dj-tb"><thead><tr><th>agent</th><th>$d$</th><th>pred</th><th>shortest path</th></tr></thead><tbody>';
 nodes.forEach((p,i)=>{const cl=s.cur===i?"cu":s.S[i]?"st":s.d[i]<INF?"fr":"";
-t+=`<tr class="${cl}"><td>${Lt(i)}${i===src?' <small>(leader)</small>':""}</td><td${s.imp&&s.ce>=0&&edges[s.ce].b===i?' class="hot"':""}>${fmt(s.d[i])}</td><td>${s.pr[i]<0?"&ndash;":Lt(s.pr[i])}</td><td>${s.S[i]?path(i):""}</td></tr>`});
+t+=`<tr class="${cl}"><td>${Lt(i)}${i===src?' <small>(leader)</small>':""}</td><td${s.imp&&s.ce>=0&&edges[s.ce].b===i?' class="hot"':""}>${s.d[i]===INF?"$\\infty$":fmt(s.d[i])}</td><td>${s.pr[i]<0?"&ndash;":Lt(s.pr[i])}</td><td>${s.S[i]?path(i):""}</td></tr>`});
 rightEl.innerHTML=t+"</tbody></table>";
-msgEl.innerHTML="<b>Step "+step+" of "+last+".</b> "+s.msg;
+msgEl.innerHTML="<b>Step "+step+" of "+last+".</b> "+s.msg;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([rightEl,msgEl]).catch(()=>{})}catch(_){}}
 root.querySelectorAll(".dj-alg li").forEach(l=>l.classList.toggle("on",+l.dataset.l===s.line))}
 function stop(){clearInterval(timer);timer=0;const b=q('[data-p="play"]');if(b)b.innerHTML="&#9654; Play"}
 function changed(){stop();steps=ready()?build():[];step=0;draw()}
