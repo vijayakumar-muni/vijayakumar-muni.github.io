@@ -388,8 +388,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-rf{fill:none;stroke:#f08c00;stroke-width:1.2;stroke-dasharray:4 3;pointer-events:none}
 .dj-rc{fill:none;stroke:#f08c00;stroke-width:1.2;pointer-events:none}
 .dj-nl{fill:#2a1c00;font:400 17px MJXTEX,"Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,246,214,.75);stroke-width:2px}
-.dj-inf{fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
-.dj-dl{font:600 12px Inter,sans-serif;text-anchor:middle;fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;pointer-events:none}
+.dj-inf{fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.dj-dl{font:400 12px Inter,sans-serif;text-anchor:middle;fill:var(--blue);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
 .dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);margin-top:.35rem}
 .dj-lg span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
 .dj-k{display:inline-block;width:.85rem;height:.85rem;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fffbe8,#f2b92c 45%,#a8780f);border:1px solid #8a6410}
@@ -2297,7 +2297,7 @@ if(cu)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rc"/>`;
 else if(stl)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rs"/>`;
 else if(fr)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rf"/>`;
 h+=`<circle class="dj-v${pend===i?" pd":""}" cx="${p.x}" cy="${p.y}" r="${R}" fill="url(#${so?"djHot":"djBA"})" stroke="${so?"#e0a21a":"#8a6410"}"/><text x="${p.x}" y="${p.y+6}" class="dj-nl">${Lt(i)}</text>`;
-if(rd&&s){const ly=Math.min(p.y+R+16,H-4);h+=s.d[i]===INF?`<path class="dj-inf" transform="translate(${p.x-8.5} ${ly+2}) scale(.017 -.017)" d="${INFP}"/>`:`<text x="${p.x}" y="${ly}" class="dj-dl">${fmt(s.d[i])}</text>`}});
+if(rd&&s){const ly=Math.min(p.y+R+16,H-4);h+=s.d[i]===INF?`<path class="dj-inf" transform="translate(${p.x-6} ${ly+1.8}) scale(.012 -.012)" d="${INFP}"/>`:`<text x="${p.x}" y="${ly}" class="dj-dl">${fmt(s.d[i])}</text>`}});
 if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;svg.innerHTML=h;
 /* right side */
 const ok=rd&&s;
