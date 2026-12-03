@@ -2349,11 +2349,9 @@ setHint(HINT.node);changed();
 })()}catch(e){console.error("[djdemo]",e)}
 </script>
 <script>
-(function(){function one(b){if(b.matches("h3.fold"))b.title=b.getAttribute("aria-expanded")==="true"?"Click to collapse":"Click to expand";
-else if(b.dataset.m==="clr"||b.dataset.a==="clr")b.title="Clear all agents and communications"}
-var busy=0;function scan(){busy=0;document.querySelectorAll("h3.fold,#demo [data-m=clr],#bcdemo [data-a=clr],#lfdemo [data-a=clr],#djdemo [data-m=clr]").forEach(one)}
+(function(){var busy=0;function scan(){busy=0;document.querySelectorAll("h3.fold").forEach(function(h){h.title=h.getAttribute("aria-expanded")==="true"?"Click to reset and collapse":"Click to expand"})}
 function sched(){if(!busy){busy=1;requestAnimationFrame(scan)}}
-scan();new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-expanded"]})})();
+scan();new MutationObserver(sched).observe(document.body,{subtree:true,attributes:true,attributeFilter:["aria-expanded"]})})();
 </script>
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
