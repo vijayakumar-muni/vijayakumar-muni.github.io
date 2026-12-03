@@ -425,10 +425,10 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-q{margin:.3rem 0 0;padding-left:1.2rem}
 .dj-q li{margin:.35rem 0}
 /*Linear regression demo*/
-#lrdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;--ln:#e03131}
+#lrdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;--ln:#7c3aed}
 #lrdemo[hidden]{display:none!important}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #lrdemo{--ln:#ff8787}}
-:root[data-theme=dark] #lrdemo{--ln:#ff8787}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #lrdemo{--ln:#a78bfa}}
+:root[data-theme=dark] #lrdemo{--ln:#a78bfa}
 #lrdemo>.bc-p{margin-bottom:.4rem}
 #lrdemo .bc-p>.bc-bar{gap:.3rem}
 #lrdemo .bc-p>.bc-bar button{padding-left:.6rem;padding-right:.6rem}
@@ -441,13 +441,13 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-tt{font:400 10px Inter,sans-serif;fill:var(--mute);text-anchor:middle;pointer-events:none}
 .lr-tt.lr-tl{text-anchor:end}
 .lr-al{font:italic 400 14px "Times New Roman",serif;fill:var(--mute);pointer-events:none}
-.lr-pt{fill:var(--blue);stroke:var(--bg);stroke-width:1;cursor:pointer}
+.lr-pt{stroke:#8a6410;stroke-width:.5;cursor:pointer}
 .lr-ln{stroke:var(--ln);stroke-width:1.6;pointer-events:none}
 .lr-rd{stroke:#f08c00;stroke-width:1.1;stroke-dasharray:3 2;pointer-events:none}
 .lr-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);padding-left:2px;margin-top:.35rem}
 .lr-lg>span{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
 .lr-k{display:inline-block}
-.lr-k.pt{width:.6rem;height:.6rem;border-radius:50%;background:var(--blue)}
+.lr-k.pt{width:.6rem;height:.6rem;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fffbe8,#f2b92c 45%,#a8780f);border:1px solid #8a6410}
 .lr-k.ln{width:1.1rem;height:2px;background:var(--ln)}
 .lr-k.rd{width:1.1rem;height:0;border-top:1.5px dashed #f08c00}
 .lr-right{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-size:.84rem;min-width:0;overflow-x:auto}
@@ -463,7 +463,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-in{width:5.2rem;font:400 .82rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.1rem .35rem}
 .lr-in.bad{border-color:#d63030;background:rgba(214,48,48,.12)}
 .lr-x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:.8rem}
-.lr-ad{margin-top:.6rem}  
+.lr-ad{margin-top:.6rem} 
 .sub.fold{display:block;width:fit-content;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
@@ -2414,11 +2414,11 @@ const EX=[
 ];
 const HINT={add:"Click on the plot to add a point (up to "+MAXN+"); drag a point to move it. The table below can be edited as well.",del:"Click a point to delete it."};
 root.innerHTML=String.raw`<div class="bc-p">
-<div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="var(--blue)"/></svg> Point</button><button type="button" data-m="del">&#10005; Delete point</button><select class="bc-ex" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs" checked> residuals</label><button type="button" data-a="clr">Clear</button></div>
+<div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#lrBI)" stroke="#8a6410" stroke-width=".8"/></svg> Point</button><button type="button" data-m="del">&#10005; Delete point</button><select class="bc-ex" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs" checked> residuals</label><button type="button" data-a="clr">Clear</button></div>
 <div class="bc-hint"></div>
 <div class="lr-main"><div class="lr-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k ln"></i>best straight line</span><span><i class="lr-k rd"></i>residual</span></div></div>
 <div class="lr-right"></div></div>
-<div class="lr-tw" hidden><table class="lr-tb"><thead><tr><th>$i$</th><th>$x_i$</th><th>$y_i$</th><th>$\tilde{y}_i$</th><th>$e_i=y_i-\tilde{y}_i$</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="lr-tw" hidden><table class="lr-tb"><thead><tr><th>$i$ (observation)</th><th>$x_i$ (regressor-1)</th><th>$y_i$ (response-1)</th><th>$\tilde{y}_i$ (predicted response)</th><th>$e_i=y_i-\tilde{y}_i$ (residual)</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
 </div>`;
 const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".lr-right"),tw=q(".lr-tw"),body=q(".lr-tb tbody"),exSel=q(".bc-ex"),rsBox=q(".lr-rs");
@@ -2438,7 +2438,7 @@ if(same){const d=1+mx*mx;b0=my/d;b1=my*mx/d}
 else{let Sxx=0,Sxy=0;for(const p of pts){Sxx+=(p.x-mx)*(p.x-mx);Sxy+=(p.x-mx)*(p.y-my)}b1=Sxy/Sxx;b0=my-b1*mx}
 let se=0,sse=0,syt=0;for(const p of pts){const t=b0+b1*p.x,e=p.y-t;se+=e;sse+=e*e;syt+=t}
 return{n,sx,sy,sxx,sxy,b0,b1,same,c:pts[0].x,se,sse,syt}}
-function plot(){const f=fit();let h='<defs><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
+function plot(){const f=fit();let h='<defs><radialGradient id="lrBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
 const sx=stepFor(V.x1-V.x0),sy=stepFor(V.y1-V.y0);
 for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,x=X(v);h+='<line class="lr-gl" x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'"/><text class="lr-tt" x="'+x+'" y="'+(H-MB+13)+'">'+String(+v.toFixed(6))+'</text>'}
 for(let k=Math.ceil(V.y0/sy-1e-9);k<=Math.floor(V.y1/sy+1e-9);k++){const v=k*sy,y=Y(v);h+='<line class="lr-gl" x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'"/><text class="lr-tt lr-tl" x="'+(ML-5)+'" y="'+(y+3.5)+'">'+String(+v.toFixed(6))+'</text>'}
@@ -2446,7 +2446,7 @@ h+='<line class="lr-ax" x1="'+ML+'" y1="'+(H-MB)+'" x2="'+(W-MR)+'" y2="'+(H-MB)
 h+='<text class="lr-al" x="'+(W-MR-4)+'" y="'+(H-MB-6)+'" text-anchor="end">x</text><text class="lr-al" x="'+(ML+7)+'" y="'+(MT+11)+'">y</text>';
 if(f){h+='<g clip-path="url(#lrClip)">';if(rsBox.checked)for(const p of pts){h+='<line class="lr-rd" x1="'+X(p.x)+'" y1="'+Y(p.y)+'" x2="'+X(p.x)+'" y2="'+Y(f.b0+f.b1*p.x)+'"/>'}
 h+='<line class="lr-ln" x1="'+X(V.x0)+'" y1="'+Y(f.b0+f.b1*V.x0)+'" x2="'+X(V.x1)+'" y2="'+Y(f.b0+f.b1*V.x1)+'"/></g>'}
-pts.forEach((p,i)=>{h+='<circle class="lr-pt" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="4.5"/>'});
+pts.forEach((p,i)=>{h+='<circle class="lr-pt" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="2.8" fill="url(#lrBall)"/>'});
 if(!pts.length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to add data points</text>';
 svg.innerHTML=h}
 function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}}
