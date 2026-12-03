@@ -371,12 +371,10 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #djdemo[hidden]{display:none!important}
 .dj-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:start;margin-top:.3rem}
 @media(max-width:760px){.dj-main{grid-template-columns:minmax(0,1fr)}}
-.dj-e,.dj-ep,.dj-et,.dj-eh{fill:none;stroke-linecap:round}
-.dj-e{stroke:var(--mute);stroke-width:1.6}
+.dj-ep,.dj-et,.dj-eh{fill:none;stroke-linecap:round}
 .dj-ep{stroke:#f08c00;stroke-width:1.8;stroke-dasharray:5 4}
-.dj-et{stroke:var(--blue);stroke-width:3.4}
-.dj-eh{stroke:#f08c00;stroke-width:3.4}
-.dj-wl{font:600 12px Inter,sans-serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.dj-et{stroke:var(--blue);stroke-width:2.8}
+.dj-eh{stroke:#f08c00;stroke-width:2.8}
 .dj-v{stroke-width:1;cursor:pointer}
 .dj-v.pd{stroke:var(--blue);stroke-width:4}
 .dj-rs{fill:none;stroke:var(--blue);stroke-width:3;pointer-events:none}
@@ -2216,19 +2214,19 @@ const EX=[
 ["Undirected graph (lecture example)",[[70,160],[200,80],[200,240],[380,80],[380,240]],[[0,1,4,1],[0,2,2,1],[1,3,5,1],[2,3,8,1],[2,4,10,1],[3,4,2,1],[1,2,1,1]],0],
 ["Directed graph with a self-loop",[[70,250],[380,250],[380,70],[70,70]],[[0,1,3],[0,2,.5],[0,3,1],[1,2,2],[2,3,1],[3,2,1],[2,1,.4],[1,1,1]],0],
 ["Zero weights and a tie",[[60,160],[190,70],[190,250],[350,70],[350,250]],[[0,1,0],[0,2,2],[1,2,2],[1,3,3],[2,3,1],[3,4,0],[2,4,4]],0],
-["A vertex that cannot be reached",[[70,160],[210,80],[360,160],[210,250]],[[0,1,1],[1,2,2],[3,0,1]],0],
+["An agent that cannot be reached",[[70,160],[210,80],[360,160],[210,250]],[[0,1,1],[1,2,2],[3,0,1]],0],
 ["Fewer edges is not shorter",[[70,160],[200,70],[330,70],[460,160]],[[0,3,10,1],[0,1,1,1],[1,2,1,1],[2,3,1,1]],0]
 ];
-const HINT={node:"Click empty space to add a vertex (up to 10). Drag a vertex to move it.",edge:"Click the tail vertex, then the head vertex (the same vertex twice makes a self-loop). The edge gets the weight typed above, which must be non-negative (0 is allowed). Tick “both ways” for an undirected edge. An existing edge gets the new weight.",src:"Click a vertex to make it the source s.",deln:"Click a vertex to delete it together with its edges.",dele:"Click the tail vertex, then the head vertex of the edge to delete (the direction must match; with “both ways” ticked both directions are deleted)."};
+const HINT={lead:"Click an agent to make it the leader. The shortest paths are computed from the leader to every other agent.",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-loop). The communication gets the weight typed above, which must be non-negative (0 is allowed); an existing communication gets the new weight. Tick \u201cboth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cboth ways\u201d ticked both directions are deleted)."};
 root.innerHTML=String.raw`<div class="bc-p">
-<div class="bc-bar"><button type="button" data-m="node" class="on">Vertex</button><button type="button" data-m="edge">Edge</button><button type="button" data-m="src">Source</button><button type="button" data-m="deln">&times; Delete vertex</button><button type="button" data-m="dele">&times; Delete edge</button><label>weight <input class="bc-w" value="1" inputmode="decimal" aria-label="Edge weight"></label><label><input type="checkbox" class="dj-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-m="clr">Clear</button></div>
+<div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#djBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="djHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#djHH)"/><circle cx="12" cy="12" r="7" fill="url(#djHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><button type="button" data-m="deled">&#10005; Delete communication</button><label>weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-m="clr">Clear</button></div>
 <div class="bc-hint"></div>
-<div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph drawing area"></svg><div class="dj-lg"><span><i class="dj-k so"></i>source</span><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled (blue ring)</span><span><i class="dj-k fr"></i>finite d, not settled (dashed ring)</span><span><i class="dj-k"></i>d = &infin;</span><span><i class="dj-k eh"></i>edge being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div></div>
+<div class="dj-main"><div class="dj-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg><div class="dj-lg"><span><i class="dj-k so"></i>leader</span><span><i class="dj-k cu"></i>selected</span><span><i class="dj-k st"></i>settled (blue ring)</span><span><i class="dj-k fr"></i>finite d, not settled (dashed ring)</span><span><i class="dj-k"></i>d = &infin;</span><span><i class="dj-k eh"></i>communication being relaxed</span><span><i class="dj-k et"></i>shortest-path tree</span></div></div>
 <div class="dj-right"></div></div>
-<div class="bc-bar dj-ctl"><button type="button" data-p="rst">&#8634; Reset</button><button type="button" data-p="back">&#9664; Back</button><button type="button" data-p="next">Next &#9654;</button><button type="button" data-p="iter">Next vertex &#9197;</button><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="end">Run to end</button><label>speed <select class="dj-sp"><option value="1700">slow</option><option value="1000" selected>normal</option><option value="450">fast</option></select></label></div>
+<div class="bc-bar dj-ctl"><button type="button" data-p="rst">&#8634; Reset</button><button type="button" data-p="back">&#9664; Back</button><button type="button" data-p="next">Next &#9654;</button><button type="button" data-p="iter">Next agent &#9197;</button><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="end">Run to end</button><label>speed <select class="dj-sp"><option value="1700">slow</option><option value="1000" selected>normal</option><option value="450">fast</option></select></label></div>
 <div class="dj-msg" aria-live="polite"></div>
 </div>`;
-const q=s=>root.querySelector(s),svg=q("svg"),hintEl=q(".bc-hint"),rightEl=q(".dj-right"),msgEl=q(".dj-msg"),wIn=q(".bc-w"),bIn=q(".dj-b"),exSel=q(".bc-ex"),spSel=q(".dj-sp"),ctl=q(".dj-ctl");
+const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".dj-right"),msgEl=q(".dj-msg"),wIn=q(".bc-w"),bIn=q(".bc-b"),exSel=q(".bc-ex"),spSel=q(".dj-sp"),ctl=q(".dj-ctl");
 exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
 const fmt=x=>x===INF?"∞":String(+(+x).toFixed(6)),r9=x=>Math.round(x*1e9)/1e9,Lt=i=>String(i+1);
 const parseW=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
@@ -2241,37 +2239,48 @@ function build(){const n=nodes.length,out=nodes.map(()=>[]);edges.forEach((e,k)=
 const d=Array(n).fill(INF),pr=Array(n).fill(-1),pe=Array(n).fill(-1),S=Array(n).fill(false),ord=[],st=[];
 const snap=o=>st.push(Object.assign({d:d.slice(),pr:pr.slice(),pe:pe.slice(),S:S.slice(),ord:ord.slice(),cur:-1,ce:-1,imp:false,line:0,msg:""},o));
 const D=i=>"<i>d</i>("+Lt(i)+")",set=l=>"{"+l.map(Lt).join(", ")+"}";
-d[src]=0;snap({line:1,msg:"Initialisation: <i>d</i>("+Lt(src)+") = 0 for the source "+Lt(src)+", and <i>d</i>(<i>v</i>) = &infin; for every other vertex. Nothing is settled yet."});
+d[src]=0;snap({line:1,msg:"Initialisation: <i>d</i>("+Lt(src)+") = 0 for the leader "+Lt(src)+", and <i>d</i>(<i>v</i>) = &infin; for every other agent. Nothing is settled yet."});
 for(;;){let u=-1;for(let i=0;i<n;i++)if(!S[i]&&d[i]<INF&&(u<0||d[i]<d[u]))u=i;
 if(u<0){const rest=[];for(let i=0;i<n;i++)if(!S[i])rest.push(i);
-snap({line:4,msg:rest.length?"Every vertex that is not settled, "+set(rest)+", has <i>d</i> = &infin;: it cannot be reached from "+Lt(src)+". The algorithm stops. The bold edges form the shortest-path tree."
-:"Every vertex is settled. The algorithm stops. The bold edges form the shortest-path tree, and the table lists a shortest path to every vertex."});break}
+snap({line:4,msg:rest.length?"Every agent that is not settled, "+set(rest)+", has <i>d</i> = &infin;: it cannot be reached from "+Lt(src)+". The algorithm stops. The bold communications form the shortest-path tree."
+:"Every agent is settled. The algorithm stops. The bold communications form the shortest-path tree, and the table lists a shortest path to every vertex."});break}
 S[u]=true;ord.push(u);
 const act=out[u].filter(k=>!S[edges[k].b]),skip=out[u].filter(k=>S[edges[k].b]);
-let m="Select the unsettled vertex with the smallest <i>d</i>: <b>"+Lt(u)+"</b>, with "+D(u)+" = "+fmt(d[u])+". This value is final (see the proof below), so "+Lt(u)+" joins <i>S</i>.";
-if(skip.length)m+=" Edges from "+Lt(u)+" into settled vertices ("+[...new Set(skip.map(k=>Lt(edges[k].b)))].join(", ")+(skip.some(k=>edges[k].b===u)?", including the self-loop":"")+") are skipped, because those distances are already final.";
-m+=act.length?" Next, its "+act.length+" remaining outgoing edge"+(act.length>1?"s are":" is")+" relaxed.":" No edge leaves "+Lt(u)+" to an unsettled vertex, so there is nothing to relax.";
+let m="Select the unsettled agent with the smallest <i>d</i>: <b>"+Lt(u)+"</b>, with "+D(u)+" = "+fmt(d[u])+". This value is final (see the proof below), so "+Lt(u)+" joins <i>S</i>.";
+if(skip.length)m+=" Communications from "+Lt(u)+" to settled agents ("+[...new Set(skip.map(k=>Lt(edges[k].b)))].join(", ")+(skip.some(k=>edges[k].b===u)?", including the self-loop":"")+") are skipped, because those distances are already final.";
+m+=act.length?" Next, its "+act.length+" remaining outgoing communication"+(act.length>1?"s are":" is")+" relaxed.":" No communication leaves "+Lt(u)+" to an unsettled agent, so there is nothing to relax.";
 snap({cur:u,line:2,msg:m});
 for(const k of act){const e=edges[k],v=e.b,c=r9(d[u]+e.w),dv=d[v],base="Relax "+Lt(u)+" &rarr; "+Lt(v)+" (weight "+fmt(e.w)+"): "+D(u)+" + "+fmt(e.w)+" = "+fmt(c)+" compared with "+D(v)+" = "+fmt(dv)+". ";
 if(c<dv){d[v]=c;pr[v]=u;pe[v]=k;snap({cur:u,ce:k,imp:true,line:3,msg:base+"Smaller, so "+D(v)+" becomes "+fmt(c)+" and pred("+Lt(v)+") = "+Lt(u)+"."})}
 else snap({cur:u,ce:k,line:3,msg:base+(c===dv?"Equal, not strictly smaller, so nothing changes (pred("+Lt(v)+") stays "+(pr[v]<0?"undefined":Lt(pr[v]))+").":"Not smaller, so nothing changes.")})}}
 return st}
-/* geometry */
-function geom(k){const e=edges[k],A=nodes[e.a],B=nodes[e.b];
-if(e.a===e.b){const x=A.x,y=A.y;return{d:`M${x-9} ${y-R+2}C${x-30} ${y-R-38} ${x+30} ${y-R-38} ${x+9} ${y-R+2}`,lx:x,ly:y-R-28}}
-const dx=B.x-A.x,dy=B.y-A.y,Ln=Math.hypot(dx,dy)||1,ux=dx/Ln,uy=dy/Ln,o=eIdx(e.b,e.a),cv=o>=0&&edges[o].w!==e.w;
-if(!cv)return{d:`M${A.x+ux*R} ${A.y+uy*R}L${B.x-ux*(R+3)} ${B.y-uy*(R+3)}`,lx:(A.x+B.x)/2,ly:(A.y+B.y)/2};
-const cx=(A.x+B.x)/2-uy*34,cy=(A.y+B.y)/2+ux*34,a1=Math.hypot(cx-A.x,cy-A.y),b1=Math.hypot(cx-B.x,cy-B.y);
-return{d:`M${A.x+(cx-A.x)/a1*R} ${A.y+(cy-A.y)/a1*R}Q${cx} ${cy} ${B.x+(cx-B.x)/b1*(R+3)} ${B.y+(cy-B.y)/b1*(R+3)}`,lx:.25*A.x+.5*cx+.25*B.x,ly:.25*A.y+.5*cy+.25*B.y}}
-const partner=k=>{const e=edges[k],o=eIdx(e.b,e.a);return o>=0&&e.a!==e.b&&edges[o].w===e.w?o:-1};
+/* geometry: the same as in the earlier demos */
+const loopGeom=k=>{const n=nodes[k],conn=new Set();edges.forEach(e=>{if(e.a==k&&e.b!=k)conn.add(e.b);if(e.b==k&&e.a!=k)conn.add(e.a)});
+const ad=(a,b)=>{const d=Math.abs(a-b)%(2*Math.PI);return d>Math.PI?2*Math.PI-d:d};
+let best=-Math.PI/2,bs=null;
+for(let s=0;s<24;s++){const a=-Math.PI/2+s*Math.PI/12,lx=n.x+Math.cos(a)*56,ly=n.y+Math.sin(a)*56,tx=n.x+Math.cos(a)*38,ty=n.y+Math.sin(a)*38;
+const ov=Math.max(0,16-lx)+Math.max(0,lx-(W-16))+Math.max(0,16-ly)+Math.max(0,ly-(H-16))+Math.max(0,8-tx)+Math.max(0,tx-(W-8))+Math.max(0,8-ty)+Math.max(0,ty-(H-8));
+let s1=9,s2=9;nodes.forEach((o,q2)=>{if(q2==k)return;const d=ad(a,Math.atan2(o.y-n.y,o.x-n.x));if(conn.has(q2))s1=Math.min(s1,d);else s2=Math.min(s2,d)});
+const sc=[-Math.round(ov),Math.round(s1*100),Math.round(s2*100)];
+if(!bs||sc[0]>bs[0]||(sc[0]==bs[0]&&(sc[1]>bs[1]||(sc[1]==bs[1]&&sc[2]>bs[2])))){bs=sc;best=a}}
+const a=.55,r2=R+40,b=.75,P=(rr,t)=>[n.x+rr*Math.cos(best+t),n.y+rr*Math.sin(best+t)],p1=P(R,-a),c1=P(r2,-b),c2=P(r2,b),p2=P(R+1,a);
+return{d:`M${p1[0]} ${p1[1]}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`,lx:n.x+Math.cos(best)*47,ly:n.y+Math.sin(best)*47}};
+function geom(k){const e=edges[k];if(e.a===e.b)return loopGeom(e.a);
+const p=nodes[e.a],t=nodes[e.b],dx=t.x-p.x,dy=t.y-p.y,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,nx=-uy,ny=ux;
+const curved=eIdx(e.b,e.a)>=0,off=curved?Math.min(30,len*.22):0,cx=(p.x+t.x)/2+nx*off,cy=(p.y+t.y)/2+ny*off;
+const sx=curved?cx-p.x:dx,sy=curved?cy-p.y:dy,sl=Math.hypot(sx,sy)||1,ex_=curved?cx-t.x:-dx,ey=curved?cy-t.y:-dy,el_=Math.hypot(ex_,ey)||1;
+const x1=p.x+sx/sl*R,y1=p.y+sy/sl*R,x2=t.x+ex_/el_*(R+1),y2=t.y+ey/el_*(R+1);
+const mx=curved?.25*x1+.5*cx+.25*x2:(x1+x2)/2,my=curved?.25*y1+.5*cy+.25*y2:(y1+y2)/2;
+return{d:curved?`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`:`M${x1} ${y1}L${x2} ${y2}`,lx:mx+nx*(curved?9:10),ly:my+ny*(curved?9:10)}}
 const bl=(id,a,b,c)=>`<radialGradient id="${id}" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
-const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`;
-function draw(){const s=steps[step],rd=ready();
-let h="<defs>"+mk("djA","var(--mute)")+mk("djH","#f08c00")+mk("djT","var(--blue)")+bl("djBA","#fffbe8","#f2b92c","#a8780f")+bl("djHot","#ffffff","#ffd54a","#d9981a")+'<radialGradient id="djHalo"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs>';
-edges.forEach((e,k)=>{const o=partner(k);if(o>=0&&o<k)return;const g=geom(k);h+=`<path d="${g.d}" class="dj-e"${o>=0?"":' marker-end="url(#djA)"'}/>`});
-if(s)edges.forEach((e,k)=>{const v=e.b;if(s.pe[v]===k&&k!==s.ce)h+=`<path d="${geom(k).d}" class="${s.S[v]?"dj-et":"dj-ep"}" marker-end="url(#djT)"/>`});
-if(s&&s.ce>=0)h+=`<path d="${geom(s.ce).d}" class="dj-eh" marker-end="url(#djH)"/>`;
-edges.forEach((e,k)=>{const o=partner(k);if(o>=0&&o<k)return;const g=geom(k);h+=`<text class="dj-wl" x="${g.lx}" y="${g.ly+4}">${fmt(e.w)}</text>`});
+const mk=(id,c,m)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${m}" markerHeight="${m}" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`;
+function draw(){const s=steps[step],rd=ready(),GR="#1f9d55";
+let h="<defs>"+mk("djG",GR,5)+mk("djH","#f08c00",2.3)+mk("djT","var(--blue)",2.3)+bl("djBA","#fffbe8","#f2b92c","#a8780f")+bl("djHot","#ffffff","#ffd54a","#d9981a")+'<radialGradient id="djHalo"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs>';
+const G=edges.map((e,k)=>geom(k));
+edges.forEach((e,k)=>{h+=`<path d="${G[k].d}" fill="none" stroke="${GR}" stroke-width="1.2" marker-end="url(#djG)"/>`});
+if(rd&&s){edges.forEach((e,k)=>{const v=e.b;if(s.pe[v]===k&&k!==s.ce)h+=s.S[v]?`<path d="${G[k].d}" class="dj-et" marker-end="url(#djT)"/>`:`<path d="${G[k].d}" class="dj-ep"/>`});
+if(s.ce>=0)h+=`<path d="${G[s.ce].d}" class="dj-eh" marker-end="url(#djH)"/>`}
+edges.forEach((e,k)=>{h+=`<text class="bc-l" x="${G[k].lx}" y="${G[k].ly}" fill="${GR}" dominant-baseline="central">${fmt(e.w)}</text>`});
 nodes.forEach((p,i)=>{const cu=rd&&s&&s.cur===i,stl=rd&&s&&s.S[i]&&!cu,fr=rd&&s&&!s.S[i]&&s.d[i]<INF,so=i===src;
 if(so)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+12}" fill="url(#djHalo)" pointer-events="none"/>`;
 if(cu)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rc"/>`;
@@ -2279,17 +2288,17 @@ else if(stl)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rs"/>`;
 else if(fr)h+=`<circle cx="${p.x}" cy="${p.y}" r="${R+4}" class="dj-rf"/>`;
 h+=`<circle class="dj-v${pend===i?" pd":""}" cx="${p.x}" cy="${p.y}" r="${R}" fill="url(#${so?"djHot":"djBA"})" stroke="${so?"#e0a21a":"#8a6410"}"/><text x="${p.x}" y="${p.y+6}" class="dj-nl">${Lt(i)}</text>`;
 if(rd&&s)h+=`<text x="${p.x}" y="${Math.min(p.y+R+16,H-4)}" class="dj-dl">${fmt(s.d[i])}</text>`});
-svg.innerHTML=h;
+if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;svg.innerHTML=h;
 /* right side */
 const ok=rd&&s;
 [...ctl.querySelectorAll("button,select")].forEach(b=>b.disabled=!ok);
-if(!ok){rightEl.innerHTML='<div class="dj-res">Add at least two vertices and one edge to run Dijkstra’s algorithm.</div>';msgEl.innerHTML="";root.querySelectorAll(".dj-alg li").forEach(l=>l.classList.remove("on"));return}
+if(!ok){rightEl.innerHTML='<div class="dj-res">Add at least two agents and a communication to run Dijkstra’s algorithm.</div>';msgEl.innerHTML="";root.querySelectorAll(".dj-alg li").forEach(l=>l.classList.remove("on"));return}
 const last=steps.length-1;
 q('[data-p="back"]').disabled=step===0;q('[data-p="rst"]').disabled=step===0;["next","iter","end"].forEach(a=>q('[data-p="'+a+'"]').disabled=step===last);
 const path=i=>{const a=[];for(let v=i;v>=0;v=s.pr[v])a.push(Lt(v));return a.reverse().join(" &rarr; ")};
-let t='<div class="dj-S"><i>S</i> = {'+s.ord.map(Lt).join(", ")+'}</div><table class="dj-tb"><thead><tr><th>vertex</th><th><i>d</i></th><th>pred</th><th>shortest path</th></tr></thead><tbody>';
+let t='<div class="dj-S"><i>S</i> = {'+s.ord.map(Lt).join(", ")+'}</div><table class="dj-tb"><thead><tr><th>agent</th><th><i>d</i></th><th>pred</th><th>shortest path</th></tr></thead><tbody>';
 nodes.forEach((p,i)=>{const cl=s.cur===i?"cu":s.S[i]?"st":s.d[i]<INF?"fr":"";
-t+=`<tr class="${cl}"><td>${Lt(i)}${i===src?' <small>(source)</small>':""}</td><td${s.imp&&s.ce>=0&&edges[s.ce].b===i?' class="hot"':""}>${fmt(s.d[i])}</td><td>${s.pr[i]<0?"&ndash;":Lt(s.pr[i])}</td><td>${s.S[i]?path(i):""}</td></tr>`});
+t+=`<tr class="${cl}"><td>${Lt(i)}${i===src?' <small>(leader)</small>':""}</td><td${s.imp&&s.ce>=0&&edges[s.ce].b===i?' class="hot"':""}>${fmt(s.d[i])}</td><td>${s.pr[i]<0?"&ndash;":Lt(s.pr[i])}</td><td>${s.S[i]?path(i):""}</td></tr>`});
 rightEl.innerHTML=t+"</tbody></table>";
 msgEl.innerHTML="<b>Step "+step+" of "+last+".</b> "+s.msg;
 root.querySelectorAll(".dj-alg li").forEach(l=>l.classList.toggle("on",+l.dataset.l===s.line))}
@@ -2312,15 +2321,15 @@ const nodeAt=(x,y)=>{for(let i=nodes.length-1;i>=0;i--)if(Math.hypot(nodes[i].x-
 const clamp=(x,y)=>[Math.max(R+8,Math.min(W-R-8,x)),Math.max(R+40,Math.min(H-R-22,y))];
 svg.addEventListener("pointerdown",ev=>{const[x,y]=svgPt(ev),i=nodeAt(x,y);
 if(mode==="node"){if(i>=0){drag={i,mv:false,dx:x-nodes[i].x,dy:y-nodes[i].y};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
-else if(nodes.length>=MAXN)flash("At most "+MAXN+" vertices.");
+else if(nodes.length>=MAXN)flash("At most "+MAXN+" agents.");
 else{const[cx,cy]=clamp(x,y);nodes.push({x:cx,y:cy});if(nodes.length===1)src=0;changed()}return}
 if(i<0){if(pend!==null){pend=null;setHint(HINT[mode]);draw()}return}
-if(mode==="src"){src=i;changed();return}
-if(mode==="deln"){delNode(i);pend=null;changed();return}
-if(pend===null){pend=i;setHint("Now click the head vertex"+(mode==="edge"?" of the new edge":" of the edge to delete")+" from "+Lt(i)+" (click "+Lt(i)+" again for a self-loop"+(mode==="dele"?"; the loop is deleted":"")+").");draw();return}
+if(mode==="lead"){src=i;changed();return}
+if(mode==="del"){delNode(i);pend=null;changed();return}
+if(pend===null){pend=i;setHint("Now click the target agent"+(mode==="edge"?" of the new communication":" of the communication to delete")+" from "+Lt(i)+" (click "+Lt(i)+" again for a self-loop"+(mode==="deled"?"; the loop is deleted":"")+").");draw();return}
 const a=pend;pend=null;
 if(mode==="edge"){const w=parseW(wIn.value);if(w===null||w<0||w>1e6){flash(w!==null&&w<0?"A negative weight is not allowed: Dijkstra’s algorithm needs weights ≥ 0.":"Enter a non-negative number as the weight.");draw();return}addEdge(a,i,w);setHint(HINT[mode]);changed()}
-else{const k=eIdx(a,i);let del=false;if(k>=0){edges.splice(k,1);del=true}if(bIn.checked&&a!==i){const k2=eIdx(i,a);if(k2>=0){edges.splice(k2,1);del=true}}if(!del)flash("There is no such edge.");else setHint(HINT[mode]);changed()}});
+else{const k=eIdx(a,i);let del=false;if(k>=0){edges.splice(k,1);del=true}if(bIn.checked&&a!==i){const k2=eIdx(i,a);if(k2>=0){edges.splice(k2,1);del=true}}if(!del)flash("There is no such communication.");else setHint(HINT[mode]);changed()}});
 svg.addEventListener("pointermove",ev=>{if(!drag)return;const[x,y]=svgPt(ev),[cx,cy]=clamp(x-drag.dx,y-drag.dy);drag.mv=true;nodes[drag.i].x=cx;nodes[drag.i].y=cy;draw()});
 const dend=()=>{drag=null};svg.addEventListener("pointerup",dend);svg.addEventListener("pointercancel",dend);
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="clr"){nodes=[];edges=[];src=0;pend=null;exSel.selectedIndex=0;setHint(HINT[mode]);changed();return}
