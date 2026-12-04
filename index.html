@@ -2447,25 +2447,26 @@ try{(()=>{
 let root=document.getElementById("lrdemo");if(!root)return;
 const W=520,H=520,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=40;
 let deg=1,pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0;
+const DEL=[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]];
 const EX=[
 ["Rocket propellant data",{x0:0,x1:28,y0:0,y1:2800},[[15.5,2158.7],[23.75,1678.15],[8,2316],[17,2061.3],[5.5,2207.5],[19,1708.3],[24,1784.7],[2.5,2575],[7.5,2357.9],[11,2256.7],[13,2165.2],[3.75,2399.55],[25,1779.8],[9.75,2336.75],[22,1765.3],[18,2053.5],[6,2414.4],[12.5,2200.5],[2,2654.2],[21.5,1753.7]]],
-["Oxygen purity data",{x0:0,x1:1.8,y0:0,y1:105},[[1.02,86.91],[1.11,89.85],[1.43,90.28],[1.11,86.34],[1.01,92.58],[0.95,87.33],[1.11,86.29],[0.87,91.86],[1.43,95.61],[1.02,89.86],[1.46,96.73],[1.55,99.42],[1.55,98.66],[1.55,96.07],[1.4,93.65],[1.15,87.31],[1.01,95],[0.99,96.85],[0.95,85.2],[0.98,90.56]]],
+["Delivery time data",{x0:0,x1:35,y0:0,y1:85},DEL],
 ["Shelf-stocking data",{x0:0,x1:33,y0:0,y1:13},[[25,10.15],[6,2.96],[8,3],[17,6.88],[2,0.28],[13,5.06],[23,9.14],[30,11.86],[28,11.69],[14,6.04],[19,7.57],[4,1.74],[24,9.38],[1,0.16],[5,1.84]]],
-["Delivery time data",{x0:0,x1:35,y0:0,y1:85},[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]]],
+["Oxygen purity data",{x0:0,x1:1.8,y0:0,y1:105},[[1.02,86.91],[1.11,89.85],[1.43,90.28],[1.11,86.34],[1.01,92.58],[0.95,87.33],[1.11,86.29],[0.87,91.86],[1.43,95.61],[1.02,89.86],[1.46,96.73],[1.55,99.42],[1.55,98.66],[1.55,96.07],[1.4,93.65],[1.15,87.31],[1.01,95],[0.99,96.85],[0.95,85.2],[0.98,90.56]]],
 ["Data points exactly on a line",{x0:0,x1:6,y0:0,y1:12},[[1,3],[2,5],[3,7],[4,9],[5,11]]],
 ["Only two data points",{x0:0,x1:10,y0:0,y1:10},[[2,3],[8,9]]],
-["All data points have the same regressor",{x0:0,x1:10,y0:0,y1:10},[[5,2],[5,4],[5,7],[5,9]]],
+["All data points have the same x",{x0:0,x1:10,y0:0,y1:10},[[5,2],[5,4],[5,7],[5,9]]],
 ["No visible trend",{x0:0,x1:8,y0:0,y1:8},[[1,5.2],[2,4.1],[3,5.8],[4,4.6],[5,5.1],[6,4.3],[7,5.5]]]
 ];
 const HINT={add:"Click on the plot to add a data point (up to "+MAXN+"); drag a data point to move it. Use Zoom out to reach other regions of the plane. The table below can be edited as well.",del:"Click a data point to delete it."};
 const t2=window.__lrTab==="2";window.__lrTab="1";
 root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-lp="1" class="${t2?"":"on"}" aria-pressed="${!t2}">Single-regressor&ndash;single response</button><button type="button" data-lp="2" class="${t2?"on":""}" aria-pressed="${t2}">Two-regressors&ndash;single response</button></div><div class="lr-p1"${t2?" hidden":""}><div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic lr-bi" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="11.6" fill="url(#lrBI)" stroke="#8a6410" stroke-width=".8"/></svg> Data point</button><button type="button" data-m="del">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs" checked> residuals</label><button type="button" data-a="clr">Clear</button></div>
-<div class="bc-bar lr-md"><span class="lr-zl">model</span><button type="button" data-d="1" class="on">Polynomial (degree 1)</button><button type="button" data-d="2">Polynomial (degree 2)</button><button type="button" data-d="3">Polynomial (degree 3)</button></div>
+<div class="bc-bar lr-md"><span class="lr-zl">model</span><button type="button" data-d="1" class="on">Straight line (degree 1)</button><button type="button" data-d="2">Polynomial of degree 2</button><button type="button" data-d="3">Polynomial of degree 3</button></div>
 <div class="bc-hint"></div>
 <div class="lr-main"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg>
 <div class="lr-right"><div class="lr-ri"></div></div>
-<div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k ln"></i><span class="lr-ll">best straight line</span></span><span><i class="lr-k rd"></i>residual</span></div></div></div>
+<div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k ln"></i><span class="lr-ll">best degree-1 polynomial</span></span><span><i class="lr-k rd"></i>residual</span></div></div></div>
 <div class="lr-tw" hidden><table class="lr-tb"><thead><tr><th>$i$ (observation)</th><th>$x_i$ (regressor-1)</th><th>$y_i$ (response-1)</th><th>$\tilde{y}_i$ (predicted response)</th><th>$e_i=y_i-\tilde{y}_i$ (residual)</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
 </div></div><div class="lr-p2"${t2?"":" hidden"}><div class="bc-p">
@@ -2526,18 +2527,19 @@ else{const pp=[];for(let i=0;i<=200;i++){const x=V.x0+(V.x1-V.x0)*i/200;pp.push(
 h+='<g clip-path="url(#lrClip)">';vp().forEach(p=>{h+='<circle class="lr-pt" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="2.8" fill="url(#lrBall)"/>'});h+='</g>';
 if(!vp().length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to add data points</text>';
 svg.innerHTML=h}
-function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}}
+function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).then(()=>{let any=false;el.querySelectorAll(".lr-eqb").forEach(d=>{const m=d.querySelector("mjx-container");if(m&&m.scrollWidth>m.clientWidth+1){d.innerHTML="$$"+EQV[+d.dataset.i]+"$$";any=true}});return any?MathJax.typesetPromise([el]):0}).catch(()=>{})}catch(_){}}
+let EQV=[];function eqb(one,two){if(!two)return"$$"+one+"$$";EQV.push(two);return'<div class="lr-eqb" data-i="'+(EQV.length-1)+'">$$'+one+'$$</div>'}
 const fmB=v=>{if(v!==0&&Math.abs(v)<1e-3){const[m,e]=v.toExponential(2).split("e");return m.replace("-","{-}")+"\\times10^{"+(+e)+"}"}return M(v)};
 function panelP(f){const k=f.deg+1,P=vp(),nv=v=>String(+(+v).toFixed(4)),bs="\\boldsymbol{\\beta}",b=f.b,pw=j=>j===1?"x":"x^"+j,
 model="y=\\beta_0+"+b.map((_,j)=>j?"\\beta_"+j+pw(j):"").filter(Boolean).join("+"),
 rows=Array.from({length:k},(_,j)=>j?P.map(p=>nv(Math.pow(p.x,j))).join('&'):P.map(()=>'1').join('&')).join('\\\\'),
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
 tm=b.map((v,j)=>j?(v<0?"-":"+")+fmB(Math.abs(v))+"\\,"+pw(j):""),
-eq=f.deg===3?"\\begin{aligned}y&="+fmB(b[0])+tm[1]+tm[2]+"\\\\&\\;"+tm[3]+".\\end{aligned}":"y="+fmB(b[0])+tm.join("");
+eq=f.deg===1?"y="+fmB(b[0])+tm.join("")+".":eqb("y="+fmB(b[0])+tm.join("")+".","\\begin{aligned}y&="+fmB(b[0])+tm[1]+(f.deg===3?tm[2]+"\\\\&\\;"+tm[3]:"\\\\&\\;"+tm[2])+".\\end{aligned}");
 let h='For the given ($n='+f.n+'$) data points and the model$$'+model+',$$we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+P.map(p=>nv(p.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.same)h+='which has infinitely many solutions here: the $x_i$ take only '+f.m+' distinct value'+(f.m>1?'s':'')+', fewer than '+k+', so the columns of $\\mathbf{X}$ are linearly dependent, yet every solution gives the same best curve. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
-h+='thus giving the best degree-'+f.deg+' polynomial fit to the given data points as$$'+eq+(f.deg===3?'':'.')+'$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^'+k+'}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>';
+h+='thus giving the best degree-'+f.deg+' polynomial fit to the given data points as'+(f.deg===1?'$$'+eq+'$$':eq)+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^'+k+'}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>';
 rightEl.innerHTML=h;tex(rightEl)}
 function panel(){const f=fit();let h;if(f&&f.deg>1)return panelP(f);
 if(!f&&deg>1){rightEl.innerHTML='<div class="lr-res">Add at least two data points to fit a polynomial by least squares.</div>';return}
@@ -2600,8 +2602,9 @@ setHint();all(true);
 (()=>{
 const p2=root.querySelector(".lr-p2"),sv=p2.querySelector(".lr-s2"),hint2=p2.querySelector(".lr-h2"),ri=p2.querySelector(".lr-r2"),tw2=p2.querySelector(".lr-tw2"),tb2=p2.querySelector(".lr-tw2 tbody"),ex2=p2.querySelector(".lr-ex2"),rs2=p2.querySelector(".lr-rs2");
 const MAXN2=40,S3=W*.27,CX=W/2,CY=H/2,NC=6;
+const D2=[[7,560,16.68],[3,220,11.5],[3,340,12.03],[4,80,14.88],[6,150,13.75],[7,330,18.11],[2,110,8],[7,210,17.83],[30,1460,79.24],[5,605,21.5],[16,688,40.33],[10,215,21],[4,255,13.5],[6,462,19.75],[9,448,24],[10,776,29],[6,200,15.35],[7,132,19],[3,36,9.5],[17,770,35.1],[10,140,17.9],[26,810,52.32],[9,450,18.75],[8,635,19.83],[4,150,10.75]];
 const EX2=[
-["Delivery time data",[[7,560,16.68],[3,220,11.5],[3,340,12.03],[4,80,14.88],[6,150,13.75],[7,330,18.11],[2,110,8],[7,210,17.83],[30,1460,79.24],[5,605,21.5],[16,688,40.33],[10,215,21],[4,255,13.5],[6,462,19.75],[9,448,24],[10,776,29],[6,200,15.35],[7,132,19],[3,36,9.5],[17,770,35.1],[10,140,17.9],[26,810,52.32],[9,450,18.75],[8,635,19.83],[4,150,10.75]]],
+["Delivery time data",D2],
 ["Kinematic viscosity data",[[0.9189,-10,3.128],[0.9189,0,2.427],[0.9189,10,1.94],[0.9189,20,1.586],[0.9189,30,1.325],[0.9189,40,1.126],[0.9189,50,0.9694],[0.9189,60,0.8473],[0.9189,70,0.7481],[0.9189,80,0.6671],[0.7547,-10,2.27],[0.7547,0,1.819],[0.7547,10,1.489],[0.7547,20,1.246],[0.7547,30,1.062],[0.7547,40,0.916],[0.7547,50,0.8005],[0.7547,60,0.7091],[0.7547,70,0.6345],[0.7547,80,0.5715],[0.5685,-10,1.593],[0.5685,0,1.324],[0.5685,10,1.118],[0.5685,20,0.9576],[0.5685,30,0.8302],[0.5685,40,0.7282],[0.5685,50,0.647],[0.5685,60,0.5784],[0.5685,70,0.5219],[0.5685,80,0.4735],[0.361,-10,1.161],[0.361,0,0.9925],[0.361,10,0.8601],[0.361,20,0.7523],[0.361,30,0.6663],[0.361,40,0.594],[0.361,50,0.5338],[0.361,60,0.4804],[0.361,70,0.4361],[0.361,80,0.4016]]],
 ["Data points exactly on a plane",[[1,2,4],[2,6,8],[3,4,9],[4,10,14],[5,6,14],[6,12,19]]],
 ["Only three data points",[[1,2,3],[5,1,6],[3,6,2]]],
@@ -2693,13 +2696,15 @@ const mon=(i,j)=>(i?(i===1?"x^{(1)}":"\\left(x^{(1)}\\right)^{"+i+"}"):"")+(j?(j
 function panelS(f){const Q=vp2(),k=f.p,tm=f.terms,nv=v=>String(+(+v).toFixed(4)),mxb=Math.max(...f.b.map(Math.abs)),b=f.b.map(v=>Math.abs(v)<1e-9*mxb?0:v),bs="\\boldsymbol{\\beta}",grp=(i,j)=>i+j<=1?0:i+j,
 rows=tm.map(([i,j])=>Q.map(q=>nv(Math.pow(q.a,i)*Math.pow(q.b,j))).join('&')).join('\\\\'),
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
-lines=(term)=>{let o="";tm.forEach(([i,j],t)=>{if(t&&t%2===0)o+="\\\\&\\;";o+=term(t,i,j)});return o},
-model="{\\small\\begin{aligned}y&="+lines((t,i,j)=>t?"+\\beta_"+t+mon(i,j):"\\beta_0")+",\\end{aligned}}",
-eq="{\\small\\begin{aligned}y&="+lines((t,i,j)=>t?(b[t]<0?"-":"+")+fmB(Math.abs(b[t]))+"\\,"+mon(i,j):fmB(b[0]))+".\\end{aligned}}";
-let h='For the given ($n='+f.n+'$) data points and the model$$'+model+',$$we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+Q.map(q=>nv(q.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
+lines=(term,br=true)=>{let o="";tm.forEach(([i,j],t)=>{if(br&&t&&t%2===0)o+="\\\\&\\;";o+=term(t,i,j)});return o},
+mt=(t,i,j)=>t?"+\\beta_"+t+mon(i,j):"\\beta_0",
+model=eqb("{\\small y="+lines(mt,false)+",}","{\\small\\begin{aligned}y&="+lines(mt)+",\\end{aligned}}"),
+et=(t,i,j)=>t?(b[t]<0?"-":"+")+fmB(Math.abs(b[t]))+"\\,"+mon(i,j):fmB(b[0]),
+eq=eqb("{\\small y="+lines(et,false)+".}","{\\small\\begin{aligned}y&="+lines(et)+".\\end{aligned}}");
+let h='For the given ($n='+f.n+'$) data points and the model'+model+'we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+Q.map(q=>nv(q.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.rank<k)h+='which has infinitely many solutions here: the '+k+' columns of $\\mathbf{X}$ are linearly dependent (its rank is '+f.rank+'), yet every solution gives the same best surface. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
-h+='thus giving the best polynomial (degree-'+f.deg+') surface fit to the given data points as$$'+eq+'$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^{'+k+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>';
+h+='thus giving the best polynomial (degree-'+f.deg+') surface fit to the given data points as'+eq+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^{'+k+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>';
 ri.innerHTML=h;tex(ri)}
 function panel2(){const f=fit2();let h;if(f&&f.deg>1)return panelS(f);
 if(!f){h='<div class="lr-res">Add at least three data points to fit '+(dg>1?'a surface':'a plane')+' by least squares.</div>'}
