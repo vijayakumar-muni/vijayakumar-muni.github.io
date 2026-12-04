@@ -2462,7 +2462,7 @@ const HINT={add:"Click on the plot to add a data point (up to "+MAXN+"); drag a 
 const t2=window.__lrTab==="2";window.__lrTab="1";
 root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-lp="1" class="${t2?"":"on"}" aria-pressed="${!t2}">Single-regressor&ndash;single response</button><button type="button" data-lp="2" class="${t2?"on":""}" aria-pressed="${t2}">Two-regressors&ndash;single response</button></div><div class="lr-p1"${t2?" hidden":""}><div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic lr-bi" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="11.6" fill="url(#lrBI)" stroke="#8a6410" stroke-width=".8"/></svg> Data point</button><button type="button" data-m="del">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs" checked> residuals</label><button type="button" data-a="clr">Clear</button></div>
-<div class="bc-bar lr-md"><span class="lr-zl">model</span><button type="button" data-d="1" class="on">Straight line (degree 1)</button><button type="button" data-d="2">Polynomial of degree 2</button><button type="button" data-d="3">Polynomial of degree 3</button></div>
+<div class="bc-bar lr-md"><span class="lr-zl">model</span><button type="button" data-d="1" class="on">Polynomial (degree 1)</button><button type="button" data-d="2">Polynomial (degree 2)</button><button type="button" data-d="3">Polynomial (degree 3)</button></div>
 <div class="bc-hint"></div>
 <div class="lr-main"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg>
 <div class="lr-right"><div class="lr-ri"></div></div>
@@ -2471,11 +2471,11 @@ root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
 </div></div><div class="lr-p2"${t2?"":" hidden"}><div class="bc-p">
 <div class="bc-bar"><select class="bc-ex lr-ex2" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs2" checked> residuals</label><button type="button" data-a2="clr">Clear</button></div>
-<div class="bc-bar lr-md"><span class="lr-zl">model</span><button type="button" data-d2="1" class="on">Plane (degree 1)</button><button type="button" data-d2="2">Polynomial of degree 2</button><button type="button" data-d2="3">Polynomial of degree 3</button></div>
+<div class="bc-bar lr-md"><span class="lr-zl">model</span><button type="button" data-d2="1" class="on">Polynomial (degree 1)</button><button type="button" data-d2="2">Polynomial (degree 2)</button><button type="button" data-d2="3">Polynomial (degree 3)</button></div>
 <div class="bc-hint lr-h2"></div>
 <div class="lr-main"><svg class="bc-svg lr-s2" viewBox="0 0 ${W} ${H}" role="img" aria-label="Three-dimensional scatter plot with the fitted plane"></svg>
 <div class="lr-right"><div class="lr-ri lr-r2"></div></div>
-<div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z2="out">Zoom out</button><button type="button" data-z2="in">Zoom in</button><button type="button" data-z2="fit">Fit to data</button></div><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k pl"></i><span class="lr-ll2">best plane</span></span><span><i class="lr-k rd"></i>residual</span></div></div></div>
+<div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z2="out">Zoom out</button><button type="button" data-z2="in">Zoom in</button><button type="button" data-z2="fit">Fit to data</button></div><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k pl"></i><span class="lr-ll2">best degree-1 polynomial</span></span><span><i class="lr-k rd"></i>residual</span></div></div></div>
 <div class="lr-tw lr-tw2" hidden><table class="lr-tb"><thead><tr><th>$i$ (observation)</th><th>$x_i^{(1)}$ (regressor-1)</th><th>$x_i^{(2)}$ (regressor-2)</th><th>$y_i$ (response-1)</th><th>$\tilde{y}_i$ (predicted response)</th><th>$e_i=y_i-\tilde{y}_i$ (residual)</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a2="add">+ Add observation</button></div>
 </div></div>`;
@@ -2704,7 +2704,7 @@ eq=eqb("{\\small y="+lines(et,false)+".}","{\\small\\begin{aligned}y&="+lines(et
 let h='For the given ($n='+f.n+'$) data points and the model'+model+'we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+Q.map(q=>nv(q.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.rank<k)h+='which has infinitely many solutions here: the '+k+' columns of $\\mathbf{X}$ are linearly dependent (its rank is '+f.rank+'), yet every solution gives the same best surface. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
-h+='thus giving the best polynomial (degree-'+f.deg+') surface fit to the given data points as'+eq+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^{'+k+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>';
+h+='thus giving the best degree-'+f.deg+' polynomial fit to the given data points as'+eq+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^{'+k+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>';
 ri.innerHTML=h;tex(ri)}
 function panel2(){const f=fit2();let h;if(f&&f.deg>1)return panelS(f);
 if(!f){h='<div class="lr-res">Add at least three data points to fit '+(dg>1?'a surface':'a plane')+' by least squares.</div>'}
@@ -2713,7 +2713,7 @@ eq="y="+M(b[0])+sg(b[1])+Math.abs(r4(b[1]))+"\\,x^{(1)}"+sg(b[2])+Math.abs(r4(b[
 h='For the given ($n='+f.n+'$) data points and the model$$y=\\beta_0+\\beta_1x^{(1)}+\\beta_2x^{(2)},$$we have$$\\mathbf{X}=\\begin{bmatrix}'+Q.map(()=>'1').join('&')+'\\\\'+row('a')+'\\\\'+row('b')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.rank<3)h+='which has infinitely many solutions here: the columns of $\\mathbf{X}$ are linearly dependent, yet every solution gives the same best plane. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
-h+='thus giving the best plane fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^3}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>'}
+h+='thus giving the best degree-1 polynomial fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^3}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>'}
 ri.innerHTML=h;tex(ri)}
 function tb2f(){let h="";P.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td>'+KEYS.map((k,j)=>'<td><input class="lr-in" data-i="'+i+'" data-k="'+k+'" inputmode="decimal" aria-label="'+(j<2?"x("+(j+1)+")":"y")+' of observation '+(i+1)+'"></td>').join('')+'<td class="lr-f"></td><td class="lr-e"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
 tb2.innerHTML=h;tw2.hidden=!P.length;sync2()}
@@ -2746,7 +2746,7 @@ p2.querySelector('[data-a2="add"]').onclick=()=>{if(P.length>=MAXN2){flash2("At 
 ex2.innerHTML="<option>Examples…</option>"+EX2.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join("");
 ex2.onchange=()=>{const k=ex2.selectedIndex-1;if(k<0)return;P=EX2[k][1].map(p=>({a:p[0],b:p[1],y:p[2]}));ex2.selectedIndex=0;fitR();az=.75;el=.5;hint2.style.color="";hint2.textContent=H2;all2(true)};
 rs2.onchange=()=>plot2();
-const LL2=["best plane","best degree-2 surface","best degree-3 surface"];
+const LL2=["best degree-1 polynomial","best degree-2 polynomial","best degree-3 polynomial"];
 p2.querySelectorAll("[data-d2]").forEach(b=>b.onclick=()=>{dg=+b.dataset.d2;p2.querySelectorAll("[data-d2]").forEach(x=>x.classList.toggle("on",x===b));p2.querySelector(".lr-ll2").textContent=LL2[dg-1];tipHide2();all2(false)});
 tb2.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");return}}t.classList.remove("bad");P[+t.dataset.i][t.dataset.k]=v;ensure();plot2();panel2();sync2()});
 tb2.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;P.splice(+b.dataset.i,1);all2(true)});
