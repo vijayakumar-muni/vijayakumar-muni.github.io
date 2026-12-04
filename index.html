@@ -477,6 +477,18 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-p{margin-top:.9rem}
 .lr-tw{overscroll-behavior:contain;touch-action:pan-y}
 .lr-ri,.lr-ri .lr-p{text-align:left!important;text-justify:none;hyphens:none}
+.lr-main{position:relative}
+.lr-tip{position:absolute;z-index:4;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.2rem .45rem;box-shadow:0 2px 8px rgba(0,0,0,.18);font:400 .8rem Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lr-tip[hidden],.lr-tdot[hidden]{display:none}
+.lr-bm{display:inline-block;position:relative;padding:.12rem .5rem;text-align:center;line-height:1.4}
+.lr-bm>span{display:block}
+.lr-bm::before,.lr-bm::after{content:"";position:absolute;top:0;bottom:0;width:.3rem;border:1.2px solid currentColor}
+.lr-bm::before{left:0;border-right:0}.lr-bm::after{right:0;border-left:0}
+.lr-tdot{position:absolute;z-index:3;pointer-events:none;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:1.5px solid var(--ln);background:var(--card)}
+.lr-ri mjx-container[display=true]{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.lr-ri mjx-container[display=true]::-webkit-scrollbar{height:4px}
+.lr-ri mjx-container[display=true]::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.lr-ri mjx-container[display=true]::-webkit-scrollbar-track{background:transparent}
 .sub.fold{display:block;width:fit-content;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
@@ -2419,8 +2431,8 @@ const W=520,H=520,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=30;
 let pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0;
 const EX=[
 ["Rocket propellant data",{x0:0,x1:28,y0:0,y1:2800},[[15.5,2158.7],[23.75,1678.15],[8,2316],[17,2061.3],[5.5,2207.5],[19,1708.3],[24,1784.7],[2.5,2575],[7.5,2357.9],[11,2256.7],[13,2165.2],[3.75,2399.55],[25,1779.8],[9.75,2336.75],[22,1765.3],[18,2053.5],[6,2414.4],[12.5,2200.5],[2,2654.2],[21.5,1753.7]]],
-["Shelf-stocking data",{x0:0,x1:33,y0:0,y1:13},[[25,10.15],[6,2.96],[8,3],[17,6.88],[2,0.28],[13,5.06],[23,9.14],[30,11.86],[28,11.69],[14,6.04],[19,7.57],[4,1.74],[24,9.38],[1,0.16],[5,1.84]]],
 ["Delivery time data",{x0:0,x1:35,y0:0,y1:85},[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]]],
+["Shelf-stocking data",{x0:0,x1:33,y0:0,y1:13},[[25,10.15],[6,2.96],[8,3],[17,6.88],[2,0.28],[13,5.06],[23,9.14],[30,11.86],[28,11.69],[14,6.04],[19,7.57],[4,1.74],[24,9.38],[1,0.16],[5,1.84]]],
 ["Oxygen purity data",{x0:0,x1:1.8,y0:0,y1:105},[[1.02,86.91],[1.11,89.85],[1.43,90.28],[1.11,86.34],[1.01,92.58],[0.95,87.33],[1.11,86.29],[0.87,91.86],[1.43,95.61],[1.02,89.86],[1.46,96.73],[1.55,99.42],[1.55,98.66],[1.55,96.07],[1.4,93.65],[1.15,87.31],[1.01,95],[0.99,96.85],[0.95,85.2],[0.98,90.56]]],
 ["Data points exactly on a line",{x0:0,x1:6,y0:0,y1:12},[[1,3],[2,5],[3,7],[4,9],[5,11]]],
 ["Only two data points",{x0:0,x1:10,y0:0,y1:10},[[2,3],[8,9]]],
@@ -2490,11 +2502,22 @@ function all(rebuild){grow();plot();panel();if(rebuild)tb();else sync()}
 const pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const toData=(sx,sy)=>[V.x0+(sx-ML)/PW*(V.x1-V.x0),V.y0+(H-MB-sy)/PH*(V.y1-V.y0)];
 const hit=(sx,sy)=>{let b=-1,bd=120;pts.forEach((p,i)=>{if(!ok(p)||p.x<V.x0||p.x>V.x1||p.y<V.y0||p.y>V.y1)return;const d=(X(p.x)-sx)**2+(Y(p.y)-sy)**2;if(d<bd){bd=d;b=i}});return b};
-svg.addEventListener("pointerdown",e=>{const[sx,sy]=pos(e),i=hit(sx,sy);
+svg.addEventListener("pointerdown",e=>{tipHide();const[sx,sy]=pos(e),i=hit(sx,sy);
 if(mode==="del"){if(i>=0){pts.splice(i,1);all(true)}return}
 if(i>=0)drag=i;else{if(sx<ML||sx>W-MR||sy<MT||sy>H-MB)return;if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}const[x,y]=toData(sx,sy);pts.push({x:r2(x),y:r2(y)});drag=pts.length-1;all(true)}
 try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
-svg.addEventListener("pointermove",e=>{if(drag<0)return;const[sx,sy]=pos(e),[x,y]=toData(Math.max(ML,Math.min(W-MR,sx)),Math.max(MT,Math.min(H-MB,sy)));pts[drag].x=r2(x);pts[drag].y=r2(y);plot();panel();sync()});
+/* coordinates of the point on the fitted line under the pointer */
+const mainEl=q(".lr-main"),tip=document.createElement("div"),dot=document.createElement("div");tip.className="lr-tip";dot.className="lr-tdot";tip.hidden=dot.hidden=true;mainEl.append(dot,tip);
+function tipHide(){tip.hidden=dot.hidden=true}
+function tipShow(e){if(drag>=0||e.pointerType==="touch"){tipHide();return}const f=fit();if(!f){tipHide();return}
+const[sx,sy]=pos(e);if(sx<ML||sx>W-MR||sy<MT||sy>H-MB||hit(sx,sy)>=0){tipHide();return}
+const x=V.x0+(sx-ML)/PW*(V.x1-V.x0),y=f.b0+f.b1*x,ly=Y(y),sl=(Y(f.b0+f.b1*(x+1))-ly)/(X(x+1)-X(x));
+if(Math.abs(sy-ly)/Math.sqrt(1+sl*sl)>6||ly<MT||ly>H-MB){tipHide();return}
+const r=svg.getBoundingClientRect(),m=mainEl.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k,py=r.top-m.top+ly*k,fm=v=>String(r4(v)).replace("-","\u2212");
+tip.innerHTML='<span class="lr-bm"><span>'+fm(x)+'</span><span>'+fm(y)+'</span></span>';tip.hidden=dot.hidden=false;
+dot.style.left=px+"px";dot.style.top=py+"px";const tw_=tip.offsetWidth,th=tip.offsetHeight;let L=px+12,T=py-th-10;if(L+tw_>m.width)L=px-12-tw_;if(T<0)T=py+12;tip.style.left=L+"px";tip.style.top=T+"px"}
+svg.addEventListener("pointerleave",tipHide);
+svg.addEventListener("pointermove",e=>{tipShow(e);if(drag<0)return;const[sx,sy]=pos(e),[x,y]=toData(Math.max(ML,Math.min(W-MR,sx)),Math.max(MT,Math.min(H-MB,sy)));pts[drag].x=r2(x);pts[drag].y=r2(y);plot();panel();sync()});
 const up=()=>{drag=-1};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));setHint()});
 q('[data-a="clr"]').onclick=()=>{pts=[];V={x0:0,x1:10,y0:0,y1:10};setHint();all(true)};
