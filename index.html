@@ -2534,7 +2534,7 @@ rows=Array.from({length:k},(_,j)=>j?P.map(p=>nv(Math.pow(p.x,j))).join('&'):P.ma
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
 tm=b.map((v,j)=>j?(v<0?"-":"+")+fmB(Math.abs(v))+"\\,"+pw(j):""),
 eq=f.deg===3?"\\begin{aligned}y&="+fmB(b[0])+tm[1]+tm[2]+"\\\\&\\;"+tm[3]+".\\end{aligned}":"y="+fmB(b[0])+tm.join("");
-let h='For the given ($n='+f.n+'$) data points and the model$$'+model+'$$$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+P.map(p=>nv(p.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
+let h='For the given ($n='+f.n+'$) data points and the model$$'+model+',$$we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+P.map(p=>nv(p.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.same)h+='which has infinitely many solutions here: the $x_i$ take only '+f.m+' distinct value'+(f.m>1?'s':'')+', fewer than '+k+', so the columns of $\\mathbf{X}$ are linearly dependent, yet every solution gives the same best curve. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best degree-'+f.deg+' polynomial fit to the given data points as$$'+eq+(f.deg===3?'':'.')+'$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^'+k+'}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>';
@@ -2544,7 +2544,7 @@ if(!f&&deg>1){rightEl.innerHTML='<div class="lr-res">Add at least two data point
 if(!f){h='<div class="lr-res">Add at least two data points to fit a straight line by least squares.</div>'}
 else{const bv="\\begin{bmatrix}"+M(f.b0)+"\\\\"+M(f.b1)+"\\end{bmatrix}",a=Math.abs(r4(f.b1)),eq="y="+M(f.b0)+(f.b1<0&&r4(f.b1)!==0?"-":"+")+a+"\\,x",bs="\\boldsymbol{\\beta}";
 const P=vp(),nv=v=>String(+(+v).toFixed(4)),row=k=>P.map(p=>nv(p[k])).join('&');
-h='For the given ($n='+f.n+'$) data points and the model$$y=\\beta_0+\\beta_1x$$$$\\mathbf{X}=\\begin{bmatrix}'+P.map(()=>'1').join('&')+'\\\\'+row('x')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
+h='For the given ($n='+f.n+'$) data points and the model$$y=\\beta_0+\\beta_1x,$$we have$$\\mathbf{X}=\\begin{bmatrix}'+P.map(()=>'1').join('&')+'\\\\'+row('x')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.same)h+='which has infinitely many solutions here: all $x_i$ are equal, so the two columns of $\\mathbf{X}$ are linearly dependent and every line through $('+M(f.c)+',\\,'+M(f.sy/f.n)+')$ is equally good. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best degree-1 polynomial fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^2}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>'}
@@ -2694,9 +2694,9 @@ function panelS(f){const Q=vp2(),k=f.p,tm=f.terms,nv=v=>String(+(+v).toFixed(4))
 rows=tm.map(([i,j])=>Q.map(q=>nv(Math.pow(q.a,i)*Math.pow(q.b,j))).join('&')).join('\\\\'),
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
 lines=(term)=>{let o="";tm.forEach(([i,j],t)=>{if(t&&t%2===0)o+="\\\\&\\;";o+=term(t,i,j)});return o},
-model="{\\small\\begin{aligned}y&="+lines((t,i,j)=>t?"+\\beta_"+t+mon(i,j):"\\beta_0")+"\\end{aligned}}",
+model="{\\small\\begin{aligned}y&="+lines((t,i,j)=>t?"+\\beta_"+t+mon(i,j):"\\beta_0")+",\\end{aligned}}",
 eq="{\\small\\begin{aligned}y&="+lines((t,i,j)=>t?(b[t]<0?"-":"+")+fmB(Math.abs(b[t]))+"\\,"+mon(i,j):fmB(b[0]))+".\\end{aligned}}";
-let h='For the given ($n='+f.n+'$) data points and the model$$'+model+'$$$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+Q.map(q=>nv(q.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
+let h='For the given ($n='+f.n+'$) data points and the model$$'+model+',$$we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+Q.map(q=>nv(q.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.rank<k)h+='which has infinitely many solutions here: the '+k+' columns of $\\mathbf{X}$ are linearly dependent (its rank is '+f.rank+'), yet every solution gives the same best surface. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best polynomial (degree-'+f.deg+') surface fit to the given data points as$$'+eq+'$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^{'+k+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>';
@@ -2705,7 +2705,7 @@ function panel2(){const f=fit2();let h;if(f&&f.deg>1)return panelS(f);
 if(!f){h='<div class="lr-res">Add at least three data points to fit '+(dg>1?'a surface':'a plane')+' by least squares.</div>'}
 else{const Q=vp2(),nv=v=>String(+(+v).toFixed(4)),row=k=>Q.map(p=>nv(p[k])).join('&'),b=f.b,bs="\\boldsymbol{\\beta}",bv="\\begin{bmatrix}"+M(b[0])+"\\\\"+M(b[1])+"\\\\"+M(b[2])+"\\end{bmatrix}",sg=v=>(v<0&&r4(v)!==0?"-":"+"),
 eq="y="+M(b[0])+sg(b[1])+Math.abs(r4(b[1]))+"\\,x^{(1)}"+sg(b[2])+Math.abs(r4(b[2]))+"\\,x^{(2)}";
-h='For the given ($n='+f.n+'$) data points,$$\\mathbf{X}=\\begin{bmatrix}'+Q.map(()=>'1').join('&')+'\\\\'+row('a')+'\\\\'+row('b')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
+h='For the given ($n='+f.n+'$) data points and the model$$y=\\beta_0+\\beta_1x^{(1)}+\\beta_2x^{(2)},$$we have$$\\mathbf{X}=\\begin{bmatrix}'+Q.map(()=>'1').join('&')+'\\\\'+row('a')+'\\\\'+row('b')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.rank<3)h+='which has infinitely many solutions here: the columns of $\\mathbf{X}$ are linearly dependent, yet every solution gives the same best plane. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best plane fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^3}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>'}
