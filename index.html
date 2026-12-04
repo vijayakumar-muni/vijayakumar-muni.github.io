@@ -472,6 +472,11 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-zl{font-size:.8rem;color:var(--mute)}
 .lr-ph{visibility:hidden}
 .lr-tb th:nth-child(4),.lr-tb th:nth-child(5),.lr-tb td.lr-f,.lr-tb td.lr-e{text-align:right}
+.lr-bi{width:var(--pd,6px);height:var(--pd,6px);margin:0 .35em 0 .1em}
+.lr-ri mjx-container[display=true]{overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;padding-bottom:.15em}
+.lr-p{margin-top:.9rem}
+.lr-tw{overscroll-behavior:contain;touch-action:pan-y}
+.lr-ri,.lr-ri .lr-p{text-align:left!important;text-justify:none;hyphens:none}
 .sub.fold{display:block;width:fit-content;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
@@ -2422,7 +2427,7 @@ const EX=[
 ];
 const HINT={add:"Click on the plot to add a data point (up to "+MAXN+"); drag a data point to move it. Use Zoom out to reach other regions of the plane. The table below can be edited as well.",del:"Click a data point to delete it."};
 root.innerHTML=String.raw`<div class="bc-p">
-<div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#lrBI)" stroke="#8a6410" stroke-width=".8"/></svg> Data point</button><button type="button" data-m="del">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs" checked> residuals</label><button type="button" data-a="clr">Clear</button></div>
+<div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic lr-bi" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="11.6" fill="url(#lrBI)" stroke="#8a6410" stroke-width=".8"/></svg> Data point</button><button type="button" data-m="del">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs" checked> residuals</label><button type="button" data-a="clr">Clear</button></div>
 <div class="bc-hint"></div>
 <div class="lr-main"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg>
 <div class="lr-right"><div class="lr-ri"></div></div>
@@ -2465,7 +2470,8 @@ function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)Mat
 function panel(){const f=fit();let h;
 if(!f){h='<div class="lr-res">Add at least two data points to fit a straight line by least squares.</div>'}
 else{const bv="\\begin{bmatrix}"+M(f.b0)+"\\\\"+M(f.b1)+"\\end{bmatrix}",a=Math.abs(r4(f.b1)),eq="y="+M(f.b0)+(f.b1<0&&r4(f.b1)!==0?"-":"+")+a+"\\,x",bs="\\boldsymbol{\\beta}";
-h='For the given data points,$$\\mathbf{X}=\\begin{bmatrix}1&1&1&\\cdots&1\\\\x_1&x_2&x_3&\\cdots&x_n\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}y_1&y_2&y_3&\\cdots&y_n\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation ($n='+f.n+'$ observations):$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
+const P=vp(),nv=v=>String(+(+v).toFixed(4)),row=k=>P.map(p=>nv(p[k])).join('&');
+h='For the given ($n='+f.n+'$) data points,$$\\mathbf{X}=\\begin{bmatrix}'+P.map(()=>'1').join('&')+'\\\\'+row('x')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.same)h+='which has infinitely many solutions here: all $x_i$ are equal, so the two columns of $\\mathbf{X}$ are linearly dependent and every line through $('+M(f.c)+',\\,'+M(f.sy/f.n)+')$ is equally good. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best straight line fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^2}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>'}
@@ -2499,10 +2505,11 @@ const niceV=(x0,x1,y0,y1)=>{const a=stepFor(x1-x0),b=stepFor(y1-y0);return{x0:Ma
 function zoom(k){const cx=(V.x0+V.x1)/2,cy=(V.y0+V.y1)/2,hx=(V.x1-V.x0)/2*k,hy=(V.y1-V.y0)/2*k;V=niceV(cx-hx,cx+hx,cy-hy,cy+hy)}
 function fitView(){const P=vp();if(!P.length){V={x0:0,x1:10,y0:0,y1:10};return}const xs=P.map(p=>p.x),ys=P.map(p=>p.y);let a=Math.min(0,...xs),b=Math.max(0,...xs),c=Math.min(0,...ys),d=Math.max(0,...ys);if(b-a<1e-9){a-=1;b+=1}if(d-c<1e-9){c-=1;d+=1}const px=(b-a)*.05,py=(d-c)*.05;V=niceV(a<0?a-px:a,b>0?b+px:b,c<0?c-py:c,d>0?d+py:d)}
 root.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z==="out")zoom(2);else if(z==="in")zoom(.5);else fitView();all(false)});
+tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 const setPd=()=>{const w=svg.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(svg)}catch(_){}
 setHint();all(true);
 })()}catch(e){console.error("[lrdemo]",e)}
-</script>  
+</script> 
 <script>
 (function(){var busy=0;function scan(){busy=0;document.querySelectorAll("h3.fold").forEach(function(h){h.title=h.getAttribute("aria-expanded")==="true"?"Click to reset and collapse":"Click to expand"})}
 function sched(){if(!busy){busy=1;requestAnimationFrame(scan)}}
