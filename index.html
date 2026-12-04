@@ -33,6 +33,15 @@ h2{font-size:1.65rem;color:var(--navy);margin-bottom:1.1rem;display:flex;align-i
 @media(prefers-color-scheme:dark){h2{color:#fff}}
 h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .sub{font-size:1.15rem;margin:1.5rem 0 .7rem;padding-bottom:.3rem;border-bottom:2px solid var(--gold);display:inline-block}
+/*Demo headings*/
+.demo-lead{text-align:left;color:var(--mute);font-size:.92rem;margin:1.2rem 0 0;max-width:46rem}
+.demo-grp{margin:1.5rem 0 0;font:700 .72rem Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+.demo-gn{text-align:left;margin:.2rem 0 0;font-size:.86rem;color:var(--mute);max-width:46rem}
+#research h3.sub{display:flex;align-items:center;justify-content:space-between;gap:.8rem;width:100%;margin:.55rem 0 0;padding:.65rem .9rem;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;background:var(--chip);font-size:1rem;line-height:1.3;cursor:pointer}
+#research h3.sub::after{content:"+";flex:none;font:600 1.25rem/1 Inter,sans-serif;color:var(--gold)}
+#research h3.sub[aria-expanded="true"]::after{content:"\2212"}
+#research h3.sub:hover{border-color:var(--gold)}
+#research h3.sub[aria-expanded="true"]{margin-bottom:.6rem}  
 .hero h2{display:none}.hero .lead{margin-bottom:1rem}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin:1.5rem 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;text-align:center}
@@ -606,7 +615,7 @@ window.addEventListener("pageshow",()=>window.scrollTo(0,0));
 <figure class="fig"><img src="assets/PhD_Award.jpg" alt="Receiving the PhD Degree" loading="lazy"><figcaption>IIST Convocation @VSSC, Thiruvananthapuram, 2019-07-05</figcaption></figure>
 <h3 class="sub">Timeline</h3><div id="tl"></div>
 </section>
-<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following asymptotic coordination demo</h3><div id="lfdemo"></div><h3 class="sub">Shortest path (Dijkstra) demo</h3><div id="djdemo"></div><h3 class="sub">Linear regression (least-squares) demo</h3><div id="lrdemo"></div></section>
+<section id="research"><h2>Research</h2><div class="tags" id="interests"></div><p class="demo-lead">Interactive demonstrations that accompany my research. Click a title to open a demo; click it again to reset and close it.</p><div class="demo-grp">MAS</div><h3 class="sub">Controllability and observability demo</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus demo</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following (asymptotic) coordination demo</h3><div id="lfdemo"></div><div class="demo-grp">Graphs and data</div><p class="demo-gn">Shortest-communication path search and regression.</p><h3 class="sub">Shortest communication-path (Dijkstra) demo</h3><div id="djdemo"></div><h3 class="sub">Linear regression demo</h3><div id="lrdemo"></div></section>
 <section id="publications"><h2>Publications</h2><input class="srch" type="search" placeholder="Search publications…" aria-label="Search publications"><div class="bar" id="pubbar"></div><h3 class="sub" id="hpubs">Journal Articles</h3><div id="pubs"></div><h3 class="sub" id="hres">Scholarly and Educational Resources</h3><div id="res"></div></section>
 <section id="talks-and-media"><h2>Talks and Media</h2><h3 class="sub">Map</h3><div id="tmap"></div><input class="srch" type="search" placeholder="Search talks and media…" aria-label="Search talks and media"><div class="bar" id="tbar"></div><h3 class="sub" id="hinv">Invited Talks</h3><div id="talklist"></div><h3 class="sub" id="hconf">Conference Presentations</h3><div id="confs"></div><h3 class="sub" id="hmed">Media</h3><div id="media"></div></section>
 <section id="education-and-positions"><h2>Education and Positions</h2><h3 class="sub">Education</h3><div id="edu"></div><h3 class="sub">Positions</h3><div id="pos"></div></section>
