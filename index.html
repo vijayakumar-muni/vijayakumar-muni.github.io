@@ -34,7 +34,7 @@ h2{font-size:1.65rem;color:var(--navy);margin-bottom:1.1rem;display:flex;align-i
 h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .sub{font-size:1.15rem;margin:1.5rem 0 .7rem;padding-bottom:.3rem;border-bottom:2px solid var(--gold);display:inline-block}
 /*Demo headings*/
-.demo-lead{text-align:left;color:var(--mute);font-size:.92rem;margin:1.2rem 0 0}
+.demo-lead{text-align:left;color:var(--mute);font-size:.82rem;margin:1.2rem 0 0}
 .demo-grp{margin:1.5rem 0 0;font:700 .72rem Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
 .demo-gn{text-align:left;margin:.2rem 0 0;font-size:.86rem;color:var(--mute);max-width:46rem}
 #research h3.sub{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:.8rem;width:100%;margin:.55rem 0 0;padding:.65rem .9rem;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;background:var(--chip);font-size:1rem;line-height:1.3;cursor:pointer}
@@ -2447,9 +2447,10 @@ try{(()=>{
 let root=document.getElementById("lrdemo");if(!root)return;
 const W=520,H=520,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=30;
 let pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0;
+const DEL=[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]];
 const EX=[
 ["Rocket propellant data",{x0:0,x1:28,y0:0,y1:2800},[[15.5,2158.7],[23.75,1678.15],[8,2316],[17,2061.3],[5.5,2207.5],[19,1708.3],[24,1784.7],[2.5,2575],[7.5,2357.9],[11,2256.7],[13,2165.2],[3.75,2399.55],[25,1779.8],[9.75,2336.75],[22,1765.3],[18,2053.5],[6,2414.4],[12.5,2200.5],[2,2654.2],[21.5,1753.7]]],
-["Delivery time data",{x0:0,x1:35,y0:0,y1:85},[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]]],
+["Delivery time data",{x0:0,x1:35,y0:0,y1:85},DEL],
 ["Shelf-stocking data",{x0:0,x1:33,y0:0,y1:13},[[25,10.15],[6,2.96],[8,3],[17,6.88],[2,0.28],[13,5.06],[23,9.14],[30,11.86],[28,11.69],[14,6.04],[19,7.57],[4,1.74],[24,9.38],[1,0.16],[5,1.84]]],
 ["Oxygen purity data",{x0:0,x1:1.8,y0:0,y1:105},[[1.02,86.91],[1.11,89.85],[1.43,90.28],[1.11,86.34],[1.01,92.58],[0.95,87.33],[1.11,86.29],[0.87,91.86],[1.43,95.61],[1.02,89.86],[1.46,96.73],[1.55,99.42],[1.55,98.66],[1.55,96.07],[1.4,93.65],[1.15,87.31],[1.01,95],[0.99,96.85],[0.95,85.2],[0.98,90.56]]],
 ["Data points exactly on a line",{x0:0,x1:6,y0:0,y1:12},[[1,3],[2,5],[3,7],[4,9],[5,11]]],
@@ -2649,10 +2650,23 @@ const ng=KEYS.map(k=>P.some(p=>p[k]!==null&&p[k]<0));tw2.style.setProperty('--mw
 [...tb2.rows].forEach((tr,i)=>{const p=P[i];if(!p)return;const ins=tr.querySelectorAll("input");KEYS.forEach((k,j)=>{ins[j].classList.toggle('lr-pp',ng[j]&&!(p[k]!==null&&p[k]<0));if(document.activeElement!==ins[j]){ins[j].value=p[k]===null?"":p[k];ins[j].classList.remove("bad")}});
 tr.querySelector(".lr-f").innerHTML=fx(F[i],nf);tr.querySelector(".lr-e").innerHTML=fx(E[i],ne)})}
 function all2(rebuild){ensure();plot2();panel2();if(rebuild)tb2f();else sync2()}
-/* rotation by dragging */
-sv.addEventListener("pointerdown",e=>{rot={x:e.clientX,y:e.clientY};try{sv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
-sv.addEventListener("pointermove",e=>{if(!rot)return;az-=(e.clientX-rot.x)*.01;el=Math.max(.05,Math.min(1.45,el+(e.clientY-rot.y)*.008));rot={x:e.clientX,y:e.clientY};plot2()});
-const up2=()=>{rot=null};sv.addEventListener("pointerup",up2);sv.addEventListener("pointercancel",up2);
+/* coordinates of the point of the best plane under the pointer */
+const main2=p2.querySelector(".lr-main"),tip2=document.createElement("div"),dot2=document.createElement("div");tip2.className="lr-tip";dot2.className="lr-tdot";tip2.hidden=dot2.hidden=true;main2.append(dot2,tip2);
+const tipHide2=()=>{tip2.hidden=dot2.hidden=true};
+function planeAt(sx,sy){const f=fit2();if(!f)return null;const x1r=(sx-CX)/S3,y2=(CY-sy)/S3,s=Math.sin(az),c=Math.cos(az),se=Math.sin(el),ce=Math.cos(el),da=R.a[1]-R.a[0],db=R.b[1]-R.b[0],dy=R.y[1]-R.y[0];
+const B=f.b[1]*da/dy,C=f.b[2]*db/dy,A=2*(f.b[0]+f.b[1]*(R.a[0]+da/2)+f.b[2]*(R.b[0]+db/2)-R.y[0])/dy-1,den=se-ce*(B*s+C*c);if(Math.abs(den)<1e-3)return null;
+const t=(A+B*(x1r*c-s*se*y2)+C*(-x1r*s-c*se*y2)-y2*ce)/den,z1=-y2*se+t*ce,X=x1r*c+z1*s,Z=-x1r*s+z1*c,Yn=A+B*X+C*Z;if(Math.abs(X)>1||Math.abs(Z)>1||Math.abs(Yn)>1)return null;
+for(const p of vp2()){const q=proj(nrm("a",p.a),nrm("y",p.y),nrm("b",p.b));if((q[0]-sx)**2+(q[1]-sy)**2<90)return null}
+const a=R.a[0]+(X+1)/2*da,b=R.b[0]+(Z+1)/2*db;return{a,b,y:f.b[0]+f.b[1]*a+f.b[2]*b,X,Yn,Z}}
+function tipAt2(sx,sy){const L=planeAt(sx,sy);if(!L){tipHide2();return}const r=sv.getBoundingClientRect(),m=main2.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k,py=r.top-m.top+sy*k,fm=v=>String(r4(v)).replace("-","\u2212");
+tip2.innerHTML='<span class="lr-bm"><span>'+fm(L.a)+'</span><span>'+fm(L.b)+'</span><span>'+fm(L.y)+'</span></span>';tip2.hidden=dot2.hidden=false;
+dot2.style.left=px+"px";dot2.style.top=py+"px";const tw_=tip2.offsetWidth,th=tip2.offsetHeight;let Lf=px+12,T=py-th-10;if(Lf+tw_>m.width)Lf=px-12-tw_;if(Lf<0)Lf=0;if(T<0)T=py+12;tip2.style.left=Lf+"px";tip2.style.top=T+"px"}
+const pos2=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+/* rotation by dragging (a tap on a touch screen shows the coordinates instead) */
+sv.addEventListener("pointerdown",e=>{tipHide2();rot={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,mv:false};try{sv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+sv.addEventListener("pointermove",e=>{if(!rot){if(e.pointerType!=="touch"){const[sx,sy]=pos2(e);tipAt2(sx,sy)}return}if(Math.hypot(e.clientX-rot.x0,e.clientY-rot.y0)>4)rot.mv=true;if(!rot.mv)return;tipHide2();az-=(e.clientX-rot.x)*.01;el=Math.max(.05,Math.min(1.45,el+(e.clientY-rot.y)*.008));rot.x=e.clientX;rot.y=e.clientY;plot2()});
+sv.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tipHide2()});
+const up2=e=>{if(rot&&!rot.mv&&e&&e.type==="pointerup"&&e.pointerType==="touch"){const[sx,sy]=pos2(e);tipAt2(sx,sy)}rot=null};sv.addEventListener("pointerup",up2);sv.addEventListener("pointercancel",up2);
 p2.querySelectorAll("[data-z2]").forEach(b=>b.onclick=()=>{const z=b.dataset.z2;if(z==="out")zoom2(2);else if(z==="in")zoom2(.5);else{fitR();az=.75;el=.5}ensure();plot2()});
 p2.querySelector('[data-a2="clr"]').onclick=()=>{P=[];R={a:[0,10],b:[0,10],y:[0,10]};hint2.style.color="";hint2.textContent=H2;all2(true)};
 p2.querySelector('[data-a2="add"]').onclick=()=>{if(P.length>=MAXN2){flash2("At most "+MAXN2+" data points.");return}P.push({a:null,b:null,y:null});all2(true);tw2.scrollTop=tw2.scrollHeight;const r=tb2.rows[tb2.rows.length-1];if(r)r.querySelector("input").focus({preventScroll:true})};
