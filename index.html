@@ -497,6 +497,15 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-tb{min-width:35rem}
 .lr-tb th,.lr-tb td{white-space:nowrap}
 .lr-tab{flex-wrap:wrap}
+.lr-k.pl{width:1.1rem;height:.7rem;box-sizing:border-box;background:rgba(124,58,237,.16);border:1px solid var(--ln);border-radius:2px;transform:skewX(-25deg)}
+.lr-pl{fill:var(--ln);fill-opacity:.14;stroke:var(--ln);stroke-opacity:.55;stroke-width:.5;pointer-events:none}
+.lr-su{font:400 10px "Times New Roman",serif}
+.lr-s2{cursor:grab}
+.lr-tw2 .lr-tb{min-width:0}
+.lr-tw2 .lr-tb th{white-space:normal;vertical-align:bottom}
+@media(max-width:1180px){.lr-tw2 .lr-tb{min-width:46rem}.lr-tw2 .lr-tb th{white-space:nowrap}}
+.lr-tw2 .lr-tb th:nth-child(4){text-align:left}
+.lr-tw2 .lr-tb th:nth-child(6){text-align:right}
 .sub.fold{display:block;width:fit-content;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
@@ -2437,10 +2446,9 @@ try{(()=>{
 let root=document.getElementById("lrdemo");if(!root)return;
 const W=520,H=520,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=30;
 let pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0;
-const DEL=[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]];
 const EX=[
 ["Rocket propellant data",{x0:0,x1:28,y0:0,y1:2800},[[15.5,2158.7],[23.75,1678.15],[8,2316],[17,2061.3],[5.5,2207.5],[19,1708.3],[24,1784.7],[2.5,2575],[7.5,2357.9],[11,2256.7],[13,2165.2],[3.75,2399.55],[25,1779.8],[9.75,2336.75],[22,1765.3],[18,2053.5],[6,2414.4],[12.5,2200.5],[2,2654.2],[21.5,1753.7]]],
-["Delivery time data",{x0:0,x1:35,y0:0,y1:85},DEL],
+["Delivery time data",{x0:0,x1:35,y0:0,y1:85},[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]]],
 ["Shelf-stocking data",{x0:0,x1:33,y0:0,y1:13},[[25,10.15],[6,2.96],[8,3],[17,6.88],[2,0.28],[13,5.06],[23,9.14],[30,11.86],[28,11.69],[14,6.04],[19,7.57],[4,1.74],[24,9.38],[1,0.16],[5,1.84]]],
 ["Oxygen purity data",{x0:0,x1:1.8,y0:0,y1:105},[[1.02,86.91],[1.11,89.85],[1.43,90.28],[1.11,86.34],[1.01,92.58],[0.95,87.33],[1.11,86.29],[0.87,91.86],[1.43,95.61],[1.02,89.86],[1.46,96.73],[1.55,99.42],[1.55,98.66],[1.55,96.07],[1.4,93.65],[1.15,87.31],[1.01,95],[0.99,96.85],[0.95,85.2],[0.98,90.56]]],
 ["Data points exactly on a line",{x0:0,x1:6,y0:0,y1:12},[[1,3],[2,5],[3,7],[4,9],[5,11]]],
@@ -2458,7 +2466,15 @@ root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-
 <div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k ln"></i>best straight line</span><span><i class="lr-k rd"></i>residual</span></div></div></div>
 <div class="lr-tw" hidden><table class="lr-tb"><thead><tr><th>$i$ (observation)</th><th>$x_i$ (regressor-1)</th><th>$y_i$ (response-1)</th><th>$\tilde{y}_i$ (predicted response)</th><th>$e_i=y_i-\tilde{y}_i$ (residual)</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
-</div></div><div class="lr-p2"${t2?"":" hidden"}><div class="bc-p"><div class="bc-hint">Two regressors and a single response: to be built in the next steps.</div></div></div>`;
+</div></div><div class="lr-p2"${t2?"":" hidden"}><div class="bc-p">
+<div class="bc-bar"><select class="bc-ex lr-ex2" aria-label="Examples"></select><label><input type="checkbox" class="lr-rs2" checked> residuals</label><button type="button" data-a2="clr">Clear</button></div>
+<div class="bc-hint lr-h2"></div>
+<div class="lr-main"><svg class="bc-svg lr-s2" viewBox="0 0 ${W} ${H}" role="img" aria-label="Three-dimensional scatter plot with the fitted plane"></svg>
+<div class="lr-right"><div class="lr-ri lr-r2"></div></div>
+<div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z2="out">Zoom out</button><button type="button" data-z2="in">Zoom in</button><button type="button" data-z2="fit">Fit to data</button></div><div class="lr-lg"><span><i class="lr-k pt"></i>data point</span><span><i class="lr-k pl"></i>best plane</span><span><i class="lr-k rd"></i>residual</span></div></div></div>
+<div class="lr-tw lr-tw2" hidden><table class="lr-tb"><thead><tr><th>$i$ (observation)</th><th>$x_i^{(1)}$ (regressor-1)</th><th>$x_i^{(2)}$ (regressor-2)</th><th>$y_i$ (response-1)</th><th>$\tilde{y}_i$ (predicted response)</th><th>$e_i=y_i-\tilde{y}_i$ (residual)</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="bc-bar lr-ad"><button type="button" data-a2="add">+ Add observation</button></div>
+</div></div>`;
 root.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lrTab=b.dataset.lp;const h=root.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}});
 const mwEl=document.createElement('span');mwEl.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:400 .82rem Inter,sans-serif';mwEl.textContent='-';root.appendChild(mwEl);const MW=mwEl.getBoundingClientRect().width;mwEl.remove();
 const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".lr-ri"),tw=q(".lr-tw"),body=q(".lr-tb tbody"),exSel=q(".bc-ex"),rsBox=q(".lr-rs");
@@ -2546,6 +2562,108 @@ root.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const z=b.dataset.z;
 tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 const setPd=()=>{const w=svg.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(svg)}catch(_){}
 setHint();all(true);
+/* ---------- two regressors, single response (tab 2): X=[1 x(1) x(2)] ---------- */
+(()=>{
+const p2=root.querySelector(".lr-p2"),sv=p2.querySelector(".lr-s2"),hint2=p2.querySelector(".lr-h2"),ri=p2.querySelector(".lr-r2"),tw2=p2.querySelector(".lr-tw2"),tb2=p2.querySelector(".lr-tw2 tbody"),ex2=p2.querySelector(".lr-ex2"),rs2=p2.querySelector(".lr-rs2");
+const MAXN2=30,S3=W*.27,CX=W/2,CY=H/2,NC=6;
+const D2=[[7,560,16.68],[3,220,11.5],[3,340,12.03],[4,80,14.88],[6,150,13.75],[7,330,18.11],[2,110,8],[7,210,17.83],[30,1460,79.24],[5,605,21.5],[16,688,40.33],[10,215,21],[4,255,13.5],[6,462,19.75],[9,448,24],[10,776,29],[6,200,15.35],[7,132,19],[3,36,9.5],[17,770,35.1],[10,140,17.9],[26,810,52.32],[9,450,18.75],[8,635,19.83],[4,150,10.75]];
+const EX2=[
+["Delivery time data",D2],
+["Data points exactly on a plane",[[1,2,4],[2,6,8],[3,4,9],[4,10,14],[5,6,14],[6,12,19]]],
+["Only three data points",[[1,2,3],[5,1,6],[3,6,2]]],
+["Regressors are proportional",[[1,2,3],[2,4,5],[3,6,6],[4,8,9],[5,10,10]]],
+["No visible trend",[[1,3,5.2],[2,1,4.1],[3,4,5.8],[4,2,4.6],[5,5,5.1],[6,3,4.3],[7,6,5.5],[8,2,4.9]]]
+];
+const H2="Drag the plot to rotate it. Enter the data points in the table below (up to "+MAXN2+"), or pick an example.";
+let P=[],R={a:[0,10],b:[0,10],y:[0,10]},az=.75,el=.5,rot=null,ftm2=0;
+const ok2=p=>p.a!==null&&p.b!==null&&p.y!==null,vp2=()=>P.filter(ok2);
+function flash2(t){hint2.textContent=t;hint2.style.color="#d63030";clearTimeout(ftm2);ftm2=setTimeout(()=>{hint2.style.color="";hint2.textContent=H2},3800)}
+const nice=(a,b)=>{const s=stepFor(Math.max(b-a,1e-9));return[Math.floor(a/s+1e-9)*s,Math.ceil(b/s-1e-9)*s]};
+const KEYS=["a","b","y"];
+function fitR(){const Q=vp2();KEYS.forEach(k=>{if(!Q.length){R[k]=[0,10];return}const v=Q.map(p=>p[k]);let a=Math.min(0,...v),b=Math.max(0,...v);if(b-a<1e-9){a-=1;b+=1}const pd=(b-a)*.05;R[k]=nice(a<0?a-pd:a,b>0?b+pd:b)})}
+function ensure(){const Q=vp2();KEYS.forEach(k=>{if(!Q.length)return;const v=Q.map(p=>p[k]);let a=R[k][0],b=R[k][1],ch=false;const mn=Math.min(...v),mx=Math.max(...v);if(mn<a){a=mn-.05*(b-mn);ch=true}if(mx>b){b=mx+.05*(mx-a);ch=true}if(ch)R[k]=nice(a,b)})}
+function zoom2(k){KEYS.forEach(q=>{const c=(R[q][0]+R[q][1])/2,h=(R[q][1]-R[q][0])/2*k;R[q]=nice(c-h,c+h)})}
+/* least squares, columns 1, x(1), x(2); minimum-norm solution if the columns are dependent */
+function eig3(A){const a=A.map(r=>r.slice()),V=[[1,0,0],[0,1,0],[0,0,1]];for(let it=0;it<60;it++){let p=0,q=1,m=Math.abs(a[0][1]);if(Math.abs(a[0][2])>m){p=0;q=2;m=Math.abs(a[0][2])}if(Math.abs(a[1][2])>m){p=1;q=2;m=Math.abs(a[1][2])}if(m<1e-300)break;const th=(a[q][q]-a[p][p])/(2*a[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+for(let k=0;k<3;k++){const x=a[k][p],y=a[k][q];a[k][p]=c*x-s*y;a[k][q]=s*x+c*y}for(let k=0;k<3;k++){const x=a[p][k],y=a[q][k];a[p][k]=c*x-s*y;a[q][k]=s*x+c*y}for(let k=0;k<3;k++){const x=V[k][p],y=V[k][q];V[k][p]=c*x-s*y;V[k][q]=s*x+c*y}}
+return{w:[a[0][0],a[1][1],a[2][2]],V}}
+function solve3(A,r){const m=A.map((row,i)=>row.concat(r[i]));for(let c=0;c<3;c++){let p=c;for(let i=c+1;i<3;i++)if(Math.abs(m[i][c])>Math.abs(m[p][c]))p=i;[m[c],m[p]]=[m[p],m[c]];for(let i=c+1;i<3;i++){const f=m[i][c]/m[c][c];for(let j=c;j<4;j++)m[i][j]-=f*m[c][j]}}const x=[0,0,0];for(let i=2;i>=0;i--){let s=m[i][3];for(let j=i+1;j<3;j++)s-=m[i][j]*x[j];x[i]=s/m[i][i]}return x}
+function fit2(){const Q=vp2(),n=Q.length;if(n<3)return null;const G=[[0,0,0],[0,0,0],[0,0,0]],g=[0,0,0];
+for(const p of Q){const x=[1,p.a,p.b];for(let i=0;i<3;i++){g[i]+=x[i]*p.y;for(let j=0;j<3;j++)G[i][j]+=x[i]*x[j]}}
+const d=G.map((r,i)=>r[i]>0?1/Math.sqrt(r[i]):0),Gs=G.map((r,i)=>r.map((v,j)=>v*d[i]*d[j])),es=eig3(Gs),wm=Math.max(...es.w);let rank=es.w.filter(w=>w>1e-9*wm).length,b;
+if(rank===3){const bs=solve3(Gs,g.map((v,i)=>v*d[i]));b=bs.map((v,i)=>v*d[i])}
+else{const e=eig3(G),idx=[0,1,2].sort((i,j)=>e.w[j]-e.w[i]).slice(0,rank);b=[0,0,0];for(const k of idx){let dot=0;for(let i=0;i<3;i++)dot+=e.V[i][k]*g[i];for(let i=0;i<3;i++)b[i]+=dot/e.w[k]*e.V[i][k]}}
+let sse=0;for(const p of Q){const e=p.y-(b[0]+b[1]*p.a+b[2]*p.b);sse+=e*e}
+return{n,b,rank,sse}}
+/* 3-D view: x(1) -> X, x(2) -> Z, y -> up; box scaled to [-1,1]^3 */
+const nrm=(k,v)=>(v-R[k][0])/(R[k][1]-R[k][0])*2-1;
+const proj=(X,Y,Z)=>{const c=Math.cos(az),s=Math.sin(az),ce=Math.cos(el),se=Math.sin(el),x1=X*c-Z*s,z1=X*s+Z*c;return[CX+S3*x1,CY-S3*(Y*ce-z1*se),Y*se+z1*ce]};
+const pj=(X,Y,Z)=>{const q=proj(X,Y,Z);return q[0].toFixed(1)+","+q[1].toFixed(1)};
+const ln3=(A,B,cls)=>{const a=proj(...A),b=proj(...B);return'<line class="'+cls+'" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'"/>'};
+const ticks=k=>{const s=stepFor(R[k][1]-R[k][0]),o=[];for(let i=Math.ceil(R[k][0]/s-1e-9);i<=Math.floor(R[k][1]/s+1e-9);i++)o.push(+(i*s).toFixed(8));return o};
+const lab=(txt,pt,anch,dx,dy)=>'<text class="lr-tt" x="'+(pt[0]+dx).toFixed(1)+'" y="'+(pt[1]+dy).toFixed(1)+'" text-anchor="'+anch+'">'+txt+'</text>';
+const axl=(base,sup,pt)=>'<text class="lr-al" x="'+pt[0].toFixed(1)+'" y="'+pt[1].toFixed(1)+'" text-anchor="middle">'+base+(sup?'<tspan class="lr-su" dy="-6">(1)</tspan>'.replace("(1)",sup):"")+'</text>';
+function plot2(){const f=fit2();let h='<defs><radialGradient id="lrBall2" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs>';
+const tx=ticks("a"),tz=ticks("b"),ty=ticks("y"),X=v=>nrm("a",v),Z=v=>nrm("b",v),Y=v=>nrm("y",v);
+const sx=Math.sin(az),sz=Math.cos(az),ce=Math.cos(el);
+/* back walls = the faces farther from the viewer, floor y=-1 */
+const Xb=Math.sin(az)*Math.cos(el)>0?-1:1,Zb=Math.cos(az)*Math.cos(el)>0?-1:1,Xf=-Xb,Zf=-Zb;
+for(const v of tx){h+=ln3([X(v),-1,-1],[X(v),-1,1],"lr-gl")+ln3([X(v),-1,Zb],[X(v),1,Zb],"lr-gl")}
+for(const v of tz){h+=ln3([-1,-1,Z(v)],[1,-1,Z(v)],"lr-gl")+ln3([Xb,-1,Z(v)],[Xb,1,Z(v)],"lr-gl")}
+for(const v of ty){h+=ln3([-1,Y(v),Zb],[1,Y(v),Zb],"lr-gl")+ln3([Xb,Y(v),-1],[Xb,Y(v),1],"lr-gl")}
+/* axes: x(1) along the front floor edge, x(2) along the right/left front edge, y on the left-most vertical edge */
+const vc=[[-1,-1],[-1,1],[1,-1],[1,1]].map(c=>({X:c[0],Z:c[1],sx:proj(c[0],0,c[1])[0]})).sort((p,q)=>p.sx-q.sx)[0];
+h+=ln3([-1,-1,Zf],[1,-1,Zf],"lr-ax")+ln3([Xf,-1,-1],[Xf,-1,1],"lr-ax")+ln3([vc.X,-1,vc.Z],[vc.X,1,vc.Z],"lr-ax");
+for(const v of tx)h+=lab(String(v),proj(X(v),-1,Zf*1.1),"middle",0,11);
+for(const v of tz)if(Math.abs(Z(v)-Zf)>1e-9)h+=lab(String(v),proj(Xf*1.1,-1,Z(v)),"middle",0,11);
+for(const v of ty)h+=lab(String(v),proj(vc.X*1.0,Y(v),vc.Z*1.0),"end",-6,3.5);
+h+=axl("x","(1)",proj(0,-1,Zf*1.55).map((v,i)=>i===1?v+16:v))+axl("x","(2)",proj(Xf*1.55,-1,0).map((v,i)=>i===1?v+16:v))+axl("y","",proj(vc.X,1.18,vc.Z));
+const cam=[Math.sin(az)*ce,Math.sin(el),Math.cos(az)*ce];let front=[],back=[];
+const side=(p)=>{if(!f)return true;const yh=f.b[0]+f.b[1]*p.a+f.b[2]*p.b,B=f.b[1]*(R.a[1]-R.a[0])/(R.y[1]-R.y[0]),C=f.b[2]*(R.b[1]-R.b[0])/(R.y[1]-R.y[0]),nv=-B*cam[0]+cam[1]-C*cam[2],sp=p.y-yh;return(sp>=0)===(nv>=0)};
+for(const p of vp2())(side(p)?front:back).push(p);
+const pdraw=(p)=>{const a=proj(X(p.a),Y(p.y),Z(p.b));let s='';if(f&&rs2.checked){const yh=f.b[0]+f.b[1]*p.a+f.b[2]*p.b,yc=Math.max(-1,Math.min(1,Y(yh))),q=proj(X(p.a),yc,Z(p.b));s+='<line class="lr-rd" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'"/>'}return s+'<circle class="lr-pt" cx="'+a[0].toFixed(1)+'" cy="'+a[1].toFixed(1)+'" r="2.8" fill="url(#lrBall2)"/>'};
+/* ordering inside each group by depth (far first) */
+const dep=p=>proj(X(p.a),Y(p.y),Z(p.b))[2];back.sort((p,q)=>dep(p)-dep(q));front.sort((p,q)=>dep(p)-dep(q));
+back.forEach(p=>h+=pdraw(p));
+if(f){const yp=(u,w)=>{const a=R.a[0]+(u+1)/2*(R.a[1]-R.a[0]),b=R.b[0]+(w+1)/2*(R.b[1]-R.b[0]);return Y(f.b[0]+f.b[1]*a+f.b[2]*b)};
+for(let i=0;i<NC;i++)for(let j=0;j<NC;j++){const u0=-1+2*i/NC,u1=-1+2*(i+1)/NC,w0=-1+2*j/NC,w1=-1+2*(j+1)/NC;let poly=[[u0,yp(u0,w0),w0],[u1,yp(u1,w0),w0],[u1,yp(u1,w1),w1],[u0,yp(u0,w1),w1]];
+for(const lim of[-1,1]){const out=[];poly.forEach((a,k)=>{const b=poly[(k+1)%poly.length],ia=lim<0?a[1]>=lim:a[1]<=lim,ib=lim<0?b[1]>=lim:b[1]<=lim;if(ia)out.push(a);if(ia!==ib){const t=(lim-a[1])/(b[1]-a[1]);out.push([a[0]+t*(b[0]-a[0]),lim,a[2]+t*(b[2]-a[2])])}});poly=out}
+if(poly.length>2)h+='<polygon class="lr-pl" points="'+poly.map(q=>pj(q[0],q[1],q[2])).join(" ")+'"/>'}}
+front.forEach(p=>h+=pdraw(p));
+sv.innerHTML=h}
+function panel2(){const f=fit2();let h;
+if(!f){h='<div class="lr-res">Add at least three data points to fit a plane by least squares.</div>'}
+else{const Q=vp2(),nv=v=>String(+(+v).toFixed(4)),row=k=>Q.map(p=>nv(p[k])).join('&'),b=f.b,bs="\\boldsymbol{\\beta}",bv="\\begin{bmatrix}"+M(b[0])+"\\\\"+M(b[1])+"\\\\"+M(b[2])+"\\end{bmatrix}",sg=v=>(v<0&&r4(v)!==0?"-":"+"),
+eq="y="+M(b[0])+sg(b[1])+Math.abs(r4(b[1]))+"\\,x^{(1)}"+sg(b[2])+Math.abs(r4(b[2]))+"\\,x^{(2)}";
+h='For the given ($n='+f.n+'$) data points,$$\\mathbf{X}=\\begin{bmatrix}'+Q.map(()=>'1').join('&')+'\\\\'+row('a')+'\\\\'+row('b')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
+if(f.rank<3)h+='which has infinitely many solutions here: the columns of $\\mathbf{X}$ are linearly dependent, yet every solution gives the same best plane. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
+else h+='whose solution is$$'+bs+'='+bv+',$$';
+h+='thus giving the best plane fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^3}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}='+M(Math.sqrt(f.sse))+'.$$</p>'}
+ri.innerHTML=h;tex(ri)}
+function tb2f(){let h="";P.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td>'+KEYS.map((k,j)=>'<td><input class="lr-in" data-i="'+i+'" data-k="'+k+'" inputmode="decimal" aria-label="'+(j<2?"x("+(j+1)+")":"y")+' of observation '+(i+1)+'"></td>').join('')+'<td class="lr-f"></td><td class="lr-e"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
+tb2.innerHTML=h;tw2.hidden=!P.length;sync2()}
+function sync2(){const f=fit2(),F=[],E=[];P.forEach(p=>{if(f&&ok2(p)){const t=f.b[0]+f.b[1]*p.a+f.b[2]*p.b;F.push(t);E.push(p.y-t)}else{F.push(null);E.push(null)}});
+const neg=a=>a.some(v=>v!==null&&+v.toFixed(4)<0),nf=neg(F),ne=neg(E),fx=(v,n)=>{if(v===null)return"–";const t=v.toFixed(4),m=+t<0,u=t.replace("-","");return(m?"−":n?'<span class="lr-ph">−</span>':"")+u};
+const ng=KEYS.map(k=>P.some(p=>p[k]!==null&&p[k]<0));tw2.style.setProperty('--mw',MW+'px');
+[...tb2.rows].forEach((tr,i)=>{const p=P[i];if(!p)return;const ins=tr.querySelectorAll("input");KEYS.forEach((k,j)=>{ins[j].classList.toggle('lr-pp',ng[j]&&!(p[k]!==null&&p[k]<0));if(document.activeElement!==ins[j]){ins[j].value=p[k]===null?"":p[k];ins[j].classList.remove("bad")}});
+tr.querySelector(".lr-f").innerHTML=fx(F[i],nf);tr.querySelector(".lr-e").innerHTML=fx(E[i],ne)})}
+function all2(rebuild){ensure();plot2();panel2();if(rebuild)tb2f();else sync2()}
+/* rotation by dragging */
+sv.addEventListener("pointerdown",e=>{rot={x:e.clientX,y:e.clientY};try{sv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+sv.addEventListener("pointermove",e=>{if(!rot)return;az-=(e.clientX-rot.x)*.01;el=Math.max(.05,Math.min(1.45,el+(e.clientY-rot.y)*.008));rot={x:e.clientX,y:e.clientY};plot2()});
+const up2=()=>{rot=null};sv.addEventListener("pointerup",up2);sv.addEventListener("pointercancel",up2);
+p2.querySelectorAll("[data-z2]").forEach(b=>b.onclick=()=>{const z=b.dataset.z2;if(z==="out")zoom2(2);else if(z==="in")zoom2(.5);else{fitR();az=.75;el=.5}ensure();plot2()});
+p2.querySelector('[data-a2="clr"]').onclick=()=>{P=[];R={a:[0,10],b:[0,10],y:[0,10]};hint2.style.color="";hint2.textContent=H2;all2(true)};
+p2.querySelector('[data-a2="add"]').onclick=()=>{if(P.length>=MAXN2){flash2("At most "+MAXN2+" data points.");return}P.push({a:null,b:null,y:null});all2(true);tw2.scrollTop=tw2.scrollHeight;const r=tb2.rows[tb2.rows.length-1];if(r)r.querySelector("input").focus({preventScroll:true})};
+ex2.innerHTML="<option>Examples…</option>"+EX2.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join("");
+ex2.onchange=()=>{const k=ex2.selectedIndex-1;if(k<0)return;P=EX2[k][1].map(p=>({a:p[0],b:p[1],y:p[2]}));ex2.selectedIndex=0;fitR();az=.75;el=.5;hint2.style.color="";hint2.textContent=H2;all2(true)};
+rs2.onchange=()=>plot2();
+tb2.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");return}}t.classList.remove("bad");P[+t.dataset.i][t.dataset.k]=v;ensure();plot2();panel2();sync2()});
+tb2.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;P.splice(+b.dataset.i,1);all2(true)});
+tw2.addEventListener('wheel',e=>{if(e.ctrlKey||tw2.scrollHeight<=tw2.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw2.scrollTop,m=tw2.scrollHeight-tw2.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw2.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
+const setPd2=()=>{const w=sv.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd2();try{new ResizeObserver(setPd2).observe(sv)}catch(_){}
+hint2.textContent=H2;all2(true);
+})();
 })()}catch(e){console.error("[lrdemo]",e)}
 </script>
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
