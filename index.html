@@ -2502,21 +2502,23 @@ const toData=(sx,sy)=>[V.x0+(sx-ML)/PW*(V.x1-V.x0),V.y0+(H-MB-sy)/PH*(V.y1-V.y0)
 const hit=(sx,sy)=>{let b=-1,bd=120;pts.forEach((p,i)=>{if(!ok(p)||p.x<V.x0||p.x>V.x1||p.y<V.y0||p.y>V.y1)return;const d=(X(p.x)-sx)**2+(Y(p.y)-sy)**2;if(d<bd){bd=d;b=i}});return b};
 svg.addEventListener("pointerdown",e=>{tipHide();const[sx,sy]=pos(e),i=hit(sx,sy);
 if(mode==="del"){if(i>=0){pts.splice(i,1);all(true)}return}
+if(i<0&&e.pointerType==="touch"){const L=lineAt(sx,sy,12);if(L){tipAt(sx,L);tipDrag=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return}}
 if(i>=0)drag=i;else{if(sx<ML||sx>W-MR||sy<MT||sy>H-MB)return;if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}const[x,y]=toData(sx,sy);pts.push({x:r2(x),y:r2(y)});drag=pts.length-1;all(true)}
 try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
 /* coordinates of the point on the fitted line under the pointer */
 const mainEl=q(".lr-main"),tip=document.createElement("div"),dot=document.createElement("div");tip.className="lr-tip";dot.className="lr-tdot";tip.hidden=dot.hidden=true;mainEl.append(dot,tip);
 function tipHide(){tip.hidden=dot.hidden=true}
-function tipShow(e){if(drag>=0||e.pointerType==="touch"){tipHide();return}const f=fit();if(!f){tipHide();return}
-const[sx,sy]=pos(e);if(sx<ML||sx>W-MR||sy<MT||sy>H-MB||hit(sx,sy)>=0){tipHide();return}
+let tipDrag=false;
+function lineAt(sx,sy,tol){const f=fit();if(!f||sx<ML||sx>W-MR||sy<MT||sy>H-MB)return null;
 const x=V.x0+(sx-ML)/PW*(V.x1-V.x0),y=f.b0+f.b1*x,ly=Y(y),sl=(Y(f.b0+f.b1*(x+1))-ly)/(X(x+1)-X(x));
-if(Math.abs(sy-ly)/Math.sqrt(1+sl*sl)>6||ly<MT||ly>H-MB){tipHide();return}
-const r=svg.getBoundingClientRect(),m=mainEl.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k,py=r.top-m.top+ly*k,fm=v=>String(r4(v)).replace("-","\u2212");
-tip.innerHTML='<span class="lr-bm"><span>'+fm(x)+'</span><span>'+fm(y)+'</span></span>';tip.hidden=dot.hidden=false;
-dot.style.left=px+"px";dot.style.top=py+"px";const tw_=tip.offsetWidth,th=tip.offsetHeight;let L=px+12,T=py-th-10;if(L+tw_>m.width)L=px-12-tw_;if(T<0)T=py+12;tip.style.left=L+"px";tip.style.top=T+"px"}
-svg.addEventListener("pointerleave",tipHide);
-svg.addEventListener("pointermove",e=>{tipShow(e);if(drag<0)return;const[sx,sy]=pos(e),[x,y]=toData(Math.max(ML,Math.min(W-MR,sx)),Math.max(MT,Math.min(H-MB,sy)));pts[drag].x=r2(x);pts[drag].y=r2(y);plot();panel();sync()});
-const up=()=>{drag=-1};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+if(sy!==null&&Math.abs(sy-ly)/Math.sqrt(1+sl*sl)>tol||ly<MT||ly>H-MB)return null;return{x,y,ly}}
+function tipAt(sx,L){const r=svg.getBoundingClientRect(),m=mainEl.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k,py=r.top-m.top+L.ly*k,fm=v=>String(r4(v)).replace("-","\u2212");
+tip.innerHTML='<span class="lr-bm"><span>'+fm(L.x)+'</span><span>'+fm(L.y)+'</span></span>';tip.hidden=dot.hidden=false;
+dot.style.left=px+"px";dot.style.top=py+"px";const tw_=tip.offsetWidth,th=tip.offsetHeight;let Lf=px+12,T=py-th-10;if(Lf+tw_>m.width)Lf=px-12-tw_;if(Lf<0)Lf=0;if(T<0)T=py+12;tip.style.left=Lf+"px";tip.style.top=T+"px"}
+function tipShow(e){if(drag>=0||e.pointerType==="touch")return;const[sx,sy]=pos(e);if(hit(sx,sy)>=0){tipHide();return}const L=lineAt(sx,sy,6);if(L)tipAt(sx,L);else tipHide()}
+svg.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tipHide()});
+svg.addEventListener("pointermove",e=>{if(tipDrag){const[sx,sy]=pos(e),L=lineAt(Math.max(ML,Math.min(W-MR,sx)),null,0);if(L)tipAt(Math.max(ML,Math.min(W-MR,sx)),L);return}tipShow(e);if(drag<0)return;const[sx,sy]=pos(e),[x,y]=toData(Math.max(ML,Math.min(W-MR,sx)),Math.max(MT,Math.min(H-MB,sy)));pts[drag].x=r2(x);pts[drag].y=r2(y);plot();panel();sync()});
+const up=()=>{drag=-1;tipDrag=false};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));setHint()});
 q('[data-a="clr"]').onclick=()=>{pts=[];V={x0:0,x1:10,y0:0,y1:10};setHint();all(true)};
 q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,y:null});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
@@ -2532,11 +2534,6 @@ tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)r
 const setPd=()=>{const w=svg.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(svg)}catch(_){}
 setHint();all(true);
 })()}catch(e){console.error("[lrdemo]",e)}
-</script>
-<script>
-(function(){var busy=0;function scan(){busy=0;document.querySelectorAll("h3.fold").forEach(function(h){h.title=h.getAttribute("aria-expanded")==="true"?"Click to reset and collapse":"Click to expand"})}
-function sched(){if(!busy){busy=1;requestAnimationFrame(scan)}}
-scan();new MutationObserver(sched).observe(document.body,{subtree:true,attributes:true,attributeFilter:["aria-expanded"]})})();
 </script>
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
