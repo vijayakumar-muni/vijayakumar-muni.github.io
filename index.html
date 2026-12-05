@@ -517,10 +517,10 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-tw3 .lr-tb th.r{text-align:right}
 .lr-tab button{text-align:left}
 /*Logistic regression demo*/
-#lgdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;--c0:#0891b2;--c1:#2563eb;--c2:#d0189f;--c3:#65a30d}
+#lgdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;--c0:#22d3ee;--c1:#3b82f6;--c2:#e61eb8;--c3:#84cc16}
 #lgdemo[hidden]{display:none!important}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #lgdemo{--c0:#22d3ee;--c1:#6ea8ff;--c2:#f06bd6;--c3:#a3e635}}
-:root[data-theme=dark] #lgdemo{--c0:#22d3ee;--c1:#6ea8ff;--c2:#f06bd6;--c3:#a3e635}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #lgdemo{--c0:#22d3ee;--c1:#3b82f6;--c2:#e61eb8;--c3:#84cc16}}
+:root[data-theme=dark] #lgdemo{--c0:#22d3ee;--c1:#3b82f6;--c2:#e61eb8;--c3:#84cc16}
 #lgdemo>.bc-p{margin-bottom:.4rem}
 #lgdemo .bc-p>.bc-bar{gap:.3rem}
 #lgdemo .bc-p>.bc-bar button{padding-left:.6rem;padding-right:.6rem}
@@ -533,9 +533,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lg-s0{fill:url(#lgG0)}.lg-s1{fill:url(#lgG1)}.lg-s2{fill:url(#lgG2)}.lg-s3{fill:url(#lgG3)}
 .lg-pt{cursor:pointer}
 .lg-cv{stroke-width:1.2;opacity:.55;pointer-events:none}
-.lg-cv.on{stroke-width:2.4;opacity:1}
+.lg-cv.on{opacity:1}
 .lg-gd{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
-.lg-hd{fill:var(--card);stroke-width:1.8;pointer-events:none}
 .lg-k{display:inline-block;width:1.1rem;height:0;border-top:2px solid var(--mute)}
 .lg-lg>span{display:inline-flex;align-items:center;gap:.15rem}
 .lg-tip{white-space:nowrap;font-size:.78rem;line-height:1.5}
@@ -551,10 +550,11 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lg-it td{padding:.1rem .45rem;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lg-it th:first-child,.lg-it td:first-child{text-align:center}
 .lg-kb{display:inline-flex;gap:.3rem;flex:none}
-#lgdemo .lr-main{align-items:start;grid-template-rows:auto 1fr}
+#lgdemo .lr-main{align-items:center;grid-template-rows:auto auto}
 #lgdemo .lr-main>.lg-pw{grid-column:1;grid-row:1}
 #lgdemo .lr-main>.lr-below{grid-column:1;grid-row:2}
-#lgdemo .lr-main>.lr-right{grid-column:2;grid-row:1/span 2;align-self:start}
+#lgdemo .lr-main>.lr-below{align-self:start}
+#lgdemo .lr-main>.lr-right{grid-column:2;grid-row:1;align-self:center}
 @media(max-width:760px){#lgdemo .lr-main{grid-template-rows:none}#lgdemo .lr-main>.lg-pw,#lgdemo .lr-main>.lr-below,#lgdemo .lr-main>.lr-right{grid-column:1;grid-row:auto}}
 .lg-note{font-size:.8rem;color:var(--mute);margin:.1rem 0 .5rem;line-height:1.45}
 #lgdemo .bc-p>.lg-hk{margin:.05rem 0 .5rem}
@@ -563,6 +563,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lg-xl{left:calc((520 - 14 - 5) / 520 * 100%);top:calc((520 - 32 - 5) / 520 * 100%);transform:translate(-100%,-100%)}
 .lg-yl{left:calc((44 + 3) / 520 * 100%);top:calc((30 - 5) / 520 * 100%);transform:translateY(-100%)}
 .lg-yl mjx-container,.lg-xl mjx-container{margin:0!important}
+#lgdemo .lr-tdot{border:1.5px solid var(--c0)}
 .sub.fold{display:block;width:fit-content;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
@@ -2985,7 +2986,7 @@ if(V.x0<0&&V.x1>0)h+='<line class="lr-z" x1="'+X(0)+'" y1="'+MT+'" x2="'+X(0)+'"
 h+='<line class="lr-ax" x1="'+ML+'" y1="'+(H-MB)+'" x2="'+(W-MR)+'" y2="'+(H-MB)+'"/><line class="lr-ax" x1="'+ML+'" y1="'+MT+'" x2="'+ML+'" y2="'+(H-MB)+'"/>';
 if(ev){h+='<g clip-path="url(#lgClip)">';const order=[...Array(K).keys()].filter(k=>k!==foc).concat(foc);
 for(const k of order){const pp=[];for(let i=0;i<=240;i++){const x=V.x0+(V.x1-V.x0)*i/240;pp.push(X(x).toFixed(2)+","+Y(ev.pr([x])[k]).toFixed(2))}h+='<polyline class="lg-cv'+(k===foc?" on":"")+'" fill="none" style="stroke:'+CL(k)+'" points="'+pp.join(" ")+'"/>'}
-if(hov!==null&&hov>=V.x0&&hov<=V.x1){h+='<line class="lg-gd" x1="'+X(hov)+'" y1="'+MT+'" x2="'+X(hov)+'" y2="'+(H-MB)+'"/>';const pv=ev.pr([hov]);for(let k=0;k<K;k++)h+='<circle class="lg-hd" cx="'+X(hov)+'" cy="'+Y(pv[k])+'" r="3.4" style="stroke:'+CL(k)+'"/>'}
+if(hov!==null&&hov>=V.x0&&hov<=V.x1){h+='<line class="lg-gd" x1="'+X(hov)+'" y1="'+MT+'" x2="'+X(hov)+'" y2="'+(H-MB)+'"/>'}
 h+='</g>'}
 h+='<g clip-path="url(#lgClipP)">';vp().forEach(p=>{h+=shape(p.c,X(p.x),Y(p.c===foc?1:0))});h+='</g>';
 if(!vp().length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to add data points</text>';
@@ -3034,9 +3035,10 @@ function all(rebuild){grow();ctl();plot();panel();if(rebuild)tb();else sync()}
 const pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const toX=sx=>V.x0+(sx-ML)/PW*(V.x1-V.x0);
 const hit=(sx,sy)=>{let b=-1,bd=130;pts.forEach((p,i)=>{if(!ok(p)||p.x<V.x0||p.x>V.x1)return;const d=(X(p.x)-sx)**2+(Y(p.c===foc?1:0)-sy)**2;if(d<bd){bd=d;b=i}});return b};
-const tip=document.createElement("div");tip.className="lr-tip lg-tip";tip.hidden=true;mainEl.append(tip);
-function tipHide(){tip.hidden=true;if(hov!==null){hov=null;plot()}}
+const tip=document.createElement("div");tip.className="lr-tip lg-tip";tip.hidden=true;const dots=[0,1,2,3].map(c=>{const d=document.createElement("div");d.className="lr-tdot";d.style.borderColor=CL(c);d.hidden=true;mainEl.append(d);return d});mainEl.append(tip);
+function tipHide(){tip.hidden=true;dots.forEach(d=>d.hidden=true);if(hov!==null){hov=null;plot()}}
 function tipAt(sx){const f=fit();if(!f.pr||sx<ML||sx>W-MR){tipHide();return}hov=toX(sx);plot();const pv=f.pr([hov]),r=svg.getBoundingClientRect(),m=mainEl.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k;
+dots.forEach((d,c)=>{if(c<K){d.style.left=(r.left-m.left+X(hov)*k)+"px";d.style.top=(r.top-m.top+Y(pv[c])*k)+"px";d.hidden=false}else d.hidden=true});
 tip.innerHTML='<div class="lg-th">x = '+String(r4(hov)).replace("-","−")+'</div>'+pv.map((v,c)=>'<div>'+icon(c)+' P('+NM[c]+') = '+v.toFixed(4)+'</div>').join("");tip.hidden=false;
 let L=px+14;const w=tip.offsetWidth;if(L+w>m.width)L=px-14-w;if(L<0)L=0;tip.style.left=L+"px";tip.style.top=(r.top-m.top+MT*k+6)+"px"}
 svg.addEventListener("pointerdown",e=>{tipHide();const[sx,sy]=pos(e),i=hit(sx,sy);
