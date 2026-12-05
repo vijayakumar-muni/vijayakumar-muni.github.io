@@ -550,12 +550,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lg-it td{padding:.1rem .45rem;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lg-it th:first-child,.lg-it td:first-child{text-align:center}
 .lg-kb{display:inline-flex;gap:.3rem;flex:none}
-#lgdemo .lr-main{align-items:center;grid-template-rows:auto auto}
-#lgdemo .lr-main>.lg-pw{grid-column:1;grid-row:1}
-#lgdemo .lr-main>.lr-below{grid-column:1;grid-row:2}
-#lgdemo .lr-main>.lr-below{align-self:start}
-#lgdemo .lr-main>.lr-right{grid-column:2;grid-row:1;align-self:center}
-@media(max-width:760px){#lgdemo .lr-main{grid-template-rows:none}#lgdemo .lr-main>.lg-pw,#lgdemo .lr-main>.lr-below,#lgdemo .lr-main>.lr-right{grid-column:1;grid-row:auto}}
+#lgdemo .lr-main{align-items:center}
+#lgdemo .lr-main>.lg-left{min-width:0}
 .lg-note{font-size:.8rem;color:var(--mute);margin:.1rem 0 .5rem;line-height:1.45}
 #lgdemo .bc-p>.lg-hk{margin:.05rem 0 .5rem}
 .lg-pw{position:relative;min-width:0}
@@ -564,6 +560,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lg-yl{left:calc((44 + 3) / 520 * 100%);top:calc((30 - 5) / 520 * 100%);transform:translateY(-100%)}
 .lg-yl mjx-container,.lg-xl mjx-container{margin:0!important}
 #lgdemo .lr-tdot{border:1.5px solid var(--c0)}
+.lg-tip div{display:flex;align-items:center;gap:.25rem}
+.lg-tip mjx-container{margin:0!important}
 .sub.fold{display:block;width:fit-content;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
@@ -2917,7 +2915,7 @@ const EX=[
 ["Only one category present",{x0:0,x1:10},["Pass","Fail"],[[2,0],[4,0],[6,0],[8,0]]],
 ["All data points have the same x",{x0:0,x1:10},["Pass","Fail"],[[5,1],[5,0],[5,0],[5,1]]]
 ];
-const CW=["","","two","three","four"];let msg="";const KM=()=>"Response comes in "+CW[K]+" categories. Add up to "+MAXN+" data points from the "+CW[K]+" categories combined.";const BM=c=>"Click on the plot to add a category-"+(c+1)+(NM[c]!=="Category-"+(c+1)?" ("+NM[c]+")":"")+" data point. Drag the data point on the plot to move it sideways.";
+const CW=["","","two","three","four"];let msg="";const KM=()=>"Response comes in "+CW[K]+" categories. Add up to "+MAXN+" data points from the "+CW[K]+" categories combined.";const BM=c=>"Click on the plot to add a Category-"+(c+1)+(NM[c]!=="Category-"+(c+1)?" ("+NM[c]+")":"")+" data point. Drag the data point on the plot to move it sideways.";
 const SH=["M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0","M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0","M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0","M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0"];
 const icon=c=>'<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"><path class="lg-s'+c+'" d="'+SH[c]+'"/></svg>';
 const tn=window.__lgTab==="3"?3:window.__lgTab==="2"?2:1;window.__lgTab="1";
@@ -2931,8 +2929,8 @@ root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
 <div class="bc-hint lg-hk"></div>
 <div class="bc-bar lg-br"></div>
 <div class="bc-hint lg-hb"></div>
-<div class="lr-main"><div class="lg-pw"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted probability curves"></svg><span class="lg-yl"></span><span class="lg-xl">$x$</span></div>
-<div class="lr-below"><div class="bc-bar lr-md"><span class="lr-zl">Probability of:</span><span class="lg-fb"></span></div><div class="lg-note">A dot at height 1 belongs to the category whose probability is shown; every other dot is at height 0.</div><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg lg-lg"></div></div>
+<div class="lr-main"><div class="lg-left"><div class="lg-pw"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted probability curves"></svg><span class="lg-yl"></span><span class="lg-xl">$x$</span></div>
+<div class="lr-below"><div class="bc-bar lr-md"><span class="lr-zl">Probability of:</span><span class="lg-fb"></span></div><div class="lg-note">A dot at height 1 belongs to the category whose probability is shown; every other dot is at height 0.</div><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg lg-lg"></div></div></div>
 <div class="lr-right"><div class="lr-ri"></div></div></div>
 <div class="lr-tw" hidden><table class="lr-tb lg-tb"><thead></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
@@ -2993,6 +2991,7 @@ if(!vp().length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to ad
 svg.innerHTML=h}
 function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}}
 const NT=c=>"\\text{"+NM[c]+"}";
+const CT=c=>"\\text{Category-"+(c+1)+"}";
 function lin(b0,b1,v){const a=r4(b0),b=r4(b1);let s="";if(a!==0||b===0)s+=M(a);if(b!==0){const m=Math.abs(b)===1?"":String(Math.abs(b));s+=(s===""?(b<0?"{-}":""):(b<0?"-":"+"))+m+"\\,"+v}return s}
 function iterTable(f){let h='<div class="lg-itw"><table class="lg-it"><thead><tr><th>k</th><th>ln-likelihood</th>';for(let k=1;k<f.K;k++)h+='<th>&beta;<sub>'+k+'0</sub></th><th>&beta;<sub>'+k+'1</sub></th>';h+='</tr></thead><tbody>';
 f.its.forEach((s,i)=>{h+='<tr><td>'+i+'</td><td>'+fx(s.ll)+'</td>';for(let k=0;k<f.K-1;k++)h+='<td>'+fx(s.B[k][0])+'</td><td>'+fx(s.B[k][1])+'</td>';h+='</tr>'});return h+'</tbody></table></div>'}
@@ -3004,7 +3003,7 @@ else if(f.status==="rank"){h='<div class="lr-res">All data points have the same 
 else{const n=f.n,ref=K-1,bs="\\boldsymbol{\\beta}";
 h='For the given ($n='+n+'$) data points and the model';
 if(K===2)h+='$$\\ln\\frac{\\mathcal{P}('+NT(0)+')}{1-\\mathcal{P}('+NT(0)+')}=\\beta_0+\\beta_1x,$$';
-else h+='$$\\ln\\frac{\\mathcal{P}('+"\\text{category }k"+')}{\\mathcal{P}('+NT(ref)+')}=\\beta_{k0}+\\beta_{k1}x,\\quad k=1,\\dots,'+(K-1)+',$$where '+[...Array(K-1).keys()].map(k=>'$k='+(k+1)+'$ is '+NM[k]).join(', ')+' and '+NM[ref]+' is the reference category. ';
+else h+='$$\\ln\\frac{\\mathcal{P}('+"\\text{Category-}k"+')}{\\mathcal{P}('+NT(ref)+')}=\\beta_{k0}+\\beta_{k1}x,\\quad k=1,\\dots,'+(K-1)+',$$where '+[...Array(K-1).keys()].map(k=>'$k='+(k+1)+'$ is '+NM[k]).join(', ')+' and '+NM[ref]+' is the reference category. ';
 h+='<p class="lr-p">The coefficients are determined by maximum likelihood, that is, by maximizing$$\\ell('+bs+')=\\sum_{i=1}^{'+n+'}\\Big[\\sum_{k=1}^{'+(K-1)+'}r_{ik}(\\beta_{k0}+\\beta_{k1}x_i)-\\ln\\Big(1+\\sum_{k=1}^{'+(K-1)+'}\\mathrm{e}^{\\beta_{k0}+\\beta_{k1}x_i}\\Big)\\Big],$$where $r_{ik}=1$ if observation $i$ is in category $k$ and $0$ otherwise. The maximum is where the gradient vanishes:$$\\sum_{i=1}^{'+n+'}\\big(r_{ik}-\\mathcal{P}_{ik}\\big)\\begin{bmatrix}1\\\\x_i\\end{bmatrix}=\\mathbf{0},\\quad k=1,\\dots,'+(K-1)+'.$$';
 h+='<p class="lr-p">Newton&ndash;Raphson, started from $'+bs+'=\\mathbf{0}$, '+(f.status==="ok"?'converges after '+(f.its.length-1)+' iterations (table below) to':'does not converge:')+'</p>';
 if(f.status==="ok"){
@@ -3012,7 +3011,7 @@ const B=f.B;
 if(K===2)h+='$$'+bs+'=\\begin{bmatrix}'+M(B[0][0])+'\\\\'+M(B[0][1])+'\\end{bmatrix},$$thus giving the fitted probability$$\\mathcal{P}('+NT(0)+')=\\frac{1}{1+\\mathrm{e}^{'+lin(-B[0][0],-B[0][1],"x")+'}}$$';
 else{h+='$$\\begin{bmatrix}\\beta_{10}&\\beta_{11}\\\\'+(K>2?'\\beta_{20}&\\beta_{21}':'')+(K>3?'\\\\\\beta_{30}&\\beta_{31}':'')+'\\end{bmatrix}=\\begin{bmatrix}'+B.map(r=>M(r[0])+'&'+M(r[1])).join('\\\\')+'\\end{bmatrix},$$thus giving the fitted probabilities$$\\begin{aligned}';
 for(let k=0;k<K-1;k++)h+='\\eta_'+(k+1)+'&='+lin(B[k][0],B[k][1],"x")+'\\\\';
-h+='\\end{aligned}$$$$\\mathcal{P}('+"\\text{category }k"+')=\\frac{\\mathrm{e}^{\\eta_k}}{1+'+[...Array(K-1).keys()].map(k=>'\\mathrm{e}^{\\eta_'+(k+1)+'}').join('+')+'},\\quad\\mathcal{P}('+NT(ref)+')=\\frac{1}{1+'+[...Array(K-1).keys()].map(k=>'\\mathrm{e}^{\\eta_'+(k+1)+'}').join('+')+'}.$$'}
+h+='\\end{aligned}$$$$\\mathcal{P}('+"\\text{Category-}k"+')=\\frac{\\mathrm{e}^{\\eta_k}}{1+'+[...Array(K-1).keys()].map(k=>'\\mathrm{e}^{\\eta_'+(k+1)+'}').join('+')+'},\\quad\\mathcal{P}('+NT(ref)+')=\\frac{1}{1+'+[...Array(K-1).keys()].map(k=>'\\mathrm{e}^{\\eta_'+(k+1)+'}').join('+')+'}.$$'}
 h+='<p class="lr-p">The maximum of the ln-likelihood is $\\ell='+M(f.ll)+'$.</p>'+iterTable(f)}
 else{h+='<p class="lr-p">The data points of different categories can be separated by thresholds in $x$, so the likelihood keeps increasing as the coefficients grow without bound and <b>no finite maximum-likelihood estimate exists</b>. After '+(f.its.length-1)+' iterations the coefficients are still growing (the largest is '+fx(Math.max(...f.B.map(r=>Math.max(Math.abs(r[0]),Math.abs(r[1])))))+'), and the curves drawn are that iterate, which only approaches step functions. They are not the answer.</p>'}}
 rightEl.innerHTML=h;tex(rightEl)}
@@ -3022,7 +3021,6 @@ h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#1000
 let g="";for(let c=0;c<K;c++)g+='<button type="button" data-f="'+c+'" class="'+(foc===c?"on":"")+'">'+NM[c]+'</button>';fbEl.innerHTML=g;
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
 let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span><i class="lg-k"></i>fitted probability</span>';lgEl.innerHTML=l;
-const CT=c=>"\\text{category-"+(c+1)+"}";
 const hkey=K+"|"+NM.slice(0,K).join("|");
 if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (observation)</th><th>$x_i$ (regressor-1)</th><th>category</th>';for(let c=0;c<K;c++)t+='<th class="r">fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
 const ykey=foc+"|"+hkey;if(ykey!==yKey){yKey=ykey;ylab.innerHTML="$\\mathcal{P}("+CT(foc)+")$";tex(ylab)}}
@@ -3036,11 +3034,14 @@ const pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.
 const toX=sx=>V.x0+(sx-ML)/PW*(V.x1-V.x0);
 const hit=(sx,sy)=>{let b=-1,bd=130;pts.forEach((p,i)=>{if(!ok(p)||p.x<V.x0||p.x>V.x1)return;const d=(X(p.x)-sx)**2+(Y(p.c===foc?1:0)-sy)**2;if(d<bd){bd=d;b=i}});return b};
 const tip=document.createElement("div");tip.className="lr-tip lg-tip";tip.hidden=true;const dots=[0,1,2,3].map(c=>{const d=document.createElement("div");d.className="lr-tdot";d.style.borderColor=CL(c);d.hidden=true;mainEl.append(d);return d});mainEl.append(tip);
-function tipHide(){tip.hidden=true;dots.forEach(d=>d.hidden=true);if(hov!==null){hov=null;plot()}}
+function tipHide(){tnext=null;tip.hidden=true;dots.forEach(d=>d.hidden=true);if(hov!==null){hov=null;plot()}}
+const tbuf=document.createElement("div");tbuf.className="lr-tip lg-tip";tbuf.style.cssText="left:0;top:0;visibility:hidden";mainEl.append(tbuf);
+let tbusy=false,tnext=null;
+function tipPlace(px,top){let L=px+14;const w=tip.offsetWidth,mw=mainEl.getBoundingClientRect().width;if(L+w>mw)L=px-14-w;if(L<0)L=0;tip.style.left=L+"px";tip.style.top=top+"px"}
+function tipPaint(j){tnext=j;if(tbusy)return;tbusy=true;const run=()=>{const a=tnext;tnext=null;tbuf.innerHTML=a.html;const done=()=>{if(hov===null){tbusy=false;tnext=null;return}tip.innerHTML=tbuf.innerHTML;tip.hidden=false;tipPlace(a.px,a.top);if(tnext)run();else tbusy=false};try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([tbuf]).then(done,done);else done()}catch(_){done()}};run()}
 function tipAt(sx){const f=fit();if(!f.pr||sx<ML||sx>W-MR){tipHide();return}hov=toX(sx);plot();const pv=f.pr([hov]),r=svg.getBoundingClientRect(),m=mainEl.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k;
 dots.forEach((d,c)=>{if(c<K){d.style.left=(r.left-m.left+X(hov)*k)+"px";d.style.top=(r.top-m.top+Y(pv[c])*k)+"px";d.hidden=false}else d.hidden=true});
-tip.innerHTML='<div class="lg-th">x = '+String(r4(hov)).replace("-","−")+'</div>'+pv.map((v,c)=>'<div>'+icon(c)+' P('+NM[c]+') = '+v.toFixed(4)+'</div>').join("");tip.hidden=false;
-let L=px+14;const w=tip.offsetWidth;if(L+w>m.width)L=px-14-w;if(L<0)L=0;tip.style.left=L+"px";tip.style.top=(r.top-m.top+MT*k+6)+"px"}
+tipPaint({px,top:r.top-m.top+MT*k+6,html:'<div>$x='+r4(hov)+'$</div>'+pv.map((v,c)=>'<div>'+icon(c)+'$\\mathcal{P}('+CT(c)+')='+v.toFixed(4)+'$</div>').join("")})}
 svg.addEventListener("pointerdown",e=>{tipHide();const[sx,sy]=pos(e),i=hit(sx,sy);
 if(mode==="del"){if(i>=0){pts.splice(i,1);all(true)}return}
 if(i>=0)drag=i;else{if(sx<ML||sx>W-MR||sy<MT||sy>H-MB)return;if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:r2(toX(sx)),c:brush});drag=pts.length-1;all(true)}
