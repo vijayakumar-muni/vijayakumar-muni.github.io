@@ -1276,7 +1276,7 @@ svg.addEventListener("pointerup",()=>{if(pend){const i=pend.i;pend=null;act(i)}d
 svg.addEventListener("pointercancel",()=>{pend=null;drag=null;sdrag=-1});
 mat.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.i&&t.value.trim()===""){t.value="0";t.classList.remove("bad")}});mat.addEventListener("input",e=>{const t=e.target;if(!t.dataset.i)return;S[+t.dataset.i][+t.dataset.j]=t.value;t.classList.toggle("bad",parseRat(t.value)===null);hl=[];io=null;drawG();drawRes();tex()});
 q(".dm-bar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m;
-if(m=="clr"){nodes=[];S=[];sel=new Set();src=-1;full();say("Everything cleared. Choose Agent, then click empty space to add agents.");return}
+if(m=="clr"){nodes=[];S=[];sel=new Set();src=-1;full();say("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");return}
 mode=m;src=-1;q(".dm-bar").querySelectorAll("[data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m));q(".dm-hint").textContent=HINT[m];drawG()});
 q(".dm-ex").addEventListener("change",e=>{const ex=EX[e.target.value];if(!ex)return;nodes=ex.n.map(([x,y])=>({x,y}));S=Array.from({length:nodes.length},()=>Array(nodes.length).fill(""));ex.e.forEach(([j,i,w])=>S[i-1][j-1]=String(w));sel=new Set();src=-1;full();say("Loaded the example \u201c"+e.target.value+"\u201d. You can edit it freely.");e.target.selectedIndex=0});
 q(".dm-tab").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.dataset.t)return;obs=b.dataset.t=="o";
@@ -1645,7 +1645,7 @@ if(pend.drag){const[x,y]=pt(e),n=nodes[pend.id];n.x=Math.max(R+2,Math.min(W-R-2,
 svg.addEventListener("pointerup",e=>{if(!pend)return;const p=pend;pend=null;if(!p.drag)click(p.id,p.x,p.y)});
 svg.addEventListener("pointercancel",()=>{pend=null});
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;sel=-1;hint="";root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));draw()});
-root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose Agent, then click empty space to add agents.");update()};
+root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");update()};
 exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;const k=+exSel.value;ex(EX[k]);exSel.selectedIndex=0;flash("Loaded the example “"+EX[k][0]+"”. You can edit it freely.");update()};
 update();
 /* ===== Step 2: exact simulation (matrix exponential), real-line view, time axis ===== */
@@ -2074,7 +2074,7 @@ if(pend.drag){const[x,y]=pt(e),n=nodes[pend.id];n.x=Math.max(R+2,Math.min(W-R-2,
 svg.addEventListener("pointerup",e=>{if(!pend)return;const p=pend;pend=null;if(!p.drag)click(p.id,p.x,p.y)});
 svg.addEventListener("pointercancel",()=>{pend=null});
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;sel=-1;hint="";root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));draw()});
-root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose Agent, then click empty space to add agents.");update()};
+root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");update()};
 exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;const k=+exSel.value;ex(EX[k]);exSel.selectedIndex=0;flash("Loaded the example “"+EX[k][0]+"”. You can edit it freely.");update()};
 update();
 /* ===== Step 2: exact simulation (matrix exponential), real-line view, time axis ===== */
@@ -2488,7 +2488,7 @@ if(mode==="edge"){const w=parseW(wIn.value);if(w===null||w<0||w>1e6){flash(w!==n
 else{if(!rmEdge(a,i))flash("There is no such communication.");else setHint(HINT[mode]);changed()}});
 svg.addEventListener("pointermove",ev=>{if(!drag)return;const[x,y]=svgPt(ev),[cx,cy]=clamp(x-drag.dx,y-drag.dy);drag.mv=true;nodes[drag.i].x=cx;nodes[drag.i].y=cy;draw()});
 const dend=()=>{drag=null};svg.addEventListener("pointerup",dend);svg.addEventListener("pointercancel",dend);
-root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="clr"){nodes=[];edges=[];src=0;pend=null;exSel.selectedIndex=0;changed();setHint("Everything cleared. Choose Agent, then click empty space to add agents.");ftm=setTimeout(()=>{hintEl.textContent=HINT[mode]},4000);return}
+root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="clr"){nodes=[];edges=[];src=0;pend=null;exSel.selectedIndex=0;changed();setHint("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");ftm=setTimeout(()=>{hintEl.textContent=HINT[mode]},4000);return}
 mode=m;pend=null;root.querySelectorAll(".bc-bar [data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m));setHint(HINT[m]);draw()});
 wIn.addEventListener("input",()=>{const w=parseW(wIn.value);wIn.classList.toggle("bad",w===null||w<0);if(w!==null&&w<0)flash("Negative weights are not allowed.",true);else if(w===null&&wIn.value.trim()!=="")flash("Enter a positive number as the weight (0 removes the communication).",true);else setHint(HINT[mode])});
 exSel.onchange=()=>{const a=EX[+exSel.value];if(!a){return}
