@@ -2911,15 +2911,15 @@ const EX=[
 ["Only one category present",{x0:0,x1:10},["Pass","Fail"],[[2,0],[4,0],[6,0],[8,0]]],
 ["All data points have the same x",{x0:0,x1:10},["Pass","Fail"],[[5,1],[5,0],[5,0],[5,1]]]
 ];
-const CW=["","","two","three","four"];let msg="";const KM=()=>"Response comes in "+CW[K]+" categories. Add up to "+MAXN+" data points from the "+CW[K]+" categories combined.";const BM=c=>"Choose the category-"+(c+1)+(NM[c]!=="Category-"+(c+1)?" ("+NM[c]+")":"")+" of the data point, then click on the plot to add it. Drag the data point on the plot to move it sideways.";
-const SH=["M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0","M-2.5 -2.5h5v5h-5z","M0 -3.6L3.4 2.7H-3.4z","M0 -3.6L3.5 0L0 3.6L-3.5 0z"];
+const CW=["","","two","three","four"];let msg="";const KM=()=>"Response comes in "+CW[K]+" categories. Add up to "+MAXN+" data points from the "+CW[K]+" categories combined.";const BM=c=>"Click on the plot to add a category-"+(c+1)+(NM[c]!=="Category-"+(c+1)?" ("+NM[c]+")":"")+" data point. Drag the data point on the plot to move it sideways.";
+const SH=["M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0","M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0","M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0","M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0"];
 const icon=c=>'<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"><path class="lg-s'+c+'" d="'+SH[c]+'"/></svg>';
 const tn=window.__lgTab==="3"?3:window.__lgTab==="2"?2:1;window.__lgTab="1";
 const TB='<div class="dm-tab lr-tab">'+[["1","Single-regressor, single-response"],["2","Two-regressors, single-response"],["3","More-than-two-regressors, single-response"]].map(a=>'<button type="button" data-lp="'+a[0]+'" class="'+(+a[0]===tn?"on":"")+'" aria-pressed="'+(+a[0]===tn)+'">'+a[1]+'</button>').join("")+'</div>';
 const wireTabs=()=>root.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lgTab=b.dataset.lp;const h=root.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}});
 if(tn!==1){root.innerHTML=TB+'<div class="bc-hint">This tab is built next.</div>';wireTabs();return}
 const GR=(id,cx,cy,a,b,c)=>'<radialGradient id="'+id+'" cx=".5" cy=".5" r=".5" fx="'+cx+'" fy="'+cy+'"><stop offset="0" stop-color="'+a+'"/><stop offset=".45" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
-const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("lgG0",".34",".32","#fffbe8","#f2b92c","#a8780f")+GR("lgG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("lgG2",".5",".45","#f1ecff","#8b6cf6","#4527a8")+GR("lgG3",".5",".45","#fbe8ff","#c026d3","#6b1478")+'</defs></svg>';
+const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("lgG0",".34",".32","#fffbe8","#f2b92c","#a8780f")+GR("lgG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("lgG2",".34",".32","#f1ecff","#8b6cf6","#4527a8")+GR("lgG3",".34",".32","#fbe8ff","#c026d3","#6b1478")+'</defs></svg>';
 root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
 <div class="bc-bar lr-md"><span class="lr-zl">Categories:</span><span class="lg-kb"><button type="button" data-k="2" class="on">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button></span></div>
 <div class="bc-hint lg-hk"></div>
