@@ -405,6 +405,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #djdemo .bc-l,#djdemo .dj-dl{font-family:MJXTEX,"Times New Roman",serif;font-size:14px}  
 #demo .dm-n text,#bcdemo .bc-n text,#lfdemo .bc-n text,#djdemo .dj-nl{font-family:MJXTEX-SS,"Helvetica Neue",Arial,sans-serif!important;font-size:17px!important;font-weight:400!important}
 #lfdemo .bc-n text{dominant-baseline:alphabetic!important;transform:translateY(5.6px)}
+#demo .dm-w,#bcdemo .bc-w,#lfdemo .bc-w,#djdemo .bc-w{font-family:MJXTEX,"Latin Modern Math","STIX Two Math","Times New Roman",serif;font-size:15px;line-height:21px}
 .dj-inf{fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .dj-dl{font:400 12px Inter,sans-serif;text-anchor:middle;fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
 .dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);padding-left:2px}
@@ -2492,7 +2493,7 @@ if(mode==="edge"){const w=parseW(wIn.value);if(w===null||w<0||w>1e6){flash(w!==n
 else{if(!rmEdge(a,i))flash("There is no such communication.");else setHint(HINT[mode]);changed()}});
 svg.addEventListener("pointermove",ev=>{if(!drag)return;const[x,y]=svgPt(ev),[cx,cy]=clamp(x-drag.dx,y-drag.dy);drag.mv=true;nodes[drag.i].x=cx;nodes[drag.i].y=cy;draw()});
 const dend=()=>{drag=null};svg.addEventListener("pointerup",dend);svg.addEventListener("pointercancel",dend);
-root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="clr"){nodes=[];edges=[];src=0;pend=null;exSel.selectedIndex=0;changed();setHint("Everything cleared. Choose Agent, then click empty space to add agents.");ftm=setTimeout(()=>{hset(HINT[mode])},4000);return}
+root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="clr"){nodes=[];edges=[];src=0;pend=null;exSel.selectedIndex=0;changed();setHint("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");ftm=setTimeout(()=>{hset(HINT[mode])},4000);return}
 mode=m;pend=null;root.querySelectorAll(".bc-bar [data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m));setHint(HINT[m]);draw()});
 wIn.addEventListener("input",()=>{const w=parseW(wIn.value);wIn.classList.toggle("bad",w===null||w<0);if(w!==null&&w<0)flash("Negative weights are not allowed.",true);else if(w===null&&wIn.value.trim()!=="")flash("Enter a positive number as the weight (0 removes the communication).",true);else setHint(HINT[mode])});
 exSel.onchange=()=>{const a=EX[+exSel.value];if(!a){return}
