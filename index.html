@@ -499,7 +499,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-tb th,.lr-tb td{white-space:nowrap}
 .lr-tab{flex-wrap:wrap}
 .lr-k.pl{width:1.1rem;height:.7rem;box-sizing:border-box;background:rgba(124,58,237,.16);border:1px solid var(--ln);border-radius:2px;transform:skewX(-25deg)}
-.lr-pl{fill:var(--ln);fill-opacity:.2;stroke:var(--ln);stroke-opacity:.22;stroke-width:.4;pointer-events:none}
+.lr-pl{fill:var(--ln);fill-opacity:.14;stroke:var(--ln);stroke-opacity:.55;stroke-width:.5;pointer-events:none}
 .lr-su{font:400 10px "Times New Roman",serif}
 .lr-s2{cursor:grab}
 .lr-tw2 .lr-tb{min-width:0}
@@ -2554,7 +2554,7 @@ else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best degree-'+f.deg+' polynomial fit to the given data points as'+(f.deg===1?'$$'+eq+'$$':eq)+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^'+k+'}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+M(Math.sqrt(f.sse))+'.$$</p>';
 rightEl.innerHTML=h;tex(rightEl)}
 function panel(){const f=fit();let h;if(f&&f.deg>1)return panelP(f);
-if(!f&&deg>1){rightEl.innerHTML='<div class="lr-res">Add at least two data points to fit a polynomial by least squares.</div>';return}
+if(!f&&deg>1){rightEl.innerHTML='<div class="lr-res">Add at least two data points to fit a curve by least squares.</div>';return}
 if(!f){h='<div class="lr-res">Add at least two data points to fit a straight line by least squares.</div>'}
 else{const bv="\\begin{bmatrix}"+M(f.b0)+"\\\\"+M(f.b1)+"\\end{bmatrix}",a=Math.abs(r4(f.b1)),eq="y="+M(f.b0)+(f.b1<0&&r4(f.b1)!==0?"-":"+")+a+"\\,x",bs="\\boldsymbol{\\beta}";
 const P=vp(),nv=v=>String(+(+v).toFixed(4)),row=k=>P.map(p=>nv(p[k])).join('&');
@@ -2718,7 +2718,7 @@ else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best degree-'+f.deg+' polynomial fit to the given data points as'+eq+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^{'+k+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+M(Math.sqrt(f.sse))+'.$$</p>';
 ri.innerHTML=h;tex(ri)}
 function panel2(){const f=fit2();let h;if(f&&f.deg>1)return panelS(f);
-if(!f){h='<div class="lr-res">Add at least three data points to fit '+(dg>1?'a surface':'a plane')+' by least squares.</div>'}
+if(!f){h='<div class="lr-res">Add at least three data points to fit '+(dg>1?'a curved surface':'a plane')+' by least squares.</div>'}
 else{const Q=vp2(),nv=v=>String(+(+v).toFixed(4)),row=k=>Q.map(p=>nv(p[k])).join('&'),b=f.b,bs="\\boldsymbol{\\beta}",bv="\\begin{bmatrix}"+M(b[0])+"\\\\"+M(b[1])+"\\\\"+M(b[2])+"\\end{bmatrix}",sg=v=>(v<0&&r4(v)!==0?"-":"+"),
 eq="y="+M(b[0])+sg(b[1])+Math.abs(r4(b[1]))+"\\,x^{(1)}"+sg(b[2])+Math.abs(r4(b[2]))+"\\,x^{(2)}";
 h='For the given ($n='+f.n+'$) data points and the model$$y=\\beta_0+\\beta_1x^{(1)}+\\beta_2x^{(2)},$$we have$$\\mathbf{X}=\\begin{bmatrix}'+Q.map(()=>'1').join('&')+'\\\\'+row('a')+'\\\\'+row('b')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
