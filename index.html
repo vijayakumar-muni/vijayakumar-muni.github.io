@@ -517,10 +517,10 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-tw3 .lr-tb th.r{text-align:right}
 .lr-tab button{text-align:left}
 /*Logistic regression demo*/
-#lgdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;--c0:#c58a0a;--c1:#2563eb;--c2:#7c4dff;--c3:#c026d3}
+#lgdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;--c0:#0891b2;--c1:#2563eb;--c2:#d0189f;--c3:#65a30d}
 #lgdemo[hidden]{display:none!important}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #lgdemo{--c0:#f2c04a;--c1:#6ea8ff;--c2:#a58bff;--c3:#f08ad8}}
-:root[data-theme=dark] #lgdemo{--c0:#f2c04a;--c1:#6ea8ff;--c2:#a58bff;--c3:#f08ad8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #lgdemo{--c0:#22d3ee;--c1:#6ea8ff;--c2:#f06bd6;--c3:#a3e635}}
+:root[data-theme=dark] #lgdemo{--c0:#22d3ee;--c1:#6ea8ff;--c2:#f06bd6;--c3:#a3e635}
 #lgdemo>.bc-p{margin-bottom:.4rem}
 #lgdemo .bc-p>.bc-bar{gap:.3rem}
 #lgdemo .bc-p>.bc-bar button{padding-left:.6rem;padding-right:.6rem}
@@ -2919,7 +2919,7 @@ const TB='<div class="dm-tab lr-tab">'+[["1","Single-regressor, single-response"
 const wireTabs=()=>root.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lgTab=b.dataset.lp;const h=root.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}});
 if(tn!==1){root.innerHTML=TB+'<div class="bc-hint">This tab is built next.</div>';wireTabs();return}
 const GR=(id,cx,cy,a,b,c)=>'<radialGradient id="'+id+'" cx=".5" cy=".5" r=".5" fx="'+cx+'" fy="'+cy+'"><stop offset="0" stop-color="'+a+'"/><stop offset=".45" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
-const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("lgG0",".34",".32","#fffbe8","#f2b92c","#a8780f")+GR("lgG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("lgG2",".34",".32","#f1ecff","#8b6cf6","#4527a8")+GR("lgG3",".34",".32","#fbe8ff","#c026d3","#6b1478")+'</defs></svg>';
+const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("lgG0",".34",".32","#e9fdff","#22d3ee","#0e7490")+GR("lgG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("lgG2",".34",".32","#ffe8fa","#e61eb8","#78095f")+GR("lgG3",".34",".32","#f6ffd9","#84cc16","#3f6212")+'</defs></svg>';
 root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
 <div class="bc-bar lr-md"><span class="lr-zl">Categories:</span><span class="lg-kb"><button type="button" data-k="2" class="on">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button></span></div>
 <div class="bc-hint lg-hk"></div>
