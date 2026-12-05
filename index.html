@@ -402,6 +402,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-rf{fill:none;stroke:#f08c00;stroke-width:.8;stroke-dasharray:4 3;pointer-events:none}
 .dj-rc{fill:none;stroke:#f08c00;stroke-width:1.2;pointer-events:none}
 .dj-nl{fill:#2a1c00;font:400 17px MJXTEX,"Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(255,246,214,.75);stroke-width:2px}
+#djdemo .bc-l,#djdemo .dj-dl{font-family:MJXTEX,"Times New Roman",serif;font-size:14px}  
+#demo .dm-n text,#bcdemo .bc-n text,#lfdemo .bc-n text,#djdemo .dj-nl{font-family:MJXTEX-SS,"Helvetica Neue",Arial,sans-serif!important;font-size:17px!important;font-weight:400!important}
+#lfdemo .bc-n text{dominant-baseline:alphabetic!important;transform:translateY(5.6px)}
 .dj-inf{fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .dj-dl{font:400 12px Inter,sans-serif;text-anchor:middle;fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
 .dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);padding-left:2px}
@@ -435,7 +438,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dj-alg li{margin:.2rem 0;padding:.15rem .4rem;border-radius:6px}
 .dj-alg li.on{background:rgba(240,140,0,.2)}
 .dj-q{margin:.3rem 0 0;padding-left:1.2rem}
-.dj-q li{margin:.35rem 0}
+.dj-q li{margin:.35rem 0} 
 /*Linear regression demo*/
 #lrdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;--ln:#7c3aed}
 #lrdemo[hidden]{display:none!important}
@@ -2370,7 +2373,7 @@ const EX=[
 ["An agent that cannot be reached",[[70,160],[210,80],[360,160],[210,250]],[[0,1,1],[1,2,2],[3,0,1]],0],
 ["Fewer communications is not shorter",[[70,160],[200,70],[330,70],[460,160]],[[0,3,10,1],[0,1,1,1],[1,2,1,1],[2,3,1,1]],0]
 ];
-const HINT={lead:"Click an agent to make it the leader (there is only one). The shortest paths are computed from the leader to every other agent (if exists).",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-communication). The communication gets the weight typed above; weight 0 removes it, and negative weights are not allowed. Tick \u201cBoth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cBoth ways\u201d ticked both directions are deleted)."};
+const HINT={lead:"Click an agent to make it the leader (there is only one). The shortest paths are computed from the leader to every other agent (if exists).",node:"Click empty space to add an agent (up to $10$). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-communication). The communication gets the weight typed above; weight 0 removes it, and negative weights are not allowed. Tick \u201cBoth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cBoth ways\u201d ticked both directions are deleted)."};
 root.innerHTML=String.raw`<div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#djBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="djHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="djHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#djHH)"/><circle cx="12" cy="12" r="7" fill="url(#djHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><button type="button" data-m="deled">&#10005; Delete communication</button><label>Weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> Both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-m="clr">Clear</button></div>
 <div class="bc-hint"></div>
@@ -2386,8 +2389,9 @@ const fmt=x=>x===INF?"∞":String(+(+x).toFixed(6)),r9=x=>Math.round(x*1e9)/1e9,
 const parseW=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
 const eIdx=(a,b)=>edges.findIndex(e=>e.a===a&&e.b===b);
 const ready=()=>nodes.length>=2&&edges.length>0;
-function flash(t,keep){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);if(!keep)ftm=setTimeout(()=>{hintEl.style.color="";hintEl.textContent=HINT[mode]},3800)}
-function setHint(t,m){clearTimeout(ftm);hintEl.style.color="";if(m){hintEl.innerHTML=t;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([hintEl]).catch(()=>{})}catch(_){}}}else hintEl.textContent=t}
+function hset(t){hintEl.innerHTML=t;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([hintEl]).catch(()=>{})}catch(_){}}}
+function flash(t,keep){hset(t);hintEl.style.color="#d63030";clearTimeout(ftm);if(!keep)ftm=setTimeout(()=>{hintEl.style.color="";hset(HINT[mode])},3800)}
+function setHint(t){clearTimeout(ftm);hintEl.style.color="";hset(t)}
 /* the steps of the algorithm, computed in advance */
 function build(){const n=nodes.length,out=nodes.map(()=>[]);edges.forEach((e,k)=>out[e.a].push(k));out.forEach(l=>l.sort((p,q2)=>edges[p].b-edges[q2].b));
 const d=Array(n).fill(INF),pr=Array(n).fill(-1),pe=Array(n).fill(-1),S=Array(n).fill(false),ord=[],st=[];
@@ -2402,10 +2406,10 @@ S[u]=true;ord.push(u);
 const act=out[u].filter(k=>!S[edges[k].b]),skip=out[u].filter(k=>S[edges[k].b]);
 let m="Select the unsettled agent with the smallest $d$: <b>"+LT(u)+"</b>, with $"+D(u)+"="+fmtM(d[u])+"$. This value is final, so "+LT(u)+" joins $S$.";
 if(skip.length)m+=" Communications from "+LT(u)+" to settled agents ("+[...new Set(skip.map(k=>LT(edges[k].b)))].join(", ")+(skip.some(k=>edges[k].b===u)?", including the self-loop":"")+") are skipped, because those distances are already final.";
-m+=act.length?" Next, its "+act.length+" remaining outgoing communication"+(act.length>1?"s are":" is")+" relaxed.":" No communication leaves "+LT(u)+" to an unsettled agent, so there is nothing to relax.";
+m+=act.length?" Next, its $"+act.length+"$ remaining outgoing communication"+(act.length>1?"s are":" is")+" relaxed.":" No communication leaves "+LT(u)+" to an unsettled agent, so there is nothing to relax.";
 snap({cur:u,line:2,msg:m});
-for(const k of act){const e=edges[k],v=e.b,c=r9(d[u]+e.w),dv=d[v],base="Relax $"+LM(u)+"\\to "+LM(v)+"$ (weight "+fmt(e.w)+"): $"+D(u)+"+"+fmt(e.w)+"="+fmtM(c)+"$ compared with $"+D(v)+"="+fmtM(dv)+"$. ";
-if(c<dv){d[v]=c;pr[v]=u;pe[v]=k;snap({cur:u,ce:k,imp:true,line:3,msg:base+"Smaller, so $"+D(v)+"$ becomes "+fmt(c)+" and $\\mathrm{pred}("+LM(v)+")="+LM(u)+"$."})}
+for(const k of act){const e=edges[k],v=e.b,c=r9(d[u]+e.w),dv=d[v],base="Relax $"+LM(u)+"\\to "+LM(v)+"$ (weight $"+fmt(e.w)+"$): $"+D(u)+"+"+fmt(e.w)+"="+fmtM(c)+"$ compared with $"+D(v)+"="+fmtM(dv)+"$. ";
+if(c<dv){d[v]=c;pr[v]=u;pe[v]=k;snap({cur:u,ce:k,imp:true,line:3,msg:base+"Smaller, so $"+D(v)+"$ becomes $"+fmt(c)+"$ and $\\mathrm{pred}("+LM(v)+")="+LM(u)+"$."})}
 else snap({cur:u,ce:k,line:3,msg:base+(c===dv?"Equal, not strictly smaller, so nothing changes ($\\mathrm{pred}("+LM(v)+")$ stays "+(pr[v]<0?"undefined":LT(pr[v]))+").":"Not smaller, so nothing changes.")})}}
 return st}
 /* geometry: the same as in the earlier demos */
@@ -2453,9 +2457,9 @@ q('[data-p="back"]').disabled=step===0;q('[data-p="rst"]').disabled=step===0;["n
 const path=i=>{const a=[];for(let v=i;v>=0;v=s.pr[v])a.push(LM(v));return "$"+a.reverse().join("\\to ")+"$"};
 let t='<div class="dj-S">$S=\\{'+(s.ord.length?s.ord.map(LM).join(",\\ "):"\\ ")+'\\}$</div><table class="dj-tb"><thead><tr><th>agent</th><th>$d$</th><th>pred</th><th>shortest path</th></tr></thead><tbody>';
 nodes.forEach((p,i)=>{const cl=s.cur===i?"cu":s.S[i]?"st":s.d[i]<INF?"fr":"";
-t+=`<tr class="${cl}"><td>${LT(i)}${i===src?' <small>(leader)</small>':""}</td><td${s.imp&&s.ce>=0&&edges[s.ce].b===i?' class="hot"':""}>${s.d[i]===INF?"$\\infty$":fmt(s.d[i])}</td><td>${s.pr[i]<0?"&ndash;":LT(s.pr[i])}</td><td>${s.S[i]?path(i):""}</td></tr>`});
+t+=`<tr class="${cl}"><td>${LT(i)}${i===src?' <small>(leader)</small>':""}</td><td${s.imp&&s.ce>=0&&edges[s.ce].b===i?' class="hot"':""}>${s.d[i]===INF?"$\\infty$":"$"+fmt(s.d[i])+"$"}</td><td>${s.pr[i]<0?"&ndash;":LT(s.pr[i])}</td><td>${s.S[i]?path(i):""}</td></tr>`});
 rightEl.parentElement.classList.remove("dj-empty");rightEl.innerHTML=t+"</tbody></table>";
-msgEl.innerHTML="<b>Step "+step+":</b> "+s.msg;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([rightEl,msgEl]).catch(()=>{})}catch(_){}}
+msgEl.innerHTML="<b>Step $"+step+"$:</b> "+s.msg;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([rightEl,msgEl]).catch(()=>{})}catch(_){}}
 root.querySelectorAll(".dj-alg li").forEach(l=>l.classList.toggle("on",+l.dataset.l===s.line))}
 function stop(){clearInterval(timer);timer=0;const b=q('[data-p="play"]');if(b)b.innerHTML="&#9654; Play"}
 function changed(){stop();steps=ready()?build():[];step=0;draw()}
@@ -2477,18 +2481,18 @@ const nodeAt=(x,y)=>{for(let i=nodes.length-1;i>=0;i--)if(Math.hypot(nodes[i].x-
 const clamp=(x,y)=>[Math.max(R+8,Math.min(W-R-8,x)),Math.max(R+40,Math.min(H-R-22,y))];
 svg.addEventListener("pointerdown",ev=>{const[x,y]=svgPt(ev),i=nodeAt(x,y);
 if(mode==="node"){if(i>=0){drag={i,mv:false,dx:x-nodes[i].x,dy:y-nodes[i].y};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
-else if(nodes.length>=MAXN)flash("At most "+MAXN+" agents.");
+else if(nodes.length>=MAXN)flash("At most $"+MAXN+"$ agents.");
 else{const[cx,cy]=clamp(x,y);nodes.push({x:cx,y:cy});if(nodes.length===1)src=0;changed()}return}
 if(i<0){if(pend!==null){pend=null;setHint(HINT[mode]);draw()}return}
 if(mode==="lead"){src=i;changed();return}
 if(mode==="del"){delNode(i);pend=null;changed();return}
-if(pend===null){pend=i;setHint("Now click the target agent"+(mode==="edge"?" of the new communication":" of the communication to delete")+" from "+LT(i)+" (click "+LT(i)+" again for a self-loop"+(mode==="deled"?"; the loop is deleted":"")+").",1);draw();return}
+if(pend===null){pend=i;setHint("Now click the target agent"+(mode==="edge"?" of the new communication":" of the communication to delete")+" from "+LT(i)+" (click "+LT(i)+" again for a self-loop"+(mode==="deled"?"; the loop is deleted":"")+").");draw();return}
 const a=pend;pend=null;
 if(mode==="edge"){const w=parseW(wIn.value);if(w===null||w<0||w>1e6){flash(w!==null&&w<0?"Negative weights are not allowed.":"Enter a positive number as the weight (0 removes the communication).");draw();return}if(w===0){if(!rmEdge(a,i))flash("There is no such communication to remove.");else setHint(HINT[mode]);changed();return}addEdge(a,i,w);setHint(HINT[mode]);changed()}
 else{if(!rmEdge(a,i))flash("There is no such communication.");else setHint(HINT[mode]);changed()}});
 svg.addEventListener("pointermove",ev=>{if(!drag)return;const[x,y]=svgPt(ev),[cx,cy]=clamp(x-drag.dx,y-drag.dy);drag.mv=true;nodes[drag.i].x=cx;nodes[drag.i].y=cy;draw()});
 const dend=()=>{drag=null};svg.addEventListener("pointerup",dend);svg.addEventListener("pointercancel",dend);
-root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="clr"){nodes=[];edges=[];src=0;pend=null;exSel.selectedIndex=0;changed();setHint("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");ftm=setTimeout(()=>{hintEl.textContent=HINT[mode]},4000);return}
+root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="clr"){nodes=[];edges=[];src=0;pend=null;exSel.selectedIndex=0;changed();setHint("Everything cleared. Choose Agent, then click empty space to add agents.");ftm=setTimeout(()=>{hset(HINT[mode])},4000);return}
 mode=m;pend=null;root.querySelectorAll(".bc-bar [data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m));setHint(HINT[m]);draw()});
 wIn.addEventListener("input",()=>{const w=parseW(wIn.value);wIn.classList.toggle("bad",w===null||w<0);if(w!==null&&w<0)flash("Negative weights are not allowed.",true);else if(w===null&&wIn.value.trim()!=="")flash("Enter a positive number as the weight (0 removes the communication).",true);else setHint(HINT[mode])});
 exSel.onchange=()=>{const a=EX[+exSel.value];if(!a){return}
