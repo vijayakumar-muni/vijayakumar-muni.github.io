@@ -552,12 +552,17 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lg-it th:first-child,.lg-it td:first-child{text-align:center}
 .lg-kb{display:inline-flex;gap:.3rem;flex:none}
 #lgdemo .lr-main{align-items:start;grid-template-rows:auto 1fr}
-#lgdemo .lr-main>.bc-svg{grid-column:1;grid-row:1}
+#lgdemo .lr-main>.lg-pw{grid-column:1;grid-row:1}
 #lgdemo .lr-main>.lr-below{grid-column:1;grid-row:2}
 #lgdemo .lr-main>.lr-right{grid-column:2;grid-row:1/span 2;align-self:start}
-@media(max-width:760px){#lgdemo .lr-main{grid-template-rows:none}#lgdemo .lr-main>.bc-svg,#lgdemo .lr-main>.lr-below,#lgdemo .lr-main>.lr-right{grid-column:1;grid-row:auto}}
+@media(max-width:760px){#lgdemo .lr-main{grid-template-rows:none}#lgdemo .lr-main>.lg-pw,#lgdemo .lr-main>.lr-below,#lgdemo .lr-main>.lr-right{grid-column:1;grid-row:auto}}
 .lg-note{font-size:.8rem;color:var(--mute);margin:.1rem 0 .5rem;line-height:1.45}
 #lgdemo .bc-p>.lg-hk{margin:.05rem 0 .5rem}
+.lg-pw{position:relative;min-width:0}
+.lg-xl,.lg-yl{position:absolute;pointer-events:none;color:var(--mute);font-size:.86rem;line-height:1;white-space:nowrap}
+.lg-xl{left:calc((520 - 14 - 5) / 520 * 100%);top:calc((520 - 32 - 5) / 520 * 100%);transform:translate(-100%,-100%)}
+.lg-yl{left:calc((44 + 3) / 520 * 100%);top:calc((30 - 5) / 520 * 100%);transform:translateY(-100%)}
+.lg-yl mjx-container,.lg-xl mjx-container{margin:0!important}
 .sub.fold{display:block;width:fit-content;cursor:pointer;user-select:none;-webkit-user-select:none}
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
@@ -2925,15 +2930,15 @@ root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
 <div class="bc-hint lg-hk"></div>
 <div class="bc-bar lg-br"></div>
 <div class="bc-hint lg-hb"></div>
-<div class="lr-main"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted probability curves"></svg>
+<div class="lr-main"><div class="lg-pw"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted probability curves"></svg><span class="lg-yl"></span><span class="lg-xl">$x$</span></div>
 <div class="lr-below"><div class="bc-bar lr-md"><span class="lr-zl">Probability of:</span><span class="lg-fb"></span></div><div class="lg-note">A dot at height 1 belongs to the category whose probability is shown; every other dot is at height 0.</div><div class="bc-bar lr-zm"><span class="lr-zl">view</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg lg-lg"></div></div>
 <div class="lr-right"><div class="lr-ri"></div></div></div>
 <div class="lr-tw" hidden><table class="lr-tb lg-tb"><thead></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
 </div>`;
 wireTabs();
-const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".lg-hb"),hintK=q(".lg-hk"),rightEl=q(".lr-ri"),tw=q(".lr-tw"),thead=q(".lg-tb thead"),body=q(".lg-tb tbody"),barEl=q(".lg-br"),fbEl=q(".lg-fb"),lgEl=q(".lg-lg"),mainEl=q(".lr-main");
-const ok=p=>p.x!==null,vp=()=>pts.filter(ok);
+const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".lg-hb"),hintK=q(".lg-hk"),rightEl=q(".lr-ri"),tw=q(".lr-tw"),thead=q(".lg-tb thead"),body=q(".lg-tb tbody"),barEl=q(".lg-br"),fbEl=q(".lg-fb"),lgEl=q(".lg-lg"),mainEl=q(".lr-main"),ylab=q(".lg-yl");
+let thKey="",thDirty=false,yKey="";const ok=p=>p.x!==null,vp=()=>pts.filter(ok);
 const r2=v=>Math.round(v*100)/100||0,r4=v=>{const t=+(+v).toFixed(4);return Object.is(t,-0)?0:t},M=v=>String(r4(v)).replace("-","{-}");
 const parseN=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
 const X=x=>ML+(x-V.x0)/(V.x1-V.x0)*PW,Y=y=>H-MB-y*PH;
@@ -2978,7 +2983,6 @@ for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,
 for(let k=0;k<=5;k++){const v=k/5,y=Y(v);h+='<line class="lr-gl" x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'"/><text class="lr-tt lr-tl" x="'+(ML-5)+'" y="'+(y+3.5)+'">'+String(v)+'</text>'}
 if(V.x0<0&&V.x1>0)h+='<line class="lr-z" x1="'+X(0)+'" y1="'+MT+'" x2="'+X(0)+'" y2="'+(H-MB)+'"/>';
 h+='<line class="lr-ax" x1="'+ML+'" y1="'+(H-MB)+'" x2="'+(W-MR)+'" y2="'+(H-MB)+'"/><line class="lr-ax" x1="'+ML+'" y1="'+MT+'" x2="'+ML+'" y2="'+(H-MB)+'"/>';
-h+='<text class="lr-al" x="'+(W-MR-4)+'" y="'+(H-MB-6)+'" text-anchor="end">x</text><text class="lr-al" x="'+(ML+2)+'" y="'+(MT-10)+'">'+(foc<K?"P("+NM[foc]+")":"")+'</text>';
 if(ev){h+='<g clip-path="url(#lgClip)">';const order=[...Array(K).keys()].filter(k=>k!==foc).concat(foc);
 for(const k of order){const pp=[];for(let i=0;i<=240;i++){const x=V.x0+(V.x1-V.x0)*i/240;pp.push(X(x).toFixed(2)+","+Y(ev.pr([x])[k]).toFixed(2))}h+='<polyline class="lg-cv'+(k===foc?" on":"")+'" fill="none" style="stroke:'+CL(k)+'" points="'+pp.join(" ")+'"/>'}
 if(hov!==null&&hov>=V.x0&&hov<=V.x1){h+='<line class="lg-gd" x1="'+X(hov)+'" y1="'+MT+'" x2="'+X(hov)+'" y2="'+(H-MB)+'"/>';const pv=ev.pr([hov]);for(let k=0;k<K;k++)h+='<circle class="lg-hd" cx="'+X(hov)+'" cy="'+Y(pv[k])+'" r="3.4" style="stroke:'+CL(k)+'"/>'}
@@ -3017,9 +3021,12 @@ h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#1000
 let g="";for(let c=0;c<K;c++)g+='<button type="button" data-f="'+c+'" class="'+(foc===c?"on":"")+'">'+NM[c]+'</button>';fbEl.innerHTML=g;
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
 let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span><i class="lg-k"></i>fitted probability</span>';lgEl.innerHTML=l;
-let t='<tr><th><i>i</i> (observation)</th><th><i>x<sub>i</sub></i> (regressor)</th><th>category</th>';for(let c=0;c<K;c++)t+='<th class="r">fitted P('+NM[c]+')</th>';t+='<th>most probable</th><th></th></tr>';thead.innerHTML=t}
+const CT=c=>"\\text{category-"+(c+1)+"}";
+const hkey=K+"|"+NM.slice(0,K).join("|");
+if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (observation)</th><th>$x_i$ (regressor-1)</th><th>category</th>';for(let c=0;c<K;c++)t+='<th class="r">fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
+const ykey=foc+"|"+hkey;if(ykey!==yKey){yKey=ykey;ylab.innerHTML="$\\mathcal{P}("+CT(foc)+")$";tex(ylab)}}
 function tb(){let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input class="lr-in" data-i="'+i+'" inputmode="decimal" aria-label="x of observation '+(i+1)+'"></td><td><select class="lr-in lg-sel" data-i="'+i+'" aria-label="category of observation '+(i+1)+'">'+NM.slice(0,K).map((n,c)=>'<option value="'+c+'"'+(p.c===c?" selected":"")+'>'+n+'</option>').join("")+'</select></td>'+NM.slice(0,K).map(()=>'<td class="r lg-pf"></td>').join("")+'<td class="lg-mp"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
-body.innerHTML=h;tw.hidden=!pts.length;sync()}
+body.innerHTML=h;tw.hidden=!pts.length;if(thDirty&&!tw.hidden){thDirty=false;tex(thead)}sync()}
 function sync(){const f=fit(),ev=f.pr?f:null;[...body.rows].forEach((tr,i)=>{const p=pts[i];if(!p)return;const inp=tr.querySelector("input");if(document.activeElement!==inp){inp.value=p.x===null?"":p.x;inp.classList.remove("bad")}
 const cs=tr.querySelectorAll(".lg-pf");if(ev&&ok(p)){const pv=ev.pr([p.x]);let b=0;pv.forEach((v,c)=>{cs[c].textContent=v.toFixed(4);if(v>pv[b])b=c});tr.querySelector(".lg-mp").textContent=NM[b]}else{cs.forEach(c=>c.textContent="–");tr.querySelector(".lg-mp").textContent="–"}})}
 function all(rebuild){grow();ctl();plot();panel();if(rebuild)tb();else sync()}
@@ -3056,7 +3063,7 @@ function fitView(){const P=vp();if(!P.length){V={x0:0,x1:10};return}const xs=P.m
 root.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z==="out")zoom(2);else if(z==="in")zoom(.5);else fitView();all(false)});
 tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 const setPd=()=>{const w=svg.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(svg)}catch(_){}
-setMsg(BM(brush));all(true);
+setMsg(BM(brush));all(true);tex(q(".lg-xl"));
 window.__lg={fitMN,get pts(){return pts},get K(){return K}};
 })()}catch(e){console.error("[lgdemo]",e)}
 </script>
