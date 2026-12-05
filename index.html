@@ -406,6 +406,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #demo .dm-n text,#bcdemo .bc-n text,#lfdemo .bc-n text,#djdemo .dj-nl{font-family:MJXTEX-SS,"Helvetica Neue",Arial,sans-serif!important;font-size:17px!important;font-weight:400!important}
 #lfdemo .bc-n text{dominant-baseline:alphabetic!important;transform:translateY(5.6px)}
 #demo .dm-w,#bcdemo .bc-w,#lfdemo .bc-w,#djdemo .bc-w{font-family:MJXTEX,"Latin Modern Math","STIX Two Math","Times New Roman",serif;font-size:15px;line-height:21px}
+#bcdemo .bc-l,#bcdemo .bc-tt{font-family:MJXTEX,"Times New Roman",serif}
+#bcdemo .bc-l{font-size:14px}
+#bcdemo .bc-tv,#bcdemo .bc-sv span{font-family:MJXTEX,"Times New Roman",serif}
 .dj-inf{fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .dj-dl{font:400 12px Inter,sans-serif;text-anchor:middle;fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
 .dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);padding-left:2px}
@@ -1506,28 +1509,29 @@ const EX=[
 ["Directed spanning tree, structurally unbalanced",[[60,150],[220,70],[220,230]],[[1,2,1],[1,3,1],[2,3,-1],[3,2,-1]]],
 ["Structurally unbalanced isolated group (not strongly connected)",[[120,60],[60,200],[200,200],[280,60]],[[1,2,1],[2,1,1],[2,3,1],[3,2,1],[3,1,-1],[1,3,-1],[1,4,1]]]
 ];
-const HINT={node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-communication). The communication gets the weight typed above; weight 0 removes it. Tick \u201cBoth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cBoth ways\u201d ticked both directions are deleted)."};
+const HINT={node:"Click empty space to add an agent (up to $10$). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-communication). The communication gets the weight typed above; weight 0 removes it. Tick \u201cBoth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cBoth ways\u201d ticked both directions are deleted)."};
 const ex=a=>{nodes=a[1].map(p=>({x:240+(p[0]-180)*1.5,y:150+(p[1]-150)*1.2}));edges=a[2].map(e=>[e[0]-1,e[1]-1,e[2]]);sel=-1;hint=""};
 root.innerHTML=`<div class="bc-p">
-<p class="bc-d">$N$: The number of agents in the MAS; $\\boldsymbol{x}_i(t)\\in\\mathbb{R}^n$: The state of agent $i$ at time $t$; $\\boldsymbol{x}(t)\\triangleq\\begin{bmatrix}\\boldsymbol{x}_1(t)^\\intercal&\\boldsymbol{x}_2(t)^\\intercal&\\ldots&\\boldsymbol{x}_N(t)^\\intercal\\end{bmatrix}^\\intercal$: The state of the MAS at time $t$; Communication topology of the MAS: Time-invariant.</p>
+<p class="bc-d">$N$: The number of agents in the MAS; $\\boldsymbol{x}_i(t)\\in\\mathbb{R}^n$: The state of agent $i$ at time $t$; $\\boldsymbol{x}(t)\\triangleq\\begin{bmatrix}\\boldsymbol{x}_{\\mathsf{1}}(t)^\\intercal&\\boldsymbol{x}_{\\mathsf{2}}(t)^\\intercal&\\ldots&\\boldsymbol{x}_{\\mathsf{N}}(t)^\\intercal\\end{bmatrix}^\\intercal$: The state of the MAS at time $t$; Communication topology of the MAS: Time-invariant.</p>
 <p class="bc-d">Communication topology of the MAS (element in row $i$, column $j$ = weight of the communication from agent $j$ to $i$, denoted by $\\mathsf{w}_{ij}$):</p>
 <div class="bc-d dm-aeq bc-ea"></div>
-<p class="bc-d">Laplacian of the MAS (defined by $\\mathcal{D}-\\mathcal{A}$, where $\\mathcal{D}\\triangleq\\mathrm{diag}\\!\\left(\\sum_{j\\in\\mathcal{N}_1}|\\mathsf{w}_{1j}|,\\quad\\sum_{j\\in\\mathcal{N}_2}|\\mathsf{w}_{2j}|,\\quad\\ldots,\\quad\\sum_{j\\in\\mathcal{N}_N}|\\mathsf{w}_{Nj}|\\right)$ and $\\mathcal{N}_i\\triangleq\\{j:\\,\\mathsf{w}_{ij}\\neq 0\\}$):</p>
+<p class="bc-d">Laplacian of the MAS (defined by $\\mathcal{D}-\\mathcal{A}$, where $\\mathcal{D}\\triangleq\\mathrm{diag}\\!\\left(\\sum_{j\\in\\mathcal{N}_{\\mathsf{1}}}|\\mathsf{w}_{\\mathsf{1}j}|,\\quad\\sum_{j\\in\\mathcal{N}_{\\mathsf{2}}}|\\mathsf{w}_{\\mathsf{2}j}|,\\quad\\ldots,\\quad\\sum_{j\\in\\mathcal{N}_{\\mathsf{N}}}|\\mathsf{w}_{\\mathsf{N}j}|\\right)$ and $\\mathcal{N}_i\\triangleq\\{j:\\,\\mathsf{w}_{ij}\\neq 0\\}$):</p>
 <div class="bc-d dm-aeq bc-el"></div>
 <p class="bc-d">Question: Under what condition(s) the MAS achieve an asymptotic (bipartite) consensus if its dynamics is $\\dot{\\boldsymbol{x}}(t)=-(\\mathcal{L}\\otimes\\mathbf{I}_n)\\boldsymbol{x}(t)$?</p>
 <div class="bc-d bc-pr"><p style="margin:0">Consider the following three properties:</p><ol><li>MAS has a directed spanning tree.</li><li>MAS is structurally balanced.</li><li>Every strongly connected (isolated) group of agents, unreachable from outside, is structurally unbalanced.</li></ol></div>
-<div class="bc-d bc-case" id="bc-case1"><b>Case 1:</b><div>If and only if properties 1 and 2 hold, then the MAS achieve an asymptotic (bipartite) consensus. That is, for each agent $i$, $$\\lim_{t\\to+\\infty}\\boldsymbol{x}_i(t)=\\begin{cases}\\displaystyle+\\sum_{j=1}^{N}w_j\\sigma_j\\boldsymbol{x}_j(0),&\\text{if agent }i\\text{ is in camp A},\\\\[2mm]\\displaystyle-\\sum_{j=1}^{N}w_j\\sigma_j\\boldsymbol{x}_j(0),&\\text{if agent }i\\text{ is in camp B},\\end{cases}$$ with $\\sigma_j=1$ if agent $j$ is in camp $\\text{A}$, $\\sigma_j=-1$ if agent $j$ is in camp $\\text{B}$, and $\\boldsymbol{w}\\triangleq\\begin{bmatrix}w_1&w_2&\\ldots&w_N\\end{bmatrix}^\\intercal$ is the nonnegative vector with $\\boldsymbol{w}^\\intercal(\\mathcal{D}-|\\mathcal{A}|)=\\mathbf{O}$, $\\sum_{j=1}^Nw_j=1$, $w_j>0$ for the agents of the (only) isolated group, and $w_j=0$ for the other agents (if the MAS is strongly connected and $|\\mathsf{w}_{ij}|=|\\mathsf{w}_{ji}|$, then all $w_j=1/N$).</div></div>
+<div class="bc-d bc-case" id="bc-case1"><b>Case 1:</b><div>If and only if properties 1 and 2 hold, then the MAS achieve an asymptotic (bipartite) consensus. That is, for each agent $i$, $$\\lim_{t\\to+\\infty}\\boldsymbol{x}_i(t)=\\begin{cases}\\displaystyle+\\sum_{j=\\mathsf{1}}^{\\mathsf{N}}w_j\\sigma_j\\boldsymbol{x}_j(0),&\\text{if agent }i\\text{ is in camp A},\\\\[2mm]\\displaystyle-\\sum_{j=\\mathsf{1}}^{\\mathsf{N}}w_j\\sigma_j\\boldsymbol{x}_j(0),&\\text{if agent }i\\text{ is in camp B},\\end{cases}$$ with $\\sigma_j=1$ if agent $j$ is in camp $\\text{A}$, $\\sigma_j=-1$ if agent $j$ is in camp $\\text{B}$, and $\\boldsymbol{w}\\triangleq\\begin{bmatrix}w_{\\mathsf{1}}&w_{\\mathsf{2}}&\\ldots&w_{\\mathsf{N}}\\end{bmatrix}^\\intercal$ is the nonnegative vector with $\\boldsymbol{w}^\\intercal(\\mathcal{D}-|\\mathcal{A}|)=\\mathbf{O}$, $\\sum_{j=\\mathsf{1}}^{\\mathsf{N}}w_j=1$, $w_j>0$ for the agents of the (only) isolated group, and $w_j=0$ for the other agents (if the MAS is strongly connected and $|\\mathsf{w}_{ij}|=|\\mathsf{w}_{ji}|$, then all $w_j=1/N$).</div></div>
 <div class="bc-d bc-case" id="bc-case2"><b>Case 2:</b><div>If and only if property 3 holds, then the MAS achieves an asymptotic consensus to the origin. That is, for each agent $i$, $$\\lim_{t\\to+\\infty}\\boldsymbol{x}_i(t)=\\boldsymbol{0}.$$</div></div>
 <div class="bc-d bc-case" id="bc-case3"><b>Case 3:</b><div>In all other cases, each agent's state converges, but the MAS achieves an asymptotic (bipartite) consensus only for special initial states.</div></div>
 <div class="bc-grid"><div>
 <div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="bcBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#bcBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="del">&#10005; Delete agent</button><button type="button" data-m="deled">&#10005; Delete communication</button><label>Weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> Both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
 <svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg>
 <div class="bc-hint"></div>
-</div><div class="bc-right"><div class="bc-bar"><span class="bc-lab">Each agent's state space is $\\mathbb{R}^n$ with dimension $n$:</span><button type="button" data-n="1" class="on">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div><div class="bc-bar"><button type="button" data-s="rnd" class="on">Random initial states</button><button type="button" data-s="own">Enter initial states</button></div><div class="bc-init" hidden></div><div class="bc-spw"><svg class="bc-sp" viewBox="0 0 480 140" role="img" aria-label="State space"></svg><div class="bc-ov"></div><span class="bc-ra">$\\mathbb{R}$</span><span class="bc-rh">$x_{i,1}$</span><span class="bc-rv">$x_{i,2}$</span></div><div class="bc-tlw"><svg class="bc-tl" viewBox="0 0 480 58" role="img" aria-label="Time axis"></svg><span class="bc-ta">$t$</span><span class="bc-tr"><span>$t$</span><span class="bc-tv"></span></span></div><div class="bc-bar"><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="rst">&#8634; Reset</button></div><div class="bc-h2"></div></div></div>
+</div><div class="bc-right"><div class="bc-bar"><span class="bc-lab">Each agent's state space is $\\mathbb{R}^n$ with dimension $n$:</span><button type="button" data-n="1" class="on">$1$</button><button type="button" data-n="2">$2$</button><button type="button" data-n="3">$3$</button></div><div class="bc-bar"><button type="button" data-s="rnd" class="on">Random initial states</button><button type="button" data-s="own">Enter initial states</button></div><div class="bc-init" hidden></div><div class="bc-spw"><svg class="bc-sp" viewBox="0 0 480 140" role="img" aria-label="State space"></svg><div class="bc-ov"></div><span class="bc-ra">$\\mathbb{R}$</span><span class="bc-rh">$x_{i,1}$</span><span class="bc-rv">$x_{i,2}$</span></div><div class="bc-tlw"><svg class="bc-tl" viewBox="0 0 480 58" role="img" aria-label="Time axis"></svg><span class="bc-ta">$t$</span><span class="bc-tr"><span>$t$</span><span class="bc-tv"></span></span></div><div class="bc-bar"><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="rst">&#8634; Reset</button></div><div class="bc-h2"></div></div></div>
 <div class="bc-res" aria-live="polite"></div></div>`;
 {const rs=root.querySelector(".bc-res");root.querySelectorAll(".bc-d").forEach(p=>rs.parentNode.appendChild(p))}{const g=root.querySelector(".bc-grid");g.parentNode.insertBefore(g.querySelector(".bc-bar"),g);g.parentNode.insertBefore(g.querySelector(".bc-hint"),g)}const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),resEl=q(".bc-res"),wIn=q(".bc-w"),bIn=q(".bc-b"),exSel=q(".bc-ex");
 exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
 const fmt=w=>String(+w.toFixed(3));
+const LM=i=>"\\mathsf{"+(i+1)+"}",LT=i=>"$"+LM(i)+"$",setM=l=>"$\\{"+(l.length?l.map(LM).join(",\\ "):"\\ ")+"\\}$";
 const sg=v=>v>0?1:v<0?-1:0;
 function analyse(){
 const N=nodes.length,A=Array.from({length:N},()=>Array(N).fill(0));
@@ -1546,7 +1550,6 @@ groups.forEach(g=>{g.src=g.members.every(i=>A[i].every((v,j)=>v===0||comp[j]===c
 const iso=groups.filter(g=>g.src);
 return{N,strong,symm:bad.length==0,bad,balanced,col,tree,iso,p3:iso.every(g=>!g.balanced)};
 }
-const L=s=>s.length?s.map(i=>i+1).join(", "):" ";
 
 function fillEq(){
 const N=nodes.length,show=N>=2&&edges.length,ea=q(".bc-ea"),el=q(".bc-el");if(!ea||!el)return;
@@ -1564,8 +1567,8 @@ function verdict(){root.querySelectorAll(".bc-d").forEach(p=>{p.style.display=no
 const a=an,N=a.N;
 if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication to analyse the MAS.";return}
 const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
-let h=ck(a.tree,"MAS has a directed spanning tree")+ck(a.balanced,"MAS is structurally balanced"+(a.balanced?" with camp $\\text{A}$ = {"+L(a.col.map((c,i)=>c>0?i:-1).filter(i=>i>=0))+"} and camp $\\text{B}$ = {"+L(a.col.map((c,i)=>c<0?i:-1).filter(i=>i>=0))+"}":""))
-+ck(a.p3,"Every strongly connected (isolated) group of agents, unreachable from outside, is structurally unbalanced"+(a.p3?"":" &mdash; structurally balanced: "+a.iso.filter(g=>g.balanced).map(g=>"{"+L(g.members)+"}").join(", ")));
+let h=ck(a.tree,"MAS has a directed spanning tree")+ck(a.balanced,"MAS is structurally balanced"+(a.balanced?" with camp $\\text{A}$ = "+setM(a.col.map((c,i)=>c>0?i:-1).filter(i=>i>=0))+" and camp $\\text{B}$ = "+setM(a.col.map((c,i)=>c<0?i:-1).filter(i=>i>=0)):""))
++ck(a.p3,"Every strongly connected (isolated) group of agents, unreachable from outside, is structurally unbalanced"+(a.p3?"":" &mdash; structurally balanced: "+a.iso.filter(g=>g.balanced).map(g=>setM(g.members)).join(", ")));
 let cs,v;
 if(a.balanced&&a.tree){cs='<a href="#bc-case1">Case 1</a> applies';v="MAS achieve an asymptotic (bipartite) consensus. <span class='bc-al'></span>"}
 else if(a.p3){cs='<a href="#bc-case2">Case 2</a> applies';v="MAS achieves an asymptotic consensus to the origin"}
@@ -1606,7 +1609,7 @@ const colored=an&&an.N>=2&&an.balanced;
 nodes.forEach((n,k)=>{const b=false;
 h+=`<g class="bc-n${k==sel&&(mode=="edge"||mode=="deled")?" src":""}${b?" cb":""}"><circle class="b" cx="${n.x}" cy="${n.y}" r="${R}" fill="url(#${b?"bcBB":"bcBA"})" stroke="${b?"#1d4f96":"#8a6410"}"/><text x="${n.x}" y="${n.y}">${k+1}</text></g>`});
 if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;svg.innerHTML=h;
-hintEl.textContent=hint||HINT[mode];
+{const t=hint||HINT[mode];if(hintEl.dataset.k!==t){hintEl.dataset.k=t;hintEl.innerHTML=t;if(t.indexOf("$")>=0&&!root.hidden&&window.MathJax&&MathJax.typesetPromise){hintEl.style.opacity="0";MathJax.typesetPromise([hintEl]).catch(()=>{}).then(()=>{hintEl.style.opacity=""})}}}
 }
 function update(){an=analyse();draw();verdict();if(window.__bcSim)window.__bcSim()}
 const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
@@ -1617,26 +1620,26 @@ function delNode(k){nodes.splice(k,1);edges=edges.filter(e=>e[0]!=k&&e[1]!=k).ma
 const flash=m=>{hint=m;clearTimeout(flash.t);flash.t=setTimeout(()=>{if(hint===m){hint="";draw()}},4000)};
 function click(id,x,y){
 hint="";
-if(mode=="del"){if(id>=0){const k=id+1;delNode(id);flash("Deleted agent "+k+" with its communications. The other agents were renumbered.")}}
+if(mode=="del"){if(id>=0){const k=LT(id);delNode(id);flash("Deleted agent "+k+" with its communications. The other agents were renumbered.")}}
 else if(mode=="deled"){
 if(id<0)sel=-1;
-else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the agent that receives the communication."}
+else if(sel<0){sel=id;hint="Agent "+LT(id)+" is the source. Now click the agent that receives the communication."}
 else{const j=sel,e=edges.find(e=>e[0]==j&&e[1]==id);
-if(e){edges=edges.filter(x=>x!==e);hint="Deleted the communication from agent "+(j+1)+" to agent "+(id+1)+"."}
-else{const r=edges.some(x=>x[0]==id&&x[1]==j);hint="There is no communication from agent "+(j+1)+" to agent "+(id+1)+(r?", but there is one from agent "+(id+1)+" to agent "+(j+1)+": click agent "+(id+1)+" first, then agent "+(j+1)+".":".")}
+if(e){edges=edges.filter(x=>x!==e);hint="Deleted the communication from agent "+LT(j)+" to agent "+LT(id)+"."}
+else{const r=edges.some(x=>x[0]==id&&x[1]==j);hint="There is no communication from agent "+LT(j)+" to agent "+LT(id)+(r?", but there is one from agent "+LT(id)+" to agent "+LT(j)+": click agent "+LT(id)+" first, then agent "+LT(j)+".":".")}
 sel=-1;{const m=hint;clearTimeout(click.t);click.t=setTimeout(()=>{if(hint===m){hint="";draw()}},4000)}}
 }
 else if(mode=="edge"){
 if(id<0)sel=-1;
-else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the agent that receives the communication."}
+else if(sel<0){sel=id;hint="Agent "+LT(id)+" is the source. Now click the agent that receives the communication."}
 else if(0){}
 else{const w=parseW(wIn.value);
 if(w===null){flash("Enter a number or a fraction such as -1.5 or 1/2 as the weight, then try again.");wIn.classList.add("bad")}
-else{wIn.classList.remove("bad");const j=sel,s0=wIn.value.trim(),pe=edges.find(e=>e[0]==j&&e[1]==id),had=!!pe,both=bIn.checked&&j!==id,A_=(j+1)+" to agent "+(id+1);setEdge(j,id,w);if(bIn.checked)setEdge(id,j,w);flash((w===0?(had?"Removed the communication from agent "+A_+".":"There was no communication from agent "+A_+" to remove."):(had?(pe[2]===w?"The communication from agent "+A_+" already has weight "+s0+".":"Changed the weight of the communication from agent "+A_+" to "+s0+"."):"Added a communication from agent "+A_+" with weight "+s0+(id===j?" (a self-loop)":"")+"."))+(both?" The same weight was also set from agent "+(id+1)+" to agent "+(j+1)+".":""))}
+else{wIn.classList.remove("bad");const j=sel,s0=wIn.value.trim(),pe=edges.find(e=>e[0]==j&&e[1]==id),had=!!pe,both=bIn.checked&&j!==id,A_=LT(j)+" to agent "+LT(id);setEdge(j,id,w);if(bIn.checked)setEdge(id,j,w);flash((w===0?(had?"Removed the communication from agent "+A_+".":"There was no communication from agent "+A_+" to remove."):(had?(pe[2]===w?"The communication from agent "+A_+" already has weight $"+s0+"$.":"Changed the weight of the communication from agent "+A_+" to $"+s0+"$."):"Added a communication from agent "+A_+" with weight $"+s0+"$"+(id===j?" (a self-loop)":"")+"."))+(both?" The same weight was also set from agent "+LT(id)+" to agent "+LT(j)+".":""))}
 sel=-1}
 }else if(id<0){
-if(nodes.length>=MAXN)flash("At most "+MAXN+" agents are allowed. Use Delete agent to remove one first.");
-else{nodes.push({x:Math.max(R+2,Math.min(W-R-2,x)),y:Math.max(R+2,Math.min(H-R-2,y))});flash("Added agent "+nodes.length+". Click empty space to add more, or drag an agent to move it.")}
+if(nodes.length>=MAXN)flash("At most $"+MAXN+"$ agents are allowed. Use Delete agent to remove one first.");
+else{nodes.push({x:Math.max(R+2,Math.min(W-R-2,x)),y:Math.max(R+2,Math.min(H-R-2,y))});flash("Added agent "+LT(nodes.length-1)+". Click empty space to add more, or drag an agent to move it.")}
 }
 update();
 }
@@ -1690,18 +1693,18 @@ const gm=a.iso[0].members,N=gm.length,A0=Array.from({length:a.N},()=>Array(a.N).
 const M=[];for(let r=0;r<N;r++){const row=[];for(let c=0;c<N;c++)row.push((c==r?A[c].reduce((s,v)=>s+v,0):0)-A[c][r]);row.push(0);M.push(row)}
 M[N-1]=Array(N).fill(1).concat([1]);
 for(let c=0;c<N;c++){let p=c;for(let r=c+1;r<N;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];for(let r=0;r<N;r++)if(r!=c){const f=M[r][c]/M[c][c];for(let k=c;k<=N;k++)M[r][k]-=f*M[c][k]}}
-const cv=a=>a.length>1?"$["+a.map(x=>"{"+x+"}").join("\\quad ")+"]^\\intercal$":a[0];const cvOld=a=>a.length>1?"["+a.join("\u2002")+"]<sup class=\"bc-tp\">\u22A4</sup>":a[0];const w=M.map((r,i)=>r[N]/r[i]),al=[];
+const cv=a=>a.length>1?"$["+a.map(x=>"{"+x+"}").join("\\quad ")+"]^\\intercal$":"$"+a[0]+"$";const cvOld=a=>a.length>1?"["+a.join("\u2002")+"]<sup class=\"bc-tp\">\u22A4</sup>":a[0];const w=M.map((r,i)=>r[N]/r[i]),al=[];
 for(let k=0;k<Math.max(1,SIM.n);k++){let s=0;for(let j=0;j<N;j++)s+=w[j]*a.col[gm[j]]*st(nodes[gm[j]])[k];al.push(s)}
 const f=v=>String(+(Math.abs(v)<1e-12?0:v).toPrecision(4)).replace("-","−"),g=v=>f(-v);
 out="For the current initial states, <b>α</b> = "+cv(al.map(f))+": camp $\\text{A}$ converges to "+cv(al.map(f))+" and camp $\\text{B}$ converges to "+cv(al.map(g))+"."}
-out=out.replace(/<b>[^<]*<\/b>/,"$\\sum_{j=1}^{N}w_j\\sigma_j\\boldsymbol{x}_j(0)$");els.forEach(el=>{if(el.dataset.sig!==out){el.dataset.sig=out;el.innerHTML=out;if(window.MathJax&&MathJax.typesetPromise&&out.indexOf("$")>=0)MathJax.typesetPromise([el])}})}
+out=out.replace(/<b>[^<]*<\/b>/,"$\\sum_{j=\\mathsf{1}}^{\\mathsf{N}}w_j\\sigma_j\\boldsymbol{x}_j(0)$");els.forEach(el=>{if(el.dataset.sig!==out){el.dataset.sig=out;el.innerHTML=out;if(window.MathJax&&MathJax.typesetPromise&&out.indexOf("$")>=0)MathJax.typesetPromise([el])}})}
 window.__bcLim=limText;
 const fit=i=>{i.style.width=Math.max(1.6,i.value.length+0.6)+"ch"};
 function syncInit(){limText(); 
 if(INIT.hidden)return;
 const N=nodes.length,key=N+"-"+SIM.n;
 if(key!==initKey){initKey=key;
-INIT.innerHTML=N?nodes.map((nd,i)=>`<label><span>$\\boldsymbol{x}_{${i+1}}(0)=$</span> <span class="${SIM.n>1?"bc-col":"bc-row"}">${[0,1,2].slice(0,SIM.n).map(c=>`<input data-i="${i}" data-c="${c}" size="4" aria-label="Initial state of agent ${i+1}, component ${c+1}">`).join("")}</span></label>`).join(""):"Add agents first.";
+INIT.innerHTML=N?nodes.map((nd,i)=>`<label><span>$\\boldsymbol{x}_{\\mathsf{${i+1}}}(0)=$</span> <span class="${SIM.n>1?"bc-col":"bc-row"}">${[0,1,2].slice(0,SIM.n).map(c=>`<input data-i="${i}" data-c="${c}" size="4" aria-label="Initial state of agent ${i+1}, component ${c+1}">`).join("")}</span></label>`).join(""):"Add agents first.";
 window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([INIT])}
 INIT.querySelectorAll("input").forEach(inp=>{if(inp===document.activeElement)return;const nd0=nodes[+inp.dataset.i],v=st(nd0)[+inp.dataset.c];inp.value=(ownMode&&!(nd0.u&&nd0.u[+inp.dataset.c])&&v===0)?"":String(+v.toFixed(3));inp.classList.remove("bad");fit(inp)})}
 INIT.addEventListener("input",e=>{const inp=e.target;if(inp.tagName!=="INPUT")return;fit(inp);const v=inp.value.trim()===""?0:parseW(inp.value);
@@ -1719,7 +1722,7 @@ nodes=E?[{s:[0,0,0],u:[]}]:VI.map(i=>n0[i]);pos=E?()=>[[1e6,1e6,1e6]]:()=>VI.map
 const key=E?"-":VI.join();if(OVe.dataset.vk!==key)SIM.lblN=-1;
 r=fn.apply(this,arguments);
 if(E){OVe.innerHTML="";OVe.dataset.vk="";SIM.lblN=-1}
-else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
+else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{\\mathsf{${i+1}}}(0)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
 SIM.lay=[];SIM.lm=null}finally{nodes=n0;pos=p0;trajGet=t0;bcBusy=false}return r};
 function bcGate(){const VI=bcVis(),nl=nodes.length>0&&!edges.length;if(nl&&(SIM.play||SIM.t>0)){SIM.play=false;SIM.t=0}const w2=nodes.length===0||nl||(ownMode&&!!VI);q(".bc-h2").style.display=w2?"none":"";PB.parentNode.querySelectorAll("button").forEach(b=>{b.disabled=w2});if(typeof bcSVt!=="undefined"){bcSVt.disabled=w2;if(w2){bcSVl.hidden=true;bcSVt.setAttribute("aria-expanded","false")}}}
 drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
@@ -1732,7 +1735,7 @@ const bcSVt=bcSVw.querySelector(".bc-svt"),bcSVl=bcSVw.querySelector(".bc-svl");
 function bcSV(){if(bcSVl.hidden)return;const VI0=bcVis(),idx=VI0||nodes.map((_,i)=>i),n=Math.max(1,SIM.n);
 if(!idx.length||!SIM.M){bcSVl.innerHTML="";bcSVk="";return}
 const key=idx.join()+"|"+n;
-if(key!==bcSVk){bcSVk=key;bcSVl.innerHTML=idx.map(i=>`<div class="bc-svr"><span class="bc-svn">$\\boldsymbol{x}_{${i+1}}(t)=$</span><span class="bc-sv"><span class="bc-svb${n===1?" bc-s1":""}">${"<span></span>".repeat(n)}</span>${n>1?"<sup>\u22A4</sup>":""}</span></div>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcSVl])}
+if(key!==bcSVk){bcSVk=key;bcSVl.innerHTML=idx.map(i=>`<div class="bc-svr"><span class="bc-svn">$\\boldsymbol{x}_{\\mathsf{${i+1}}}(t)=$</span><span class="bc-sv"><span class="bc-svb${n===1?" bc-s1":""}">${"<span></span>".repeat(n)}</span>${n>1?"<sup>\u22A4</sup>":""}</span></div>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcSVl])}
 const P=pos(SIM.t),cells=bcSVl.querySelectorAll(".bc-svb");idx.forEach((i,k)=>{const sp=cells[k].children;for(let c=0;c<n;c++){const v=P[i][c];sp[c].textContent=(Math.abs(v)<5e-4?0:v).toFixed(3).replace("-","\u2212")}})}
 bcSVt.onclick=()=>{bcSVl.hidden=!bcSVl.hidden;bcSVt.setAttribute("aria-expanded",bcSVl.hidden?"false":"true");bcSVk="";bcSV()};
 {const d1=drawAll;drawAll=function(){d1();bcSV()}}
@@ -1743,7 +1746,7 @@ function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
 [...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".74rem"});
 bcLg.style.visibility=SIM.t===0&&!SIM.play?"hidden":"visible";                   
 const key=idx.join()+"|"+nodes.length;
-if(key!==bcLgk){bcLgk=key;{const nn=idx.length,cc=nn>5?2:1;bcLg.style.gridTemplateRows="repeat("+Math.ceil(nn/cc)+",auto)"}bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{${i+1}}(t)$</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
+if(key!==bcLgk){bcLgk=key;{const nn=idx.length,cc=nn>5?2:1;bcLg.style.gridTemplateRows="repeat("+Math.ceil(nn/cc)+",auto)"}bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi"><svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>$\\boldsymbol{x}_{\\mathsf{${i+1}}}(t)$</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
 const tl=[...SP.querySelectorAll(".bc-trl")];if(!tl.length||!idx.length)return;
 let who=idx;
 if(SIM.n===1){const tr=trajGet(),P=pos(SIM.t),kk=Math.min(TS,Math.floor(SIM.t/(SIM.T/TS)));who=idx.filter(i=>{let lo=P[i][0],hi=lo;for(let k=0;k<=kk;k++){const v=tr[k][i][0];if(v<lo)lo=v;if(v>hi)hi=v}return hi>lo})}
@@ -1790,7 +1793,7 @@ RH.style.display="block";RH.style.left=(468/480*100)+"%";RH.style.top=((cy-12)/H
 }
 for(let i=0;i<N;i++){SIM.lay[i]={x:PX_[i],y:PY_[i]};h+=`<g class="bc-sb${can?" dg":""}"><circle cx="${PX_[i]}" cy="${PY_[i]}" r="2.7" fill="#ffd400"/></g>`}
 SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{\\mathsf{${i+1}}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((s,i)=>{s.style.left=(LX[i]/480*100)+"%";s.style.top=(LY[i]/HV*100)+"%"});
 H2.dataset.k="";H2.textContent=can?(SIM.n===1?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Drag a yellow point in the plane to set the initial state of that agent, then press Play."):"Press Reset (or drag the time marker back to 0) to edit the initial states.";
 }
@@ -1821,7 +1824,7 @@ if(!best)best=[Q[i][0],Q[i][1]-15,0];
 pl.push(best);LX[i]=best[0];LY[i]=best[1]+Hh/2;
 if(best[2]>0)h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(best[0])}" y2="${f1(best[1])}" style="stroke:var(--mute);stroke-width:.7;stroke-dasharray:1.5 2;stroke-opacity:.7"/>`})}
 SIM.lay=[];SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{\\mathsf{${i+1}}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((sp,i)=>{sp.style.left=(LX[i]/480*100)+"%";sp.style.top=(LY[i]/HV*100)+"%"});
 if(!OV3.children.length){OV3.innerHTML=[1,2,3].map(k=>`<span class="bc-rh" style="display:block">$x_{i,${k}}$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV3])}
 [...OV3.children].forEach((sp,k)=>{sp.style.left=(lab[k][0]/480*100)+"%";sp.style.top=(lab[k][1]/HV*100)+"%"});
