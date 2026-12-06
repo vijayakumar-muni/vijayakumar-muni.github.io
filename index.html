@@ -413,6 +413,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #bcdemo .dm-amx td.dm-ro{line-height:21.7px}
 #bcdemo .dm-amx input.dm-np,#bcdemo .dm-amx td.dm-ro.dm-np{text-indent:.333em}
 #demo .dm-w,#bcdemo .bc-w,#lfdemo .bc-w,#djdemo .bc-w{font-family:"Latin Modern Math","STIX Two Math","Times New Roman",serif;font-size:15px;line-height:21px}
+#demo .dm-bar [data-m="deled"],#bcdemo .bc-bar [data-m="deled"],#lfdemo .bc-bar [data-m="deled"],#djdemo .bc-bar [data-m="deled"]{margin-right:1.1rem}
+#demo .dm-bar label:has(.dm-bi),#bcdemo .bc-bar label:has(.bc-b),#lfdemo .bc-bar label:has(.bc-b),#djdemo .bc-bar label:has(.bc-b){margin-right:1.1rem}
 .dj-inf{fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .dj-dl{font:400 12px Inter,sans-serif;text-anchor:middle;fill:var(--tr);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
 .dj-lg{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.76rem;color:var(--mute);padding-left:2px}
@@ -1506,8 +1508,8 @@ const EX=[
 ["Directed, different weights (structurally unbalanced)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,2],[2,1,0.5],[2,3,-1.5],[3,2,-1],[3,4,1],[4,1,0.5]]],
 ["Directed path",[[60,150],[180,150],[300,150]],[[1,2,1],[2,3,-1]]],
 ["Opposite signs on a two-way communication",[[180,60],[80,220],[280,220]],[[1,2,1],[2,1,-1],[2,3,1],[3,2,1],[3,1,1],[1,3,1]]],
-["Positive self-communications",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[1,1,0.8],[3,3,1.5]]],
-["Negative self-communications",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[2,2,-1]]],
+["Positive self-loops",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[1,1,0.8],[3,3,1.5]]],
+["Negative self-loops",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[2,2,-1]]],
 ["Directed spanning tree, structurally balanced (not strongly connected)",[[80,80],[80,220],[240,80],[240,220]],[[1,2,2],[2,1,0.5],[3,1,-1],[4,2,1],[4,3,-1]]],
 ["Two isolated groups",[[80,70],[80,230],[280,150]],[[1,3,1],[2,3,1]]],
 ["Directed spanning tree, structurally unbalanced",[[60,150],[220,70],[220,230]],[[1,2,1],[1,3,1],[2,3,-1],[3,2,-1]]],
@@ -1554,6 +1556,7 @@ groups.forEach(g=>{g.src=g.members.every(i=>A[i].every((v,j)=>v===0||comp[j]===c
 const iso=groups.filter(g=>g.src);
 return{N,strong,symm:bad.length==0,bad,balanced,col,tree,iso,p3:iso.every(g=>!g.balanced)};
 }
+
 function fillEq(){
 const N=nodes.length,show=N>=2&&edges.length,ea=q(".bc-ea"),el=q(".bc-el");if(!ea||!el)return;
 const ty=e=>{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([e])};
@@ -1669,7 +1672,7 @@ svg.addEventListener("pointercancel",()=>{pend=null});
 const setMode=m=>{mode=m;sel=-1;hint="";root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c.dataset.m===m))};
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{setMode(b.dataset.m);draw()});
 root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");update();emptyCheck(true)};
-exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;const k=+exSel.value;ex(EX[k]);exSel.selectedIndex=0;flash("Loaded the example “"+EX[k][0]+"”. You can edit it freely.");update()};
+exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;const k=+exSel.value;ex(EX[k]);exSel.selectedIndex=0;flash("Loaded the example “"+EX[k][0]+"”. Its weights are preset. You can edit it freely.");update()};
 update();
 /* ===== Step 2: exact simulation (matrix exponential), real-line view, time axis ===== */
 const SIM={n:1,t:0,T:2,M:null,play:false,last:0,raf:0,hd:-1,td:false,lay:[]};
@@ -1690,6 +1693,7 @@ function simTopo(){const N=nodes.length;SIM.M=N?negL():null;if(!N){SIM.T=10;retu
 let dm=0;for(let i=0;i<N;i++)dm=Math.max(dm,-SIM.M[i][i]);SIM.T=10}
 function pos(t){const N=nodes.length,P=expm(SIM.M,t),X0=nodes.map(nd=>st(nd));return X0.map((_,i)=>{const r=[0,0,0];for(let j=0;j<N;j++){const e=P[i][j];r[0]+=e*X0[j][0];r[1]+=e*X0[j][1];r[2]+=e*X0[j][2]}return r})}
 const tf=v=>SIM.T<10?v.toFixed(2):SIM.T<100?v.toFixed(1):v.toFixed(0);
+
 function drawTL(){
 const T=SIM.T,x0=24,w=408,tx=x0+SIM.t/T*w;
 let step=Math.pow(10,Math.floor(Math.log10(T/8)));for(const m of [1,2,5,10])if(step*m>=T/8){step*=m;break}
@@ -1773,6 +1777,7 @@ if(SIM.n===1){const y=(+el.getAttribute("y1"))+(idx.indexOf(i)-(idx.length-1)/2)
 root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n]"))syncInit()});
 root.addEventListener("pointermove",()=>{if(SIM.hd>=0)syncInit()});
 function vr(){if(SIM.hd>=0&&SIM.vrf)return SIM.vrf;let m=0;nodes.forEach(nd=>{const s=st(nd);for(let c=0;c<Math.max(1,SIM.n);c++)m=Math.max(m,Math.abs(s[c]))});m=m>0?m*1.1:1;const g=Math.pow(10,Math.floor(Math.log10(m)));for(const c of [1,1.5,2,3,4,5,6,8,10])if(c*g>=m)return c*g;return 10*g}
+
 root.addEventListener("pointerup",()=>{if(SIM.vrf){SIM.vrf=null;drawAll()}});root.addEventListener("pointercancel",()=>{if(SIM.vrf){SIM.vrf=null;drawAll()}});
 const TS=400;
 function trajGet(){const N=nodes.length,key=edges.map(e=>e.join(",")).join(";")+"|"+nodes.map(n=>st(n).join(",")).join(";");
