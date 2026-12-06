@@ -2783,14 +2783,14 @@ const lrWide=h=>{const m=/\\begin\{bmatrix\}((?:(?!\\end\{bmatrix\})[^])*)\\end\
 function lrAb(el){const f=el.__f;el.innerHTML=(lrWide(f)?'<div class="bc-bar lr-abw"><button type="button" class="lr-ab">'+(SA?"Show fewer columns":"Show all columns")+'</button></div>':"")+(SA?f:abm(f));el.__r=el.innerHTML}
 root.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".lr-ab");if(!b)return;const el=b.closest(".lr-ri");if(!el||!el.__f)return;SA=!SA;lrAb(el);tex(el,1)});
 function tex(el,again){try{if(!again&&el.innerHTML!==el.__r&&el.innerHTML.indexOf("bmatrix")>=0){el.__f=el.innerHTML;lrAb(el)}if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).then(()=>{let any=false;el.querySelectorAll(".lr-eqb").forEach(d=>{const m=d.querySelector("mjx-container");if(m&&m.scrollWidth>m.clientWidth+1){d.innerHTML="$$"+EQV[+d.dataset.i]+"$$";any=true}});return any?MathJax.typesetPromise([el]):0}).catch(()=>{})}catch(_){}}
-let EQV=[];function eqb(one){return"$$"+one+"$$"}
+let EQV=[];function eqb(one,al){if(!al)return"$$"+one+"$$";EQV.push(al);return'<div class="lr-eqb" data-i="'+(EQV.length-1)+'">$$'+one+'$$</div>'}
 const fmB=v=>{if(v!==0&&Math.abs(v)<1e-3){const[m,e]=v.toExponential(2).split("e");return m.replace("-","{-}")+"\\times10^{"+(+e)+"}"}return M(v)};
 function panelP(f){const k=f.deg+1,P=vp(),nv=v=>String(+(+v).toFixed(4)),bs="\\boldsymbol{\\beta}",b=f.b,pw=j=>j===1?"x":"x^"+j,
 model="y=\\beta_0+"+b.map((_,j)=>j?"\\beta_"+j+pw(j):"").filter(Boolean).join("+"),
 rows=Array.from({length:k},(_,j)=>j?P.map(p=>nv(Math.pow(p.x,j))).join('&'):P.map(()=>'1').join('&')).join('\\\\'),
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
 tm=b.map((v,j)=>j?(v<0?"-":"+")+fmB(Math.abs(v))+"\\,"+pw(j):""),
-eq=f.deg===1?"y="+fmB(b[0])+tm.join("")+".":eqb("y="+fmB(b[0])+tm.join("")+".","\\begin{aligned}y&="+fmB(b[0])+tm[1]+(f.deg===3?tm[2]+"\\\\&\\;"+tm[3]:"\\\\&\\;"+tm[2])+".\\end{aligned}");
+eq=f.deg===1?"y="+fmB(b[0])+tm.join("")+".":eqb("y="+fmB(b[0])+tm.join("")+".","\\begin{aligned}y&="+fmB(b[0])+tm[1]+(f.deg===3?tm[2]+"\\\\&\\quad"+tm[3]:"\\\\&\\quad"+tm[2])+".\\end{aligned}");
 let h='For the given ($n='+f.n+'$) data points and the model$$'+model+',$$we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+P.map(p=>nv(p.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.same)h+='which has infinitely many solutions here: the $x_i$ take only '+f.m+' distinct value'+(f.m>1?'s':'')+', fewer than '+k+', so the columns of $\\mathbf{X}$ are linearly dependent, yet every solution gives the same best degree-'+f.deg+' polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
@@ -2956,7 +2956,7 @@ const mon=(i,j)=>(i?(i===1?"x^{(1)}":"\\left(x^{(1)}\\right)^{"+i+"}"):"")+(j?(j
 function panelS(f){const Q=vp2(),k=f.p,tm=f.terms,nv=v=>String(+(+v).toFixed(4)),mxb=Math.max(...f.b.map(Math.abs)),b=f.b.map(v=>Math.abs(v)<1e-9*mxb?0:v),bs="\\boldsymbol{\\beta}",grp=(i,j)=>i+j<=1?0:i+j,
 rows=tm.map(([i,j])=>Q.map(q=>nv(Math.pow(q.a,i)*Math.pow(q.b,j))).join('&')).join('\\\\'),
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
-lines=(term,br=true)=>{let o="";tm.forEach(([i,j],t)=>{if(br&&t&&t%2===0)o+="\\\\&\\;";o+=term(t,i,j)});return o},
+lines=(term,br=true)=>{let o="";tm.forEach(([i,j],t)=>{if(br&&t&&t%2===0)o+="\\\\&\\quad";o+=term(t,i,j)});return o},
 mt=(t,i,j)=>t?"+\\beta_"+t+mon(i,j):"\\beta_0",
 model=eqb("{\\small y="+lines(mt,false)+",}","{\\small\\begin{aligned}y&="+lines(mt)+",\\end{aligned}}"),
 et=(t,i,j)=>t?(b[t]<0?"-":"+")+fmB(Math.abs(b[t]))+"\\,"+mon(i,j):fmB(b[0]),
@@ -3075,7 +3075,7 @@ bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
 rows=[Q.map(()=>'1').join('&')].concat(Array.from({length:k},(_,j)=>Q.map(q=>nv(q.x[j])).join('&'))).join('\\\\'),
 model="y=\\beta_0"+(k<=4?Array.from({length:k},(_,j)=>"+\\beta_"+(j+1)+mon3(j+1,k)).join(""):"+\\beta_1"+mon3(1,k)+"+\\beta_2"+mon3(2,k)+"+\\cdots+\\beta_{"+k+"}"+mon3(k,k))+",",
 tt=[fmB(b[0])].concat(Array.from({length:k},(_,j)=>(b[j+1]<0?"-":"+")+fmB(Math.abs(b[j+1]))+"\\,"+mon3(j+1,k))),
-eq=p<=3?"y="+tt.join("")+".":"\\begin{aligned}y&="+tt.map((t,i)=>(i&&i%3===0?"\\\\&\\;":"")+t).join("")+".\\end{aligned}";
+eq=p<=3?"y="+tt.join("")+".":"\\begin{aligned}y&="+tt.map((t,i)=>(i&&i%3===0?"\\\\&\\quad":"")+t).join("")+".\\end{aligned}";
 let h='For the given ($n='+f.n+'$) data points and the model'+eqb(model)+'we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+Q.map(q=>nv(q.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.rank<p)h+='which has infinitely many solutions here: the '+p+' columns of $\\mathbf{X}$ are linearly dependent (its rank is '+f.rank+'), yet every solution gives the same best degree-1 polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
