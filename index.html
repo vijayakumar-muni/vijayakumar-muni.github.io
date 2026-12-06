@@ -1508,8 +1508,8 @@ const EX=[
 ["Directed, different weights (structurally unbalanced)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,2],[2,1,0.5],[2,3,-1.5],[3,2,-1],[3,4,1],[4,1,0.5]]],
 ["Directed path",[[60,150],[180,150],[300,150]],[[1,2,1],[2,3,-1]]],
 ["Opposite signs on a two-way communication",[[180,60],[80,220],[280,220]],[[1,2,1],[2,1,-1],[2,3,1],[3,2,1],[3,1,1],[1,3,1]]],
-["Positive self-loops",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[1,1,0.8],[3,3,1.5]]],
-["Negative self-loops",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[2,2,-1]]],
+["Positive self-communications",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[1,1,0.8],[3,3,1.5]]],
+["Negative self-communications",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[2,2,-1]]],
 ["Directed spanning tree, structurally balanced (not strongly connected)",[[80,80],[80,220],[240,80],[240,220]],[[1,2,2],[2,1,0.5],[3,1,-1],[4,2,1],[4,3,-1]]],
 ["Two isolated groups",[[80,70],[80,230],[280,150]],[[1,3,1],[2,3,1]]],
 ["Directed spanning tree, structurally unbalanced",[[60,150],[220,70],[220,230]],[[1,2,1],[1,3,1],[2,3,-1],[3,2,-1]]],
@@ -1556,7 +1556,6 @@ groups.forEach(g=>{g.src=g.members.every(i=>A[i].every((v,j)=>v===0||comp[j]===c
 const iso=groups.filter(g=>g.src);
 return{N,strong,symm:bad.length==0,bad,balanced,col,tree,iso,p3:iso.every(g=>!g.balanced)};
 }
-
 function fillEq(){
 const N=nodes.length,show=N>=2&&edges.length,ea=q(".bc-ea"),el=q(".bc-el");if(!ea||!el)return;
 const ty=e=>{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([e])};
@@ -1693,7 +1692,6 @@ function simTopo(){const N=nodes.length;SIM.M=N?negL():null;if(!N){SIM.T=10;retu
 let dm=0;for(let i=0;i<N;i++)dm=Math.max(dm,-SIM.M[i][i]);SIM.T=10}
 function pos(t){const N=nodes.length,P=expm(SIM.M,t),X0=nodes.map(nd=>st(nd));return X0.map((_,i)=>{const r=[0,0,0];for(let j=0;j<N;j++){const e=P[i][j];r[0]+=e*X0[j][0];r[1]+=e*X0[j][1];r[2]+=e*X0[j][2]}return r})}
 const tf=v=>SIM.T<10?v.toFixed(2):SIM.T<100?v.toFixed(1):v.toFixed(0);
-
 function drawTL(){
 const T=SIM.T,x0=24,w=408,tx=x0+SIM.t/T*w;
 let step=Math.pow(10,Math.floor(Math.log10(T/8)));for(const m of [1,2,5,10])if(step*m>=T/8){step*=m;break}
@@ -1777,7 +1775,6 @@ if(SIM.n===1){const y=(+el.getAttribute("y1"))+(idx.indexOf(i)-(idx.length-1)/2)
 root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n]"))syncInit()});
 root.addEventListener("pointermove",()=>{if(SIM.hd>=0)syncInit()});
 function vr(){if(SIM.hd>=0&&SIM.vrf)return SIM.vrf;let m=0;nodes.forEach(nd=>{const s=st(nd);for(let c=0;c<Math.max(1,SIM.n);c++)m=Math.max(m,Math.abs(s[c]))});m=m>0?m*1.1:1;const g=Math.pow(10,Math.floor(Math.log10(m)));for(const c of [1,1.5,2,3,4,5,6,8,10])if(c*g>=m)return c*g;return 10*g}
-
 root.addEventListener("pointerup",()=>{if(SIM.vrf){SIM.vrf=null;drawAll()}});root.addEventListener("pointercancel",()=>{if(SIM.vrf){SIM.vrf=null;drawAll()}});
 const TS=400;
 function trajGet(){const N=nodes.length,key=edges.map(e=>e.join(",")).join(";")+"|"+nodes.map(n=>st(n).join(",")).join(";");
