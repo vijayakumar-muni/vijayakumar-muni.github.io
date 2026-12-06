@@ -650,6 +650,12 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .tl-c .meta,.tl-c .tl-tt,.tl-note{text-align:left}
 .bc-sb path{stroke:#ffd400;stroke-width:1.3;stroke-linecap:round;fill:none}
 .bc-sb.dg path{cursor:grab}
+#lfdemo .bc-l,#lfdemo .bc-tt{font-family:MJXTEX,"Times New Roman",serif}
+#lfdemo .bc-l{font-size:14px}
+#lfdemo .bc-tv,#lfdemo .bc-sv span,#lfdemo .lf-rd{font-family:MJXTEX,"Times New Roman",serif}
+#lfdemo .dm-amx input,#lfdemo .dm-amx td.dm-ro,#lfdemo .bc-init input,#lfdemo .lf-mp{font-family:"Latin Modern Math","STIX Two Math","Times New Roman",serif;font-size:15px}
+#lfdemo .dm-amx input,#lfdemo .bc-init input,#lfdemo .lf-mp{line-height:16px}
+#lfdemo .dm-amx td.dm-ro{line-height:21.7px}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1925,7 +1931,7 @@ let root=document.getElementById("lfdemo");if(!root)return;
 root=host.querySelector(m0?".lf-p2":".lf-p1");
 host.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lfTab=b.dataset.lt;const h=host.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}})}
 const W=480,H=300,R=18,MAXN=10;
-let nodes=[],edges=[],mode="node",sel=-1,hint="",pend=null,an=null;
+let nodes=[],edges=[],mode="node",sel=-1,hint="",herr="",pend=null,an=null;
 const EX=[
 ["Cooperative MAS",[[60,150],[170,70],[170,230],[290,150]],[[1,2,1],[1,3,1],[2,4,1],[3,4,1],[4,2,0.5],[4,3,0.5]],[1]],
 ["Negative communication from the leader",[[60,150],[170,70],[170,230],[290,150]],[[1,2,-1],[1,3,-1],[2,4,1],[3,4,1],[4,2,0.5],[4,3,0.5]],[1]],
@@ -1935,13 +1941,13 @@ const EX=[
 ["Reachable follower fed by an isolated group",[[60,150],[180,150],[300,150],[300,60]],[[1,2,1],[4,2,1],[3,4,1],[4,3,1]],[1]],
 ["Isolated group that is not structurally balanced",[[60,150],[180,150],[300,150],[300,60]],[[1,2,1],[4,2,1],[3,4,1],[4,3,-1]],[1]]
 ];
-const HINT={lead:"Click an agent to make it the leader (there is only one; click it again to make it a follower). "+(root.classList.contains("lf-p2")?"The leader may change its state and ignores incoming communications.":"The leader keeps its state constant and ignores incoming communications.")+"",node:"Click empty space to add an agent (up to 10). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-communication). The communication gets the weight typed above; weight 0 removes it. Tick \u201cBoth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cBoth ways\u201d ticked both directions are deleted)."};
+const HINT={lead:"Click an agent to make it the leader (there is only one; click it again to make it a follower). "+(root.classList.contains("lf-p2")?"The leader may change its state and ignores incoming communications.":"The leader keeps its state constant and ignores incoming communications.")+"",node:"Click empty space to add an agent (up to $10$). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-communication). The communication gets the weight typed above; weight 0 removes it. Tick \u201cBoth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cBoth ways\u201d ticked both directions are deleted)."};
 const ex=a=>{nodes=a[1].map((p,k)=>({x:240+(p[0]-180)*1.5,y:150+(p[1]-150)*1.2,L:a[3].indexOf(k+1)>=0}));edges=a[2].map(e=>[e[0]-1,e[1]-1,e[2]]);sel=-1;hint=""};
 root.innerHTML=`<div class="bc-p">
 <p class="bc-d">$N$: The number of agents in the MAS; $\\boldsymbol{x}_i(t)\\in\\mathbb{R}^n$: The state of agent $i$ at time $t$; Communication topology of the MAS: Time-invariant; $N-1$: The number of followers; $\\boldsymbol{x}_F(t)\\in\\mathbb{R}^{n(N-1)}$: The stacked states of all followers at time $t$; Single leader with a constant state $\\boldsymbol{x}_L(t)\\equiv\\boldsymbol{x}_L\\in\\mathbb{R}^n$ having ignored all incoming communications.</p>
 <p class="bc-d">Communication topology of the MAS (element in row $i$, column $j$ = weight of the communication from agent $j$ to $i$, denoted by $\\mathsf{w}_{ij}$):</p>
 <div class="bc-d dm-aeq bc-ea"></div>
-<p class="bc-d">Laplacian of the MAS (defined by $\\mathcal{L}\\triangleq\\mathcal{D}-\\mathcal{A}$, where $\\mathcal{D}\\triangleq\\mathrm{diag}\\!\\left(\\sum_{j\\in\\mathcal{N}_1}|\\mathsf{w}_{1j}|,\\quad\\sum_{j\\in\\mathcal{N}_2}|\\mathsf{w}_{2j}|,\\quad\\ldots,\\quad\\sum_{j\\in\\mathcal{N}_N}|\\mathsf{w}_{Nj}|\\right)$ and $\\mathcal{N}_i\\triangleq\\{j:\\,\\mathsf{w}_{ij}\\neq 0\\}$):</p>
+<p class="bc-d">Laplacian of the MAS (defined by $\\mathcal{L}\\triangleq\\mathcal{D}-\\mathcal{A}$, where $\\mathcal{D}\\triangleq\\mathrm{diag}\\!\\left(\\sum_{j\\in\\mathcal{N}_{\\mathsf{1}}}|\\mathsf{w}_{\\mathsf{1}j}|,\\quad\\sum_{j\\in\\mathcal{N}_{\\mathsf{2}}}|\\mathsf{w}_{\\mathsf{2}j}|,\\quad\\ldots,\\quad\\sum_{j\\in\\mathcal{N}_{\\mathsf{N}}}|\\mathsf{w}_{\\mathsf{N}j}|\\right)$ and $\\mathcal{N}_i\\triangleq\\{j:\\,\\mathsf{w}_{ij}\\neq 0\\}$):</p>
 <div class="bc-d dm-aeq bc-el"></div>
 <p class="bc-d">Question: Under what condition(s) do the followers converge, and to what, if their dynamics is $\\dot{\\boldsymbol{x}}_F(t)=-(\\mathcal{L}_{FF}\\otimes\\mathbf{I}_n)\\boldsymbol{x}_F(t)-(\\mathcal{L}_{FL}\\otimes\\mathbf{I}_n)\\boldsymbol{x}_L$, where $\\mathcal{L}_{FF}$ and $\\mathcal{L}_{FL}$ are the sub-matrices of $\\mathcal{L}$ whose rows are the followers and whose columns are the followers and the leader, respectively?</p>
 <div class="bc-d bc-pr"><p style="margin:0">Consider the following three properties for a follower $i$:</p><ol><li>The leader can reach $i$.</li><li>Every agent that reach $i$ is either the leader or reachable from the leader; and all such agents form a structurally balanced network.</li><li>Existence of a structurally balanced &amp; strongly connected (isolated) group of followers, unreachable from outside, reach $i$.</li></ol></div>
@@ -1954,11 +1960,12 @@ root.innerHTML=`<div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="node" class="on"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lfBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="7" fill="url(#lfBI)" stroke="#8a6410" stroke-width=".8"/></svg> Agent</button><button type="button" data-m="edge">&rarr; Communication</button><button type="button" data-m="lead"><svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lfHI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="lfHH"><stop offset="0" stop-color="#ffd24a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd24a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs><circle cx="12" cy="12" r="12" fill="url(#lfHH)"/><circle cx="12" cy="12" r="7" fill="url(#lfHI)" stroke="#e0a21a" stroke-width=".8"/></svg> Leader</button><button type="button" data-m="del">&#10005; Delete agent</button><button type="button" data-m="deled">&#10005; Delete communication</button><label>Weight <input class="bc-w" value="1" size="6" aria-label="Communication weight"></label><label><input type="checkbox" class="bc-b"> Both ways</label><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
 <svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network drawing area"></svg>
 <div class="bc-hint"></div>
-</div><div class="bc-right"><div class="bc-bar"><span class="bc-lab">Each agent's state space is $\\mathbb{R}^n$ with dimension $n$:</span><button type="button" data-n="1" class="on">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div><div class="bc-bar"><button type="button" data-s="rnd" class="on">Random initial states</button><button type="button" data-s="own">Enter initial states</button></div><div class="bc-init" hidden></div><div class="bc-spw"><svg class="bc-sp" viewBox="0 0 480 140" role="img" aria-label="State space"></svg><div class="bc-ov"></div><span class="bc-ra">$\\mathbb{R}$</span><span class="bc-rh">$x_{i,1}$</span><span class="bc-rv">$x_{i,2}$</span></div><div class="bc-tlw"><svg class="bc-tl" viewBox="0 0 480 58" role="img" aria-label="Time axis"></svg><span class="bc-ta">$t$</span><span class="bc-tr"><span>$t$</span><span class="bc-tv"></span></span></div><div class="bc-bar"><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="rst">&#8634; Reset</button></div><div class="bc-h2"></div></div></div>
+</div><div class="bc-right"><div class="bc-bar"><span class="bc-lab">Each agent's state space is $\\mathbb{R}^n$ with dimension $n$:</span><button type="button" data-n="1" class="on">$1$</button><button type="button" data-n="2">$2$</button><button type="button" data-n="3">$3$</button></div><div class="bc-bar"><button type="button" data-s="rnd" class="on">Random initial states</button><button type="button" data-s="own">Enter initial states</button></div><div class="bc-init" hidden></div><div class="bc-spw"><svg class="bc-sp" viewBox="0 0 480 140" role="img" aria-label="State space"></svg><div class="bc-ov"></div><span class="bc-ra">$\\mathbb{R}$</span><span class="bc-rh">$x_{i,1}$</span><span class="bc-rv">$x_{i,2}$</span></div><div class="bc-tlw"><svg class="bc-tl" viewBox="0 0 480 58" role="img" aria-label="Time axis"></svg><span class="bc-ta">$t$</span><span class="bc-tr"><span>$t$</span><span class="bc-tv"></span></span></div><div class="bc-bar"><button type="button" data-p="play">&#9654; Play</button><button type="button" data-p="rst">&#8634; Reset</button></div><div class="bc-h2"></div></div></div>
 <div class="bc-res" aria-live="polite"></div></div>`;
 {const rs=root.querySelector(".bc-res");root.querySelectorAll(".bc-d").forEach(p=>rs.parentNode.appendChild(p))}{const g=root.querySelector(".bc-grid");g.parentNode.insertBefore(g.querySelector(".bc-bar"),g);g.parentNode.insertBefore(g.querySelector(".bc-hint"),g)}const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),resEl=q(".bc-res"),wIn=q(".bc-w"),bIn=q(".bc-b"),exSel=q(".bc-ex");
 exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
 const fmt=w=>String(+w.toFixed(3));
+const LM=i=>"\\mathsf{"+(i+1)+"}",LT=i=>"$"+LM(i)+"$";
 const sg=v=>v>0?1:v<0?-1:0;
 function analyse(){
 const N=nodes.length,A=Array.from({length:N},()=>Array(N).fill(0));
@@ -1988,7 +1995,7 @@ if(bal){cls[f]="A";sgnA[f]=c2[f]}else cls[f]=hasBS?"C":"B"}
 else cls[f]=hasBS?"D":"E"})}
 return{N,A,Ld,Fo,unreached,reach:Ld.length>0&&Fo.length>0&&unreached.length===0,balanced,col,cls,sgn:sgnA};
 }
-const L=s=>s.length?s.map(i=>i+1).join(", "):" ";
+const L=s=>s.length?s.map(LT).join(", "):" ";
 function fillEq(){
 const N=nodes.length,show=N>=2&&edges.length,ea=q(".bc-ea"),el=q(".bc-el");if(!ea||!el)return;
 const ty=e=>{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([e])};
@@ -1999,8 +2006,12 @@ ea.innerHTML='<span class="dm-aeqa">$\\mathcal{A}=$</span><div class="dm-sc dm-a
 else ea.querySelectorAll("input").forEach(x=>{if(x===document.activeElement)return;x.value=fmt(A[+x.dataset.i][+x.dataset.j]);x.classList.remove("bad")});
 const Lm=A.map((r,i)=>r.map((v,j)=>i==j?r.reduce((s,x)=>s+Math.abs(x),0)-v:-v)),t=Lm.map(r=>r.map(fmt).join(",")).join(";");
 if(el.dataset.sig!==t){el.dataset.sig=t;el.innerHTML='<span class="dm-aeqa">$\\mathcal{L}=$</span><div class="dm-sc dm-amx"><table class="dm-t">'+Lm.map(r=>"<tr>"+r.map(v=>'<td class="dm-ro">'+fmt(v)+"</td>").join("")+"</tr>").join("")+"</table></div>";ty(el)}}
-q(".bc-ea").addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.i===undefined||t.readOnly)return;const s=t.value.trim(),w=s===""?0:parseW(s);if(w===null){t.classList.add("bad");return}t.classList.remove("bad");setEdge(+t.dataset.j,+t.dataset.i,w);update()});
-q(".bc-ea").addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.i!==undefined&&!t.readOnly&&t.value.trim()===""){t.value="0";t.classList.remove("bad")}});
+q(".bc-ea").addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.i===undefined||t.readOnly)return;const s=t.value.trim(),w=s===""?0:parseW(s);if(w===null){if(/^[+-]?\d*\.?$|^[+-]?\d+(\.\d+)?\s*\/\s*\d*\.?$/.test(s)){t.classList.add("bad");return}badEntry();return}t.classList.remove("bad");setEdge(+t.dataset.j,+t.dataset.i,w);update()});
+const badEntry=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Each entry of the communication topology of the MAS must be a real number.",1);update()};
+const nz=v=>{const t=v.trim();return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)?String(+t):t};
+q(".bc-ea").addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.i!==undefined&&!t.readOnly){if(t.value.trim()===""){t.value="0";t.classList.remove("bad")}else if(parseW(t.value)===null)badEntry();else t.value=nz(t.value)}});
+wIn.addEventListener("change",()=>{wIn.value=nz(wIn.value)});
+wIn.addEventListener("input",()=>{const v=wIn.value.trim();if(v!==""&&parseW(v)===null){wIn.classList.add("bad");flash(WMSG,1,1);draw()}else{wIn.classList.remove("bad");if(hint===WMSG){hint="";herr="";clearTimeout(flash.t);draw()}}});
 function verdict(){if(root.classList.contains("lf-p2")&&!root.dataset.mv){root.dataset.mv="1";const t=document.getElementById("lf-mtpl"),ds=[...root.querySelectorAll(".bc-d")];if(t&&ds.length>=12){const nw=[...t.content.querySelector(".bc-p").children].map(e=>e.cloneNode(true));ds[0].replaceWith(nw[0]);ds[5].replaceWith(...nw.slice(1));ds.slice(6).forEach(e=>e.remove())}}root.querySelectorAll(".bc-d").forEach(p=>{p.style.display=nodes.length>=2&&edges.length&&nodes.some(n=>n.L)?"":"none"});fillEq();
 const a=an,N=a.N;
 if(N<2||!edges.length){resEl.innerHTML="Add at least two agents and a communication, and mark one agent as a leader to analyse the MAS.";return}
@@ -2009,11 +2020,11 @@ if(!a.Fo.length){resEl.innerHTML="The only agent is the leader, so there are no 
 const ck=(b,t)=>`<div><span class="${b?"ok":"no"}">${b?"&#10003;":"&#10007;"}</span> ${t}</div>`;
 const g=k=>a.Fo.filter(i=>a.cls[i]===k),sp=s=>"agent"+(s.length>1?"s ":" ")+L(s);
 const PR={A:[1,1,0],B:[1,0,0],C:[1,0,1],D:[0,0,1],E:[0,0,0]};
-const LD=()=>"\\boldsymbol{x}_{"+(nodes.findIndex(n=>n.L)+1)+"}(t)",lm=i=>"$\\displaystyle\\lim_{t\\to+\\infty}\\boldsymbol{x}_{"+(i+1)+"}(t)=",nt=t=>'<span class="lf-nt">'+t+'</span>',J=(s,f)=>s.map(f).join("<br>");
+const LD=()=>"\\boldsymbol{x}_{"+LM(nodes.findIndex(n=>n.L))+"}(t)",lm=i=>"$\\displaystyle\\lim_{t\\to+\\infty}\\boldsymbol{x}_{"+LM(i)+"}(t)=",nt=t=>'<span class="lf-nt">'+t+'</span>',J=(s,f)=>s.map(f).join("<br>");
 const RS={A:s=>J(s,i=>lm(i)+(a.sgn[i]>0?"":"-")+LD()+"$"),
-B:s=>J(s,i=>lm(i)+"c_{"+(i+1)+"}"+LD()+",\\ c_{"+(i+1)+"}\\in(-1,1)$"),
-C:s=>J(s,i=>lm(i)+"c_{"+(i+1)+"}"+LD()+"+\\sum_m h_{"+(i+1)+"m}\\boldsymbol{y}_m$")+nt("$\\boldsymbol{y}_m$: values of the isolated groups that can reach "+(s.length>1?"these followers":"this follower")+"; $c,h$: real coefficients"),
-D:s=>J(s,i=>lm(i)+"\\sum_m h_{"+(i+1)+"m}\\boldsymbol{y}_m$")+nt("$\\boldsymbol{y}_m$: values of the isolated groups that can reach "+(s.length>1?"these followers":"this follower")+"; $h$: real coefficients"),
+B:s=>J(s,i=>lm(i)+"c_{"+LM(i)+"}"+LD()+",\\ c_{"+LM(i)+"}\\in(-1,1)$"),
+C:s=>J(s,i=>lm(i)+"c_{"+LM(i)+"}"+LD()+"+\\sum_m h_{"+LM(i)+"m}\\boldsymbol{y}_m$")+nt("$\\boldsymbol{y}_m$: values of the isolated groups that can reach "+(s.length>1?"these followers":"this follower")+"; $c,h$: real coefficients"),
+D:s=>J(s,i=>lm(i)+"\\sum_m h_{"+LM(i)+"m}\\boldsymbol{y}_m$")+nt("$\\boldsymbol{y}_m$: values of the isolated groups that can reach "+(s.length>1?"these followers":"this follower")+"; $h$: real coefficients"),
 E:s=>J(s,i=>lm(i)+"\\boldsymbol{0}$")};
 const BR='<div class="lf-bw"><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1Q5 1 5 12L5 38Q5 50 10 50Q5 50 5 62L5 88Q5 99 0 99" vector-effect="non-scaling-stroke"/></svg></div>',BL=BR.replace('class="lf-bw"','class="lf-bw lf-bwl"');
 const rows=[];"ABCDE".split("").forEach((k,n)=>{const s=g(k);if(!s.length)return;const p=PR[k],pr=s.length>1?"them":"it";
@@ -2053,39 +2064,46 @@ const colored=an&&an.N>=2&&an.balanced;
 nodes.forEach((n,k)=>{const b=false,ld=!!n.L;
 h+=`<g class="bc-n${k==sel&&(mode=="edge"||mode=="deled")?" src":""}${b?" cb":""}">${ld?`<circle cx="${n.x}" cy="${n.y}" r="${R+12}" fill="url(#lfHalo)" pointer-events="none"/>`:""}<circle class="b" cx="${n.x}" cy="${n.y}" r="${R}" fill="url(#${ld?"lfHot":"lfBA"})" stroke="${ld?"#e0a21a":"#8a6410"}"/><text x="${n.x}" y="${n.y}">${k+1}</text></g>`});
 if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;svg.innerHTML=h;
-hintEl.textContent=hint||HINT[mode];
+hintEl.style.color=hint&&hint===herr?"#d63030":"";{const t=hint||HINT[mode];if(hintEl.dataset.k!==t){hintEl.dataset.k=t;hintEl.innerHTML=t;if(t.indexOf("$")>=0&&!root.hidden&&window.MathJax&&MathJax.typesetPromise){hintEl.style.opacity="0";MathJax.typesetPromise([hintEl]).catch(()=>{}).then(()=>{hintEl.style.opacity=""})}}}
 }
-function update(){an=analyse();draw();verdict();if(window.__lfSim)window.__lfSim()}
+function update(){an=analyse();draw();verdict();if(window.__lfSim)window.__lfSim();emptyCheck()}
+function emptyCheck(force){const n=nodes.length,was=emptyCheck.n;emptyCheck.n=n;if(n===0){if(!emptyCheck.t&&(force||was>0)){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");bIn.checked=false;draw()}},4000)}}else{clearTimeout(emptyCheck.t);emptyCheck.t=0}}
 const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const hit=(x,y)=>{for(let k=nodes.length-1;k>=0;k--)if(Math.hypot(nodes[k].x-x,nodes[k].y-y)<=R+3)return k;return -1};
 const setEdge=(j,i,w)=>{edges=edges.filter(e=>!(e[0]==j&&e[1]==i));if(w!==0)edges.push([j,i,w])};
-function parseW(s){s=s.trim();let v;const m=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);if(m)v=+m[1]/+m[2];else if(/^-?\d*\.?\d+$/.test(s))v=+s;else return null;return isFinite(v)?v:null}
+function parseW(s){s=s.trim();let v;const m=s.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);if(m)v=+m[1]/+m[2];else if(/^[+-]?\d*\.?\d+$/.test(s))v=+s;else return null;return isFinite(v)?v:null}
 function delNode(k){nodes.splice(k,1);edges=edges.filter(e=>e[0]!=k&&e[1]!=k).map(e=>[e[0]>k?e[0]-1:e[0],e[1]>k?e[1]-1:e[1],e[2]])}
-const flash=m=>{hint=m;clearTimeout(flash.t);flash.t=setTimeout(()=>{if(hint===m){hint="";draw()}},4000)};
+const flash=(m,err,keep)=>{hint=m;herr=err?m:"";clearTimeout(flash.t);if(!keep)flash.t=setTimeout(()=>{if(hint===m){hint="";draw()}},4000)};
+const WMSG="Enter a real number as the weight (0 removes the communication).";
 function click(id,x,y){
 hint="";
-if(mode=="lead"){if(id>=0){const nd=nodes[id],back=m=>{if(m.hid){const mi=nodes.indexOf(m);m.hid.forEach(h=>{const fi=nodes.indexOf(h.f);if(fi>=0&&fi!==mi&&!edges.some(e=>e[0]===fi&&e[1]===mi))edges.push([fi,mi,h.w])});m.hid=null}};if(nd.L){nd.L=false;back(nd);hint="Agent "+(id+1)+" is now a follower."}else{nodes.forEach(m=>{if(m.L){m.L=false;back(m)}});nd.hid=edges.filter(e=>e[1]===id).map(e=>({f:nodes[e[0]],w:e[2]}));nd.L=true;edges=edges.filter(e=>e[1]!==id);hint="Agent "+(id+1)+" is now the leader (there is only one leader): its state "+(root.classList.contains("lf-p2")?"may change with time":"stays constant")+" and incoming communications are ignored."}}}
-else if(mode=="del"){if(id>=0){const k=id+1;delNode(id);flash("Deleted agent "+k+" with its communications. The other agents were renumbered.")}}
+if(mode=="lead"){if(id>=0){const nd=nodes[id],back=m=>{if(m.hid){const mi=nodes.indexOf(m);m.hid.forEach(h=>{const fi=nodes.indexOf(h.f);if(fi>=0&&fi!==mi&&!edges.some(e=>e[0]===fi&&e[1]===mi))edges.push([fi,mi,h.w])});m.hid=null}};if(nd.L){nd.L=false;back(nd);flash("Agent "+LT(id)+" is now a follower.")}else{nodes.forEach(m=>{if(m.L){m.L=false;back(m)}});nd.hid=edges.filter(e=>e[1]===id).map(e=>({f:nodes[e[0]],w:e[2]}));nd.L=true;edges=edges.filter(e=>e[1]!==id);flash("Agent "+LT(id)+" is now the leader (there is only one leader): its state "+(root.classList.contains("lf-p2")?"may change with time":"stays constant")+" and incoming communications are ignored.")}}}
+else if(mode=="del"){if(id>=0){const k=LT(id),wasL=nodes[id].L;delNode(id);flash("Deleted agent "+k+" with its communications. The other agents were renumbered."+(wasL?" The leader was deleted; choose a new leader with the Leader button.":""))}}
 else if(mode=="deled"){
 if(id<0)sel=-1;
-else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the agent that receives the communication."}
+else if(sel<0){sel=id;hint="Agent "+LT(id)+" is the source. Now click the agent that receives the communication."}
+else if(bIn.checked&&sel!==id){const j=sel,e1=edges.find(e=>e[0]==j&&e[1]==id),e2=edges.find(e=>e[0]==id&&e[1]==j);sel=-1;
+if(e1&&e2){edges=edges.filter(x=>x!==e1&&x!==e2);flash("Deleted the communications from agent "+LT(j)+" to agent "+LT(id)+" and from agent "+LT(id)+" to agent "+LT(j)+".")}
+else if(e1||e2){const a=e1?j:id,b=e1?id:j;edges=edges.filter(x=>x!==(e1||e2));flash("Deleted the communication from agent "+LT(a)+" to agent "+LT(b)+".")}
+else flash("There is no communication from agent "+LT(j)+" to agent "+LT(id)+", and there is no communication from agent "+LT(id)+" to agent "+LT(j)+".",1)}
 else{const j=sel,e=edges.find(e=>e[0]==j&&e[1]==id);
-if(e){edges=edges.filter(x=>x!==e);hint="Deleted the communication from agent "+(j+1)+" to agent "+(id+1)+"."}
-else{const r=edges.some(x=>x[0]==id&&x[1]==j);hint="There is no communication from agent "+(j+1)+" to agent "+(id+1)+(r?", but there is one from agent "+(id+1)+" to agent "+(j+1)+": click agent "+(id+1)+" first, then agent "+(j+1)+".":".")}
+if(e){edges=edges.filter(x=>x!==e);hint="Deleted the communication from agent "+LT(j)+" to agent "+LT(id)+"."}
+else{const r=edges.some(x=>x[0]==id&&x[1]==j);herr=hint="There is no communication from agent "+LT(j)+" to agent "+LT(id)+(r?", but there is one from agent "+LT(id)+" to agent "+LT(j)+": click agent "+LT(id)+" first, then agent "+LT(j)+".":".")}
 sel=-1;{const m=hint;clearTimeout(click.t);click.t=setTimeout(()=>{if(hint===m){hint="";draw()}},4000)}}
 }
 else if(mode=="edge"){
 if(id<0)sel=-1;
-else if(sel<0){sel=id;hint="Agent "+(id+1)+" is the source. Now click the agent that receives the communication."}
-else if(0){}
-else if(nodes[id].L){hint="Agent "+(id+1)+" is a leader; leaders ignore incoming communications.";sel=-1}
+else if(sel<0){sel=id;hint="Agent "+LT(id)+" is the source. Now click the agent that receives the communication."}
+else if(nodes[id].L){flash("Agent "+LT(id)+" is a leader; leaders ignore incoming communications.",1);sel=-1}
 else{const w=parseW(wIn.value);
-if(w===null){flash("Enter a number or a fraction such as -1.5 or 1/2 as the weight, then try again.");wIn.classList.add("bad")}
-else{wIn.classList.remove("bad");const j=sel,s0=wIn.value.trim(),pe=edges.find(e=>e[0]==j&&e[1]==id),had=!!pe,both=bIn.checked&&j!==id,A_=(j+1)+" to agent "+(id+1);setEdge(j,id,w);if(bIn.checked)setEdge(id,j,w);flash((w===0?(had?"Removed the communication from agent "+A_+".":"There was no communication from agent "+A_+" to remove."):(had?(pe[2]===w?"The communication from agent "+A_+" already has weight "+s0+".":"Changed the weight of the communication from agent "+A_+" to "+s0+"."):"Added a communication from agent "+A_+" with weight "+s0+(id===j?" (a self-communication)":"")+"."))+(both?" The same weight was also set from agent "+(id+1)+" to agent "+(j+1)+".":""))}
+if(w===null){flash(WMSG,1);wIn.classList.add("bad")}
+else{wIn.classList.remove("bad");const j=sel,s0=nz(wIn.value),pe=edges.find(e=>e[0]==j&&e[1]==id),had=!!pe,lj=!!nodes[j].L,both=bIn.checked&&j!==id&&!lj,A_=LT(j)+" to agent "+LT(id),had2=!!edges.find(e=>e[0]==id&&e[1]==j);setEdge(j,id,w);if(both)setEdge(id,j,w);
+if(w===0&&both)flash(had&&had2?"Removed the communications from agent "+A_+" and from agent "+LT(id)+" to agent "+LT(j)+".":had?"Removed the communication from agent "+A_+". There is no communication from agent "+LT(id)+" to agent "+LT(j)+".":had2?"Removed the communication from agent "+LT(id)+" to agent "+LT(j)+". There is no communication from agent "+A_+".":"There is no communication from agent "+A_+", and there is no communication from agent "+LT(id)+" to agent "+LT(j)+".",!had&&!had2);
+else flash((w===0?(had?"Removed the communication from agent "+A_+".":"There is no communication from agent "+A_+"."):(had?(pe[2]===w?"The communication from agent "+A_+" already has weight $"+s0+"$.":"Changed the weight of the communication from agent "+A_+" to $"+s0+"$."):"Added a communication from agent "+A_+" with weight $"+s0+"$"+(id===j?" (a self-loop)":"")+"."))+(both?" The same weight was also set from agent "+LT(id)+" to agent "+LT(j)+".":"")+(lj&&bIn.checked&&w!==0?" No communication was added from agent "+LT(id)+" to agent "+LT(j)+", because agent "+LT(j)+" is the leader and ignores incoming communications.":""),w===0&&!had)}
 sel=-1}
 }else if(id<0){
-if(nodes.length>=MAXN)flash("At most "+MAXN+" agents are allowed. Use Delete agent to remove one first.");
-else{nodes.push({x:Math.max(R+2,Math.min(W-R-2,x)),y:Math.max(R+2,Math.min(H-R-2,y))});flash("Added agent "+nodes.length+". Click empty space to add more, or drag an agent to move it.")}
+if(nodes.length>=MAXN)flash("At most $"+MAXN+"$ agents are allowed. Use Delete agent to remove one first.",1);
+else{nodes.push({x:Math.max(R+2,Math.min(W-R-2,x)),y:Math.max(R+2,Math.min(H-R-2,y))});flash("Added agent "+LT(nodes.length-1)+". Click empty space to add more, or drag an agent to move it.")}
 }
 update();
 }
@@ -2097,9 +2115,10 @@ if(pend.drag){const[x,y]=pt(e),n=nodes[pend.id];n.x=Math.max(R+2,Math.min(W-R-2,
 });
 svg.addEventListener("pointerup",e=>{if(!pend)return;const p=pend;pend=null;if(!p.drag)click(p.id,p.x,p.y)});
 svg.addEventListener("pointercancel",()=>{pend=null});
-root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;sel=-1;hint="";root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));draw()});
-root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");update()};
-exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;const k=+exSel.value;ex(EX[k]);exSel.selectedIndex=0;flash("Loaded the example “"+EX[k][0]+"”. You can edit it freely.");update()};
+const setMode=m=>{mode=m;sel=-1;hint="";root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c.dataset.m===m))};
+root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{setMode(b.dataset.m);draw()});
+root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");update();emptyCheck(true)};
+exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;const k=+exSel.value;ex(EX[k]);exSel.selectedIndex=0;flash("Loaded the example “"+EX[k][0]+"”. Its weights are preset. You can edit it freely.");update()};
 update();
 /* ===== Step 2: exact simulation (matrix exponential), real-line view, time axis ===== */
 const SIM={n:1,t:0,T:2,M:null,play:false,last:0,raf:0,hd:-1,td:false,lay:[]};
@@ -2137,7 +2156,7 @@ const els=root.querySelectorAll(".bc-al");if(!els.length)return;const a=an;let o
 if(a&&a.N===nodes.length&&a.N>=2&&a.Ld.length===1&&a.Fo.length){
 const E=limMat(),nn=Math.max(1,SIM.n),X0=nodes.map(nd=>st(nd));
 const f=v=>String(+(Math.abs(v)<1e-9?0:v).toPrecision(4)).replace("-","{-}"),cv=r=>nn>1?"\\begin{bmatrix}"+r.map(f).join("&")+"\\end{bmatrix}^\\intercal":f(r[0]);
-out="For the current initial states: "+a.Fo.map(i=>{const r=[];for(let c=0;c<nn;c++){let s=0;for(let j=0;j<a.N;j++)s+=E[i][j]*X0[j][c];r.push(s)}return "$\\boldsymbol{x}_{"+(i+1)+"}\\to "+cv(r)+"$"}).join(",&ensp;")+"."}
+out="For the current initial states: "+a.Fo.map(i=>{const r=[];for(let c=0;c<nn;c++){let s=0;for(let j=0;j<a.N;j++)s+=E[i][j]*X0[j][c];r.push(s)}return "$\\boldsymbol{x}_{"+LM(i)+"}\\to "+cv(r)+"$"}).join(",&ensp;")+"."}
 els.forEach(el=>{if(el.dataset.sig!==out){el.dataset.sig=out;el.innerHTML=out;if(window.MathJax&&MathJax.typesetPromise&&out.indexOf("$")>=0)MathJax.typesetPromise([el])}})}
 window.__lfLim=limText;
 if(root.classList.contains("lf-p2")){(()=>{
@@ -2192,13 +2211,13 @@ const Em=expm(M.map(r=>r.map(v=>-v)),.05);let v=c.slice(),ki=v.map(()=>0);
 for(let it=0;it<40000;it++){const nv=Em.map(r=>r.reduce((s,e,j)=>s+e*v[j],0));ki=ki.map((q2,k)=>q2+.025*(Math.abs(v[k])+Math.abs(nv[k])));v=nv;if(Math.max(...v.map(Math.abs))<1e-9)break}
 R.forEach((i,k)=>out.kp[i]=ki[k])}}
 cache={k:key,v:out};return out};
-root.__mvR=(k,s)=>{const a=an,I=info(),C=cons(),l=lead()+1,m=MO.m,XL=bx("x_{"+l+"}"),X=i=>bx("x_{"+(i+1)+"}");
+root.__mvR=(k,s)=>{const a=an,I=info(),C=cons(),l=lead()+1,m=MO.m,XL=bx("x_{"+LM(lead())+"}"),X=i=>bx("x_{"+LM(i)+"}");
 const lm="$\\displaystyle\\lim_{t\\to+\\infty}",ls="$\\displaystyle\\limsup_{t\\to+\\infty}";
 const yn=nt("$"+bx("y")+"_m$: values of the isolated groups that can reach "+(s.length>1?"these followers":"this follower")+"; $h$: real coefficients");
 if(k=="E")return J(s,i=>lm+X(i)+"(t)="+bx("0")+"$");
-if(k=="D")return J(s,i=>lm+X(i)+"(t)=\\sum_m h_{"+(i+1)+"m}"+bx("y")+"_m$")+yn;
+if(k=="D")return J(s,i=>lm+X(i)+"(t)=\\sum_m h_{"+LM(i)+"m}"+bx("y")+"_m$")+yn;
 const A=k=="A",Cc=k=="C";
-const rows=J(s,i=>{const q=i+1,sg=A?a.sgn[i]:1,cf=A?sg:C.c[i],cs=A?"\\sigma_{"+q+"}":"c_{"+q+"}",
+const rows=J(s,i=>{const q=LM(i),sg=A?a.sgn[i]:1,cf=A?sg:C.c[i],cs=A?"\\sigma_{"+q+"}":"c_{"+q+"}",
 Y=Cc?"\\sum_m h_{"+q+"m}"+bx("y")+"_m":"",YP=Cc?"+"+Y:"",YM=Cc?"-"+Y:"",
 lag=A?"\\sigma_{"+q+"}\\tau_{"+q+"}":"\\delta_{"+q+"}^{(1)}",
 D1=A?"\\tau_{"+q+"}^{(1)}":"\\delta_{"+q+"}^{(1)}",D2=A?"\\tau_{"+q+"}^{(2)}":"\\delta_{"+q+"}^{(2)}",
@@ -2208,18 +2227,18 @@ if(m=="slow")return lm+dif+"="+(Cc?Y:bx("0"))+"$";
 if(m=="vel")return lm+dif+"=-"+lag+bx("v")+YP+(Cc?"":"="+vec(I.w.map(v=>-C.d1[i]*v)))+"$";
 if(m=="sin")return ls+"\\big\\|"+X(i)+"(t)-"+cs+XL+"(t)"+YM+"\\big\\|\\le "+(A?"\\tau_{"+q+"}":"\\kappa_{"+q+"}")+"V="+fv((A?(sg*C.d1[i]):C.kp[i])*I.V)+"$";
 return lm+"\\Big("+X(i)+"(t)-"+(A?"\\sigma_{"+q+"}\\big[":cs)+XL+"(t)-"+D1+"\\dot{"+XL+"}(t)+"+D2+"\\ddot{"+XL+"}(t)"+(A?"\\big]":"")+YM+"\\Big)="+bx("0")+"$"});
-const vals=J(s,i=>{const q=i+1,sg=A?a.sgn[i]:1,t1=sg*C.d1[i],t2=sg*C.d2[i];
+const vals=J(s,i=>{const q=LM(i),sg=A?a.sgn[i]:1,t1=sg*C.d1[i],t2=sg*C.d2[i];
 if(A)return"$\\sigma_{"+q+"}="+fm(sg)+(m=="settle"||m=="slow"?"":",\\ \\tau_{"+q+"}"+(m=="acc"?"^{(1)}":"")+"="+fm(t1)+(m=="acc"?",\\ \\tau_{"+q+"}^{(2)}="+fm(t2):""))+"$";
 return"$c_{"+q+"}="+fm(C.c[i])+(m=="settle"||m=="slow"?"":m=="vel"?",\\ \\delta_{"+q+"}^{(1)}="+fm(C.d1[i]):m=="sin"?",\\ \\kappa_{"+q+"}="+fm(C.kp[i]):",\\ \\delta_{"+q+"}^{(1)}="+fm(C.d1[i])+",\\ \\delta_{"+q+"}^{(2)}="+fm(C.d2[i]))+"$"});
 const ex=m=="sin"?"; $V="+fm(I.V)+"$: the maximal speed of the leader":"";
 const rd=Cc?"":nt("Distance now:<br>"+J(s,i=>{const cf=A?a.sgn[i]:C.c[i],tm=(cf>=0?"-":"+")+(Math.abs(cf)==1?"":fm(Math.abs(cf)))+XL+"(t)";return"$\\big\\|"+X(i)+"(t)"+tm+"\\big\\|=$ <b class=\"lf-rd\" data-i=\""+i+"\" data-c=\""+cf+"\"></b>"}));
 return rows+nt(vals+ex)+(Cc?yn:"")+rd};
-root.__mvH=()=>{const I=info(),X=bx("x_{"+(I.l+1)+"}"),s=fm(I.s);let d;
+root.__mvH=()=>{const I=info(),X=bx("x_{"+LM(I.l)+"}"),s=fm(I.s);let d;
 if(I.m=="settle")d="$"+X+"(t)="+X+"^{\\infty}+("+X+"(0)-"+X+"^{\\infty})e^{-"+s+"t},\\ "+X+"^{\\infty}="+vec(PT)+"$";
 else if(I.m=="slow")d="$"+X+"(t)="+X+"(0)+\\ln(1+t)\\,"+bx("w")+",\\ "+bx("w")+"="+vec(I.w)+"$";
 else if(I.m=="vel")d="$"+X+"(t)="+X+"(0)+"+bx("v")+"t,\\ "+bx("v")+"="+vec(I.w)+"$";
 else if(I.m=="acc")d="$"+X+"(t)="+X+"(0)+\\tfrac12"+bx("a")+"t^2,\\ "+bx("a")+"="+vec(I.w)+"$";
-else d=I.n==1?"$x_{"+(I.l+1)+"}(t)=x_{"+(I.l+1)+"}(0)\\cos("+s+"t)$":"$"+X+"(t)$ rotates in the plane of its first two coordinates with the angular frequency $"+s+"$ (a third coordinate is multiplied by $\\cos("+s+"t)$)";
+else d=I.n==1?"$x_{"+LM(I.l)+"}(t)=x_{"+LM(I.l)+"}(0)\\cos("+s+"t)$":"$"+X+"(t)$ rotates in the plane of its first two coordinates with the angular frequency $"+s+"$ (a third coordinate is multiplied by $\\cos("+s+"t)$)";
 Promise.resolve().then(rdUpd);
 return'<div class="lf-cr"><div class="lf-cl"><b>Motion of the leader: '+MOT[I.m][0]+'</b>'+ck(I.p4,"Property 4: The velocity of the leader tends to zero")+ck(I.p5,"Property 5: The state of the leader converges")+'</div><div class="lf-rt">'+d+'</div></div>'};
 function rdUpd(){const els=resEl.querySelectorAll(".lf-rd");if(!els.length||lead()<0)return;const P=pos(SIM.t),l=lead(),n=nn();els.forEach(e=>{const i=+e.dataset.i,cf=+e.dataset.c;let s=0;for(let k=0;k<n;k++){const d=P[i][k]-cf*P[l][k];s+=d*d}e.textContent=fv(Math.sqrt(s))})}
@@ -2233,9 +2252,10 @@ function syncInit(){limText();
 if(INIT.hidden)return;
 const N=nodes.length,key=N+"-"+SIM.n;
 if(key!==initKey){initKey=key;
-INIT.innerHTML=N?nodes.map((nd,i)=>`<label><span>$\\boldsymbol{x}_{${i+1}}(0)=$</span> <span class="${SIM.n>1?"bc-col":"bc-row"}">${[0,1,2].slice(0,SIM.n).map(c=>`<input data-i="${i}" data-c="${c}" size="4" aria-label="Initial state of agent ${i+1}, component ${c+1}">`).join("")}</span></label>`).join(""):"Add agents first.";
+INIT.innerHTML=N?nodes.map((nd,i)=>`<label><span>$\\boldsymbol{x}_{\\mathsf{${i+1}}}(0)=$</span> <span class="${SIM.n>1?"bc-col":"bc-row"}">${[0,1,2].slice(0,SIM.n).map(c=>`<input data-i="${i}" data-c="${c}" size="4" aria-label="Initial state of agent ${i+1}, component ${c+1}">`).join("")}</span></label>`).join(""):"Add agents first.";
 window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([INIT])}
 INIT.querySelectorAll("input").forEach(inp=>{if(inp===document.activeElement)return;const nd0=nodes[+inp.dataset.i],v=st(nd0)[+inp.dataset.c];inp.value=(ownMode&&!(nd0.u&&nd0.u[+inp.dataset.c])&&v===0)?"":String(+v.toFixed(3));inp.classList.remove("bad");fit(inp)})}
+INIT.addEventListener("change",e=>{const inp=e.target;if(inp.tagName==="INPUT"&&inp.value.trim()!==""){inp.value=nz(inp.value);fit(inp)}});
 INIT.addEventListener("input",e=>{const inp=e.target;if(inp.tagName!=="INPUT")return;fit(inp);const v=inp.value.trim()===""?0:parseW(inp.value);
 if(v===null){inp.classList.add("bad");return}
 inp.classList.remove("bad");st(nodes[+inp.dataset.i])[+inp.dataset.c]=v;{const nd1=nodes[+inp.dataset.i];nd1.u=nd1.u||[];nd1.u[+inp.dataset.c]=inp.value.trim()!==""}SIM.play=false;SIM.t=0;drawAll()});
@@ -2251,7 +2271,7 @@ nodes=E?[{s:[0,0,0],u:[]}]:VI.map(i=>n0[i]);pos=E?()=>[[1e6,1e6,1e6]]:()=>VI.map
 const key=E?"-":VI.join();if(OVe.dataset.vk!==key)SIM.lblN=-1;
 r=fn.apply(this,arguments);
 if(E){OVe.innerHTML="";OVe.dataset.vk="";SIM.lblN=-1}
-else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
+else if(OVe.dataset.vk!==key){const ps=[...OVe.children].map(c=>[c.style.left,c.style.top]);OVe.innerHTML=VI.map(i=>`<span class="bc-xm">$\\boldsymbol{x}_{\\mathsf{${i+1}}}(0)$</span>`).join("");[...OVe.children].forEach((c,k)=>{if(ps[k]){c.style.left=ps[k][0];c.style.top=ps[k][1]}});OVe.dataset.vk=key;SIM.lblN=VI.length;window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OVe])}
 SIM.lay=[];SIM.lm=null}finally{nodes=n0;pos=p0;trajGet=t0;bcBusy=false}return r};
 function bcGate(){const VI=bcVis(),nl=nodes.length>0&&(!nodes.some(n=>n.L)||!edges.length);if(nl&&(SIM.play||SIM.t>0)){SIM.play=false;SIM.t=0}const w2=nodes.length===0||nl||(ownMode&&!!VI);q(".bc-h2").style.display=w2?"none":"";PB.parentNode.querySelectorAll("button").forEach(b=>{b.disabled=w2});if(typeof bcSVt!=="undefined"){bcSVt.disabled=w2;if(w2){bcSVl.hidden=true;bcSVt.setAttribute("aria-expanded","false")}}}
 drawSP=bcWrap(drawSP);draw3D=bcWrap(draw3D);
@@ -2264,7 +2284,7 @@ const bcSVt=bcSVw.querySelector(".bc-svt"),bcSVl=bcSVw.querySelector(".bc-svl");
 function bcSV(){if(bcSVl.hidden)return;const VI0=bcVis(),idx=VI0||nodes.map((_,i)=>i),n=Math.max(1,SIM.n);
 if(!idx.length||!SIM.M){bcSVl.innerHTML="";bcSVk="";return}
 const key=idx.join()+"|"+n;
-if(key!==bcSVk){bcSVk=key;bcSVl.innerHTML=idx.map(i=>`<div class="bc-svr"><span class="bc-svn">$\\boldsymbol{x}_{${i+1}}(t)=$</span><span class="bc-sv"><span class="bc-svb${n===1?" bc-s1":""}">${"<span></span>".repeat(n)}</span>${n>1?"<sup>⊤</sup>":""}</span></div>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcSVl])}
+if(key!==bcSVk){bcSVk=key;bcSVl.innerHTML=idx.map(i=>`<div class="bc-svr"><span class="bc-svn">$\\boldsymbol{x}_{\\mathsf{${i+1}}}(t)=$</span><span class="bc-sv"><span class="bc-svb${n===1?" bc-s1":""}">${"<span></span>".repeat(n)}</span>${n>1?"<sup>⊤</sup>":""}</span></div>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcSVl])}
 const P=pos(SIM.t),cells=bcSVl.querySelectorAll(".bc-svb");idx.forEach((i,k)=>{const sp=cells[k].children;for(let c=0;c<n;c++){const v=P[i][c];sp[c].textContent=(Math.abs(v)<5e-4?0:v).toFixed(3).replace("-","−")}})}
 bcSVt.onclick=()=>{bcSVl.hidden=!bcSVl.hidden;bcSVt.setAttribute("aria-expanded",bcSVl.hidden?"false":"true");bcSVk="";bcSV()};
 {const d1=drawAll;drawAll=function(){d1();bcSV()}}
@@ -2275,7 +2295,7 @@ function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
 [...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".74rem"});
 bcLg.style.visibility=SIM.t===0&&!SIM.play?"hidden":"visible";                   
 const key=idx.join()+"|"+nodes.length+"|"+nodes.map(n=>n.L?1:0).join("");
-if(key!==bcLgk){bcLgk=key;{const nn=idx.length,cc=nn>5?2:1;bcLg.style.gridTemplateRows="repeat("+Math.ceil(nn/cc)+",auto)"}bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi">${nodes[i]&&nodes[i].L?`<svg viewBox="0 0 20 12" style="height:12px">${root.classList.contains("lf-p2")?`<line x1="0" y1="6" x2="20" y2="6" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/>`:""}<path d="M6.8 6h6.4M8.4 3.23l3.2 5.54M8.4 8.77l3.2 -5.54" style="stroke:#ffd400;stroke-width:1.3;stroke-linecap:round;fill:none"/></svg>`:`<svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>`}$\\boldsymbol{x}_{${i+1}}(t)$${nodes[i]&&nodes[i].L?'<span class="lf-ld">leader</span>':""}</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
+if(key!==bcLgk){bcLgk=key;{const nn=idx.length,cc=nn>5?2:1;bcLg.style.gridTemplateRows="repeat("+Math.ceil(nn/cc)+",auto)"}bcLg.innerHTML=idx.map(i=>{const c=BCP[i%10];return`<span class="bc-lgi">${nodes[i]&&nodes[i].L?`<svg viewBox="0 0 20 12" style="height:12px">${root.classList.contains("lf-p2")?`<line x1="0" y1="6" x2="20" y2="6" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/>`:""}<path d="M6.8 6h6.4M8.4 3.23l3.2 5.54M8.4 8.77l3.2 -5.54" style="stroke:#ffd400;stroke-width:1.3;stroke-linecap:round;fill:none"/></svg>`:`<svg viewBox="0 0 20 6"><line x1="0" y1="3" x2="20" y2="3" style="stroke:${c[0]}" stroke-width="1.3"${c[1]?` stroke-dasharray="${c[1]}"`:""}/></svg>`}$\\boldsymbol{x}_{\\mathsf{${i+1}}}(t)$${nodes[i]&&nodes[i].L?'<span class="lf-ld">leader</span>':""}</span>`}).join("");if(idx.length)window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([bcLg])}
 const tl=[...SP.querySelectorAll(".bc-trl")];if(!tl.length||!idx.length)return;
 let who=idx;
 if(SIM.n===1){const tr=trajGet(),P=pos(SIM.t),kk=Math.min(TS,Math.floor(SIM.t/(SIM.T/TS)));who=idx.filter(i=>{let lo=P[i][0],hi=lo;for(let k=0;k<=kk;k++){const v=tr[k][i][0];if(v<lo)lo=v;if(v>hi)hi=v}return hi>lo})}
@@ -2283,7 +2303,6 @@ tl.forEach((el,k)=>{const i=who[k];if(i===undefined)return;const c=BCP[i%10];el.
 if(SIM.n===1){const y=(+el.getAttribute("y1"))+(idx.indexOf(i)-(idx.length-1)/2)*3.2;el.setAttribute("y1",y);el.setAttribute("y2",y)}})}
 {const a0=drawSP;drawSP=function(){const r=a0.apply(this,arguments);bcPaint();return r}}
 {const b0=draw3D;draw3D=function(){const r=b0.apply(this,arguments);bcPaint();return r}}
-
 root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n]"))syncInit()});
 root.addEventListener("pointermove",()=>{if(SIM.hd>=0)syncInit()});
 function vr(){if(SIM.hd>=0&&SIM.vrf)return SIM.vrf;let m=0;nodes.forEach(nd=>{const s=st(nd);for(let c=0;c<Math.max(1,SIM.n);c++)m=Math.max(m,Math.abs(s[c]))});m=m>0?m*1.1:1;const g=Math.pow(10,Math.floor(Math.log10(m)));for(const c of [1,1.5,2,3,4,5,6,8,10])if(c*g>=m)return c*g;return 10*g}
@@ -2322,7 +2341,7 @@ RH.style.display="block";RH.style.left=(468/480*100)+"%";RH.style.top=((cy-12)/H
 }
 for(let i=0;i<N;i++){SIM.lay[i]={x:PX_[i],y:PY_[i]};h+=`<g class="bc-sb${can?" dg":""}">${nodes[i].L?`<path d="M${PX_[i]-3.2} ${PY_[i]}h6.4M${PX_[i]-1.6} ${PY_[i]-2.77}l3.2 5.54M${PX_[i]-1.6} ${PY_[i]+2.77}l3.2 -5.54"/>`:`<circle cx="${PX_[i]}" cy="${PY_[i]}" r="3" fill="#ffd400"/>`}</g>`}
 SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{\\mathsf{${i+1}}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((s,i)=>{s.style.left=(LX[i]/480*100)+"%";s.style.top=(LY[i]/HV*100)+"%"});
 H2.dataset.k="";H2.textContent=can?(SIM.n===1?"Drag a yellow point along the line to set the initial state of that agent, then press Play.":"Drag a yellow point in the plane to set the initial state of that agent, then press Play."):"Press Reset (or drag the time marker back to 0) to edit the initial states.";
 }
@@ -2353,7 +2372,7 @@ if(!best)best=[Q[i][0],Q[i][1]-15,0];
 pl.push(best);LX[i]=best[0];LY[i]=best[1]+Hh/2;
 if(best[2]>0)h+=`<line x1="${f1(Q[i][0])}" y1="${f1(Q[i][1])}" x2="${f1(best[0])}" y2="${f1(best[1])}" style="stroke:var(--mute);stroke-width:.7;stroke-dasharray:1.5 2;stroke-opacity:.7"/>`})}
 SIM.lay=[];SP.innerHTML=h;
-if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{${i+1}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
+if(SIM.lblN!==N){SIM.lblN=N;OV.innerHTML=nodes.map((_,i)=>`<span class="bc-xm">$\\boldsymbol{x}_{\\mathsf{${i+1}}}(0)$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV])}
 [...OV.children].forEach((sp,i)=>{sp.style.left=(LX[i]/480*100)+"%";sp.style.top=(LY[i]/HV*100)+"%"});
 if(!OV3.children.length){OV3.innerHTML=[1,2,3].map(k=>`<span class="bc-rh" style="display:block">$x_{i,${k}}$</span>`).join("");window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([OV3])}
 [...OV3.children].forEach((sp,k)=>{sp.style.left=(lab[k][0]/480*100)+"%";sp.style.top=(lab[k][1]/HV*100)+"%"});
