@@ -2738,8 +2738,10 @@ const X=x=>ML+(x-V.x0)/(V.x1-V.x0)*PW,Y=y=>H-MB-(y-V.y0)/(V.y1-V.y0)*PH;
 const stepFor=r=>{const raw=r/6,e=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
 const nceil=(v,lo)=>{const s=stepFor(Math.max(v-lo,1e-9));return Math.ceil(v/s-1e-9)*s},nfloor=(v,hi)=>{const s=stepFor(Math.max(hi-v,1e-9));return Math.floor(v/s+1e-9)*s};
 function grow(){for(const p of vp()){if(p.x>V.x1)V.x1=nceil(p.x+.05*(p.x-V.x0),V.x0);if(p.x<V.x0)V.x0=nfloor(p.x-.05*(V.x1-p.x),V.x1);if(p.y>V.y1)V.y1=nceil(p.y+.05*(p.y-V.y0),V.y0);if(p.y<V.y0)V.y0=nfloor(p.y-.05*(V.y1-p.y),V.y1)}}
-function flash(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);ftm=setTimeout(()=>{hintEl.style.color="";hintEl.textContent=HINT[mode]},3800)}
-function setHint(){clearTimeout(ftm);hintEl.style.color="";hintEl.textContent=HINT[mode]}
+const NMSG="Enter a real number in each highlighted cell (for example 3, -2.5 or .5).";
+function rest(){const b=body.querySelector(".lr-in.bad");hintEl.style.color=b?"#d63030":"";hintEl.textContent=b?NMSG:HINT[mode]}
+function flash(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);ftm=setTimeout(rest,4000)}
+function setHint(){clearTimeout(ftm);rest()}
 /* least squares: normal equation X^T X beta = X^T y with X=[1 x] */
 const solveN=(A,r)=>{const k=r.length,m=A.map((row,i)=>row.concat(r[i]));for(let c=0;c<k;c++){let p=c;for(let i=c+1;i<k;i++)if(Math.abs(m[i][c])>Math.abs(m[p][c]))p=i;[m[c],m[p]]=[m[p],m[c]];for(let i=c+1;i<k;i++){const f=m[i][c]/m[c][c];for(let j=c;j<=k;j++)m[i][j]-=f*m[c][j]}}const x=new Array(k).fill(0);for(let i=k-1;i>=0;i--){let s=m[i][k];for(let j=i+1;j<k;j++)s-=m[i][j]*x[j];x[i]=s/m[i][i]}return x};
 const hor=(b,x)=>{let s=0;for(let i=b.length-1;i>=0;i--)s=s*x+b[i];return s};
@@ -2806,7 +2808,7 @@ const neg=a=>a.some(v=>v!==null&&+v.toFixed(4)<0),nf=neg(F),ne=neg(E),fx=(v,n)=>
 const negX=pts.some(p=>p.x!==null&&p.x<0),negY=pts.some(p=>p.y!==null&&p.y<0);tw.style.setProperty('--mw',MW+'px');
 rows.forEach((tr,i)=>{const p=pts[i];if(!p)return;const ins=tr.querySelectorAll("input");ins[0].classList.toggle('lr-pp',negX&&!(p.x!==null&&p.x<0));ins[1].classList.toggle('lr-pp',negY&&!(p.y!==null&&p.y<0));if(document.activeElement!==ins[0]){ins[0].value=p.x===null?"":p.x;ins[0].classList.remove("bad")}if(document.activeElement!==ins[1]){ins[1].value=p.y===null?"":p.y;ins[1].classList.remove("bad")}
 tr.querySelector(".lr-f").innerHTML=fx(F[i],nf);tr.querySelector(".lr-e").innerHTML=fx(E[i],ne)})}
-function all(rebuild){grow();plot();panel();if(rebuild)tb();else sync();if(rebuild)ew1()}
+function all(rebuild){grow();plot();panel();if(rebuild)tb();else sync();if(rebuild){ew1();if(hintEl.textContent===NMSG){clearTimeout(ftm);rest()}}}
 /* with no data points left, after 4 s go back to the starting state (unless the person touches a control meanwhile) */
 function ew1(){clearTimeout(et1);if(pts.length||(mode==="add"&&deg===1&&rsBox.checked&&V.x0===0&&V.x1===10&&V.y0===0&&V.y1===10))return;et1=setTimeout(()=>{if(pts.length)return;q('[data-m="add"]').click();q('[data-d="1"]').click();rsBox.checked=true;V={x0:0,x1:10,y0:0,y1:10};setHint();all(true)},4000)}
 ["click","input","change","pointerdown","keydown"].forEach(t=>root.querySelector(".lr-p1").addEventListener(t,()=>clearTimeout(et1),true));   
@@ -2840,7 +2842,8 @@ exSel.onchange=()=>{const k=exSel.selectedIndex-1;if(k<0)return;const e=EX[k];pt
 rsBox.onchange=()=>plot();
 const LL=["Best degree-1 polynomial","Best degree-2 polynomial","Best degree-3 polynomial"];
 root.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{deg=+b.dataset.d;root.querySelectorAll("[data-d]").forEach(x=>x.classList.toggle("on",x===b));q(".lr-ll").textContent=LL[deg-1];tipHide();all(false)});
-body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");return}}t.classList.remove("bad");pts[+t.dataset.i][t.dataset.k]=v;grow();plot();panel();sync()});
+body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm);rest();return}}t.classList.remove("bad");pts[+t.dataset.i][t.dataset.k]=v;grow();plot();panel();sync();clearTimeout(ftm);rest()});
+body.addEventListener("change",e=>{const t=e.target;if(t.classList&&t.classList.contains("lr-in")&&!t.classList.contains("bad")){const v=parseN(t.value);if(v!==null)t.value=String(v)}});
 body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;pts.splice(+b.dataset.i,1);all(true)});
 const niceV=(x0,x1,y0,y1)=>{const a=stepFor(x1-x0),b=stepFor(y1-y0);return{x0:Math.floor(x0/a+1e-9)*a,x1:Math.ceil(x1/a-1e-9)*a,y0:Math.floor(y0/b+1e-9)*b,y1:Math.ceil(y1/b-1e-9)*b}};
 function zoom(k){const cx=(V.x0+V.x1)/2,cy=(V.y0+V.y1)/2,hx=(V.x1-V.x0)/2*k,hy=(V.y1-V.y0)/2*k;V=niceV(cx-hx,cx+hx,cy-hy,cy+hy)}
@@ -2864,7 +2867,9 @@ const EX2=[
 const H2="Drag the plot to rotate it. Enter the data points in the table below (up to "+MAXN2+").";
 let dg=1,P=[],R={a:[0,10],b:[0,10],y:[0,10]},az=.75,el=.5,rot=null,ftm2=0,et2=0;
 const ok2=p=>p.a!==null&&p.b!==null&&p.y!==null,vp2=()=>P.filter(ok2);
-function flash2(t){hint2.textContent=t;hint2.style.color="#d63030";clearTimeout(ftm2);ftm2=setTimeout(()=>{hint2.style.color="";hint2.textContent=H2},3800)}
+const NMSG2="Enter a real number in each highlighted cell (for example 3, -2.5 or .5).";
+function rest2(){const b=tb2.querySelector(".lr-in.bad");hint2.style.color=b?"#d63030":"";hint2.textContent=b?NMSG2:H2}
+function flash2(t){hint2.textContent=t;hint2.style.color="#d63030";clearTimeout(ftm2);ftm2=setTimeout(rest2,4000)}
 const nice=(a,b)=>{const s=stepFor(Math.max(b-a,1e-9));return[Math.floor(a/s+1e-9)*s,Math.ceil(b/s-1e-9)*s]};
 const KEYS=["a","b","y"];
 function fitR(){const Q=vp2();KEYS.forEach(k=>{if(!Q.length){R[k]=[0,10];return}const v=Q.map(p=>p[k]);let a=Math.min(0,...v),b=Math.max(0,...v);if(b-a<1e-9){a-=1;b+=1}const pd=(b-a)*.05;R[k]=nice(a<0?a-pd:a,b>0?b+pd:b)})}
@@ -2972,7 +2977,7 @@ const neg=a=>a.some(v=>v!==null&&+v.toFixed(4)<0),nf=neg(F),ne=neg(E),fx=(v,n)=>
 const ng=KEYS.map(k=>P.some(p=>p[k]!==null&&p[k]<0));tw2.style.setProperty('--mw',MW+'px');
 [...tb2.rows].forEach((tr,i)=>{const p=P[i];if(!p)return;const ins=tr.querySelectorAll("input");KEYS.forEach((k,j)=>{ins[j].classList.toggle('lr-pp',ng[j]&&!(p[k]!==null&&p[k]<0));if(document.activeElement!==ins[j]){ins[j].value=p[k]===null?"":p[k];ins[j].classList.remove("bad")}});
 tr.querySelector(".lr-f").innerHTML=fx(F[i],nf);tr.querySelector(".lr-e").innerHTML=fx(E[i],ne)})}
-function all2(rebuild){ensure();plot2();panel2();if(rebuild)tb2f();else sync2();if(rebuild)ew2()}
+function all2(rebuild){ensure();plot2();panel2();if(rebuild)tb2f();else sync2();if(rebuild){ew2();if(hint2.textContent===NMSG2){clearTimeout(ftm2);rest2()}}}
 function ew2(){clearTimeout(et2);if(P.length||(dg===1&&rs2.checked&&az===.75&&el===.5&&R.a[0]===0&&R.a[1]===10&&R.b[0]===0&&R.b[1]===10&&R.y[0]===0&&R.y[1]===10))return;et2=setTimeout(()=>{if(P.length)return;p2.querySelector('[data-d2="1"]').click();rs2.checked=true;az=.75;el=.5;R={a:[0,10],b:[0,10],y:[0,10]};hint2.style.color="";hint2.textContent=H2;all2(true)},4000)}
 ["click","input","change","pointerdown","keydown"].forEach(t=>p2.addEventListener(t,()=>clearTimeout(et2),true));
 /* coordinates of the point of the best plane under the pointer */
@@ -3000,7 +3005,8 @@ ex2.onchange=()=>{const k=ex2.selectedIndex-1;if(k<0)return;P=EX2[k][1].map(p=>(
 rs2.onchange=()=>plot2();
 const LL2=["Best degree-1 polynomial","Best degree-2 polynomial","Best degree-3 polynomial"];
 p2.querySelectorAll("[data-d2]").forEach(b=>b.onclick=()=>{dg=+b.dataset.d2;p2.querySelectorAll("[data-d2]").forEach(x=>x.classList.toggle("on",x===b));p2.querySelector(".lr-ll2").textContent=LL2[dg-1];tipHide2();all2(false)});
-tb2.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");return}}t.classList.remove("bad");P[+t.dataset.i][t.dataset.k]=v;ensure();plot2();panel2();sync2()});
+tb2.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm2);rest2();return}}t.classList.remove("bad");P[+t.dataset.i][t.dataset.k]=v;ensure();plot2();panel2();sync2();clearTimeout(ftm2);rest2()});
+tb2.addEventListener("change",e=>{const t=e.target;if(t.classList&&t.classList.contains("lr-in")&&!t.classList.contains("bad")){const v=parseN(t.value);if(v!==null)t.value=String(v)}});
 tb2.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;P.splice(+b.dataset.i,1);all2(true)});
 tw2.addEventListener('wheel',e=>{if(e.ctrlKey||tw2.scrollHeight<=tw2.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw2.scrollTop,m=tw2.scrollHeight-tw2.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw2.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 const setPd2=()=>{const w=sv.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd2();try{new ResizeObserver(setPd2).observe(sv)}catch(_){}
@@ -3034,7 +3040,9 @@ const H3="Add a regressor with the button, or delete one with the cross on its c
 let K=3,P3=[],ftm3=0,et3=0;
 const blank=()=>({x:new Array(MAXK).fill(null),y:null});
 const ok3=p=>p.y!==null&&p.x.slice(0,K).every(v=>v!==null),vp3=()=>P3.filter(ok3);
-function flash3(t){hint3.textContent=t;hint3.style.color="#d63030";clearTimeout(ftm3);ftm3=setTimeout(()=>{hint3.style.color="";hint3.textContent=H3},3800)}
+const NMSG3="Enter a real number in each highlighted cell (for example 3, -2.5 or .5).";
+function rest3(){const b=tb3.querySelector(".lr-in.bad");hint3.style.color=b?"#d63030":"";hint3.textContent=b?NMSG3:H3}
+function flash3(t){hint3.textContent=t;hint3.style.color="#d63030";clearTimeout(ftm3);ftm3=setTimeout(rest3,4000)}
 /* least squares with columns 1, x(1), ..., x(k); smallest-norm solution if the columns are linearly dependent */
 function eigN(A){const n=A.length,a=A.map(r=>r.slice()),V=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
 for(let sw=0;sw<80;sw++){let off=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)off+=a[i][j]*a[i][j];if(off<1e-26)break;
@@ -3078,7 +3086,7 @@ const neg=a=>a.some(v=>v!==null&&+v.toFixed(dc)<0),nf=neg(F),ne=neg(E),fx=(v,n)=
 const ng=[];for(let j=0;j<K;j++)ng.push(P3.some(p=>p.x[j]!==null&&p.x[j]<0));ng.push(P3.some(p=>p.y!==null&&p.y<0));tw3.style.setProperty('--mw',MW+'px');
 [...tb3.rows].forEach((tr,i)=>{const p=P3[i];if(!p)return;const ins=tr.querySelectorAll("input");for(let j=0;j<=K;j++){const v=j<K?p.x[j]:p.y;ins[j].classList.toggle('lr-pp',ng[j]&&!(v!==null&&v<0));if(document.activeElement!==ins[j]){ins[j].value=v===null?"":v;ins[j].classList.remove("bad")}}
 tr.querySelector(".lr-f").innerHTML=fx(F[i],nf);tr.querySelector(".lr-e").innerHTML=fx(E[i],ne)})}
-function all3(rebuild,nw){panel3();if(rebuild)tb3f();else sync3();if(rebuild&&!nw)ew3()}
+function all3(rebuild,nw){panel3();if(rebuild)tb3f();else sync3();if(rebuild){if(!nw)ew3();if(hint3.textContent===NMSG3){clearTimeout(ftm3);rest3()}}}
 function ew3(){clearTimeout(et3);if(P3.length||K===3)return;et3=setTimeout(()=>{if(P3.length)return;hint3.style.color="";hint3.textContent=H3;setK(3)},4000)}
 ["click","input","change","pointerdown","keydown"].forEach(t=>p3.addEventListener(t,()=>clearTimeout(et3),true));
 function setK(n){K=n;kn.textContent=K;head3();all3(true,1)}
@@ -3088,7 +3096,8 @@ p3.querySelector('[data-a3="clr"]').onclick=()=>{P3=[];hint3.style.color="";hint
 p3.querySelector('[data-a3="add"]').onclick=()=>{if(P3.length>=MAXN3){flash3("At most "+MAXN3+" data points.");return}P3.push(blank());all3(true);tw3.scrollTop=tw3.scrollHeight;const r=tb3.rows[tb3.rows.length-1];if(r)r.querySelector("input").focus({preventScroll:true})};
 ex3.innerHTML="<option>Examples…</option>"+EX3.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join("");
 ex3.onchange=()=>{const e=ex3.selectedIndex-1;if(e<0)return;const E=EX3[e];K=E[1];kn.textContent=K;P3=E[2].map(r=>{const p=blank();for(let j=0;j<K;j++)p.x[j]=r[j];p.y=r[K];return p});ex3.selectedIndex=0;hint3.style.color="";hint3.textContent=H3;head3();all3(true)};
-tb3.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");return}}t.classList.remove("bad");const p=P3[+t.dataset.i];if(t.dataset.k==="y")p.y=v;else p.x[+t.dataset.k]=v;panel3();sync3()});
+tb3.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm3);rest3();return}}t.classList.remove("bad");const p=P3[+t.dataset.i];if(t.dataset.k==="y")p.y=v;else p.x[+t.dataset.k]=v;panel3();sync3();clearTimeout(ftm3);rest3()});
+tb3.addEventListener("change",e=>{const t=e.target;if(t.classList&&t.classList.contains("lr-in")&&!t.classList.contains("bad")){const v=parseN(t.value);if(v!==null)t.value=String(v)}});
 tb3.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;P3.splice(+b.dataset.i,1);all3(true)});
 tw3.addEventListener('wheel',e=>{if(e.ctrlKey||tw3.scrollHeight<=tw3.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw3.scrollTop,m=tw3.scrollHeight-tw3.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw3.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 hint3.textContent=H3;kn.textContent=K;head3();all3(true);
