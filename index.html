@@ -662,6 +662,9 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 #demo .dm-amx input.dm-np,#demo .dm-amx td.dm-ro.dm-np,#lfdemo .dm-amx input.dm-np,#lfdemo .dm-amx td.dm-ro.dm-np{text-indent:.333em}
 #demo .dm-svg .dm-l{font-family:MJXTEX,"Times New Roman",serif;font-size:12px}
 #demo .dm-gl{font-family:MJXTEX,"Times New Roman",serif;font-weight:400;font-size:13px}
+.dm-collapse{display:block;margin:-.55rem 0 1rem;font:500 .8rem Inter,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:16px;padding:.25rem .75rem;cursor:pointer}
+.dm-collapse:hover{border-color:var(--gold)}
+.dm-collapse[hidden]{display:none}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1911,7 +1914,7 @@ window.__bc={analyse:()=>analyse(),get nodes(){return nodes},get edges(){return 
 (function(){const neg=s=>/^\s*[-\u2212]/.test(s);function f(r){r.querySelectorAll(".dm-amx input").forEach(i=>i.classList.toggle("dm-np",!neg(i.value)));r.querySelectorAll(".dm-amx td.dm-ro").forEach(c=>c.classList.toggle("dm-np",!neg(c.textContent)))}["demo","bcdemo"].forEach(id=>{const r=document.getElementById(id);if(!r)return;f(r);new MutationObserver(()=>f(r)).observe(r,{childList:true,subtree:true,characterData:true});r.addEventListener("input",()=>f(r))})})();
 </script>
 <script>(function(){["demo","bcdemo","lfdemo","djdemo","lrdemo","lgdemo"].forEach(function(id){var p=document.getElementById(id),h=p&&p.previousElementSibling;if(!h||h.tagName!=="H3")return;
-h.classList.add("fold");h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-controls",id);
+h.classList.add("fold");var bb=document.createElement("button");bb.type="button";bb.className="dm-collapse";bb.textContent="▲ Collapse and reset";bb.hidden=true;p.parentNode.insertBefore(bb,p.nextSibling);bb.addEventListener("click",function(){set(false);h.scrollIntoView({block:"start"})});h.setAttribute("role","button");h.setAttribute("tabindex","0");h.setAttribute("aria-controls",id);
 function grab(){var ks=['$("#'+id+'")','getElementById("'+id+'")'],r=null;
 [].forEach.call(document.scripts,function(s){if(s.src||r)return;var t=s.textContent,i=-1;
 ks.forEach(function(k){var j=t.indexOf(k);if(j>-1&&t.slice(Math.max(0,j-40),j).indexOf("root=")>-1)i=j});
@@ -1921,7 +1924,7 @@ function reset(){var src=grab();if(!src)return;var pb=p.querySelector('[data-p="
 try{if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear()}catch(e){}
 var f=p.cloneNode(false);f.hidden=false;p.parentNode.replaceChild(f,p);p=f;var s=document.createElement("script");s.textContent=src;document.body.appendChild(s);s.remove();p.hidden=true;heal()}
 function heal(){try{MathJax.startup.promise=MathJax.startup.promise.catch(function(){})}catch(e){}}
-function set(o){h.setAttribute("aria-expanded",o?"true":"false");if(!o&&!p.hidden){p.hidden=true;reset()}else p.hidden=!o;heal();if(o&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([p]).catch(function(){})}
+function set(o){bb.hidden=!o;h.setAttribute("aria-expanded",o?"true":"false");if(!o&&!p.hidden){p.hidden=true;reset()}else p.hidden=!o;heal();if(o&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([p]).catch(function(){})}
 set(false);
 h.addEventListener("click",function(){set(p.hidden)});
 h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();set(p.hidden)}});
