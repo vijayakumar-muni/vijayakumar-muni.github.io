@@ -2688,7 +2688,7 @@ setHint(HINT.node);changed();
 try{(()=>{
 let root=document.getElementById("lrdemo");if(!root)return;
 const W=520,H=520,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=50;
-let deg=1,pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0;
+let deg=1,pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0,et1=0;
 const EX=[
 ["Rocket propellant data",{x0:0,x1:28,y0:0,y1:2800},[[15.5,2158.7],[23.75,1678.15],[8,2316],[17,2061.3],[5.5,2207.5],[19,1708.3],[24,1784.7],[2.5,2575],[7.5,2357.9],[11,2256.7],[13,2165.2],[3.75,2399.55],[25,1779.8],[9.75,2336.75],[22,1765.3],[18,2053.5],[6,2414.4],[12.5,2200.5],[2,2654.2],[21.5,1753.7]]],
 ["Oxygen purity data",{x0:0,x1:1.8,y0:0,y1:105},[[1.02,86.91],[1.11,89.85],[1.43,90.28],[1.11,86.34],[1.01,92.58],[0.95,87.33],[1.11,86.29],[0.87,91.86],[1.43,95.61],[1.02,89.86],[1.46,96.73],[1.55,99.42],[1.55,98.66],[1.55,96.07],[1.4,93.65],[1.15,87.31],[1.01,95],[0.99,96.85],[0.95,85.2],[0.98,90.56]]],
@@ -2806,7 +2806,10 @@ const neg=a=>a.some(v=>v!==null&&+v.toFixed(4)<0),nf=neg(F),ne=neg(E),fx=(v,n)=>
 const negX=pts.some(p=>p.x!==null&&p.x<0),negY=pts.some(p=>p.y!==null&&p.y<0);tw.style.setProperty('--mw',MW+'px');
 rows.forEach((tr,i)=>{const p=pts[i];if(!p)return;const ins=tr.querySelectorAll("input");ins[0].classList.toggle('lr-pp',negX&&!(p.x!==null&&p.x<0));ins[1].classList.toggle('lr-pp',negY&&!(p.y!==null&&p.y<0));if(document.activeElement!==ins[0]){ins[0].value=p.x===null?"":p.x;ins[0].classList.remove("bad")}if(document.activeElement!==ins[1]){ins[1].value=p.y===null?"":p.y;ins[1].classList.remove("bad")}
 tr.querySelector(".lr-f").innerHTML=fx(F[i],nf);tr.querySelector(".lr-e").innerHTML=fx(E[i],ne)})}
-function all(rebuild){grow();plot();panel();if(rebuild)tb();else sync()}
+function all(rebuild){grow();plot();panel();if(rebuild)tb();else sync();if(rebuild)ew1()}
+/* with no data points left, after 4 s go back to the starting state (unless the person touches a control meanwhile) */
+function ew1(){clearTimeout(et1);if(pts.length||(mode==="add"&&deg===1&&rsBox.checked&&V.x0===0&&V.x1===10&&V.y0===0&&V.y1===10))return;et1=setTimeout(()=>{if(pts.length)return;q('[data-m="add"]').click();q('[data-d="1"]').click();rsBox.checked=true;V={x0:0,x1:10,y0:0,y1:10};setHint();all(true)},4000)}
+["click","input","change","pointerdown","keydown"].forEach(t=>root.querySelector(".lr-p1").addEventListener(t,()=>clearTimeout(et1),true));   
 /* editing the plot */
 const pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const toData=(sx,sy)=>[V.x0+(sx-ML)/PW*(V.x1-V.x0),V.y0+(H-MB-sy)/PH*(V.y1-V.y0)];
@@ -2859,7 +2862,7 @@ const EX2=[
 ["No visible trend",[[1,3,5.2],[2,1,4.1],[3,4,5.8],[4,2,4.6],[5,5,5.1],[6,3,4.3],[7,6,5.5],[8,2,4.9]]]
 ];
 const H2="Drag the plot to rotate it. Enter the data points in the table below (up to "+MAXN2+").";
-let dg=1,P=[],R={a:[0,10],b:[0,10],y:[0,10]},az=.75,el=.5,rot=null,ftm2=0;
+let dg=1,P=[],R={a:[0,10],b:[0,10],y:[0,10]},az=.75,el=.5,rot=null,ftm2=0,et2=0;
 const ok2=p=>p.a!==null&&p.b!==null&&p.y!==null,vp2=()=>P.filter(ok2);
 function flash2(t){hint2.textContent=t;hint2.style.color="#d63030";clearTimeout(ftm2);ftm2=setTimeout(()=>{hint2.style.color="";hint2.textContent=H2},3800)}
 const nice=(a,b)=>{const s=stepFor(Math.max(b-a,1e-9));return[Math.floor(a/s+1e-9)*s,Math.ceil(b/s-1e-9)*s]};
@@ -2969,7 +2972,9 @@ const neg=a=>a.some(v=>v!==null&&+v.toFixed(4)<0),nf=neg(F),ne=neg(E),fx=(v,n)=>
 const ng=KEYS.map(k=>P.some(p=>p[k]!==null&&p[k]<0));tw2.style.setProperty('--mw',MW+'px');
 [...tb2.rows].forEach((tr,i)=>{const p=P[i];if(!p)return;const ins=tr.querySelectorAll("input");KEYS.forEach((k,j)=>{ins[j].classList.toggle('lr-pp',ng[j]&&!(p[k]!==null&&p[k]<0));if(document.activeElement!==ins[j]){ins[j].value=p[k]===null?"":p[k];ins[j].classList.remove("bad")}});
 tr.querySelector(".lr-f").innerHTML=fx(F[i],nf);tr.querySelector(".lr-e").innerHTML=fx(E[i],ne)})}
-function all2(rebuild){ensure();plot2();panel2();if(rebuild)tb2f();else sync2()}
+function all2(rebuild){ensure();plot2();panel2();if(rebuild)tb2f();else sync2();if(rebuild)ew2()}
+function ew2(){clearTimeout(et2);if(P.length||(dg===1&&rs2.checked&&az===.75&&el===.5&&R.a[0]===0&&R.a[1]===10&&R.b[0]===0&&R.b[1]===10&&R.y[0]===0&&R.y[1]===10))return;et2=setTimeout(()=>{if(P.length)return;p2.querySelector('[data-d2="1"]').click();rs2.checked=true;az=.75;el=.5;R={a:[0,10],b:[0,10],y:[0,10]};hint2.style.color="";hint2.textContent=H2;all2(true)},4000)}
+["click","input","change","pointerdown","keydown"].forEach(t=>p2.addEventListener(t,()=>clearTimeout(et2),true));
 /* coordinates of the point of the best plane under the pointer */
 const main2=p2.querySelector(".lr-main"),tip2=document.createElement("div"),dot2=document.createElement("div");tip2.className="lr-tip";dot2.className="lr-tdot";tip2.hidden=dot2.hidden=true;main2.append(dot2,tip2);
 const tipHide2=()=>{tip2.hidden=dot2.hidden=true};
@@ -3026,7 +3031,7 @@ const EX3=[
 ["Regressors are linearly dependent",3,[[1,2,3,4.8],[2,1,3,5.3],[3,5,8,9.1],[4,3,7,9.1],[5,6,11,12.7],[6,2,8,12.1]]]
 ];
 const H3="Add a regressor with the button, or delete one with the cross on its column ("+MINK+" to "+MAXK+" regressors). Enter the data points in the table below (up to "+MAXN3+"). No plot is drawn here, since a picture is possible only for up to two regressors.";
-let K=3,P3=[],ftm3=0;
+let K=3,P3=[],ftm3=0,et3=0;
 const blank=()=>({x:new Array(MAXK).fill(null),y:null});
 const ok3=p=>p.y!==null&&p.x.slice(0,K).every(v=>v!==null),vp3=()=>P3.filter(ok3);
 function flash3(t){hint3.textContent=t;hint3.style.color="#d63030";clearTimeout(ftm3);ftm3=setTimeout(()=>{hint3.style.color="";hint3.textContent=H3},3800)}
@@ -3073,8 +3078,10 @@ const neg=a=>a.some(v=>v!==null&&+v.toFixed(dc)<0),nf=neg(F),ne=neg(E),fx=(v,n)=
 const ng=[];for(let j=0;j<K;j++)ng.push(P3.some(p=>p.x[j]!==null&&p.x[j]<0));ng.push(P3.some(p=>p.y!==null&&p.y<0));tw3.style.setProperty('--mw',MW+'px');
 [...tb3.rows].forEach((tr,i)=>{const p=P3[i];if(!p)return;const ins=tr.querySelectorAll("input");for(let j=0;j<=K;j++){const v=j<K?p.x[j]:p.y;ins[j].classList.toggle('lr-pp',ng[j]&&!(v!==null&&v<0));if(document.activeElement!==ins[j]){ins[j].value=v===null?"":v;ins[j].classList.remove("bad")}}
 tr.querySelector(".lr-f").innerHTML=fx(F[i],nf);tr.querySelector(".lr-e").innerHTML=fx(E[i],ne)})}
-function all3(rebuild){panel3();if(rebuild)tb3f();else sync3()}
-function setK(n){K=n;kn.textContent=K;head3();all3(true)}
+function all3(rebuild,nw){panel3();if(rebuild)tb3f();else sync3();if(rebuild&&!nw)ew3()}
+function ew3(){clearTimeout(et3);if(P3.length||K===3)return;et3=setTimeout(()=>{if(P3.length)return;hint3.style.color="";hint3.textContent=H3;setK(3)},4000)}
+["click","input","change","pointerdown","keydown"].forEach(t=>p3.addEventListener(t,()=>clearTimeout(et3),true));
+function setK(n){K=n;kn.textContent=K;head3();all3(true,1)}
 p3.querySelector('[data-a3="addc"]').onclick=()=>{if(K>=MAXK){flash3("At most "+MAXK+" regressors.");return}P3.forEach(p=>{p.x[K]=null});hint3.style.color="";hint3.textContent=H3;setK(K+1)};
 th3.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;if(K<=MINK){flash3("At least "+MINK+" regressors are required in this section.");return}const c=+b.dataset.c;P3.forEach(p=>{p.x.splice(c,1);p.x.push(null)});hint3.style.color="";hint3.textContent=H3;setK(K-1)});
 p3.querySelector('[data-a3="clr"]').onclick=()=>{P3=[];hint3.style.color="";hint3.textContent=H3;all3(true)};
