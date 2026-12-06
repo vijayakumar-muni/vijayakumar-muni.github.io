@@ -1621,7 +1621,7 @@ if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to con
 hintEl.style.color=hint&&hint===herr?"#d63030":"";{const t=hint||HINT[mode];if(hintEl.dataset.k!==t){hintEl.dataset.k=t;hintEl.innerHTML=t;if(t.indexOf("$")>=0&&!root.hidden&&window.MathJax&&MathJax.typesetPromise){hintEl.style.opacity="0";MathJax.typesetPromise([hintEl]).catch(()=>{}).then(()=>{hintEl.style.opacity=""})}}}
 }
 function update(){an=analyse();draw();verdict();if(window.__bcSim)window.__bcSim();emptyCheck()}
-function emptyCheck(force){const n=nodes.length,was=emptyCheck.n;emptyCheck.n=n;if(n===0){if(!emptyCheck.t&&(force||was>0)){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");draw()}},4000)}}else{clearTimeout(emptyCheck.t);emptyCheck.t=0}}
+function emptyCheck(force){const n=nodes.length,was=emptyCheck.n;emptyCheck.n=n;if(n===0){if(!emptyCheck.t&&(force||was>0)){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");bIn.checked=false;draw()}},4000)}}else{clearTimeout(emptyCheck.t);emptyCheck.t=0}}
 const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const hit=(x,y)=>{for(let k=nodes.length-1;k>=0;k--)if(Math.hypot(nodes[k].x-x,nodes[k].y-y)<=R+3)return k;return -1};
 const setEdge=(j,i,w)=>{edges=edges.filter(e=>!(e[0]==j&&e[1]==i));if(w!==0)edges.push([j,i,w])};
@@ -2488,7 +2488,7 @@ msgEl.innerHTML="<b>Step $"+step+"$:</b> "+s.msg;if(!root.hidden){try{window.Mat
 root.querySelectorAll(".dj-alg li").forEach(l=>l.classList.toggle("on",+l.dataset.l===s.line))}
 function stop(){clearInterval(timer);timer=0;const b=q('[data-p="play"]');if(b)b.innerHTML="&#9654; Play"}
 function changed(){stop();steps=ready()?build():[];step=0;draw();emptyCheck()}
-function emptyCheck(force){const n=nodes.length,was=emptyCheck.n;emptyCheck.n=n;if(n===0){if(!emptyCheck.t&&(force||was>0)){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");setHint(HINT[mode]);draw()}},4000)}}else{clearTimeout(emptyCheck.t);emptyCheck.t=0}}
+function emptyCheck(force){const n=nodes.length,was=emptyCheck.n;emptyCheck.n=n;if(n===0){if(!emptyCheck.t&&(force||was>0)){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");bIn.checked=false;setHint(HINT[mode]);draw()}},4000)}}else{clearTimeout(emptyCheck.t);emptyCheck.t=0}}
 function go(k){step=Math.max(0,Math.min(steps.length-1,k));draw()}
 function start(){const b=q('[data-p="play"]');b.innerHTML="&#9208; Pause";timer=setInterval(()=>{if(step>=steps.length-1){stop();return}go(step+1);if(step>=steps.length-1)stop()},+spSel.value)}
 q('[data-p="next"]').onclick=()=>{stop();go(step+1)};
@@ -2507,9 +2507,9 @@ const clamp=(x,y)=>[Math.max(R+8,Math.min(W-R-8,x)),Math.max(R+40,Math.min(H-R-2
 svg.addEventListener("pointerdown",ev=>{const[x,y]=svgPt(ev),i=nodeAt(x,y);
 if(mode==="node"){if(i>=0){drag={i,mv:false,dx:x-nodes[i].x,dy:y-nodes[i].y};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
 else if(nodes.length>=MAXN)flash("At most $"+MAXN+"$ agents are allowed. Use Delete agent to remove one first.");
-else{const[cx,cy]=clamp(x,y);nodes.push({x:cx,y:cy});if(nodes.length===1)src=0;changed();info("Added agent "+LT(nodes.length-1)+". Click empty space to add more, or drag an agent to move it.")}return}
+else{const[cx,cy]=clamp(x,y);nodes.push({x:cx,y:cy});if(nodes.length===1)src=0;changed();info("Added agent "+LT(nodes.length-1)+(nodes.length===1?", which is the leader until you choose another with the Leader button":"")+". Click empty space to add more, or drag an agent to move it.")}return}
 if(i<0){if(pend!==null){pend=null;setHint(HINT[mode]);draw()}return}
-if(mode==="lead"){src=i;changed();return}
+if(mode==="lead"){const was=src===i;src=i;changed();info("Agent "+LT(i)+(was?" is already the leader.":" is now the leader."));return}
 if(mode==="del"){const k=LT(i),wasLead=i===src;delNode(i);pend=null;changed();info("Deleted agent "+k+" with its communications. The other agents were renumbered."+(wasLead&&nodes.length?" The leader was deleted; after renumbering, agent "+LT(0)+" is the new leader.":""));return}
 if(pend===null){pend=i;setHint("Agent "+LT(i)+" is the source. Now click the agent that receives the communication.");draw();return}
 const a=pend,B=LT(i),A=LT(a);pend=null;
