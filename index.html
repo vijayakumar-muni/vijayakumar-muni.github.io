@@ -1627,7 +1627,7 @@ if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to con
 hintEl.style.color=hint&&hint===herr?"#d63030":"";{const t=hint||HINT[mode];if(hintEl.dataset.k!==t){hintEl.dataset.k=t;hintEl.innerHTML=t;if(t.indexOf("$")>=0&&!root.hidden&&window.MathJax&&MathJax.typesetPromise){hintEl.style.opacity="0";MathJax.typesetPromise([hintEl]).catch(()=>{}).then(()=>{hintEl.style.opacity=""})}}}
 }
 function update(){an=analyse();draw();verdict();if(window.__bcSim)window.__bcSim();emptyCheck()}
-function emptyCheck(force){const n=nodes.length,was=emptyCheck.n;emptyCheck.n=n;if(n===0){if(!emptyCheck.t&&(force||was>0)){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");bIn.checked=false;draw()}},4000)}}else{clearTimeout(emptyCheck.t);emptyCheck.t=0}}
+function emptyCheck(force){const n=nodes.length,was=emptyCheck.n;emptyCheck.n=n;if(n===0){if(!emptyCheck.t&&(force||was>0)){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");bIn.checked=false;{const b1=q('[data-n="1"]'),r1=q('[data-s="rnd"]');b1&&b1.click();r1&&r1.click()}draw()}},4000)}}else{clearTimeout(emptyCheck.t);emptyCheck.t=0}}
 const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const hit=(x,y)=>{for(let k=nodes.length-1;k>=0;k--)if(Math.hypot(nodes[k].x-x,nodes[k].y-y)<=R+3)return k;return -1};
 const setEdge=(j,i,w)=>{edges=edges.filter(e=>!(e[0]==j&&e[1]==i));if(w!==0)edges.push([j,i,w])};
@@ -2067,7 +2067,7 @@ if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to con
 hintEl.style.color=hint&&hint===herr?"#d63030":"";{const t=hint||HINT[mode];if(hintEl.dataset.k!==t){hintEl.dataset.k=t;hintEl.innerHTML=t;if(t.indexOf("$")>=0&&!root.hidden&&window.MathJax&&MathJax.typesetPromise){hintEl.style.opacity="0";MathJax.typesetPromise([hintEl]).catch(()=>{}).then(()=>{hintEl.style.opacity=""})}}}
 }
 function update(){an=analyse();draw();verdict();if(window.__lfSim)window.__lfSim();emptyCheck()}
-function emptyCheck(force){const n=nodes.length,was=emptyCheck.n;emptyCheck.n=n;if(n===0){if(!emptyCheck.t&&(force||was>0)){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");bIn.checked=false;draw()}},4000)}}else{clearTimeout(emptyCheck.t);emptyCheck.t=0}}
+function emptyCheck(force){const n=nodes.length,was=emptyCheck.n;emptyCheck.n=n;if(n===0){if(!emptyCheck.t&&(force||was>0)){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");bIn.checked=false;{const b1=q('[data-n="1"]'),r1=q('[data-s="rnd"]');b1&&b1.click();r1&&r1.click()}draw()}},4000)}}else{clearTimeout(emptyCheck.t);emptyCheck.t=0}}
 const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const hit=(x,y)=>{for(let k=nodes.length-1;k>=0;k--)if(Math.hypot(nodes[k].x-x,nodes[k].y-y)<=R+3)return k;return -1};
 const setEdge=(j,i,w)=>{edges=edges.filter(e=>!(e[0]==j&&e[1]==i));if(w!==0)edges.push([j,i,w])};
