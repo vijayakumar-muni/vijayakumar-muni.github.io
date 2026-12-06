@@ -2649,8 +2649,9 @@ root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;
 setMode(m);setHint(HINT[m]);draw()});
 wIn.addEventListener("input",()=>{const v=wIn.value.trim(),w=parseW(v);if(v!==""&&w===null){wIn.classList.add("bad");flash(WMSG,true)}else if(w!==null&&w<0){wIn.classList.add("bad");flash(NMSG,true)}else{wIn.classList.remove("bad");if(curMsg===WMSG||curMsg===NMSG)setHint(HINT[mode])}});
 wIn.addEventListener("change",()=>{wIn.value=nz(wIn.value)});
+const cen=()=>{if(!nodes.length)return;const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),dx=W/2-(Math.min(...xs)+Math.max(...xs))/2,dy=H/2-(Math.min(...ys)+Math.max(...ys))/2;nodes.forEach(n=>{n.x+=dx;n.y+=dy})};
 exSel.onchange=()=>{const k=+exSel.value,a=EX[k];if(exSel.value===""||isNaN(k)||!a){return}
-nodes=a[1].map(p=>({x:p[0],y:p[1]}));edges=[];a[2].forEach(t=>{edges.push({a:t[0],b:t[1],w:t[2]});if(t[3])edges.push({a:t[1],b:t[0],w:t[2]})});src=a[3];pend=null;exSel.selectedIndex=0;changed();info("Loaded the example “"+a[0]+"”. Its weights are preset. You can edit it freely.")};
+nodes=a[1].map(p=>({x:p[0],y:p[1]}));cen();edges=[];a[2].forEach(t=>{edges.push({a:t[0],b:t[1],w:t[2]});if(t[3])edges.push({a:t[1],b:t[0],w:t[2]})});src=a[3];pend=null;exSel.selectedIndex=0;changed();info("Loaded the example “"+a[0]+"”. Its weights are preset. You can edit it freely.")};
 setHint(HINT.node);changed();
 })()}catch(e){console.error("[djdemo]",e)}
 </script>
