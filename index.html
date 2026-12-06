@@ -1555,15 +1555,16 @@ const EX=[
 ["Directed, different weights (structurally unbalanced)",[[90,70],[270,70],[270,230],[90,230]],[[1,2,2],[2,1,0.5],[2,3,-1.5],[3,2,-1],[3,4,1],[4,1,0.5]]],
 ["Directed path",[[60,150],[180,150],[300,150]],[[1,2,1],[2,3,-1]]],
 ["Opposite signs on a two-way communication",[[180,60],[80,220],[280,220]],[[1,2,1],[2,1,-1],[2,3,1],[3,2,1],[3,1,1],[1,3,1]]],
-["Positive self-communications",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[1,1,0.8],[3,3,1.5]]],
-["Negative self-communications",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[2,2,-1]]],
+["Positive self-communication",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[1,1,0.8],[3,3,1.5]]],
+["Negative self-communication",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1],[2,2,-1]]],
 ["Directed spanning tree, structurally balanced (not strongly connected)",[[80,80],[80,220],[240,80],[240,220]],[[1,2,2],[2,1,0.5],[3,1,-1],[4,2,1],[4,3,-1]]],
 ["Two isolated groups",[[80,70],[80,230],[280,150]],[[1,3,1],[2,3,1]]],
 ["Directed spanning tree, structurally unbalanced",[[60,150],[220,70],[220,230]],[[1,2,1],[1,3,1],[2,3,-1],[3,2,-1]]],
 ["Structurally unbalanced isolated group (not strongly connected)",[[120,60],[60,200],[200,200],[280,60]],[[1,2,1],[2,1,1],[2,3,1],[3,2,1],[3,1,-1],[1,3,-1],[1,4,1]]]
 ];
 const HINT={node:"Click empty space to add an agent (up to $10$). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-communication). The communication gets the weight typed above; weight 0 removes it. Tick \u201cBoth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cBoth ways\u201d ticked both directions are deleted)."};
-const ex=a=>{nodes=a[1].map(p=>({x:240+(p[0]-180)*1.5,y:150+(p[1]-150)*1.2}));edges=a[2].map(e=>[e[0]-1,e[1]-1,e[2]]);sel=-1;hint=""};
+const cen=()=>{if(!nodes.length)return;const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),dx=W/2-(Math.min(...xs)+Math.max(...xs))/2,dy=H/2-(Math.min(...ys)+Math.max(...ys))/2;nodes.forEach(n=>{n.x+=dx;n.y+=dy})};
+const ex=a=>{nodes=a[1].map(p=>({x:240+(p[0]-180)*1.5,y:150+(p[1]-150)*1.2}));cen();edges=a[2].map(e=>[e[0]-1,e[1]-1,e[2]]);sel=-1;hint=""};
 root.innerHTML=`<div class="bc-p">
 <p class="bc-d">$N$: The number of agents in the MAS; $\\boldsymbol{x}_i(t)\\in\\mathbb{R}^n$: The state of agent $i$ at time $t$; $\\boldsymbol{x}(t)\\triangleq\\begin{bmatrix}\\boldsymbol{x}_{\\mathsf{1}}(t)^\\intercal&\\boldsymbol{x}_{\\mathsf{2}}(t)^\\intercal&\\ldots&\\boldsymbol{x}_{\\mathsf{N}}(t)^\\intercal\\end{bmatrix}^\\intercal$: The state of the MAS at time $t$; Communication topology of the MAS: Time-invariant.</p>
 <p class="bc-d">Communication topology of the MAS (element in row $i$, column $j$ = weight of the communication from agent $j$ to $i$, denoted by $\\mathsf{w}_{ij}$):</p>
