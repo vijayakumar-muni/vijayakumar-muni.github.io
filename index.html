@@ -1619,7 +1619,7 @@ if(!nodes.length)h+=`<text class="bc-ph" x="${W/2}" y="${H/2}">Click here to con
 hintEl.style.color=hint&&hint===herr?"#d63030":"";{const t=hint||HINT[mode];if(hintEl.dataset.k!==t){hintEl.dataset.k=t;hintEl.innerHTML=t;if(t.indexOf("$")>=0&&!root.hidden&&window.MathJax&&MathJax.typesetPromise){hintEl.style.opacity="0";MathJax.typesetPromise([hintEl]).catch(()=>{}).then(()=>{hintEl.style.opacity=""})}}}
 }
 function update(){an=analyse();draw();verdict();if(window.__bcSim)window.__bcSim();emptyCheck()}
-function emptyCheck(){if(nodes.length===0&&mode!=="node"){if(!emptyCheck.t){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){setMode("node");draw()}},4000)}}else if(nodes.length>0){clearTimeout(emptyCheck.t);emptyCheck.t=0}}
+function emptyCheck(force){const n=nodes.length,was=emptyCheck.n;emptyCheck.n=n;if(n===0){if(!emptyCheck.t&&(force||was>0)){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");draw()}},4000)}}else{clearTimeout(emptyCheck.t);emptyCheck.t=0}}
 const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const hit=(x,y)=>{for(let k=nodes.length-1;k>=0;k--)if(Math.hypot(nodes[k].x-x,nodes[k].y-y)<=R+3)return k;return -1};
 const setEdge=(j,i,w)=>{edges=edges.filter(e=>!(e[0]==j&&e[1]==i));if(w!==0)edges.push([j,i,w])};
@@ -1668,7 +1668,7 @@ svg.addEventListener("pointerup",e=>{if(!pend)return;const p=pend;pend=null;if(!
 svg.addEventListener("pointercancel",()=>{pend=null});
 const setMode=m=>{mode=m;sel=-1;hint="";root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c.dataset.m===m))};
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{setMode(b.dataset.m);draw()});
-root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");update()};
+root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");update();emptyCheck(true)};
 exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;const k=+exSel.value;ex(EX[k]);exSel.selectedIndex=0;flash("Loaded the example “"+EX[k][0]+"”. You can edit it freely.");update()};
 update();
 /* ===== Step 2: exact simulation (matrix exponential), real-line view, time axis ===== */
