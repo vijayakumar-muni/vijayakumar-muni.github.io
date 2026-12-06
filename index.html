@@ -2410,9 +2410,13 @@ const fmt=x=>x===INF?"∞":String(+(+x).toFixed(6)),r9=x=>Math.round(x*1e9)/1e9,
 const parseW=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
 const eIdx=(a,b)=>edges.findIndex(e=>e.a===a&&e.b===b);
 const ready=()=>nodes.length>=2&&edges.length>0;
-function hset(t){hintEl.innerHTML=t;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([hintEl]).catch(()=>{})}catch(_){}}}
-function flash(t,keep){hset(t);hintEl.style.color="#d63030";clearTimeout(ftm);if(!keep)ftm=setTimeout(()=>{hintEl.style.color="";hset(HINT[mode])},3800)}
+let curMsg="";
+const WMSG="Enter a real number as the weight (0 removes the communication).",NMSG="Negative weights are not allowed.";
+function hset(t){curMsg=t;hintEl.innerHTML=t;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([hintEl]).catch(()=>{})}catch(_){}}}
+function flash(t,keep){hset(t);hintEl.style.color="#d63030";clearTimeout(ftm);if(!keep)ftm=setTimeout(()=>{if(curMsg===t){hintEl.style.color="";hset(HINT[mode])}},4000)}
+function info(t){hset(t);hintEl.style.color="";clearTimeout(ftm);ftm=setTimeout(()=>{if(curMsg===t)hset(HINT[mode])},4000)}
 function setHint(t){clearTimeout(ftm);hintEl.style.color="";hset(t)}
+const nz=v=>{const t=v.trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)?String(+t):v.trim()};
 /* the steps of the algorithm, computed in advance */
 function build(){const n=nodes.length,out=nodes.map(()=>[]);edges.forEach((e,k)=>out[e.a].push(k));out.forEach(l=>l.sort((p,q2)=>edges[p].b-edges[q2].b));
 const d=Array(n).fill(INF),pr=Array(n).fill(-1),pe=Array(n).fill(-1),S=Array(n).fill(false),ord=[],st=[];
@@ -2483,7 +2487,8 @@ rightEl.parentElement.classList.remove("dj-empty");rightEl.innerHTML=t+"</tbody>
 msgEl.innerHTML="<b>Step $"+step+"$:</b> "+s.msg;if(!root.hidden){try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([rightEl,msgEl]).catch(()=>{})}catch(_){}}
 root.querySelectorAll(".dj-alg li").forEach(l=>l.classList.toggle("on",+l.dataset.l===s.line))}
 function stop(){clearInterval(timer);timer=0;const b=q('[data-p="play"]');if(b)b.innerHTML="&#9654; Play"}
-function changed(){stop();steps=ready()?build():[];step=0;draw()}
+function changed(){stop();steps=ready()?build():[];step=0;draw();emptyCheck()}
+function emptyCheck(force){const n=nodes.length,was=emptyCheck.n;emptyCheck.n=n;if(n===0){if(!emptyCheck.t&&(force||was>0)){const m0=mode;emptyCheck.t=setTimeout(()=>{emptyCheck.t=0;if(nodes.length===0&&mode===m0){if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");setHint(HINT[mode]);draw()}},4000)}}else{clearTimeout(emptyCheck.t);emptyCheck.t=0}}
 function go(k){step=Math.max(0,Math.min(steps.length-1,k));draw()}
 function start(){const b=q('[data-p="play"]');b.innerHTML="&#9208; Pause";timer=setInterval(()=>{if(step>=steps.length-1){stop();return}go(step+1);if(step>=steps.length-1)stop()},+spSel.value)}
 q('[data-p="next"]').onclick=()=>{stop();go(step+1)};
@@ -2495,29 +2500,48 @@ q('[data-p="play"]').onclick=()=>{if(timer){stop();return}if(step>=steps.length-
 spSel.onchange=()=>{if(timer){stop();start()}};
 /* editing */
 function delNode(i){edges=edges.filter(e=>e.a!==i&&e.b!==i).map(e=>({a:e.a>i?e.a-1:e.a,b:e.b>i?e.b-1:e.b,w:e.w}));nodes.splice(i,1);src=src===i?0:src>i?src-1:src;if(src>=nodes.length)src=0}
-function rmEdge(a,b){let d=false;const k=eIdx(a,b);if(k>=0){edges.splice(k,1);d=true}if(bIn.checked&&a!==b){const k2=eIdx(b,a);if(k2>=0){edges.splice(k2,1);d=true}}return d}
 function addEdge(a,b,w){const f=(x,y)=>{const k=eIdx(x,y);if(k>=0)edges[k].w=w;else edges.push({a:x,b:y,w})};f(a,b);if(bIn.checked&&a!==b)f(b,a)}
 const svgPt=ev=>{const b=svg.getBoundingClientRect();return[(ev.clientX-b.left)*W/b.width,(ev.clientY-b.top)*H/b.height]};
 const nodeAt=(x,y)=>{for(let i=nodes.length-1;i>=0;i--)if(Math.hypot(nodes[i].x-x,nodes[i].y-y)<=R+5)return i;return-1};
 const clamp=(x,y)=>[Math.max(R+8,Math.min(W-R-8,x)),Math.max(R+40,Math.min(H-R-22,y))];
 svg.addEventListener("pointerdown",ev=>{const[x,y]=svgPt(ev),i=nodeAt(x,y);
 if(mode==="node"){if(i>=0){drag={i,mv:false,dx:x-nodes[i].x,dy:y-nodes[i].y};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
-else if(nodes.length>=MAXN)flash("At most $"+MAXN+"$ agents.");
-else{const[cx,cy]=clamp(x,y);nodes.push({x:cx,y:cy});if(nodes.length===1)src=0;changed()}return}
+else if(nodes.length>=MAXN)flash("At most $"+MAXN+"$ agents are allowed. Use Delete agent to remove one first.");
+else{const[cx,cy]=clamp(x,y);nodes.push({x:cx,y:cy});if(nodes.length===1)src=0;changed();info("Added agent "+LT(nodes.length-1)+". Click empty space to add more, or drag an agent to move it.")}return}
 if(i<0){if(pend!==null){pend=null;setHint(HINT[mode]);draw()}return}
 if(mode==="lead"){src=i;changed();return}
-if(mode==="del"){delNode(i);pend=null;changed();return}
-if(pend===null){pend=i;setHint("Now click the target agent"+(mode==="edge"?" of the new communication":" of the communication to delete")+" from "+LT(i)+" (click "+LT(i)+" again for a self-communication"+(mode==="deled"?"; the loop is deleted":"")+").");draw();return}
-const a=pend;pend=null;
-if(mode==="edge"){const w=parseW(wIn.value);if(w===null||w<0||w>1e6){flash(w!==null&&w<0?"Negative weights are not allowed.":"Enter a positive number as the weight (0 removes the communication).");draw();return}if(w===0){if(!rmEdge(a,i))flash("There is no such communication to remove.");else setHint(HINT[mode]);changed();return}addEdge(a,i,w);setHint(HINT[mode]);changed()}
-else{if(!rmEdge(a,i))flash("There is no such communication.");else setHint(HINT[mode]);changed()}});
+if(mode==="del"){const k=LT(i),wasLead=i===src;delNode(i);pend=null;changed();info("Deleted agent "+k+" with its communications. The other agents were renumbered."+(wasLead&&nodes.length?" The leader was deleted; after renumbering, agent "+LT(0)+" is the new leader.":""));return}
+if(pend===null){pend=i;setHint("Agent "+LT(i)+" is the source. Now click the agent that receives the communication.");draw();return}
+const a=pend,B=LT(i),A=LT(a);pend=null;
+const has=(p,q)=>eIdx(p,q)>=0,del1=(p,q)=>{const k=eIdx(p,q);if(k>=0)edges.splice(k,1)};
+if(mode==="edge"){const w=parseW(wIn.value);
+if(w===null){wIn.classList.add("bad");flash(WMSG);draw();return}
+if(w<0){wIn.classList.add("bad");flash(NMSG);draw();return}
+if(w>1e6){flash("The weight must not exceed $10^6$.");draw();return}
+wIn.classList.remove("bad");
+const had=has(a,i),had2=has(i,a),both=bIn.checked&&a!==i,AB=A+" to agent "+B,s0=fmt(w),oldw=had?edges[eIdx(a,i)].w:null;
+if(w===0){del1(a,i);if(both)del1(i,a);
+if(both)(had||had2?info:flash)(had&&had2?"Removed the communications from agent "+AB+" and from agent "+B+" to agent "+A+".":had?"Removed the communication from agent "+AB+". There is no communication from agent "+B+" to agent "+A+".":had2?"Removed the communication from agent "+B+" to agent "+A+". There is no communication from agent "+AB+".":"There is no communication from agent "+AB+", and there is no communication from agent "+B+" to agent "+A+".");
+else(had?info:flash)(had?"Removed the communication from agent "+AB+".":"There is no communication from agent "+AB+".")}
+else{addEdge(a,i,w);info((had?(oldw===w?"The communication from agent "+AB+" already has weight $"+s0+"$.":"Changed the weight of the communication from agent "+AB+" to $"+s0+"$."):"Added a communication from agent "+AB+" with weight $"+s0+"$"+(a===i?" (a self-loop)":"")+".")+(both?" The same weight was also set from agent "+B+" to agent "+A+".":""))}
+changed();return}
+/* mode === "deled" */
+const e1=has(a,i),e2=has(i,a);
+if(bIn.checked&&a!==i){
+if(e1&&e2){del1(a,i);del1(i,a);changed();info("Deleted the communications from agent "+A+" to agent "+B+" and from agent "+B+" to agent "+A+".")}
+else if(e1||e2){const f=e1?a:i,t=e1?i:a;del1(f,t);changed();info("Deleted the communication from agent "+LT(f)+" to agent "+LT(t)+".")}
+else{draw();flash("There is no communication from agent "+A+" to agent "+B+", and there is no communication from agent "+B+" to agent "+A+".")}}
+else if(e1){del1(a,i);changed();info("Deleted the communication from agent "+A+" to agent "+B+".")}
+else{draw();flash("There is no communication from agent "+A+" to agent "+B+(e2?", but there is one from agent "+B+" to agent "+A+": click agent "+B+" first, then agent "+A+".":"."))}});
 svg.addEventListener("pointermove",ev=>{if(!drag)return;const[x,y]=svgPt(ev),[cx,cy]=clamp(x-drag.dx,y-drag.dy);drag.mv=true;nodes[drag.i].x=cx;nodes[drag.i].y=cy;draw()});
 const dend=()=>{drag=null};svg.addEventListener("pointerup",dend);svg.addEventListener("pointercancel",dend);
-root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="clr"){nodes=[];edges=[];src=0;pend=null;exSel.selectedIndex=0;changed();setHint("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");ftm=setTimeout(()=>{hset(HINT[mode])},4000);return}
-mode=m;pend=null;root.querySelectorAll(".bc-bar [data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m));setHint(HINT[m]);draw()});
-wIn.addEventListener("input",()=>{const w=parseW(wIn.value);wIn.classList.toggle("bad",w===null||w<0);if(w!==null&&w<0)flash("Negative weights are not allowed.",true);else if(w===null&&wIn.value.trim()!=="")flash("Enter a positive number as the weight (0 removes the communication).",true);else setHint(HINT[mode])});
-exSel.onchange=()=>{const a=EX[+exSel.value];if(!a){return}
-nodes=a[1].map(p=>({x:p[0],y:p[1]}));edges=[];a[2].forEach(t=>{edges.push({a:t[0],b:t[1],w:t[2]});if(t[3])edges.push({a:t[1],b:t[0],w:t[2]})});src=a[3];pend=null;changed()};
+const setMode=m=>{mode=m;pend=null;root.querySelectorAll(".bc-bar [data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m))};
+root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="clr"){nodes=[];edges=[];src=0;pend=null;exSel.selectedIndex=0;changed();info("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");emptyCheck(true);return}
+setMode(m);setHint(HINT[m]);draw()});
+wIn.addEventListener("input",()=>{const v=wIn.value.trim(),w=parseW(v);if(v!==""&&w===null){wIn.classList.add("bad");flash(WMSG,true)}else if(w!==null&&w<0){wIn.classList.add("bad");flash(NMSG,true)}else{wIn.classList.remove("bad");if(curMsg===WMSG||curMsg===NMSG)setHint(HINT[mode])}});
+wIn.addEventListener("change",()=>{wIn.value=nz(wIn.value)});
+exSel.onchange=()=>{const k=+exSel.value,a=EX[k];if(exSel.value===""||isNaN(k)||!a){return}
+nodes=a[1].map(p=>({x:p[0],y:p[1]}));edges=[];a[2].forEach(t=>{edges.push({a:t[0],b:t[1],w:t[2]});if(t[3])edges.push({a:t[1],b:t[0],w:t[2]})});src=a[3];pend=null;exSel.selectedIndex=0;changed();info("Loaded the example “"+a[0]+"”. Its weights are preset. You can edit it freely.")};
 setHint(HINT.node);changed();
 })()}catch(e){console.error("[djdemo]",e)}
 </script>
