@@ -1565,7 +1565,7 @@ ea.innerHTML='<span class="dm-aeqa">$\\mathcal{A}=$</span><div class="dm-sc dm-a
 else ea.querySelectorAll("input").forEach(x=>{if(x===document.activeElement)return;x.value=fmt(A[+x.dataset.i][+x.dataset.j]);x.classList.remove("bad")});
 const Lm=A.map((r,i)=>r.map((v,j)=>i==j?r.reduce((s,x)=>s+Math.abs(x),0)-v:-v)),t=Lm.map(r=>r.map(fmt).join(",")).join(";");
 if(el.dataset.sig!==t){el.dataset.sig=t;el.innerHTML='<span class="dm-aeqa">$\\mathcal{L}=$</span><div class="dm-sc dm-amx"><table class="dm-t">'+Lm.map(r=>"<tr>"+r.map(v=>'<td class="dm-ro">'+fmt(v)+"</td>").join("")+"</tr>").join("")+"</table></div>";ty(el)}}
-q(".bc-ea").addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.i===undefined||t.readOnly)return;const s=t.value.trim(),w=s===""?0:parseW(s);if(w===null){if(/^-?\d*\.?$|^-?\d+(\.\d+)?\s*\/\s*\d*\.?$/.test(s)){t.classList.add("bad");return}badEntry();return}t.classList.remove("bad");setEdge(+t.dataset.j,+t.dataset.i,w);update()});
+q(".bc-ea").addEventListener("input",e=>{const t=e.target;if(!t.dataset||t.dataset.i===undefined||t.readOnly)return;const s=t.value.trim(),w=s===""?0:parseW(s);if(w===null){if(/^[+-]?\d*\.?$|^[+-]?\d+(\.\d+)?\s*\/\s*\d*\.?$/.test(s)){t.classList.add("bad");return}badEntry();return}t.classList.remove("bad");setEdge(+t.dataset.j,+t.dataset.i,w);update()});
 const badEntry=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Each entry of the communication topology of the MAS must be a real number.",1);update()};
 const nz=v=>{const t=v.trim();return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)?String(+t):t};
 q(".bc-ea").addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.i!==undefined&&!t.readOnly){if(t.value.trim()===""){t.value="0";t.classList.remove("bad")}else if(parseW(t.value)===null)badEntry();else t.value=nz(t.value)}});
@@ -1623,7 +1623,7 @@ function update(){an=analyse();draw();verdict();if(window.__bcSim)window.__bcSim
 const pt=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const hit=(x,y)=>{for(let k=nodes.length-1;k>=0;k--)if(Math.hypot(nodes[k].x-x,nodes[k].y-y)<=R+3)return k;return -1};
 const setEdge=(j,i,w)=>{edges=edges.filter(e=>!(e[0]==j&&e[1]==i));if(w!==0)edges.push([j,i,w])};
-function parseW(s){s=s.trim();let v;const m=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);if(m)v=+m[1]/+m[2];else if(/^-?\d*\.?\d+$/.test(s))v=+s;else return null;return isFinite(v)?v:null}
+function parseW(s){s=s.trim();let v;const m=s.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);if(m)v=+m[1]/+m[2];else if(/^[+-]?\d*\.?\d+$/.test(s))v=+s;else return null;return isFinite(v)?v:null}
 function delNode(k){nodes.splice(k,1);edges=edges.filter(e=>e[0]!=k&&e[1]!=k).map(e=>[e[0]>k?e[0]-1:e[0],e[1]>k?e[1]-1:e[1],e[2]])}
 const flash=(m,err,keep)=>{hint=m;herr=err?m:"";clearTimeout(flash.t);if(!keep)flash.t=setTimeout(()=>{if(hint===m){hint="";draw()}},4000)};
 const WMSG="Enter a real number as the weight (0 removes the communication).";
@@ -1633,6 +1633,10 @@ if(mode=="del"){if(id>=0){const k=LT(id);delNode(id);flash("Deleted agent "+k+" 
 else if(mode=="deled"){
 if(id<0)sel=-1;
 else if(sel<0){sel=id;hint="Agent "+LT(id)+" is the source. Now click the agent that receives the communication."}
+else if(bIn.checked&&sel!==id){const j=sel,e1=edges.find(e=>e[0]==j&&e[1]==id),e2=edges.find(e=>e[0]==id&&e[1]==j);sel=-1;
+if(e1&&e2){edges=edges.filter(x=>x!==e1&&x!==e2);flash("Deleted the communications from agent "+LT(j)+" to agent "+LT(id)+" and from agent "+LT(id)+" to agent "+LT(j)+".")}
+else if(e1||e2){const a=e1?j:id,b=e1?id:j;edges=edges.filter(x=>x!==(e1||e2));flash("Deleted the communication from agent "+LT(a)+" to agent "+LT(b)+".")}
+else flash("There is no communication from agent "+LT(j)+" to agent "+LT(id)+", and there is no communication from agent "+LT(id)+" to agent "+LT(j)+".",1)}
 else{const j=sel,e=edges.find(e=>e[0]==j&&e[1]==id);
 if(e){edges=edges.filter(x=>x!==e);hint="Deleted the communication from agent "+LT(j)+" to agent "+LT(id)+"."}
 else{const r=edges.some(x=>x[0]==id&&x[1]==j);herr=hint="There is no communication from agent "+LT(j)+" to agent "+LT(id)+(r?", but there is one from agent "+LT(id)+" to agent "+LT(j)+": click agent "+LT(id)+" first, then agent "+LT(j)+".":".")}
@@ -1644,7 +1648,9 @@ else if(sel<0){sel=id;hint="Agent "+LT(id)+" is the source. Now click the agent 
 else if(0){}
 else{const w=parseW(wIn.value);
 if(w===null){flash(WMSG,1);wIn.classList.add("bad")}
-else{wIn.classList.remove("bad");const j=sel,s0=wIn.value.trim(),pe=edges.find(e=>e[0]==j&&e[1]==id),had=!!pe,both=bIn.checked&&j!==id,A_=LT(j)+" to agent "+LT(id);setEdge(j,id,w);if(bIn.checked)setEdge(id,j,w);flash((w===0?(had?"Removed the communication from agent "+A_+".":"There is no communication from agent "+A_+"."):(had?(pe[2]===w?"The communication from agent "+A_+" already has weight $"+s0+"$.":"Changed the weight of the communication from agent "+A_+" to $"+s0+"$."):"Added a communication from agent "+A_+" with weight $"+s0+"$"+(id===j?" (a self-loop)":"")+"."))+(both?" The same weight was also set from agent "+LT(id)+" to agent "+LT(j)+".":""),w===0&&!had)}
+else{wIn.classList.remove("bad");const j=sel,s0=wIn.value.trim(),pe=edges.find(e=>e[0]==j&&e[1]==id),had=!!pe,both=bIn.checked&&j!==id,A_=LT(j)+" to agent "+LT(id),had2=!!edges.find(e=>e[0]==id&&e[1]==j);setEdge(j,id,w);if(bIn.checked)setEdge(id,j,w);
+if(w===0&&both)flash(had&&had2?"Removed the communications from agent "+A_+" and from agent "+LT(id)+" to agent "+LT(j)+".":had?"Removed the communication from agent "+A_+". There is no communication from agent "+LT(id)+" to agent "+LT(j)+".":had2?"Removed the communication from agent "+LT(id)+" to agent "+LT(j)+". There is no communication from agent "+A_+".":"There is no communication from agent "+A_+", and there is no communication from agent "+LT(id)+" to agent "+LT(j)+".",!had&&!had2);
+else flash((w===0?(had?"Removed the communication from agent "+A_+".":"There is no communication from agent "+A_+"."):(had?(pe[2]===w?"The communication from agent "+A_+" already has weight $"+s0+"$.":"Changed the weight of the communication from agent "+A_+" to $"+s0+"$."):"Added a communication from agent "+A_+" with weight $"+s0+"$"+(id===j?" (a self-loop)":"")+"."))+(both?" The same weight was also set from agent "+LT(id)+" to agent "+LT(j)+".":""),w===0&&!had)}
 sel=-1}
 }else if(id<0){
 if(nodes.length>=MAXN)flash("At most $"+MAXN+"$ agents are allowed. Use Delete agent to remove one first.",1);
@@ -1660,8 +1666,9 @@ if(pend.drag){const[x,y]=pt(e),n=nodes[pend.id];n.x=Math.max(R+2,Math.min(W-R-2,
 });
 svg.addEventListener("pointerup",e=>{if(!pend)return;const p=pend;pend=null;if(!p.drag)click(p.id,p.x,p.y)});
 svg.addEventListener("pointercancel",()=>{pend=null});
-root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;sel=-1;hint="";root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));draw()});
-root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";flash("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");update()};
+const setMode=m=>{mode=m;sel=-1;hint="";root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c.dataset.m===m))};
+root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{setMode(b.dataset.m);draw()});
+root.querySelector('[data-a="clr"]').onclick=()=>{nodes=[];edges=[];sel=-1;hint="";{const m="Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.";flash(m);clearTimeout(flash.t);flash.t=setTimeout(()=>{if(hint===m){setMode("node");draw()}},4000)}update()};
 exSel.onchange=()=>{if(exSel.value===""||isNaN(+exSel.value))return;const k=+exSel.value;ex(EX[k]);exSel.selectedIndex=0;flash("Loaded the example “"+EX[k][0]+"”. You can edit it freely.");update()};
 update();
 /* ===== Step 2: exact simulation (matrix exponential), real-line view, time axis ===== */
