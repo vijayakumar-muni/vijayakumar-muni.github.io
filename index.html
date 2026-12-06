@@ -665,6 +665,13 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dm-collapse{display:block;margin:-.55rem 0 1rem;font:500 .8rem Inter,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:16px;padding:.25rem .75rem;cursor:pointer}
 .dm-collapse:hover{border-color:var(--gold)}
 .dm-collapse[hidden]{display:none}
+.dm-save{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .9rem;margin:-.55rem 0 .5rem;font:400 .74rem Inter,sans-serif;color:var(--mute)}
+.dm-save[hidden]{display:none}
+.dm-save-g{display:inline-flex;align-items:center;gap:.3rem}
+.dm-save button{font:500 .72rem Inter,sans-serif;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:12px;padding:.05rem .5rem;cursor:pointer}
+.dm-save button:hover:not(:disabled){border-color:var(--gold);color:var(--ink)}
+.dm-save button:disabled{opacity:.6;cursor:default}
+.dm-save:not([hidden])+.dm-collapse{margin-top:0}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1930,6 +1937,52 @@ h.addEventListener("click",function(){set(p.hidden)});
 h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();set(p.hidden)}});
 if(location.hash&&p.querySelector(location.hash.replace(/[^#\w-]/g,"")))set(true)})})();
 </script>
+<script>
+/* Save drawings and graphs of the demos as high-resolution PNG or vector SVG (one small bar under each demo) */
+(function(){
+var IDS=[["demo","controllability-observability"],["bcdemo","bipartite-consensus"],["lfdemo","leader-following"],["djdemo","dijkstra-shortest-path"],["lrdemo","linear-regression"],["lgdemo","logistic-regression"]];
+var PROPS=["fill","fill-opacity","fill-rule","stroke","stroke-width","stroke-opacity","stroke-linecap","stroke-linejoin","stroke-miterlimit","stroke-dasharray","stroke-dashoffset","opacity","font-family","font-size","font-weight","font-style","letter-spacing","text-anchor","dominant-baseline","paint-order","stop-color","stop-opacity","filter","mix-blend-mode"];
+var fcache={},rcache=null;
+function famOf(v){return String(v||"").split(",")[0].replace(/["']/g,"").trim()}
+function nameOf(s,id){var c=s.getAttribute("class")||"";if(/\bbc-sp\b/.test(c))return["State graph","state-graph"];if(/\bbc-tl\b/.test(c))return["Time axis","time-axis"];if(id==="lrdemo"||id==="lgdemo")return["Plot","plot"];return["Network drawing","network"]}
+function panels(r){var o=[];if(!r||r.hidden)return o;[].forEach.call(r.querySelectorAll("svg"),function(s){if(!s.getAttribute("viewBox")||s.closest("[hidden]"))return;var b=s.getBoundingClientRect();if(b.width<120||b.height<50)return;o.push(s)});return o}
+function b64(url){if(fcache[url])return fcache[url];return fcache[url]=fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()}).then(function(b){return new Promise(function(ok,no){var f=new FileReader();f.onload=function(){ok(f.result)};f.onerror=no;f.readAsDataURL(b)})})}
+function parseFaces(txt,base,out){var re=/@font-face\s*\{([^}]*)\}/g,m;while((m=re.exec(txt))){var b=m[1],g=function(k){var x=b.match(new RegExp(k+"\\s*:\\s*([^;]+)"));return x?x[1].trim():""};var u=null,all=b.match(/url\(\s*["']?([^"')]+)["']?\s*\)(?:\s*format\(\s*["']?([\w-]+))?/g)||[];all.forEach(function(t){var q=t.match(/url\(\s*["']?([^"')]+)["']?/)[1];if(!u||/woff2/.test(t))u=q});if(!u)continue;try{u=new URL(u,base).href}catch(e){continue}out.push({fam:famOf(g("font-family")),w:g("font-weight")||"400",st:g("font-style")||"normal",ur:g("unicode-range"),url:u})}}
+function allFaces(){if(rcache)return rcache;var out=[],jobs=[];[].forEach.call(document.styleSheets,function(sh){var txt=null;try{txt=[].map.call(sh.cssRules,function(r){return r.type===5?r.cssText:""}).join("\n")}catch(e){if(sh.href&&/fonts\.googleapis\.com/.test(sh.href))jobs.push(fetch(sh.href).then(function(r){return r.text()}).then(function(t){parseFaces(t,sh.href,out)}).catch(function(){}))}
+if(txt)parseFaces(txt,sh.href||document.baseURI,out)});return rcache=Promise.all(jobs).then(function(){return out})}
+function pick(fs,fam,w,st){var c=fs.filter(function(f){return f.fam===fam&&(f.st||"normal")===st});if(!c.length)c=fs.filter(function(f){return f.fam===fam});if(!c.length)return null;var lat=c.filter(function(f){return !f.ur||/U\+0000/i.test(f.ur)});if(lat.length)c=lat;var n=+w||400,exact=c.filter(function(f){var p=f.w.split(/\s+/).map(Number);return p.length>1?n>=p[0]&&n<=p[1]:p[0]===n});return (exact[0]||c[0])}
+function nonEmpty(v){return v!==""&&v!=null}
+function inlineStyles(live,cl,used,doc){var a=[live].concat([].slice.call(live.querySelectorAll("*"))),b=[cl].concat([].slice.call(cl.querySelectorAll("*")));
+for(var i=1;i<a.length;i++){var cs=getComputedStyle(a[i]),css=[];
+PROPS.forEach(function(p){var v=cs.getPropertyValue(p);if(!nonEmpty(v))return;if(p==="opacity"&&v==="1")return;if((p==="filter"||p==="mix-blend-mode")&&(v==="none"||v==="normal"))return;if(p==="stroke-dasharray"&&v==="none")return;css.push(p+":"+v)});
+var tr=cs.getPropertyValue("transform");if(tr&&tr!=="none"){css.push("transform:"+tr);css.push("transform-origin:"+cs.getPropertyValue("transform-origin"));css.push("transform-box:"+(cs.getPropertyValue("transform-box")||"view-box"))}
+if(cs.getPropertyValue("display")==="none")css.push("display:none");if(cs.getPropertyValue("visibility")==="hidden")css.push("visibility:hidden");
+if(a[i].tagName.toLowerCase()==="text"||a[i].tagName.toLowerCase()==="tspan"){used[famOf(cs.getPropertyValue("font-family"))+"|"+cs.getPropertyValue("font-weight")+"|"+cs.getPropertyValue("font-style")]=1}
+b[i].setAttribute("style",css.join(";"));b[i].removeAttribute("class")}}
+function build(s,id){var vb=s.getAttribute("viewBox").trim().split(/[\s,]+/).map(Number),W=vb[2],H=vb[3],cl=s.cloneNode(true),used={},bg="#ffffff";
+var d=document.documentElement,old=d.getAttribute("data-theme");d.setAttribute("data-theme","light");
+try{inlineStyles(s,cl,used);var c=getComputedStyle(s).backgroundColor;if(c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c))bg=c}finally{if(old===null)d.removeAttribute("data-theme");else d.setAttribute("data-theme",old)}
+cl.removeAttribute("class");cl.removeAttribute("style");cl.removeAttribute("role");cl.removeAttribute("tabindex");
+cl.setAttribute("xmlns","http://www.w3.org/2000/svg");cl.setAttribute("xmlns:xlink","http://www.w3.org/1999/xlink");cl.setAttribute("width",W);cl.setAttribute("height",H);
+var rect=document.createElementNS("http://www.w3.org/2000/svg","rect");rect.setAttribute("x",vb[0]);rect.setAttribute("y",vb[1]);rect.setAttribute("width",W);rect.setAttribute("height",H);rect.setAttribute("fill",bg);cl.insertBefore(rect,cl.firstChild);
+return allFaces().then(function(fs){var seen={},jobs=[];Object.keys(used).forEach(function(k){var p=k.split("|"),f=pick(fs,p[0],p[1],p[2]);if(!f)return;var key=f.url+"|"+p[1]+"|"+p[2];if(seen[key])return;seen[key]=1;jobs.push(b64(f.url).then(function(u){return'@font-face{font-family:"'+p[0]+'";font-weight:'+p[1]+';font-style:'+p[2]+';src:url('+u+')}'}).catch(function(){return""}))});
+return Promise.all(jobs)}).then(function(faces){var st=document.createElementNS("http://www.w3.org/2000/svg","style");st.textContent=faces.join("\n");cl.insertBefore(st,cl.firstChild);
+return{svg:'<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(cl),W:W,H:H}})}
+function save(blob,name){var a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1500)}
+function toPng(o){var sc=Math.max(2,Math.min(6,Math.ceil(2400/o.W)));while(o.W*sc*o.H*sc>3.6e7&&sc>1)sc--;
+var url=URL.createObjectURL(new Blob([o.svg],{type:"image/svg+xml;charset=utf-8"})),img=new Image();
+return new Promise(function(ok,no){img.onload=ok;img.onerror=no;img.src=url}).then(function(){return new Promise(function(r){setTimeout(r,80)})}).then(function(){var c=document.createElement("canvas");c.width=Math.round(o.W*sc);c.height=Math.round(o.H*sc);var x=c.getContext("2d");
+function paint(){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height)}paint();
+return new Promise(function(r){setTimeout(r,80)}).then(function(){paint();return new Promise(function(ok,no){c.toBlob(function(b){b?ok(b):no(new Error("toBlob"))},"image/png")})})}).then(function(b){URL.revokeObjectURL(url);return b},function(e){URL.revokeObjectURL(url);throw e})}
+function mk(id,slug){var r=document.getElementById(id);if(!r)return;var bar=document.createElement("div");bar.className="dm-save";bar.hidden=true;r.parentNode.insertBefore(bar,r.nextSibling);
+function refresh(){var r2=document.getElementById(id),ps=panels(r2),cnt={},nm=ps.map(function(s){var n=nameOf(s,id);cnt[n[0]]=(cnt[n[0]]||0)+1;return[n[0]+(cnt[n[0]]>1?" "+cnt[n[0]]:""),n[1]+(cnt[n[0]]>1?"-"+cnt[n[0]]:"")]}),sig=nm.map(function(n){return n[0]}).join("|");
+if(!ps.length){bar.hidden=true;return}bar.hidden=false;if(bar.dataset.sig===sig)return;bar.dataset.sig=sig;
+bar.innerHTML='<span class="dm-save-t">Save image:</span>'+nm.map(function(n,i){return'<span class="dm-save-g"><span class="dm-save-n">'+n[0]+'</span><button type="button" data-i="'+i+'" data-f="png" aria-label="Save '+n[0]+' as PNG">PNG</button><button type="button" data-i="'+i+'" data-f="svg" aria-label="Save '+n[0]+' as SVG">SVG</button></span>'}).join("")}
+bar.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;var r2=document.getElementById(id),ps=panels(r2),s=ps[+b.dataset.i];if(!s)return;var n=nameOf(s,id),f=b.dataset.f,t=b.textContent;b.disabled=true;b.textContent="…";
+build(s,id).then(function(o){var base=slug+"-"+n[1];if(f==="svg")save(new Blob([o.svg],{type:"image/svg+xml"}),base+".svg");else return toPng(o).then(function(bl){save(bl,base+".png")})}).catch(function(err){try{console.error("[save-image]",err)}catch(_){}b.textContent="Failed";setTimeout(function(){b.textContent=t;b.disabled=false},1800);b.dataset.fail="1"}).then(function(){if(!b.dataset.fail){b.textContent=t;b.disabled=false}else delete b.dataset.fail})});
+setInterval(function(){if(!document.hidden)refresh()},500);refresh()}
+IDS.forEach(function(p){mk(p[0],p[1])})})();
+</script>   
 <template id="lf-mtpl"><div class="bc-p">
 <p class="bc-d">$N$: The number of agents in the MAS; $\boldsymbol{x}_i(t)\in\mathbb{R}^n$: The state of agent $i$ at time $t$; Communication topology of the MAS: Time-invariant; $N-1$: The number of followers; $\boldsymbol{x}_F(t)\in\mathbb{R}^{n(N-1)}$: The stacked states of all followers at time $t$; Single leader with a prescribed, continuously differentiable state $\boldsymbol{x}_L(t)\in\mathbb{R}^n$ (it may move in any way), having ignored all incoming communications.</p>
 <p class="bc-d">Question: Under what condition(s) do the followers converge or follow the leader, and to what, if their dynamics is $\dot{\boldsymbol{x}}_F(t)=-(\mathcal{L}_{FF}\otimes\mathbf{I}_n)\boldsymbol{x}_F(t)-(\mathcal{L}_{FL}\otimes\mathbf{I}_n)\boldsymbol{x}_L(t)$, where $\mathcal{L}_{FF}$ and $\mathcal{L}_{FL}$ are the sub-matrices of $\mathcal{L}$ whose rows are the followers and whose columns are the followers and the leader, respectively?</p>
