@@ -3240,6 +3240,7 @@ h+='<g clip-path="url(#lgClipP)">';vp().forEach(p=>{h+=shape(p.c,X(p.x),Y(p.c===
 if(!vp().length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to add data points</text>';
 svg.innerHTML=h}
 function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}}
+const PM=a=>{const g=a.some(v=>r4(v)<0);return a.map(v=>(g&&!(r4(v)<0)?"\\phantom{-}":"")+M(v))};
 const NT=c=>"\\text{"+NM[c]+"}";
 const CT=c=>"\\text{Category-"+(c+1)+"}";
 function lin(b0,b1,v){const a=r4(b0),b=r4(b1);let s="";if(a!==0||b===0)s+=M(a);if(b!==0){const m=Math.abs(b)===1?"":String(Math.abs(b));s+=(s===""?(b<0?"{-}":""):(b<0?"-":"+"))+m+"\\,"+v}return s}
@@ -3258,8 +3259,8 @@ h+='<p class="lr-p">The coefficients are determined by maximum likelihood, that 
 h+='<p class="lr-p">Newton&ndash;Raphson, started from $'+bs+'=\\mathbf{0}$, '+(f.status==="ok"?'converges after '+(f.its.length-1)+' iterations (table below) to':'does not converge:')+'</p>';
 if(f.status==="ok"){
 const B=f.B;
-if(K===2)h+='$$'+bs+'=\\begin{bmatrix}'+M(B[0][0])+'\\\\'+M(B[0][1])+'\\end{bmatrix},$$thus giving the fitted probability$$\\mathcal{P}('+NT(0)+')=\\frac{1}{1+\\mathrm{e}^{'+lin(-B[0][0],-B[0][1],"x")+'}}$$';
-else{h+='$$\\begin{bmatrix}\\beta_{10}&\\beta_{11}\\\\'+(K>2?'\\beta_{20}&\\beta_{21}':'')+(K>3?'\\\\\\beta_{30}&\\beta_{31}':'')+'\\end{bmatrix}=\\begin{bmatrix}'+B.map(r=>M(r[0])+'&'+M(r[1])).join('\\\\')+'\\end{bmatrix},$$thus giving the fitted probabilities$$\\begin{aligned}';
+if(K===2)h+='$$'+bs+'=\\begin{bmatrix}'+PM([B[0][0],B[0][1]]).join('\\\\')+'\\end{bmatrix},$$thus giving the fitted probability$$\\mathcal{P}('+NT(0)+')=\\frac{1}{1+\\mathrm{e}^{'+lin(-B[0][0],-B[0][1],"x")+'}}$$';
+else{h+='$$\\begin{bmatrix}\\beta_{10}&\\beta_{11}\\\\'+(K>2?'\\beta_{20}&\\beta_{21}':'')+(K>3?'\\\\\\beta_{30}&\\beta_{31}':'')+'\\end{bmatrix}=\\begin{bmatrix}'+B.map((r,i)=>PM(B.map(q=>q[0]))[i]+'&'+PM(B.map(q=>q[1]))[i]).join('\\\\')+'\\end{bmatrix},$$thus giving the fitted probabilities$$\\begin{aligned}';
 for(let k=0;k<K-1;k++)h+='\\eta_'+(k+1)+'&='+lin(B[k][0],B[k][1],"x")+'\\\\';
 h+='\\end{aligned}$$$$\\mathcal{P}('+"\\text{Category-}k"+')=\\frac{\\mathrm{e}^{\\eta_k}}{1+'+[...Array(K-1).keys()].map(k=>'\\mathrm{e}^{\\eta_'+(k+1)+'}').join('+')+'},\\quad\\mathcal{P}('+NT(ref)+')=\\frac{1}{1+'+[...Array(K-1).keys()].map(k=>'\\mathrm{e}^{\\eta_'+(k+1)+'}').join('+')+'}.$$'}
 h+='<p class="lr-p">The maximum of the $\\ln$-likelihood is $\\ell='+M(f.ll)+'$.</p>'+iterTable(f)}
