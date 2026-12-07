@@ -3239,7 +3239,7 @@ function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)Mat
 const NT=c=>"\\text{"+NM[c]+"}";
 const CT=c=>"\\text{Category-"+(c+1)+"}";
 function lin(b0,b1,v){const a=r4(b0),b=r4(b1);let s="";if(a!==0||b===0)s+=M(a);if(b!==0){const m=Math.abs(b)===1?"":String(Math.abs(b));s+=(s===""?(b<0?"{-}":""):(b<0?"-":"+"))+m+"\\,"+v}return s}
-function iterTable(f){let h='<div class="lg-itw"><table class="lg-it"><thead><tr><th>k</th><th>ln-likelihood</th>';for(let k=1;k<f.K;k++)h+='<th>&beta;<sub>'+k+'0</sub></th><th>&beta;<sub>'+k+'1</sub></th>';h+='</tr></thead><tbody>';
+function iterTable(f){let h='<div class="lg-itw"><table class="lg-it"><thead><tr><th>k</th><th>$\\ln$-likelihood</th>';for(let k=1;k<f.K;k++)h+='<th>&beta;<sub>'+k+'0</sub></th><th>&beta;<sub>'+k+'1</sub></th>';h+='</tr></thead><tbody>';
 f.its.forEach((s,i)=>{h+='<tr><td>'+i+'</td><td>'+fx(s.ll)+'</td>';for(let k=0;k<f.K-1;k++)h+='<td>'+fx(s.B[k][0])+'</td><td>'+fx(s.B[k][1])+'</td>';h+='</tr>'});return h+'</tbody></table></div>'}
 const fx=v=>{if(!Number.isFinite(v))return"–";const t=Math.abs(v)>=1e5?v.toExponential(3):v.toFixed(Math.abs(v)<1e-4&&v!==0?8:6);return t.replace("-","−")};
 function panel(){const f=fit();let h;
@@ -3258,17 +3258,17 @@ if(K===2)h+='$$'+bs+'=\\begin{bmatrix}'+M(B[0][0])+'\\\\'+M(B[0][1])+'\\end{bmat
 else{h+='$$\\begin{bmatrix}\\beta_{10}&\\beta_{11}\\\\'+(K>2?'\\beta_{20}&\\beta_{21}':'')+(K>3?'\\\\\\beta_{30}&\\beta_{31}':'')+'\\end{bmatrix}=\\begin{bmatrix}'+B.map(r=>M(r[0])+'&'+M(r[1])).join('\\\\')+'\\end{bmatrix},$$thus giving the fitted probabilities$$\\begin{aligned}';
 for(let k=0;k<K-1;k++)h+='\\eta_'+(k+1)+'&='+lin(B[k][0],B[k][1],"x")+'\\\\';
 h+='\\end{aligned}$$$$\\mathcal{P}('+"\\text{Category-}k"+')=\\frac{\\mathrm{e}^{\\eta_k}}{1+'+[...Array(K-1).keys()].map(k=>'\\mathrm{e}^{\\eta_'+(k+1)+'}').join('+')+'},\\quad\\mathcal{P}('+NT(ref)+')=\\frac{1}{1+'+[...Array(K-1).keys()].map(k=>'\\mathrm{e}^{\\eta_'+(k+1)+'}').join('+')+'}.$$'}
-h+='<p class="lr-p">The maximum of the ln-likelihood is $\\ell='+M(f.ll)+'$.</p>'+iterTable(f)}
+h+='<p class="lr-p">The maximum of the $\\ln$-likelihood is $\\ell='+M(f.ll)+'$.</p>'+iterTable(f)}
 else{h+='<p class="lr-p">The data points of different categories can be separated by thresholds in $x$, so the likelihood keeps increasing as the coefficients grow without bound and <b>no finite maximum-likelihood estimate exists</b>. After '+(f.its.length-1)+' iterations the coefficients are still growing (the largest is '+fx(Math.max(...f.B.map(r=>Math.max(Math.abs(r[0]),Math.abs(r[1])))))+'), and the curves drawn are that iterate, which only approaches step functions. They are not the answer.</p>'}}
 rightEl.innerHTML=h;tex(rightEl)}
 /* controls built from the current categories */
 function ctl(){hintK.textContent=KM();let h='';for(let c=0;c<K;c++)h+='<button type="button" data-b="'+c+'" class="'+(mode==="add"&&brush===c?"on":"")+'">'+icon(c)+' '+NM[c]+'</button>';
-h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"><option>Examples</option>'+EX.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join("")+'</select><button type="button" data-a="clr">Clear</button>';barEl.innerHTML=h;
+h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"><option>Examples…</option>'+EX.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join("")+'</select><button type="button" data-a="clr">Clear</button>';barEl.innerHTML=h;
 let g="";for(let c=0;c<K;c++)g+='<button type="button" data-f="'+c+'" class="'+(foc===c?"on":"")+'">'+NM[c]+'</button>';fbEl.innerHTML=g;
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
-let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span><i class="lg-k"></i>fitted probability</span>';lgEl.innerHTML=l;
+let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span><i class="lg-k"></i>Fitted probability</span>';lgEl.innerHTML=l;
 const hkey=K+"|"+NM.slice(0,K).join("|");
-if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (observation)</th><th>$x_i$ (regressor-1)</th><th>category</th>';for(let c=0;c<K;c++)t+='<th class="r">fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
+if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (Observation)</th><th>$x_i$ (Regressor-1)</th><th>Category</th>';for(let c=0;c<K;c++)t+='<th class="r">Fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>Most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
 const ykey=foc+"|"+hkey;if(ykey!==yKey){yKey=ykey;ylab.innerHTML="$\\mathcal{P}("+CT(foc)+")$";tex(ylab)}}
 function tb(){let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input class="lr-in" data-i="'+i+'" inputmode="decimal" aria-label="x of observation '+(i+1)+'"></td><td><select class="lr-in lg-sel" data-i="'+i+'" aria-label="category of observation '+(i+1)+'">'+NM.slice(0,K).map((n,c)=>'<option value="'+c+'"'+(p.c===c?" selected":"")+'>'+n+'</option>').join("")+'</select></td>'+NM.slice(0,K).map(()=>'<td class="r lg-pf"></td>').join("")+'<td class="lg-mp"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
 body.innerHTML=h;tw.hidden=!pts.length;if(thDirty&&!tw.hidden){thDirty=false;tex(thead)}sync()}
