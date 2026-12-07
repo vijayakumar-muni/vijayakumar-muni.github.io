@@ -688,6 +688,20 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .dm-save button:hover:not(:disabled){border-color:var(--gold);color:var(--ink)}
 .dm-save button:disabled{opacity:.6;cursor:default}
 .dm-save:not([hidden])+.dm-collapse{margin-top:0}
+@font-face{font-family:LRN;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/fonts/KaTeX_Main-Regular.woff2) format("woff2");font-display:swap}
+body #demo .dm-w,body #bcdemo .bc-w,body #lfdemo .bc-w,body #djdemo .bc-w,body #demo .dm-amx input,body #demo .dm-amx td.dm-ro,body #bcdemo .dm-amx input,body #bcdemo .dm-amx td.dm-ro,body #bcdemo .bc-init input,body #lfdemo .dm-amx input,body #lfdemo .dm-amx td.dm-ro,body #lfdemo .bc-init input,body #lfdemo .lf-mp{font-family:LRN,MJXTEX,"Times New Roman",serif;font-size:15px}
+body #demo .dm-amx input{line-height:16px}
+body #demo .dm-amx td.dm-ro{line-height:21.7px}
+body #demo .dm-amx input.dm-np,body #demo .dm-amx td.dm-ro.dm-np{text-indent:.333em}
+body #demo .dm-svg .dm-l{font-family:LRN,MJXTEX,"Times New Roman",serif;font-size:14px}
+body #lrdemo .lr-in,body #lrdemo .lr-tb td,body #lrdemo .lr-kn,body #lrdemo .lr-tip{font-family:LRN,MJXTEX,"Times New Roman",serif}
+body #lrdemo .lr-tb .lr-in{line-height:1.2;padding:.1rem .35rem}
+body #lrdemo .lr-tb td{line-height:1.3;padding-top:.15rem;padding-bottom:.15rem}
+body #lgdemo .lr-in,body #lgdemo .lg-tb td:first-child,body #lgdemo .lg-tb td.r,body #lgdemo .lg-it td{font-family:LRN,MJXTEX,"Times New Roman",serif}
+body #lgdemo .lr-tt{font:400 11px LRN,MJXTEX,"Times New Roman",serif}
+body #lgdemo .lg-tb .lr-in,body #lgdemo .lg-tb td:first-child,body #lgdemo .lg-tb td.r{font-size:.95rem;line-height:1.2}
+body #lgdemo .lg-tb .lr-in{padding:.1rem .35rem}
+body #lgdemo .lg-it td{font-size:.86rem}   
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
