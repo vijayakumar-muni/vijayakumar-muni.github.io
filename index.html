@@ -326,7 +326,6 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .bc-xm{color:var(--mute);font-size:.82rem}
 #demo .dm-n text,#bcdemo .bc-n text{font-family:MJXTEX,"Latin Modern Math","STIX Two Math","Cambria Math","Times New Roman",serif!important;font-size:17px!important;dominant-baseline:alphabetic!important;transform:translateY(5.6px)}
 @media(min-width:701px){.dm-lab:not(.dm-aeq){text-align:justify}}
-#demo p,#demo li,#demo .dm-lab,#demo .dm-cap,#bcdemo p,#bcdemo li,#bcdemo .dm-lab,#lfdemo p,#lfdemo li,#lfdemo .dm-lab{text-align:left}
 .dm-ol{margin:.5rem 0 .6rem;padding:0;list-style:none;counter-reset:dmol}
 .dm-ol>li{margin:.6rem 0;padding-left:1.62em;position:relative;counter-increment:dmol}
 .dm-ol>li::before{content:counter(dmol) ".";position:absolute;left:0;top:0;font-weight:600;font-variant-numeric:tabular-nums}
@@ -598,7 +597,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .sub.fold::before{content:"\25B8";display:inline-block;width:1.1em;color:var(--gold);vertical-align:middle;transition:transform .15s}
 .sub.fold[aria-expanded="true"]::before{transform:rotate(90deg)}
 #demo[hidden],#bcdemo[hidden]{display:none!important}
-#lfdemo .bc-lg,#bcdemo .bc-lg{display:grid;grid-auto-flow:column;justify-content:end;align-items:center;gap:.2rem 1.1rem;max-width:70%;max-height:none;font-size:.76rem;color:var(--mute)}
+#lfdemo .bc-lg,#bcdemo .bc-lg{display:grid;grid-auto-flow:column;justify-content:end;align-items:center;gap:.2rem .9rem;padding-left:2px;max-width:70%;max-height:none;font-size:.76rem;color:var(--mute)}
 #lfdemo .bc-lgi,#bcdemo .bc-lgi{justify-content:flex-start;white-space:nowrap}
 #bcdemo .bc-lgi svg{width:24px}
 #bcdemo .bc-lgi mjx-container{font-size:100%!important}  
@@ -654,7 +653,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 @media(prefers-color-scheme:dark){#lfdemo .lf-cc a{color:#fff}}
 @media(max-width:640px){#lfdemo .lf-cr{grid-template-columns:minmax(0,1fr);gap:.4rem}#lfdemo .lf-bw{display:none}#lfdemo .lf-cc{text-align:left}}
 #lfdemo .lf-nt{display:block;margin-top:.35rem;font-size:.85rem;color:var(--mute)}
-#lfdemo .bc-lg{display:grid;grid-auto-flow:column;justify-content:end;align-items:center;gap:.2rem 1.1rem;max-width:70%;max-height:none;font-size:.76rem;color:var(--mute)}
+#lfdemo .bc-lg{display:grid;grid-auto-flow:column;justify-content:end;align-items:center;gap:.2rem .9rem;padding-left:2px;max-width:70%;max-height:none;font-size:.76rem;color:var(--mute)}
 #lfdemo .bc-lgi{justify-content:flex-start;white-space:nowrap}
 #lfdemo .bc-lgi svg{width:24px}
 #lfdemo .bc-lgi mjx-container{font-size:100%!important}
