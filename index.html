@@ -3336,20 +3336,20 @@ function wrap(r){
     var p=n.parentElement;return p&&!p.closest(SKIP)&&p.textContent.indexOf("$")<0&&!(p.closest("#demo button")&&!/^\d+(\.\d+)?$/.test(n.nodeValue.trim()))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),L=[],n;
   while(n=w.nextNode())L.push(n);
   L.forEach(function(n){
+    if(!n.parentNode)return;
+    try{
     var s=n.nodeValue,m,i=0,f=document.createDocumentFragment();RE.lastIndex=0;
     while(m=RE.exec(s)){
       if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));
       var e=document.createElement("span");e.className="nm";e.textContent=m[0];f.appendChild(e);i=m.index+m[0].length}
     if(!i)return;
     if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));
-    n.parentNode.replaceChild(f,n)})
+    n.parentNode.replaceChild(f,n)}catch(e){}})
 }
-IDS.forEach(function(id){
-  var r=document.getElementById(id);if(!r)return;
-  var t=0;function go(){t=0;wrap(r)}
-  new MutationObserver(function(){if(!t)t=requestAnimationFrame(go)}).observe(r,{childList:true,subtree:true,characterData:true});
-  go()
-})
+var t=0;
+function go(){t=0;IDS.forEach(function(id){var r=document.getElementById(id);if(r)wrap(r)})}
+new MutationObserver(function(){if(!t)t=requestAnimationFrame(go)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+go()
 })();
 </script>
 </body>
