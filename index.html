@@ -2792,7 +2792,7 @@ svg.innerHTML=h}
 const abm=h=>h.replace(/\\begin\{bmatrix\}((?:(?!\\end\{bmatrix\})[^])*)\\end\{bmatrix\}\^\\intercal/g,(m,b)=>{const R=b.split("\\\\").map(r=>r.split("&amp;"));if(R[0].length<=6)return m;return"\\begin{bmatrix}"+R.map(r=>r.slice(0,4).concat("\\cdots",r.slice(-1)).join("&amp;")).join("\\\\")+"\\end{bmatrix}^\\intercal"});
 let SA=false;
 const lrWide=h=>{const m=/\\begin\{bmatrix\}((?:(?!\\end\{bmatrix\})[^])*)\\end\{bmatrix\}\^\\intercal/.exec(h);return!!m&&m[1].split("\\\\")[0].split("&amp;").length>6};
-function lrAb(el){const f=el.__f;el.innerHTML=(lrWide(f)?'<div class="lr-abw"><span>'+(SA?"All columns of \\mathbf{X}$ and $\\boldsymbol{y}$ are shown (scroll sideways inside the equation).":"The long matrices $\\mathbf{X}$ and $\\boldsymbol{y}$ are shown abbreviated.")+'</span><button type="button" class="lr-ab">'+(SA?"Show fewer columns":"Show all columns")+'</button></div>':"")+(SA?f:abm(f));el.__r=el.innerHTML}
+function lrAb(el){const f=el.__f;el.innerHTML=(lrWide(f)?'<div class="lr-abw"><span>'+(SA?"All columns of $\\mathbf{X}$ and $\\boldsymbol{y}$ are shown (scroll sideways inside the equation).":"The long matrices $\\mathbf{X}$ and $\\boldsymbol{y}$ are shown abbreviated.")+'</span><button type="button" class="lr-ab">'+(SA?"Show fewer columns":"Show all columns")+'</button></div>':"")+(SA?f:abm(f));el.__r=el.innerHTML}
 root.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".lr-ab");if(!b)return;const el=b.closest(".lr-ri");if(!el||!el.__f)return;SA=!SA;lrAb(el);tex(el,1)});
 function tex(el,again){try{if(!again&&el.innerHTML!==el.__r&&el.innerHTML.indexOf("bmatrix")>=0){el.__f=el.innerHTML;lrAb(el)}if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).then(()=>{let any=false;el.querySelectorAll(".lr-eqb").forEach(d=>{const m=d.querySelector("mjx-container");if(m&&m.scrollWidth>m.clientWidth+1){d.innerHTML="$$"+EQV[+d.dataset.i]+"$$";any=true}});return any?MathJax.typesetPromise([el]):0}).catch(()=>{})}catch(_){}}
 let EQV=[];function eqb(one,al){if(!al)return"$$"+one+"$$";EQV.push(al);return'<div class="lr-eqb" data-i="'+(EQV.length-1)+'">$$'+one+'$$</div>'}
@@ -2897,13 +2897,14 @@ function eig3(A){const a=A.map(r=>r.slice()),V=[[1,0,0],[0,1,0],[0,0,1]];for(let
 for(let k=0;k<3;k++){const x=a[k][p],y=a[k][q];a[k][p]=c*x-s*y;a[k][q]=s*x+c*y}for(let k=0;k<3;k++){const x=a[p][k],y=a[q][k];a[p][k]=c*x-s*y;a[q][k]=s*x+c*y}for(let k=0;k<3;k++){const x=V[k][p],y=V[k][q];V[k][p]=c*x-s*y;V[k][q]=s*x+c*y}}
 return{w:[a[0][0],a[1][1],a[2][2]],V}}
 function solve3(A,r){const m=A.map((row,i)=>row.concat(r[i]));for(let c=0;c<3;c++){let p=c;for(let i=c+1;i<3;i++)if(Math.abs(m[i][c])>Math.abs(m[p][c]))p=i;[m[c],m[p]]=[m[p],m[c]];for(let i=c+1;i<3;i++){const f=m[i][c]/m[c][c];for(let j=c;j<4;j++)m[i][j]-=f*m[c][j]}}const x=[0,0,0];for(let i=2;i>=0;i--){let s=m[i][3];for(let j=i+1;j<3;j++)s-=m[i][j]*x[j];x[i]=s/m[i][i]}return x}
-function fitPlane(Q){const n=Q.length;if(n<3)return null;const G=[[0,0,0],[0,0,0],[0,0,0]],g=[0,0,0];
-for(const p of Q){const x=[1,p.a,p.b];for(let i=0;i<3;i++){g[i]+=x[i]*p.y;for(let j=0;j<3;j++)G[i][j]+=x[i]*x[j]}}
-const d=G.map((r,i)=>r[i]>0?1/Math.sqrt(r[i]):0),Gs=G.map((r,i)=>r.map((v,j)=>v*d[i]*d[j])),es=eig3(Gs),wm=Math.max(...es.w);let rank=es.w.filter(w=>w>1e-9*wm).length,b;
-if(rank===3){const bs=solve3(Gs,g.map((v,i)=>v*d[i]));b=bs.map((v,i)=>v*d[i])}
-else{const e=eig3(G),idx=[0,1,2].sort((i,j)=>e.w[j]-e.w[i]).slice(0,rank);b=[0,0,0];for(const k of idx){let dot=0;for(let i=0;i<3;i++)dot+=e.V[i][k]*g[i];for(let i=0;i<3;i++)b[i]+=dot/e.w[k]*e.V[i][k]}}
-let sse=0;for(const p of Q){const e=p.y-(b[0]+b[1]*p.a+b[2]*p.b);sse+=e*e}
-return{n,b,rank,sse,deg:1,p:3,ev:(a,c)=>b[0]+b[1]*a+b[2]*c}}
+function fitPlane(Q){const n=Q.length;if(n<3)return null;const m1=Q.reduce((s,p)=>s+p.a,0)/n,m2=Q.reduce((s,p)=>s+p.b,0)/n,G=[[0,0,0],[0,0,0],[0,0,0]],g=[0,0,0],H=[[0,0,0],[0,0,0],[0,0,0]],h=[0,0,0];
+for(const p of Q){const x=[1,p.a,p.b],z=[1,p.a-m1,p.b-m2];for(let i=0;i<3;i++){g[i]+=x[i]*p.y;h[i]+=z[i]*p.y;for(let j=0;j<3;j++){G[i][j]+=x[i]*x[j];H[i][j]+=z[i]*z[j]}}}
+/* rank and the unique solution from the centred, scaled Gram matrix: beta_1=c_1, beta_2=c_2, beta_0=c_0-c_1*mean_1-c_2*mean_2 */
+const d=H.map((r,i)=>r[i]>0?1/Math.sqrt(r[i]):0),Hs=H.map((r,i)=>r.map((v,j)=>v*d[i]*d[j])),es=eig3(Hs),wm=Math.max(...es.w);let rank=es.w.filter(w=>w>1e-9*wm).length,b,ev;
+if(rank===3){const c=solve3(Hs,h.map((v,i)=>v*d[i])).map((v,i)=>v*d[i]);b=[c[0]-c[1]*m1-c[2]*m2,c[1],c[2]];ev=(a,q)=>c[0]+c[1]*(a-m1)+c[2]*(q-m2)}
+else{const e=eig3(G),idx=[0,1,2].sort((i,j)=>e.w[j]-e.w[i]).slice(0,rank);b=[0,0,0];for(const k of idx){let dot=0;for(let i=0;i<3;i++)dot+=e.V[i][k]*g[i];for(let i=0;i<3;i++)b[i]+=dot/e.w[k]*e.V[i][k]}ev=(a,c)=>b[0]+b[1]*a+b[2]*c}
+let sse=0;for(const p of Q){const e=p.y-ev(p.a,p.b);sse+=e*e}
+return{n,b,rank,sse,deg:1,p:3,ev}}
 /* polynomial surfaces of total degree 2 (6 terms) and 3 (10 terms): X=[1 x1 x2 x1^2 x1x2 x2^2 (x1^3 x1^2x2 x1x2^2 x2^3)] */
 function eigN(A){const n=A.length,a=A.map(r=>r.slice()),V=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
 for(let sw=0;sw<80;sw++){let off=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)off+=a[i][j]*a[i][j];if(off<1e-26)break;
@@ -3068,12 +3069,14 @@ for(let k=0;k<n;k++){const x=a[k][p],y=a[k][q];a[k][p]=c*x-s*y;a[k][q]=s*x+c*y}f
 for(let k=0;k<n;k++){const x=V[k][p],y=V[k][q];V[k][p]=c*x-s*y;V[k][q]=s*x+c*y}}}
 return{w:a.map((r,i)=>r[i]),V}}
 function fitLin(Q,k){const n=Q.length,p=k+1;if(n<p)return null;
-const G=Array.from({length:p},()=>new Array(p).fill(0)),g=new Array(p).fill(0);
-for(const q of Q){const x=[1].concat(q.x.slice(0,k));for(let i=0;i<p;i++){g[i]+=x[i]*q.y;for(let j=0;j<p;j++)G[i][j]+=x[i]*x[j]}}
-const d=G.map((r,i)=>r[i]>0?1/Math.sqrt(r[i]):0),Gs=G.map((r,i)=>r.map((v,j)=>v*d[i]*d[j])),es=eigN(Gs),wm=Math.max(...es.w),rank=es.w.filter(w=>w>1e-9*wm).length;let b;
-if(rank===p){const bs=solveN(Gs,g.map((v,i)=>v*d[i]));b=bs.map((v,i)=>v*d[i])}
-else{const e=eigN(G),idx=e.w.map((w,i)=>i).sort((i,j)=>e.w[j]-e.w[i]).slice(0,rank);b=new Array(p).fill(0);for(const c of idx){let dot=0;for(let i=0;i<p;i++)dot+=e.V[i][c]*g[i];for(let i=0;i<p;i++)b[i]+=dot/e.w[c]*e.V[i][c]}}
-const ev=x=>{let t=b[0];for(let j=0;j<k;j++)t+=b[j+1]*x[j];return t};
+const mu=new Array(k).fill(0);for(const q of Q)for(let j=0;j<k;j++)mu[j]+=q.x[j]/n;
+const G=Array.from({length:p},()=>new Array(p).fill(0)),g=new Array(p).fill(0),H=Array.from({length:p},()=>new Array(p).fill(0)),h=new Array(p).fill(0);
+for(const q of Q){const x=[1].concat(q.x.slice(0,k)),z=[1].concat(q.x.slice(0,k).map((v,j)=>v-mu[j]));for(let i=0;i<p;i++){g[i]+=x[i]*q.y;h[i]+=z[i]*q.y;for(let j=0;j<p;j++){G[i][j]+=x[i]*x[j];H[i][j]+=z[i]*z[j]}}}
+/* rank and the unique solution from the centred, scaled Gram matrix; X has the same column space and rank as Z=[1, x-mean], and beta_j=c_j (j>=1), beta_0=c_0-sum_j c_j*mean_j */
+const d=H.map((r,i)=>r[i]>0?1/Math.sqrt(r[i]):0),Hs=H.map((r,i)=>r.map((v,j)=>v*d[i]*d[j])),es=eigN(Hs),wm=Math.max(...es.w),rank=es.w.filter(w=>w>1e-9*wm).length;let b,ev;
+if(rank===p){const c=solveN(Hs,h.map((v,i)=>v*d[i])).map((v,i)=>v*d[i]);b=c.slice();for(let j=0;j<k;j++)b[0]-=c[j+1]*mu[j];ev=x=>{let t=c[0];for(let j=0;j<k;j++)t+=c[j+1]*(x[j]-mu[j]);return t}}
+else{const e=eigN(G),idx=e.w.map((w,i)=>i).sort((i,j)=>e.w[j]-e.w[i]).slice(0,rank);b=new Array(p).fill(0);for(const c of idx){let dot=0;for(let i=0;i<p;i++)dot+=e.V[i][c]*g[i];for(let i=0;i<p;i++)b[i]+=dot/e.w[c]*e.V[i][c]}
+ev=x=>{let t=b[0];for(let j=0;j<k;j++)t+=b[j+1]*x[j];return t}}
 let sse=0;for(const q of Q){const e=q.y-ev(q.x);sse+=e*e}
 return{n,k,p,b,rank,sse,ev}}
 let fc3={k:"",v:null};
