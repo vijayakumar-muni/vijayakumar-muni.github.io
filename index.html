@@ -702,6 +702,7 @@ body #lgdemo .lr-in,body #lgdemo .lg-tb td:first-child,body #lgdemo .lg-tb td.r,
 body #lgdemo .lr-tt{font:400 11px LRN,MJXTEX,"Times New Roman",serif}
 body #lgdemo .lg-tb .lr-in,body #lgdemo .lg-tb td:first-child,body #lgdemo .lg-tb td.r{font-size:.95rem;line-height:1.2}
 body #lgdemo .lg-tb .lr-in{padding:.1rem .35rem}
+body #lgdemo .lg-tb td.lg-mp{font-family:LRN,MJXTEX,"Times New Roman",serif;font-size:.95rem;line-height:1.2}
 body #lgdemo .lg-it td{font-size:.86rem}   
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
@@ -3271,7 +3272,7 @@ function ctl(){hintK.textContent=KM();let h='';for(let c=0;c<K;c++)h+='<button t
 h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"><option>Examples…</option>'+EX.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join("")+'</select><button type="button" data-a="clr">Clear</button>';barEl.innerHTML=h;
 let g="";for(let c=0;c<K;c++)g+='<button type="button" data-f="'+c+'" class="'+(foc===c?"on":"")+'">'+NM[c]+'</button>';fbEl.innerHTML=g;
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
-let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span class="lg-fp"><i class="lg-k"></i>Fitted probability</span>';lgEl.innerHTML=l;lgFp(fit().pr);
+let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span class="lg-fp"><i class="lg-k"></i>Fitted probability</span>';lgEl.innerHTML=l;lgFp(fit().pr);{const sh=pts.length?"":"none",pb=fbEl.parentNode;pb.style.display=sh;pb.nextElementSibling.style.display=sh;lgEl.style.display=sh}
 const hkey=K+"|"+NM.slice(0,K).join("|");
 if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (Observation)</th><th>$x_i$ (Regressor-1)</th><th>Category</th>';for(let c=0;c<K;c++)t+='<th class="r">Fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>Most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
 const ykey=foc+"|"+hkey;if(ykey!==yKey){yKey=ykey;ylab.innerHTML="$\\mathcal{P}("+CT(foc)+")$";tex(ylab)}}
