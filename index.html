@@ -3329,7 +3329,7 @@ window.__lg={fitMN,get pts(){return pts},get K(){return K}};
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 (function(){
-var IDS=["demo","bcdemo","lfdemo","djdemo","lrdemo","lgdemo"],RE=/(?<![A-Za-z\d])\d+(?:\.\d+)?/g,SKIP="mjx-container,script,style,textarea,input,select,option,svg,.nm,[data-nonum]";
+var IDS=["demo","bcdemo","lfdemo","djdemo","lrdemo","lgdemo"],RE=/(?<![A-Za-z\d])[-\u2212]?\d+(?:\.\d+)?/g,SKIP="mjx-container,script,style,textarea,input,select,option,svg,.nm,[data-nonum]";
 function wrap(r){
   var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
     if(!/\d/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
@@ -3341,7 +3341,7 @@ function wrap(r){
     var s=n.nodeValue,m,i=0,f=document.createDocumentFragment();RE.lastIndex=0;
     while(m=RE.exec(s)){
       if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));
-      var e=document.createElement("span");e.className="nm";e.textContent=m[0];f.appendChild(e);i=m.index+m[0].length}
+      var e=document.createElement("span");e.className="nm";e.textContent=/^[-\u2212]/.test(m[0])?"\u2212"+m[0].slice(1):m[0];f.appendChild(e);i=m.index+m[0].length}
     if(!i)return;
     if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));
     if(/flex|grid/.test(getComputedStyle(n.parentElement).display)){var g=document.createElement("span");g.appendChild(f);f=g}
