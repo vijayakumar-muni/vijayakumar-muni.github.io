@@ -3151,7 +3151,7 @@ hint3.textContent=H3;kn.textContent=K;head3();all3(true);
 /*Logistic regression (maximum likelihood) demo: response with 2, 3 or 4 categories; single regressor*/
 try{(()=>{
 let root=document.getElementById("lgdemo");if(!root)return;
-const W=520,H=520,ML=44,MR=14,MT=30,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=40,MAXIT=100;
+const W=520,H=520,ML=44,MR=14,MT=30,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=50,MAXIT=100;
 let K=2,foc=0,brush=0,pts=[],mode="add",V={x0:0,x1:10},drag=-1,ftm=0,hov=null,NM=["Category-1","Category-2","Category-3","Category-4"];
 const EX=[
 ["Pass or fail (20 students)",{x0:0,x1:6},["Pass","Fail"],[[0.5,1],[0.75,1],[1,1],[1.25,1],[1.5,1],[1.75,1],[1.75,0],[2,1],[2.25,0],[2.5,1],[2.75,0],[3,1],[3.25,0],[3.5,1],[4,0],[4.25,0],[4.5,0],[4.75,0],[5,0],[5.5,0]]],
@@ -3190,8 +3190,11 @@ const X=x=>ML+(x-V.x0)/(V.x1-V.x0)*PW,Y=y=>H-MB-y*PH;
 const stepFor=r=>{const raw=r/6,e=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
 const nceil=(v,lo)=>{const s=stepFor(Math.max(v-lo,1e-9));return Math.ceil(v/s-1e-9)*s},nfloor=(v,hi)=>{const s=stepFor(Math.max(hi-v,1e-9));return Math.floor(v/s+1e-9)*s};
 function grow(){for(const p of vp()){if(p.x>V.x1)V.x1=nceil(p.x+.05*(p.x-V.x0),V.x0);if(p.x<V.x0)V.x0=nfloor(p.x-.05*(V.x1-p.x),V.x1)}}
-function flash(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);ftm=setTimeout(()=>{hintEl.style.color="";hintEl.textContent=msg},4200)}
-function setMsg(t){msg=t;clearTimeout(ftm);hintEl.style.color="";hintEl.textContent=t}
+const NMSG="Enter a real number in each highlighted cell (for example 3, -2.5 or .5).";
+function rest(){const b=body.querySelector(".lr-in.bad");hintEl.style.color=b?"#d63030":"";hintEl.textContent=b?NMSG:msg}
+function flash(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);ftm=setTimeout(rest,4000)}
+function note(t){hintEl.textContent=t;hintEl.style.color="";clearTimeout(ftm);ftm=setTimeout(rest,4000)}
+function setMsg(t){msg=t;clearTimeout(ftm);rest()}
 /* ---- maximum likelihood for K categories (reference = last category), X rows = [1, regressors...], y = category index.
    Newton-Raphson from beta = 0 with step halving; columns are standardised internally (the answer is returned in the original units). ---- */
 const solveN=(A,r)=>{const k=r.length,m=A.map((row,i)=>row.concat(r[i]));for(let c=0;c<k;c++){let p=c;for(let i=c+1;i<k;i++)if(Math.abs(m[i][c])>Math.abs(m[p][c]))p=i;[m[c],m[p]]=[m[p],m[c]];if(!(Math.abs(m[c][c])>0))return null;for(let i=c+1;i<k;i++){const f=m[i][c]/m[c][c];for(let j=c;j<=k;j++)m[i][j]-=f*m[c][j]}}const x=new Array(k).fill(0);for(let i=k-1;i>=0;i--){let s=m[i][k];for(let j=i+1;j<k;j++)s-=m[i][j]*x[j];x[i]=s/m[i][i]}return x.every(Number.isFinite)?x:null};
@@ -3274,7 +3277,7 @@ function tb(){let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input 
 body.innerHTML=h;tw.hidden=!pts.length;if(thDirty&&!tw.hidden){thDirty=false;tex(thead)}sync()}
 function sync(){const f=fit(),ev=f.pr?f:null;[...body.rows].forEach((tr,i)=>{const p=pts[i];if(!p)return;const inp=tr.querySelector("input");if(document.activeElement!==inp){inp.value=p.x===null?"":p.x;inp.classList.remove("bad")}
 const cs=tr.querySelectorAll(".lg-pf");if(ev&&ok(p)){const pv=ev.pr([p.x]);let b=0;pv.forEach((v,c)=>{cs[c].textContent=v.toFixed(4);if(v>pv[b])b=c});tr.querySelector(".lg-mp").textContent=NM[b]}else{cs.forEach(c=>c.textContent="–");tr.querySelector(".lg-mp").textContent="–"}})}
-function all(rebuild){grow();ctl();plot();panel();if(rebuild)tb();else sync()}
+function all(rebuild){grow();ctl();plot();panel();if(rebuild)tb();else sync();if(rebuild&&hintEl.textContent===NMSG){clearTimeout(ftm);rest()}}
 /* editing the plot */
 const pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const toX=sx=>V.x0+(sx-ML)/PW*(V.x1-V.x0);
@@ -3298,12 +3301,12 @@ const up=()=>{if(drag>=0){drag=-1;ctl()}};svg.addEventListener("pointerup",up);s
 barEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
 if(b.dataset.b!==undefined){mode="add";brush=+b.dataset.b;setMsg(BM(brush));ctl();return}
 if(b.dataset.m==="del"){mode="del";setMsg("Click a data point to delete it.");ctl();return}
-if(b.dataset.a==="clr"){pts=[];V={x0:0,x1:10};setMsg("Everything cleared.");all(true)}});
-barEl.addEventListener("change",e=>{const s=e.target.closest("select");if(!s)return;const k=s.selectedIndex-1;if(k<0)return;const x=EX[k];K=x[2].length;NM=x[2].concat(["Category-1","Category-2","Category-3","Category-4"].slice(x[2].length));pts=x[3].map(p=>({x:p[0],c:p[1]}));V=Object.assign({},x[1]);foc=0;brush=0;mode="add";setMsg(BM(brush));all(true)});
+if(b.dataset.a==="clr"){pts=[];V={x0:0,x1:10};setMsg(BM(brush));all(true);note("Everything cleared. Choose a category, then click on the plot to add data points.")}});
+barEl.addEventListener("change",e=>{const s=e.target.closest("select");if(!s)return;const k=s.selectedIndex-1;if(k<0)return;const x=EX[k];K=x[2].length;NM=x[2].concat(["Category-1","Category-2","Category-3","Category-4"].slice(x[2].length));pts=x[3].map(p=>({x:p[0],c:p[1]}));V=Object.assign({},x[1]);foc=0;brush=0;mode="add";setMsg(BM(brush));all(true);note("Loaded the example \u201c"+x[0]+"\u201d. You can edit it freely.")});
 q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,c:Math.min(brush,K-1)});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
 fbEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;foc=+b.dataset.f;ctl();plot()});
-root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===K)return;const lost=pts.filter(p=>p.c>=k).length;K=k;if(lost){pts=pts.filter(p=>p.c<K)}brush=Math.min(brush,K-1);foc=Math.min(foc,K-1);all(true);setMsg(BM(brush));if(lost)flash(lost+" data point"+(lost>1?"s":"")+" in the removed categor"+(lost>1?"ies":"y")+" deleted.")});
-body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");return}}t.classList.remove("bad");pts[+t.dataset.i].x=v;grow();plot();panel();sync()});
+root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===K)return;const lost=pts.filter(p=>p.c>=k).length;K=k;if(lost){pts=pts.filter(p=>p.c<K)}brush=Math.min(brush,K-1);foc=Math.min(foc,K-1);all(true);setMsg(BM(brush));if(lost)note(lost+" data point"+(lost>1?"s":"")+" in the removed categor"+(lost>1?"ies":"y")+" deleted.")});
+body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm);rest();return}}t.classList.remove("bad");pts[+t.dataset.i].x=v;grow();plot();panel();sync();clearTimeout(ftm);rest()});
 body.addEventListener("change",e=>{const t=e.target;if(t.tagName!=="SELECT")return;pts[+t.dataset.i].c=+t.value;ctl();plot();panel();sync()});
 body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;pts.splice(+b.dataset.i,1);all(true)});
 const niceV=(x0,x1)=>{const a=stepFor(x1-x0);return{x0:Math.floor(x0/a+1e-9)*a,x1:Math.ceil(x1/a-1e-9)*a}};
