@@ -536,7 +536,11 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-tw3 .lr-in{width:4.2rem}
 .lr-tw3 .lr-tb th{white-space:normal;word-break:normal;overflow-wrap:normal;vertical-align:bottom;line-height:1.25}
 .lr-tw3 .lr-tb th:first-child,.lr-tw3 .lr-tb td:first-child{position:sticky;left:0;z-index:2;background:var(--card)}
-.lr-tw3 .lr-tb th:first-child{background:var(--chip);z-index:3}   
+.lr-tw3 .lr-tb th:first-child{background:var(--chip);z-index:3}
+#lrdemo .lr-tt{font:400 11px MJXTEX,"Times New Roman",serif}
+#lrdemo .lr-in,#lrdemo .lr-tb td,#lrdemo .lr-kn{font-family:"Latin Modern Math","STIX Two Math","Times New Roman",serif}
+#lrdemo .lr-in{font-size:.95rem;line-height:1.2}
+#lrdemo .lr-tb td{font-size:.95rem}   
 /*Logistic regression demo*/
 #lgdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;--c0:#22d3ee;--c1:#3b82f6;--c2:#e61eb8;--c3:#84cc16}
 #lgdemo[hidden]{display:none!important}
@@ -2736,7 +2740,7 @@ root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-
 <div class="lr-right lr-r3w"><div class="lr-ri lr-r3"></div></div>
 </div></div>`;
 root.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lrTab=b.dataset.lp;const h=root.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}});
-const mwEl=document.createElement('span');mwEl.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:400 .82rem Inter,sans-serif';mwEl.textContent='-';root.appendChild(mwEl);const MW=mwEl.getBoundingClientRect().width;mwEl.remove();
+const mwEl=document.createElement('span');mwEl.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:400 .95rem "Latin Modern Math","STIX Two Math","Times New Roman",serif';mwEl.textContent='-';root.appendChild(mwEl);const MW=mwEl.getBoundingClientRect().width;mwEl.remove();
 const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".bc-hint"),rightEl=q(".lr-ri"),tw=q(".lr-tw"),body=q(".lr-tb tbody"),exSel=q(".bc-ex"),rsBox=q(".lr-rs");
 exSel.innerHTML="<option>Examples…</option>"+EX.map((a,k)=>`<option value="${k}">${a[0]}</option>`).join("");
 const ok=p=>p.x!==null&&p.y!==null,vp=()=>pts.filter(ok);
