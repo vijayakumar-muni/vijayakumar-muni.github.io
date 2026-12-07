@@ -3242,7 +3242,7 @@ svg.innerHTML=h}
 function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}}
 const PM=a=>{const g=a.some(v=>r4(v)<0);return a.map(v=>(g&&!(r4(v)<0)?"\\phantom{-}":"")+M(v))};
 const NT=c=>"\\text{"+NM[c]+"}";
-const CT=c=>"\\text{Category-"+(c+1)+"}";
+const CT=NT;
 function lin(b0,b1,v){const a=r4(b0),b=r4(b1);let s="";if(a!==0||b===0)s+=M(a);if(b!==0){const m=Math.abs(b)===1?"":String(Math.abs(b));s+=(s===""?(b<0?"{-}":""):(b<0?"-":"+"))+m+"\\,"+v}return s}
 function iterTable(f){let h='<div class="lg-itw"><table class="lg-it"><thead><tr><th>k</th><th>$\\ln$-likelihood</th>';for(let k=1;k<f.K;k++)h+=f.K===2?'<th>&beta;<sub>0</sub></th><th>&beta;<sub>1</sub></th>':'<th>&beta;<sub>'+k+'0</sub></th><th>&beta;<sub>'+k+'1</sub></th>';h+='</tr></thead><tbody>';
 f.its.forEach((s,i)=>{h+='<tr><td>'+i+'</td><td>'+fx(s.ll)+'</td>';for(let k=0;k<f.K-1;k++)h+='<td>'+fx(s.B[k][0])+'</td><td>'+fx(s.B[k][1])+'</td>';h+='</tr>'});return h+'</tbody></table></div>'}
