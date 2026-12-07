@@ -504,6 +504,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-tw{overscroll-behavior:contain;touch-action:pan-x pan-y}
 .lr-ri,.lr-ri .lr-p{text-align:left!important;text-justify:none;hyphens:none}
 .lr-main{position:relative}
+.lr-left{min-width:0}
 .lr-tip{position:absolute;z-index:4;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.2rem .45rem;box-shadow:0 2px 8px rgba(0,0,0,.18);font:400 .8rem Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lr-tip[hidden],.lr-tdot[hidden]{display:none}
 .lr-bm{display:inline-block;position:relative;padding:.12rem .5rem;text-align:center;line-height:1.4}
@@ -2736,18 +2737,16 @@ root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-
 <div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic lr-bi" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="11.6" fill="url(#lrBI)" stroke="#8a6410" stroke-width=".8"/></svg> Data point</button><button type="button" data-m="del">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
 <div class="bc-bar lr-md"><span class="lr-zl">Model</span><button type="button" data-d="1" class="on">Polynomial (degree 1)</button><button type="button" data-d="2">Polynomial (degree 2)</button><button type="button" data-d="3">Polynomial (degree 3)</button></div>
 <div class="bc-hint"></div>
-<div class="lr-main"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg>
-<div class="lr-right"><div class="lr-ri"></div></div>
-<div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button><label><input type="checkbox" class="lr-rs" checked> Residuals</label></div><div class="lr-lg"><span><i class="lr-k ln"></i><span class="lr-ll">Best degree-1 polynomial</span></span><span><i class="lr-k rd"></i>Residual</span></div></div></div>
+<div class="lr-main"><div class="lr-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg>
+<div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button><label><input type="checkbox" class="lr-rs" checked> Residuals</label></div><div class="lr-lg"><span><i class="lr-k ln"></i><span class="lr-ll">Best degree-1 polynomial</span></span><span class="lr-lrd"><i class="lr-k rd"></i>Residual</span></div></div></div><div class="lr-right"><div class="lr-ri"></div></div></div>
 <div class="lr-tw" hidden><table class="lr-tb"><thead><tr><th>$i$ (Observation)</th><th>$x_i$ (Regressor-1)</th><th>$y_i$ (Response-1)</th><th>$\tilde{y}_i$ (Predicted response-1)</th><th>$e_i\triangleq y_i-\tilde{y}_i$ (Residual)</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
 </div></div><div class="lr-p2"${tn===2?"":" hidden"}><div class="bc-p">
 <div class="bc-bar"><select class="bc-ex lr-ex2" aria-label="Examples"></select><button type="button" data-a2="clr">Clear</button></div>
 <div class="bc-bar lr-md"><span class="lr-zl">Model</span><button type="button" data-d2="1" class="on">Polynomial (degree 1)</button><button type="button" data-d2="2">Polynomial (degree 2)</button><button type="button" data-d2="3">Polynomial (degree 3)</button></div>
 <div class="bc-hint lr-h2"></div>
-<div class="lr-main"><svg class="bc-svg lr-s2" viewBox="0 0 ${W} ${H}" role="img" aria-label="Three-dimensional scatter plot with the fitted plane"></svg>
-<div class="lr-right"><div class="lr-ri lr-r2"></div></div>
-<div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z2="out">Zoom out</button><button type="button" data-z2="in">Zoom in</button><button type="button" data-z2="fit">Fit to data</button><label><input type="checkbox" class="lr-rs2" checked> Residuals</label></div><div class="lr-lg"><span><i class="lr-k pl"></i><span class="lr-ll2">Best degree-1 polynomial</span></span><span><i class="lr-k rd"></i>Residual</span></div></div></div>
+<div class="lr-main"><div class="lr-left"><svg class="bc-svg lr-s2" viewBox="0 0 ${W} ${H}" role="img" aria-label="Three-dimensional scatter plot with the fitted plane"></svg>
+<div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z2="out">Zoom out</button><button type="button" data-z2="in">Zoom in</button><button type="button" data-z2="fit">Fit to data</button><label><input type="checkbox" class="lr-rs2" checked> Residuals</label></div><div class="lr-lg"><span><i class="lr-k pl"></i><span class="lr-ll2">Best degree-1 polynomial</span></span><span class="lr-lrd"><i class="lr-k rd"></i>Residual</span></div></div></div><div class="lr-right"><div class="lr-ri lr-r2"></div></div></div>
 <div class="lr-tw lr-tw2" hidden><table class="lr-tb"><thead><tr><th>$i$ (Observation)</th><th>$x_i^{(1)}$ (Regressor-1)</th><th>$x_i^{(2)}$ (Regressor-2)</th><th>$y_i$ (Response-1)</th><th>$\tilde{y}_i$ (Predicted response-1)</th><th>$e_i\triangleq y_i-\tilde{y}_i$ (Residual)</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a2="add">+ Add observation</button></div>
 </div></div><div class="lr-p3"${tn===3?"":" hidden"}><div class="bc-p">
@@ -2796,7 +2795,7 @@ if(same){const d=1+mx*mx;b0=my/d;b1=my*mx/d}
 else{let Sxx=0,Sxy=0;for(const p of P){Sxx+=(p.x-mx)*(p.x-mx);Sxy+=(p.x-mx)*(p.y-my)}b1=Sxy/Sxx;b0=my-b1*mx}
 let se=0,sse=0,syt=0;for(const p of P){const t=b0+b1*p.x,e=p.y-t;se+=e;sse+=e*e;syt+=t}
 return{n,sx,sy,sxx,sxy,b0,b1,b:[b0,b1],ev:x=>b0+b1*x,deg:1,m:same?1:2,same,c:P[0].x,se,sse,syt}}
-function plot(){const f=fit();root.querySelector(".lr-p1 .lr-lg").style.display=f?"":"none";let h='<defs><radialGradient id="lrBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
+function plot(){const f=fit();root.querySelector(".lr-p1 .lr-lg").style.display=f?"":"none";root.querySelector(".lr-p1 .lr-lrd").style.display=f&&rsBox.checked?"":"none";let h='<defs><radialGradient id="lrBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
 const sx=stepFor(V.x1-V.x0),sy=stepFor(V.y1-V.y0);
 for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,x=X(v);h+='<line class="lr-gl" x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'"/><text class="lr-tt" x="'+x+'" y="'+(H-MB+13)+'">'+String(+v.toFixed(6))+'</text>'}
 for(let k=Math.ceil(V.y0/sy-1e-9);k<=Math.floor(V.y1/sy+1e-9);k++){const v=k*sy,y=Y(v);h+='<line class="lr-gl" x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'"/><text class="lr-tt lr-tl" x="'+(ML-5)+'" y="'+(y+3.5)+'">'+String(+v.toFixed(6))+'</text>'}
@@ -2956,7 +2955,7 @@ const ln3=(A,B,cls)=>{const a=proj(...A),b=proj(...B);return'<line class="'+cls+
 const ticks=k=>{const s=stepFor(R[k][1]-R[k][0]),o=[];for(let i=Math.ceil(R[k][0]/s-1e-9);i<=Math.floor(R[k][1]/s+1e-9);i++)o.push(+(i*s).toFixed(8));return o};
 const lab=(txt,pt,anch,dx,dy)=>'<text class="lr-tt" x="'+(pt[0]+dx).toFixed(1)+'" y="'+(pt[1]+dy).toFixed(1)+'" text-anchor="'+anch+'">'+txt+'</text>';
 const axl=(base,sup,pt)=>'<text class="lr-al" x="'+pt[0].toFixed(1)+'" y="'+pt[1].toFixed(1)+'" text-anchor="middle">'+base+(sup?'<tspan class="lr-su" dy="-6">(1)</tspan>'.replace("(1)",sup):"")+'</text>';
-function plot2(){const f=fit2();p2.querySelector(".lr-lg").style.display=f?"":"none";let h='<defs><radialGradient id="lrBall2" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs>';
+function plot2(){const f=fit2();p2.querySelector(".lr-lg").style.display=f?"":"none";p2.querySelector(".lr-lrd").style.display=f&&rs2.checked?"":"none";let h='<defs><radialGradient id="lrBall2" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs>';
 const tx=ticks("a"),tz=ticks("b"),ty=ticks("y"),X=v=>nrm("a",v),Z=v=>nrm("b",v),Y=v=>nrm("y",v);
 const sx=Math.sin(az),sz=Math.cos(az),ce=Math.cos(el);
 /* back walls = the faces farther from the viewer, floor y=-1 */
