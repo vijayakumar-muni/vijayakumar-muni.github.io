@@ -531,7 +531,12 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lr-tab button{text-align:left}
 .lr-abw{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;margin:0 0 .6rem;padding-bottom:.5rem;border-bottom:1px solid var(--line);font-size:.78rem;color:var(--mute);text-align:left}
 .lr-ab{font:500 .76rem Inter,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;padding:.1rem .65rem;cursor:pointer}
-.lr-ab:hover{border-color:var(--gold)}   
+.lr-ab:hover{border-color:var(--gold)}
+.lr-tw3 .lr-tb th,.lr-tw3 .lr-tb td{padding-left:.3rem;padding-right:.3rem}
+.lr-tw3 .lr-in{width:4.2rem}
+.lr-tw3 .lr-tb th{white-space:normal;word-break:normal;overflow-wrap:normal;vertical-align:bottom;line-height:1.25}
+.lr-tw3 .lr-tb th:first-child,.lr-tw3 .lr-tb td:first-child{position:sticky;left:0;z-index:2;background:var(--card)}
+.lr-tw3 .lr-tb th:first-child{background:var(--chip);z-index:3}   
 /*Logistic regression demo*/
 #lgdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;--c0:#22d3ee;--c1:#3b82f6;--c2:#e61eb8;--c3:#84cc16}
 #lgdemo[hidden]{display:none!important}
@@ -2783,7 +2788,7 @@ svg.innerHTML=h}
 const abm=h=>h.replace(/\\begin\{bmatrix\}((?:(?!\\end\{bmatrix\})[^])*)\\end\{bmatrix\}\^\\intercal/g,(m,b)=>{const R=b.split("\\\\").map(r=>r.split("&amp;"));if(R[0].length<=6)return m;return"\\begin{bmatrix}"+R.map(r=>r.slice(0,4).concat("\\cdots",r.slice(-1)).join("&amp;")).join("\\\\")+"\\end{bmatrix}^\\intercal"});
 let SA=false;
 const lrWide=h=>{const m=/\\begin\{bmatrix\}((?:(?!\\end\{bmatrix\})[^])*)\\end\{bmatrix\}\^\\intercal/.exec(h);return!!m&&m[1].split("\\\\")[0].split("&amp;").length>6};
-function lrAb(el){const f=el.__f;el.innerHTML=(lrWide(f)?'<div class="lr-abw"><span>'+(SA?"All columns of X and y are shown (scroll sideways inside the equation).":"The long matrices X and y are shown abbreviated.")+'</span><button type="button" class="lr-ab">'+(SA?"Show fewer columns":"Show all columns")+'</button></div>':"")+(SA?f:abm(f));el.__r=el.innerHTML}
+function lrAb(el){const f=el.__f;el.innerHTML=(lrWide(f)?'<div class="lr-abw"><span>'+(SA?"All columns of \\mathbf{X}$ and $\\boldsymbol{y}$ are shown (scroll sideways inside the equation).":"The long matrices $\\mathbf{X}$ and $\\boldsymbol{y}$ are shown abbreviated.")+'</span><button type="button" class="lr-ab">'+(SA?"Show fewer columns":"Show all columns")+'</button></div>':"")+(SA?f:abm(f));el.__r=el.innerHTML}
 root.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".lr-ab");if(!b)return;const el=b.closest(".lr-ri");if(!el||!el.__f)return;SA=!SA;lrAb(el);tex(el,1)});
 function tex(el,again){try{if(!again&&el.innerHTML!==el.__r&&el.innerHTML.indexOf("bmatrix")>=0){el.__f=el.innerHTML;lrAb(el)}if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).then(()=>{let any=false;el.querySelectorAll(".lr-eqb").forEach(d=>{const m=d.querySelector("mjx-container");if(m&&m.scrollWidth>m.clientWidth+1){d.innerHTML="$$"+EQV[+d.dataset.i]+"$$";any=true}});return any?MathJax.typesetPromise([el]):0}).catch(()=>{})}catch(_){}}
 let EQV=[];function eqb(one,al){if(!al)return"$$"+one+"$$";EQV.push(al);return'<div class="lr-eqb" data-i="'+(EQV.length-1)+'">$$'+one+'$$</div>'}
