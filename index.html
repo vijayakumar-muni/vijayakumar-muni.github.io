@@ -705,8 +705,6 @@ body #lgdemo .lg-tb .lr-in{padding:.1rem .35rem}
 body #lgdemo .lg-nm{font-family:LRN,MJXTEX,"Times New Roman",serif;font-size:1.04em}
 body #lgdemo .lg-tb td.lg-mp{font-family:LRN,MJXTEX,"Times New Roman",serif;font-size:.95rem;line-height:1.2}
 body #lgdemo .lg-it td{font-size:.86rem}
-.nm{font-family:LRN,MJXTEX,"Times New Roman",serif;font-weight:400}
-#demo ol>li::marker,#bcdemo ol>li::marker,#lfdemo ol>li::marker,#djdemo ol>li::marker,#lrdemo ol>li::marker,#lgdemo ol>li::marker{font-family:LRN,MJXTEX,"Times New Roman",serif}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -3327,31 +3325,5 @@ window.__lg={fitMN,get pts(){return pts},get K(){return K}};
 })()}catch(e){console.error("[lgdemo]",e)}
 </script>
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>
-(function(){
-var IDS=["demo","bcdemo","lfdemo","djdemo","lrdemo","lgdemo"],RE=/(?<![A-Za-z\d])[-\u2212]?\d+(?:\.\d+)?/g,SKIP="mjx-container,script,style,textarea,input,select,option,svg,.nm,[data-nonum]";
-function wrap(r){
-  var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-    if(!/\d/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
-    var p=n.parentElement;return p&&!p.closest(SKIP)&&p.textContent.indexOf("$")<0&&!(p.closest("#demo button")&&!/^\d+(\.\d+)?$/.test(n.nodeValue.trim()))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),L=[],n;
-  while(n=w.nextNode())L.push(n);
-  L.forEach(function(n){
-    if(!n.parentNode)return;
-    try{
-    var s=n.nodeValue,m,i=0,f=document.createDocumentFragment();RE.lastIndex=0;
-    while(m=RE.exec(s)){
-      if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));
-      var e=document.createElement("span");e.className="nm";e.textContent=/^[-\u2212]/.test(m[0])?"\u2212"+m[0].slice(1):m[0];f.appendChild(e);i=m.index+m[0].length}
-    if(!i)return;
-    if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));
-    if(/flex|grid/.test(getComputedStyle(n.parentElement).display)){var g=document.createElement("span");g.appendChild(f);f=g}
-    n.parentNode.replaceChild(f,n)}catch(e){}})
-}
-var t=0;
-function go(){t=0;IDS.forEach(function(id){var r=document.getElementById(id);if(r)wrap(r)})}
-new MutationObserver(function(){if(!t)t=requestAnimationFrame(go)}).observe(document.body,{childList:true,subtree:true,characterData:true});
-go()
-})();
-</script>
 </body>
 </html>
