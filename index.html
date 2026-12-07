@@ -3277,7 +3277,8 @@ function tb(){let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input 
 body.innerHTML=h;tw.hidden=!pts.length;if(thDirty&&!tw.hidden){thDirty=false;tex(thead)}sync()}
 function sync(){const f=fit(),ev=f.pr?f:null;[...body.rows].forEach((tr,i)=>{const p=pts[i];if(!p)return;const inp=tr.querySelector("input");if(document.activeElement!==inp){inp.value=p.x===null?"":p.x;inp.classList.remove("bad")}
 const cs=tr.querySelectorAll(".lg-pf");if(ev&&ok(p)){const pv=ev.pr([p.x]);let b=0;pv.forEach((v,c)=>{cs[c].textContent=v.toFixed(4);if(v>pv[b])b=c});tr.querySelector(".lg-mp").textContent=NM[b]}else{cs.forEach(c=>c.textContent="–");tr.querySelector(".lg-mp").textContent="–"}})}
-function all(rebuild){grow();ctl();plot();panel();if(rebuild)tb();else sync();if(rebuild&&hintEl.textContent===NMSG){clearTimeout(ftm);rest()}}
+function all(rebuild){grow();ctl();plot();panel();if(rebuild)tb();else sync();if(rebuild){ew();if(hintEl.textContent===NMSG){clearTimeout(ftm);rest()}}}
+let et=0;function ew(){clearTimeout(et);if(pts.length||(K===2&&brush===0&&foc===0&&mode==="add"&&V.x0===0&&V.x1===10&&NM[0]==="Category-1"&&NM[1]==="Category-2"))return;et=setTimeout(()=>{if(pts.length)return;K=2;NM=["Category-1","Category-2","Category-3","Category-4"];brush=0;foc=0;mode="add";V={x0:0,x1:10};setMsg(BM(brush));all(true)},4000)}
 /* editing the plot */
 const pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 const toX=sx=>V.x0+(sx-ML)/PW*(V.x1-V.x0);
