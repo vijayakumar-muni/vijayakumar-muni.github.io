@@ -3225,7 +3225,8 @@ return{status:(conv&&!bad)?"ok":"sep",B:Bo,ll:L,its,pr,n,d,K,cnt}}
 function fit(){const P=vp();if(!P.length)return{status:"none"};return fitMN(P.map(p=>[1,p.x]),P.map(p=>p.c),K)}
 const CL=c=>"var(--c"+c+")";
 function shape(c,x,y,cls){return'<path class="lg-pt lg-s'+c+' '+(cls||"")+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')" d="'+SH[c]+'"/>'}
-function plot(){const f=fit(),ev=f.pr?f:null;let h='<defs><clipPath id="lgClipP"><rect x="'+ML+'" y="'+(MT-6)+'" width="'+PW+'" height="'+(PH+12)+'"/></clipPath><clipPath id="lgClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
+function lgFp(e){const s=lgEl.querySelector(".lg-fp");if(s)s.style.display=e?"":"none"}
+function plot(){const f=fit(),ev=f.pr?f:null;lgFp(ev);let h='<defs><clipPath id="lgClipP"><rect x="'+ML+'" y="'+(MT-6)+'" width="'+PW+'" height="'+(PH+12)+'"/></clipPath><clipPath id="lgClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
 const sx=stepFor(V.x1-V.x0);
 for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,x=X(v);h+='<line class="lr-gl" x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'"/><text class="lr-tt" x="'+x+'" y="'+(H-MB+13)+'">'+String(+v.toFixed(6))+'</text>'}
 for(let k=0;k<=5;k++){const v=k/5,y=Y(v);h+='<line class="lr-gl" x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'"/><text class="lr-tt lr-tl" x="'+(ML-5)+'" y="'+(y+3.5)+'">'+String(v)+'</text>'}
@@ -3269,7 +3270,7 @@ function ctl(){hintK.textContent=KM();let h='';for(let c=0;c<K;c++)h+='<button t
 h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"><option>Examples…</option>'+EX.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join("")+'</select><button type="button" data-a="clr">Clear</button>';barEl.innerHTML=h;
 let g="";for(let c=0;c<K;c++)g+='<button type="button" data-f="'+c+'" class="'+(foc===c?"on":"")+'">'+NM[c]+'</button>';fbEl.innerHTML=g;
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
-let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span><i class="lg-k"></i>Fitted probability</span>';lgEl.innerHTML=l;
+let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span class="lg-fp"><i class="lg-k"></i>Fitted probability</span>';lgEl.innerHTML=l;lgFp(fit().pr);
 const hkey=K+"|"+NM.slice(0,K).join("|");
 if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (Observation)</th><th>$x_i$ (Regressor-1)</th><th>Category</th>';for(let c=0;c<K;c++)t+='<th class="r">Fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>Most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
 const ykey=foc+"|"+hkey;if(ykey!==yKey){yKey=ykey;ylab.innerHTML="$\\mathcal{P}("+CT(foc)+")$";tex(ylab)}}
