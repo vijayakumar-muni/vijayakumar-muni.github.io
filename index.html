@@ -707,6 +707,9 @@ body #lgdemo .lg-tb .lr-in{padding:.1rem .35rem}
 body #lgdemo .lg-nm{font-family:LRN,MJXTEX,"Times New Roman",serif;font-size:1.04em}
 body #lgdemo .lg-tb td.lg-mp{font-family:LRN,MJXTEX,"Times New Roman",serif;font-size:.95rem;line-height:1.2}
 body #lgdemo .lg-it td{font-size:.86rem}
+body #lgdemo .lg-ot th,body #lgdemo .lg-ot td{text-align:center;white-space:normal;overflow-wrap:normal;word-break:normal;font-family:inherit;padding:.1rem .2rem;line-height:1.4}
+body #lgdemo .lg-ot td{font-size:.78rem}
+body #lgdemo .lg-ot th{font-size:.7rem}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -3248,6 +3251,15 @@ const PM=a=>{const g=a.some(v=>r4(v)<0);return a.map(v=>(g&&!(r4(v)<0)?"\\phanto
 const NT=c=>"\\text{"+NM[c]+"}";
 const CT=NT;
 function lin(b0,b1,v){const a=r4(b0),b=r4(b1);let s="";if(a!==0||b===0)s+=M(a);if(b!==0){const m=Math.abs(b)===1?"":String(Math.abs(b));s+=(s===""?(b<0?"{-}":""):(b<0?"-":"+"))+m+"\\,"+v}return s}
+function desc2(f){const n=f.n,P=vp(),bs="\\boldsymbol{\\beta}",A=NM[0],pe="\\frac{1}{1+\\mathrm{e}^{-(\\beta_0+\\beta_1x_i)}}";
+let h='For the given ($n='+n+'$) data points and the model$$\\mathcal{P}('+NT(0)+')=\\frac{1}{1+\\mathrm{e}^{-(\\beta_0+\\beta_1x)}},$$we have<div class="lg-itw"><table class="lg-it lg-ot"><thead><tr><th>Observation</th><th>Regressor</th><th>Bernoulli random variable</th><th>Result (response)</th><th>Probability of result</th></tr></thead><tbody>';
+P.forEach((p,i)=>{const j=i+1,a=p.c===0;h+='<tr><td>$'+j+'$</td><td>$x_{'+j+'}='+M(p.x)+'$</td><td>$R_{'+j+'}$</td><td style="white-space:nowrap">'+NM[p.c]+' ($r_{'+j+'}='+(a?1:0)+'$)</td><td>$'+(a?'p_{'+j+'}':'1-p_{'+j+'}')+'$</td></tr>'});
+h+='</tbody></table></div><p class="lr-p">where $R_i$ takes the observed value $r_i$ ($1$ for '+A+', $0$ for '+NM[1]+'), $p_i=\\mathcal{P}('+NT(0)+')$ at $x=x_i$, and the maximum-likelihood coefficients satisfy$$\\begin{bmatrix}\\sum_{i=1}^{'+n+'}\\Big('+pe+'-r_i\\Big)\\\\\\sum_{i=1}^{'+n+'}x_i\\Big('+pe+'-r_i\\Big)\\end{bmatrix}=\\mathbf{0}.$$';
+h+='<p class="lr-p">Solving this equation by the Newton&ndash;Raphson method, started from $'+bs+'=\\mathbf{0}$, ';
+if(f.status==="ok"){const B=f.B;
+h+='gives the iterations below</p>'+iterTable(f)+'<p class="lr-p">The iterations converge after '+(f.its.length-1)+' steps to$$'+bs+'=\\begin{bmatrix}'+PM([B[0][0],B[0][1]]).join('\\\\')+'\\end{bmatrix},$$thus giving$$\\mathcal{P}('+NT(0)+')=\\frac{1}{1+\\mathrm{e}^{'+lin(-B[0][0],-B[0][1],"x")+'}}$$and$$\\mathcal{P}('+NT(1)+')=1-\\mathcal{P}('+NT(0)+')=\\frac{1}{1+\\mathrm{e}^{'+lin(B[0][0],B[0][1],"x")+'}}.$$'}
+else h+='which does not converge.</p><p class="lr-p">The data points of the two categories can be separated by a threshold in $x$, so the likelihood keeps increasing as the coefficients grow without bound and <b>no finite maximum-likelihood estimate exists</b>. After '+(f.its.length-1)+' iterations the coefficients are still growing (the largest is '+fx(Math.max(...f.B.map(r=>Math.max(Math.abs(r[0]),Math.abs(r[1])))))+'), and the curves drawn are that iterate, which only approaches step functions. They are not the answer.</p>';
+return h}
 function iterTable(f){let h='<div class="lg-itw"><table class="lg-it"><thead><tr><th>k</th><th>$\\ln$-likelihood</th>';for(let k=1;k<f.K;k++)h+=f.K===2?'<th>&beta;<sub>0</sub></th><th>&beta;<sub>1</sub></th>':'<th>&beta;<sub>'+k+'0</sub></th><th>&beta;<sub>'+k+'1</sub></th>';h+='</tr></thead><tbody>';
 f.its.forEach((s,i)=>{h+='<tr><td>'+i+'</td><td>'+fx(s.ll)+'</td>';for(let k=0;k<f.K-1;k++)h+='<td>'+fx(s.B[k][0])+'</td><td>'+fx(s.B[k][1])+'</td>';h+='</tr>'});return h+'</tbody></table></div>'}
 const fx=v=>{if(!Number.isFinite(v))return"–";const t=Math.abs(v)>=1e5?v.toExponential(3):v.toFixed(Math.abs(v)<1e-4&&v!==0?8:6);return t.replace("-","−")};
@@ -3255,6 +3267,7 @@ function panel(){const f=fit();let h;
 if(f.status==="none"){h='<div class="lr-res">Add data points to fit by maximum likelihood. Every one of the '+K+' categories needs at least one data point.</div>'}
 else if(f.status==="empty"){h='<div class="lr-res">No data point is in '+f.miss.map(k=>NM[k]).join(" or ")+' yet. The maximum-likelihood estimate needs at least one data point in each of the '+K+' categories; otherwise the probability of an empty category is driven to 0 and no finite coefficients exist.</div>'}
 else if(f.status==="rank"){h='<div class="lr-res">All data points have the same $x$, so the columns of $\\mathbf{X}$ are linearly dependent and infinitely many coefficient vectors give the same fitted probabilities at that single $x$. Add data points with at least two different values of $x$.</div>'}
+else if(K===2)h=desc2(f);
 else{const n=f.n,ref=K-1,bs="\\boldsymbol{\\beta}";
 h='For the given ($n='+n+'$) data points and the model';
 if(K===2)h+='$$\\ln\\frac{\\mathcal{P}('+NT(0)+')}{1-\\mathcal{P}('+NT(0)+')}=\\beta_0+\\beta_1x,$$';
