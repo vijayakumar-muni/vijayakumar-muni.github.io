@@ -2790,7 +2790,7 @@ model="y=\\beta_0+"+b.map((_,j)=>j?"\\beta_"+j+pw(j):"").filter(Boolean).join("+
 rows=Array.from({length:k},(_,j)=>j?P.map(p=>nv(Math.pow(p.x,j))).join('&'):P.map(()=>'1').join('&')).join('\\\\'),
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
 tm=b.map((v,j)=>j?(v<0?"-":"+")+fmB(Math.abs(v))+"\\,"+pw(j):""),
-eq=f.deg===1?"y="+fmB(b[0])+tm.join("")+".":eqb("y="+fmB(b[0])+tm.join("")+".","\\begin{aligned}y&="+fmB(b[0])+tm[1]+(f.deg===3?tm[2]+"\\\\&\\quad"+tm[3]:"\\\\&\\quad"+tm[2])+".\\end{aligned}");
+eq=f.deg===1?"y="+fmB(b[0])+tm.join("")+".":eqb("y="+fmB(b[0])+tm.join("")+".","\\begin{aligned}y&="+fmB(b[0])+tm[1]+(f.deg===3?tm[2]+"\\\\&\\quad{}"+tm[3]:"\\\\&\\quad{}"+tm[2])+".\\end{aligned}");
 let h='For the given ($n='+f.n+'$) data points and the model$$'+model+',$$we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+P.map(p=>nv(p.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.same)h+='which has infinitely many solutions here: the $x_i$ take only '+f.m+' distinct value'+(f.m>1?'s':'')+', fewer than '+k+', so the columns of $\\mathbf{X}$ are linearly dependent, yet every solution gives the same best degree-'+f.deg+' polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
@@ -2956,7 +2956,7 @@ const mon=(i,j)=>(i?(i===1?"x^{(1)}":"\\left(x^{(1)}\\right)^{"+i+"}"):"")+(j?(j
 function panelS(f){const Q=vp2(),k=f.p,tm=f.terms,nv=v=>String(+(+v).toFixed(4)),mxb=Math.max(...f.b.map(Math.abs)),b=f.b.map(v=>Math.abs(v)<1e-9*mxb?0:v),bs="\\boldsymbol{\\beta}",grp=(i,j)=>i+j<=1?0:i+j,
 rows=tm.map(([i,j])=>Q.map(q=>nv(Math.pow(q.a,i)*Math.pow(q.b,j))).join('&')).join('\\\\'),
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
-lines=(term,br=true)=>{let o="";tm.forEach(([i,j],t)=>{if(br&&t&&t%2===0)o+="\\\\&\\quad";o+=term(t,i,j)});return o},
+lines=(term,br=true)=>{let o="";tm.forEach(([i,j],t)=>{if(br&&t&&t%2===0)o+="\\\\&\\quad{}";o+=term(t,i,j)});return o},
 mt=(t,i,j)=>t?"+\\beta_"+t+mon(i,j):"\\beta_0",
 model=eqb("{\\small y="+lines(mt,false)+",}","{\\small\\begin{aligned}y&="+lines(mt)+",\\end{aligned}}"),
 et=(t,i,j)=>t?(b[t]<0?"-":"+")+fmB(Math.abs(b[t]))+"\\,"+mon(i,j):fmB(b[0]),
@@ -3075,11 +3075,11 @@ bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
 rows=[Q.map(()=>'1').join('&')].concat(Array.from({length:k},(_,j)=>Q.map(q=>nv(q.x[j])).join('&'))).join('\\\\'),
 model="y=\\beta_0"+(k<=4?Array.from({length:k},(_,j)=>"+\\beta_"+(j+1)+mon3(j+1,k)).join(""):"+\\beta_1"+mon3(1,k)+"+\\beta_2"+mon3(2,k)+"+\\cdots+\\beta_{"+k+"}"+mon3(k,k))+",",
 tt=[fmB(b[0])].concat(Array.from({length:k},(_,j)=>(b[j+1]<0?"-":"+")+fmB(Math.abs(b[j+1]))+"\\,"+mon3(j+1,k))),
-eq=p<=3?"y="+tt.join("")+".":"\\begin{aligned}y&="+tt.map((t,i)=>(i&&i%3===0?"\\\\&\\quad":"")+t).join("")+".\\end{aligned}";
+eq=eqb("y="+tt.join("")+".",p<=3?0:"\\begin{aligned}y&="+tt.map((t,i)=>(i&&i%3===0?"\\\\&\\quad{}":"")+t).join("")+".\\end{aligned}");
 let h='For the given ($n='+f.n+'$) data points and the model'+eqb(model)+'we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+Q.map(q=>nv(q.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.rank<p)h+='which has infinitely many solutions here: the '+p+' columns of $\\mathbf{X}$ are linearly dependent (its rank is '+f.rank+'), yet every solution gives the same best degree-1 polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
-h+='thus giving the best degree-1 polynomial fit to the given data points as'+eqb(eq)+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^{'+p+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+(nr=>nr===0||nr>=1||nr<1e-3?fmB(nr):String(+nr.toPrecision(4)))(Math.sqrt(f.sse)<1e-9*Math.max(1e-300,...Q.map(q=>Math.abs(q.y)))?0:Math.sqrt(f.sse))+'.$$</p>';
+h+='thus giving the best degree-1 polynomial fit to the given data points as'+eq+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^{'+p+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+(nr=>nr===0||nr>=1||nr<1e-3?fmB(nr):String(+nr.toPrecision(4)))(Math.sqrt(f.sse)<1e-9*Math.max(1e-300,...Q.map(q=>Math.abs(q.y)))?0:Math.sqrt(f.sse))+'.$$</p>';
 ri3.innerHTML=h;tex(ri3)}
 function head3(){let h='<tr><th>$i$ (Observation)</th>';for(let j=1;j<=K;j++)h+='<th>$x_i^{('+j+')}$ (Regressor-'+j+')<button type="button" class="lr-x lr-cx" data-c="'+(j-1)+'" aria-label="Delete regressor '+j+'">&#10005;</button></th>';
 h+='<th>$y_i$ (Response-1)</th><th class="r">$\\tilde{y}_i$ (Predicted response-1)</th><th class="r">$e_i=y_i-\\tilde{y}_i$ (Residual)</th><th></th></tr>';th3.innerHTML=h;tex(tw3)}
