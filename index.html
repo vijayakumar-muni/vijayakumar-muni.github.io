@@ -2857,7 +2857,7 @@ svg.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tipHide()});
 svg.addEventListener("pointermove",e=>{if(tipDrag){const[sx,sy]=pos(e),L=lineAt(Math.max(ML,Math.min(W-MR,sx)),null,0);if(L)tipAt(Math.max(ML,Math.min(W-MR,sx)),L);return}tipShow(e);if(drag<0)return;const[sx,sy]=pos(e),[x,y]=toData(Math.max(ML,Math.min(W-MR,sx)),Math.max(MT,Math.min(H-MB,sy)));pts[drag].x=r2(x);pts[drag].y=r2(y);plot();panel();sync()});
 const up=()=>{drag=-1;tipDrag=false};svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));setHint()});
-q('[data-a="clr"]').onclick=()=>{pts=[];V={x0:0,x1:10,y0:0,y1:10};all(true);note("Everything cleared. Choose \u201cData point\u201d, then click on the plot to add data points.")};
+q('[data-a="clr"]').onclick=()=>{pts=[];rsBox.checked=true;V={x0:0,x1:10,y0:0,y1:10};all(true);note("Everything cleared. Choose \u201cData point\u201d, then click on the plot to add data points.")};
 q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,y:null});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
 exSel.onchange=()=>{const k=exSel.selectedIndex-1;if(k<0)return;const e=EX[k];pts=e[2].map(p=>({x:p[0],y:p[1]}));V=Object.assign({},e[1]);exSel.selectedIndex=0;all(true);note("Loaded the example \u201c"+e[0]+"\u201d. You can edit it freely.")};
 rsBox.onchange=()=>plot();
@@ -3021,7 +3021,7 @@ sv.addEventListener("pointermove",e=>{if(!rot){if(e.pointerType!=="touch"){const
 sv.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tipHide2()});
 const up2=e=>{if(rot&&!rot.mv&&e&&e.type==="pointerup"&&e.pointerType==="touch"){const[sx,sy]=pos2(e);tipAt2(sx,sy)}rot=null};sv.addEventListener("pointerup",up2);sv.addEventListener("pointercancel",up2);
 p2.querySelectorAll("[data-z2]").forEach(b=>b.onclick=()=>{const z=b.dataset.z2;if(z==="out")zoom2(2);else if(z==="in")zoom2(.5);else{fitR();az=.75;el=.5}ensure();plot2()});
-p2.querySelector('[data-a2="clr"]').onclick=()=>{P=[];R={a:[0,10],b:[0,10],y:[0,10]};all2(true);note2("Everything cleared. Enter the data points in the table below.")};
+p2.querySelector('[data-a2="clr"]').onclick=()=>{P=[];rs2.checked=true;R={a:[0,10],b:[0,10],y:[0,10]};all2(true);note2("Everything cleared. Enter the data points in the table below.")};
 p2.querySelector('[data-a2="add"]').onclick=()=>{if(P.length>=MAXN2){flash2("At most "+MAXN2+" data points.");return}P.push({a:null,b:null,y:null});all2(true);tw2.scrollTop=tw2.scrollHeight;const r=tb2.rows[tb2.rows.length-1];if(r)r.querySelector("input").focus({preventScroll:true})};
 ex2.innerHTML="<option>Examples…</option>"+EX2.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join("");
 ex2.onchange=()=>{const k=ex2.selectedIndex-1;if(k<0)return;P=EX2[k][1].map(p=>({a:p[0],b:p[1],y:p[2]}));ex2.selectedIndex=0;fitR();az=.75;el=.5;all2(true);note2("Loaded the example \u201c"+EX2[k][0]+"\u201d. You can edit it freely.")};
