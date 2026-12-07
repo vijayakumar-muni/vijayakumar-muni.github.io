@@ -3344,6 +3344,7 @@ function wrap(r){
       var e=document.createElement("span");e.className="nm";e.textContent=m[0];f.appendChild(e);i=m.index+m[0].length}
     if(!i)return;
     if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));
+    if(/flex|grid/.test(getComputedStyle(n.parentElement).display)){var g=document.createElement("span");g.appendChild(f);f=g}
     n.parentNode.replaceChild(f,n)}catch(e){}})
 }
 var t=0;
