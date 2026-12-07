@@ -2796,7 +2796,7 @@ if(same){const d=1+mx*mx;b0=my/d;b1=my*mx/d}
 else{let Sxx=0,Sxy=0;for(const p of P){Sxx+=(p.x-mx)*(p.x-mx);Sxy+=(p.x-mx)*(p.y-my)}b1=Sxy/Sxx;b0=my-b1*mx}
 let se=0,sse=0,syt=0;for(const p of P){const t=b0+b1*p.x,e=p.y-t;se+=e;sse+=e*e;syt+=t}
 return{n,sx,sy,sxx,sxy,b0,b1,b:[b0,b1],ev:x=>b0+b1*x,deg:1,m:same?1:2,same,c:P[0].x,se,sse,syt}}
-function plot(){const f=fit();let h='<defs><radialGradient id="lrBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
+function plot(){const f=fit();root.querySelector(".lr-p1 .lr-lg").style.display=f?"":"none";let h='<defs><radialGradient id="lrBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
 const sx=stepFor(V.x1-V.x0),sy=stepFor(V.y1-V.y0);
 for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,x=X(v);h+='<line class="lr-gl" x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'"/><text class="lr-tt" x="'+x+'" y="'+(H-MB+13)+'">'+String(+v.toFixed(6))+'</text>'}
 for(let k=Math.ceil(V.y0/sy-1e-9);k<=Math.floor(V.y1/sy+1e-9);k++){const v=k*sy,y=Y(v);h+='<line class="lr-gl" x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'"/><text class="lr-tt lr-tl" x="'+(ML-5)+'" y="'+(y+3.5)+'">'+String(+v.toFixed(6))+'</text>'}
@@ -2956,7 +2956,7 @@ const ln3=(A,B,cls)=>{const a=proj(...A),b=proj(...B);return'<line class="'+cls+
 const ticks=k=>{const s=stepFor(R[k][1]-R[k][0]),o=[];for(let i=Math.ceil(R[k][0]/s-1e-9);i<=Math.floor(R[k][1]/s+1e-9);i++)o.push(+(i*s).toFixed(8));return o};
 const lab=(txt,pt,anch,dx,dy)=>'<text class="lr-tt" x="'+(pt[0]+dx).toFixed(1)+'" y="'+(pt[1]+dy).toFixed(1)+'" text-anchor="'+anch+'">'+txt+'</text>';
 const axl=(base,sup,pt)=>'<text class="lr-al" x="'+pt[0].toFixed(1)+'" y="'+pt[1].toFixed(1)+'" text-anchor="middle">'+base+(sup?'<tspan class="lr-su" dy="-6">(1)</tspan>'.replace("(1)",sup):"")+'</text>';
-function plot2(){const f=fit2();let h='<defs><radialGradient id="lrBall2" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs>';
+function plot2(){const f=fit2();p2.querySelector(".lr-lg").style.display=f?"":"none";let h='<defs><radialGradient id="lrBall2" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs>';
 const tx=ticks("a"),tz=ticks("b"),ty=ticks("y"),X=v=>nrm("a",v),Z=v=>nrm("b",v),Y=v=>nrm("y",v);
 const sx=Math.sin(az),sz=Math.cos(az),ce=Math.cos(el);
 /* back walls = the faces farther from the viewer, floor y=-1 */
