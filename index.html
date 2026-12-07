@@ -702,6 +702,7 @@ body #lgdemo .lr-in,body #lgdemo .lg-tb td:first-child,body #lgdemo .lg-tb td.r,
 body #lgdemo .lr-tt{font:400 11px LRN,MJXTEX,"Times New Roman",serif}
 body #lgdemo .lg-tb .lr-in,body #lgdemo .lg-tb td:first-child,body #lgdemo .lg-tb td.r{font-size:.95rem;line-height:1.2}
 body #lgdemo .lg-tb .lr-in{padding:.1rem .35rem}
+body #lgdemo .lg-nm{font-family:LRN,MJXTEX,"Times New Roman",serif;font-size:1.04em}
 body #lgdemo .lg-tb td.lg-mp{font-family:LRN,MJXTEX,"Times New Roman",serif;font-size:.95rem;line-height:1.2}
 body #lgdemo .lg-it td{font-size:.86rem}   
 </style>
@@ -3162,7 +3163,7 @@ const EX=[
 ["Only one category present",{x0:0,x1:10},["Pass","Fail"],[[2,0],[4,0],[6,0],[8,0]]],
 ["All data points have the same x",{x0:0,x1:10},["Pass","Fail"],[[5,1],[5,0],[5,0],[5,1]]]
 ];
-const CW=["","","two","three","four"];let msg="";const KM=()=>"Response comes in "+CW[K]+" categories. Add up to "+MAXN+" data points from the "+CW[K]+" categories combined.";const BM=c=>"Click on the plot to add a Category-"+(c+1)+(NM[c]!=="Category-"+(c+1)?" ("+NM[c]+")":"")+" data point. Drag the data point on the plot to move it sideways.";
+const CW=["","","two","three","four"];let msg="";const KM=()=>"Response comes in "+CW[K]+" categories. Add up to "+MAXN+" data points from the "+CW[K]+" categories combined.";const BM=c=>"Click on the plot to add a "+(NM[c]!=="Category-"+(c+1)?'<span class="lg-nm">'+NM[c]+'</span>':"Category-"+(c+1))+" data point. Drag the data point on the plot to move it sideways.";
 const SH=["M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0","M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0","M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0","M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0"];
 const icon=c=>'<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"><path class="lg-s'+c+'" d="'+SH[c]+'"/></svg>';
 const tn=window.__lgTab==="3"?3:window.__lgTab==="2"?2:1;window.__lgTab="1";
@@ -3192,7 +3193,7 @@ const stepFor=r=>{const raw=r/6,e=Math.pow(10,Math.floor(Math.log10(raw))),m=raw
 const nceil=(v,lo)=>{const s=stepFor(Math.max(v-lo,1e-9));return Math.ceil(v/s-1e-9)*s},nfloor=(v,hi)=>{const s=stepFor(Math.max(hi-v,1e-9));return Math.floor(v/s+1e-9)*s};
 function grow(){for(const p of vp()){if(p.x>V.x1)V.x1=nceil(p.x+.05*(p.x-V.x0),V.x0);if(p.x<V.x0)V.x0=nfloor(p.x-.05*(V.x1-p.x),V.x1)}}
 const NMSG="Enter a real number in each highlighted cell (for example 3, -2.5 or .5).";
-function rest(){const b=body.querySelector(".lr-in.bad");hintEl.style.color=b?"#d63030":"";hintEl.textContent=b?NMSG:msg}
+function rest(){const b=body.querySelector(".lr-in.bad");hintEl.style.color=b?"#d63030":"";hintEl.innerHTML=b?NMSG:msg}
 function flash(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);ftm=setTimeout(rest,4000)}
 function note(t){hintEl.textContent=t;hintEl.style.color="";clearTimeout(ftm);ftm=setTimeout(rest,4000)}
 function setMsg(t){msg=t;clearTimeout(ftm);rest()}
