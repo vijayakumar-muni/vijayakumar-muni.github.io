@@ -282,7 +282,8 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .bc-xm{position:absolute;transform:translate(-50%,-100%);font-size:.78rem;color:var(--ink);white-space:nowrap;line-height:1}
 .bc-xm mjx-container{margin:0!important}
 #bcdemo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem}
-#bcdemo>.bc-p{margin-bottom:.4rem}  
+#bcdemo>.bc-p{margin-bottom:.4rem}
+.bc-wait>.bc-bar,.bc-wait>.bc-grid,.bc-wait>.bc-res,.bc-wait>.bc-d{opacity:.45;pointer-events:none;user-select:none} 
 .dm-lab{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.15rem 0}
 .bc-tlw{position:relative;margin-bottom:.4rem}
 .bc-tlw .bc-tl{margin-bottom:0}
@@ -1609,6 +1610,12 @@ if(b)b.onclick=e=>{e.preventDefault();navigator.clipboard.writeText(siteBib()).t
 /* Bipartite asymptotic consensus demo - Step 1 (editor + topology checks) */
 try{(()=>{
 const root=document.getElementById("bcdemo");if(!root)return;
+/* wait period after Clear: the demo is inactive until the reset happens */
+let lockI=0;
+function lockSet(on){const P=q(".bc-p");P.classList.toggle("bc-wait",on);P.querySelectorAll(":scope>.bc-bar,:scope>.bc-grid,:scope>.bc-res,:scope>.bc-d").forEach(e=>{e.inert=on})}
+function lockOn(){clearTimeout(emptyCheck.t);emptyCheck.t=0;clearInterval(lockI);let n=4;const say=()=>{clearTimeout(flash.t);herr="";hint="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s.";draw()};lockSet(true);say();
+lockI=setInterval(()=>{if(!root.isConnected){clearInterval(lockI);return}n--;if(n>0){say();return}clearInterval(lockI);lockI=0;lockSet(false);hint="";if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");bIn.checked=false;{const b1=q('[data-n="1"]'),r1=q('[data-s="rnd"]');b1&&b1.click();r1&&r1.click()}draw()},1000)}
+root.addEventListener("click",e=>{if(e.target.closest('[data-a="clr"]'))lockOn()});
 const W=480,H=300,R=18,MAXN=10;
 let nodes=[],edges=[],mode="node",sel=-1,hint="",herr="",pend=null,an=null;
 const EX=[
