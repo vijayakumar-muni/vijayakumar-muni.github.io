@@ -3225,7 +3225,7 @@ hint3.textContent=H3;kn.textContent=K;head3();all3(true);
 try{(()=>{
 let root=document.getElementById("lgdemo");if(!root)return;
 const W=520,H=520,ML=44,MR=14,MT=30,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=50,MAXIT=100;
-let K=2,foc=0,brush=0,pts=[],mode="add",V={x0:0,x1:10},drag=-1,ftm=0,hov=null,NM=["Category-1","Category-2","Category-3","Category-4"];
+let K=2,RF=-1,foc=0,brush=0,pts=[],mode="add",V={x0:0,x1:10},drag=-1,ftm=0,hov=null,NM=["Category-1","Category-2","Category-3","Category-4"];
 const EX=[
 ["Pass or fail (20 students)",{x0:0,x1:6},["Pass","Fail"],[[0.5,1],[0.75,1],[1,1],[1.25,1],[1.5,1],[1.75,1],[1.75,0],[2,1],[2.25,0],[2.5,1],[2.75,0],[3,1],[3.25,0],[3.5,1],[4,0],[4.25,0],[4.5,0],[4.75,0],[5,0],[5.5,0]]],
 ["Three categories (constructed)",{x0:0,x1:14},["Walk","Bus","Car"],[[0.3,0],[0.5,0],[0.6,0],[0.9,0],[1.2,0],[1.8,0],[2.6,0],[1.5,1],[2.2,1],[3,1],[3.5,1],[4,1],[5,1],[6.2,1],[3.8,2],[5.5,2],[7,2],[8,2],[9,2],[10,2],[12,2]]],
@@ -3245,6 +3245,7 @@ const GR=(id,cx,cy,a,b,c)=>'<radialGradient id="'+id+'" cx=".5" cy=".5" r=".5" f
 const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("lgG0",".34",".32","#e9fdff","#22d3ee","#0e7490")+GR("lgG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("lgG2",".34",".32","#ffe8fa","#e61eb8","#78095f")+GR("lgG3",".34",".32","#f6ffd9","#84cc16","#3f6212")+'</defs></svg>';
 root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
 <div class="bc-bar lr-md"><span class="lr-zl">Categories:</span><span class="lg-kb"><button type="button" data-k="2" class="on">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button></span></div>
+<div class="bc-bar lr-md lg-rfb"><span class="lr-zl">Reference category:</span><span class="lg-rfs"></span></div>
 <div class="bc-hint lg-hk"></div>
 <div class="bc-bar lg-br"></div>
 <div class="bc-hint lg-hb"></div>
@@ -3295,7 +3296,13 @@ const Bo=back(B);
 const pr=x=>{const z=[1];for(let j=1;j<d;j++)z.push(x[j-1]);const e=[];let m=0;for(let k=0;k<K-1;k++){let s=0;for(let j=0;j<d;j++)s+=Bo[k][j]*z[j];e.push(s);if(s>m)m=s}const w=e.map(v=>Math.exp(v-m)),w0=Math.exp(-m),t=w0+w.reduce((a,b)=>a+b,0);return w.map(v=>v/t).concat(w0/t)};
 return{status:(conv&&!bad)?"ok":"sep",B:Bo,ll:L,its,pr,n,d,K,cnt}}
 /* ---- tab state helpers ---- */
-function fit(){const P=vp();if(!P.length)return{status:"none"};return fitMN(P.map(p=>[1,p.x]),P.map(p=>p.c),K)}
+/* the reference category is chosen by the visitor (the last category by default); the fit is done with the reference placed last */
+const rf=()=>RF>=0&&RF<K?RF:K-1;
+function fit(){const P=vp();if(!P.length)return{status:"none"};const R=rf(),pm=[...Array(K).keys()].filter(c=>c!==R).concat(R),iv=[];pm.forEach((c,i)=>{iv[c]=i});
+const f=fitMN(P.map(p=>[1,p.x]),P.map(p=>iv[p.c]),K);
+if(f.miss)f.miss=f.miss.map(k=>pm[k]).sort((a,b)=>a-b);
+if(f.pr){const p0=f.pr;f.pr=x=>{const w=p0(x),o=new Array(K);pm.forEach((c,i)=>{o[c]=w[i]});return o}}
+f.ref=R;f.O=pm.slice(0,K-1);return f}
 const CL=c=>"var(--c"+c+")";
 function shape(c,x,y,cls){return'<path class="lg-pt lg-s'+c+' '+(cls||"")+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')" d="'+SH[c]+'"/>'}
 function lgFp(e){lgEl.querySelectorAll(".lg-fp").forEach(s=>s.style.display=e?"":"none")}
@@ -3326,15 +3333,15 @@ if(f.status==="ok"){const B=f.B;
 h+='the iterations converge to</p><div class="lg-ns">'+iterTable(f)+'<div class="lg-nr">$$'+bs+'=\\begin{bmatrix}'+PM([B[0][0],B[0][1]]).join('\\\\')+'\\end{bmatrix},$$thus giving$$\\mathcal{P}('+NT(0)+')=\\frac{1}{1+\\mathrm{e}^{'+lin(-B[0][0],-B[0][1],"x")+'}}$$and$$\\mathcal{P}('+NT(1)+')=\\frac{1}{1+\\mathrm{e}^{'+lin(B[0][0],B[0][1],"x")+'}}.$$</div></div>'}
 else h+='the iterations do not converge.</p><p class="lr-p">The data points of the two categories can be separated by a threshold in $x$, so the likelihood keeps increasing as the coefficients grow without bound and <b>no finite maximum-likelihood estimate exists</b>. After '+(f.its.length-1)+' iterations the coefficients are still growing (the largest is '+fx(Math.max(...f.B.map(r=>Math.max(Math.abs(r[0]),Math.abs(r[1])))))+'), and the curves drawn are that iterate, which only approaches step functions. They are not the answer.</p>';
 return h}
-function desc3(f){const n=f.n,P=vp(),ref=K-1,bs="\\boldsymbol{\\beta}",I=[...Array(K-1).keys()].map(k=>k+1),E=I.map(k=>"\\mathrm{e}^{\\eta_"+k+"}").join("+");
-let h='For the given ($n='+n+'$) data points and the model$$\\begin{aligned}'+I.map(k=>'\\mathcal{P}('+NT(k-1)+')&=\\frac{\\mathrm{e}^{\\eta_'+k+'}}{1+'+E+'},\\\\').join('')+'\\mathcal{P}('+NT(ref)+')&=\\frac{1}{1+'+E+'},\\end{aligned}$$with $\\eta_k=\\beta_{k0}+\\beta_{k1}x$ for $k=1,\\dots,'+(K-1)+'$, we have<div class="lg-itw"><table class="lg-it lg-ot"><thead><tr><th>Observation</th><th>Regressor-1</th><th>Categorical random variable</th><th>Response-1</th><th>Probability of Response-1</th></tr></thead><tbody>';
-P.forEach((p,i)=>{const j=i+1;h+='<tr><td>$'+j+'$</td><td>$x_{'+j+'}='+M(p.x)+'$</td><td>$R_{'+j+'}$</td><td style="white-space:nowrap">'+NM[p.c]+' ($'+I.map(k=>'r_{'+j+','+k+'}='+(p.c===k-1?1:0)).join(',\\ ')+'$)</td><td>$'+(p.c<ref?'p_{'+j+','+(p.c+1)+'}':'1-'+I.map(k=>'p_{'+j+','+k+'}').join('-'))+'$</td></tr>'});
-h+='</tbody></table></div><p class="lr-p">where $p_{i,k}$ is the probability of category $k$ at $x=x_i$ ('+I.map(k=>'$k='+k+'$ is '+NM[k-1]).join(', ')+' and '+NM[ref]+' is the reference category), $R_i$ takes the observed category, $r_{i,k}=1$ if observation $i$ is in category $k$ and $r_{i,k}=0$ otherwise, and the maximum-likelihood coefficients satisfy$$\\begin{aligned}\\mathbf{g}('+bs+')&\\triangleq\\begin{bmatrix}'+I.map(k=>'\\mathbf{g}_'+k+'('+bs+')').join('\\\\')+'\\end{bmatrix}\\\\&=\\begin{bmatrix}'+I.map(k=>'\\displaystyle\\sum_{i=1}^{'+n+'}\\left(p_{i,'+k+'}-r_{i,'+k+'}\\right)\\begin{bmatrix}1\\\\x_i\\end{bmatrix}').join('\\\\')+'\\end{bmatrix}=\\mathbf{0},\\end{aligned}$$where $\\mathbf{g}:\\mathbb{R}^{'+2*(K-1)+'}\\to\\mathbb{R}^{'+2*(K-1)+'}$ and $'+bs+'=\\begin{bmatrix}'+I.map(k=>'\\beta_{'+k+'0}\\\\\\beta_{'+k+'1}').join('\\\\')+'\\end{bmatrix}$.';
+function desc3(f){const n=f.n,P=vp(),ref=f.ref,O=f.O,bs="\\boldsymbol{\\beta}",I=[...Array(K-1).keys()].map(k=>k+1),E=I.map(k=>"\\mathrm{e}^{\\eta_"+k+"}").join("+");
+let h='For the given ($n='+n+'$) data points and the model$$\\begin{aligned}'+I.map(k=>'\\mathcal{P}('+NT(O[k-1])+')&=\\frac{\\mathrm{e}^{\\eta_'+k+'}}{1+'+E+'},\\\\').join('')+'\\mathcal{P}('+NT(ref)+')&=\\frac{1}{1+'+E+'},\\end{aligned}$$with $\\eta_k=\\beta_{k0}+\\beta_{k1}x$ for $k=1,\\dots,'+(K-1)+'$, we have<div class="lg-itw"><table class="lg-it lg-ot"><thead><tr><th>Observation</th><th>Regressor-1</th><th>Categorical random variable</th><th>Response-1</th><th>Probability of Response-1</th></tr></thead><tbody>';
+P.forEach((p,i)=>{const j=i+1;h+='<tr><td>$'+j+'$</td><td>$x_{'+j+'}='+M(p.x)+'$</td><td>$R_{'+j+'}$</td><td style="white-space:nowrap">'+NM[p.c]+' ($'+I.map(k=>'r_{'+j+','+k+'}='+(p.c===O[k-1]?1:0)).join(',\\ ')+'$)</td><td>$'+(p.c!==ref?'p_{'+j+','+(O.indexOf(p.c)+1)+'}':'1-'+I.map(k=>'p_{'+j+','+k+'}').join('-'))+'$</td></tr>'});
+h+='</tbody></table></div><p class="lr-p">where $p_{i,k}$ is the probability of category $k$ at $x=x_i$ ('+I.map(k=>'$k='+k+'$ is '+NM[O[k-1]]).join(', ')+' and '+NM[ref]+' is the reference category), $R_i$ takes the observed category, $r_{i,k}=1$ if observation $i$ is in category $k$ and $r_{i,k}=0$ otherwise, and the maximum-likelihood coefficients satisfy$$\\begin{aligned}\\mathbf{g}('+bs+')&\\triangleq\\begin{bmatrix}'+I.map(k=>'\\mathbf{g}_'+k+'('+bs+')').join('\\\\')+'\\end{bmatrix}\\\\&=\\begin{bmatrix}'+I.map(k=>'\\displaystyle\\sum_{i=1}^{'+n+'}\\left(p_{i,'+k+'}-r_{i,'+k+'}\\right)\\begin{bmatrix}1\\\\x_i\\end{bmatrix}').join('\\\\')+'\\end{bmatrix}=\\mathbf{0},\\end{aligned}$$where $\\mathbf{g}:\\mathbb{R}^{'+2*(K-1)+'}\\to\\mathbb{R}^{'+2*(K-1)+'}$ and $'+bs+'=\\begin{bmatrix}'+I.map(k=>'\\beta_{'+k+'0}\\\\\\beta_{'+k+'1}').join('\\\\')+'\\end{bmatrix}$.';
 h+='<p class="lr-p">Newton&ndash;Raphson, started from $'+bs+'=\\mathbf{0}$, '+(f.status==="ok"?'converges after '+(f.its.length-1)+' iterations (table below) to':'does not converge:')+'</p>';
 if(f.status==="ok"){const B=f.B;
 h+='$$\\begin{bmatrix}\\beta_{10}&\\beta_{11}\\\\'+I.slice(1).map(k=>'\\beta_{'+k+'0}&\\beta_{'+k+'1}').join('\\\\')+'\\end{bmatrix}=\\begin{bmatrix}'+B.map((r,i)=>PM(B.map(q=>q[0]))[i]+'&'+PM(B.map(q=>q[1]))[i]).join('\\\\')+'\\end{bmatrix},$$thus giving the fitted probabilities$$\\begin{aligned}';
 for(let k=0;k<K-1;k++)h+='\\eta_'+(k+1)+'&='+lin(B[k][0],B[k][1],"x")+'\\\\';
-h+='\\end{aligned}$$$$\\begin{aligned}'+I.map(k=>'\\mathcal{P}('+NT(k-1)+')&=\\frac{\\mathrm{e}^{\\eta_'+k+'}}{1+'+E+'},\\\\').join('')+'\\mathcal{P}('+NT(ref)+')&=\\frac{1}{1+'+E+'}.\\end{aligned}$$<p class="lr-p">The maximum of the $\\ln$-likelihood is $\\ell='+M(f.ll)+'$.</p>'+iterTable(f)}
+h+='\\end{aligned}$$$$\\begin{aligned}'+I.map(k=>'\\mathcal{P}('+NT(O[k-1])+')&=\\frac{\\mathrm{e}^{\\eta_'+k+'}}{1+'+E+'},\\\\').join('')+'\\mathcal{P}('+NT(ref)+')&=\\frac{1}{1+'+E+'}.\\end{aligned}$$<p class="lr-p">Choosing another reference category changes the coefficients but not the fitted probabilities.</p><p class="lr-p">The maximum of the $\\ln$-likelihood is $\\ell='+M(f.ll)+'$.</p>'+iterTable(f)}
 else h+='<p class="lr-p">The data points of different categories can be separated by thresholds in $x$, so the likelihood keeps increasing as the coefficients grow without bound and <b>no finite maximum-likelihood estimate exists</b>. After '+(f.its.length-1)+' iterations the coefficients are still growing (the largest is '+fx(Math.max(...f.B.map(r=>Math.max(Math.abs(r[0]),Math.abs(r[1])))))+'), and the curves drawn are that iterate, which only approaches step functions. They are not the answer.</p>';
 return h}
 function iterTable(f){let h='<div class="lg-itw"><table class="lg-it"><thead><tr>'+(f.K===2?'<th>$k$</th>':'<th>k</th><th>$\\ln$-likelihood</th>');for(let k=1;k<f.K;k++)h+=f.K===2?'<th>$\\boldsymbol{\\beta}^{(k)}$</th>':'<th>&beta;<sub>'+k+'0</sub></th><th>&beta;<sub>'+k+'1</sub></th>';h+='</tr></thead><tbody>';
@@ -3366,6 +3373,7 @@ function ctl(){hintK.textContent=KM();let h='';for(let c=0;c<K;c++)h+='<button t
 h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"><option>Examples…</option>'+EX.map((a,k)=>a[2].length===K?'<option value="'+k+'">'+a[0]+'</option>':"").join("")+'</select><button type="button" data-a="clr">Clear</button>';barEl.innerHTML=h;
 let g="";for(let c=0;c<K;c++)g+='<button type="button" data-f="'+c+'" class="'+(foc===c?"on":"")+'">'+NM[c]+'</button>';fbEl.innerHTML=g;
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
+{const R=rf();q(".lg-rfb").style.display=K>2?"":"none";let s="";for(let c=0;c<K;c++)s+='<button type="button" data-rf="'+c+'" class="'+(c===R?"on":"")+'">'+NM[c]+'</button>';q(".lg-rfs").innerHTML=s}
 let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span class="lg-fp"><i class="lg-k on" style="border-top-color:'+CL(foc)+'"></i>Fitted $\\mathcal{P}('+CT(foc)+')$</span>';lgEl.innerHTML=l;lgFp(fit().pr);tex(lgEl);{const sh=pts.length?"":"none",pb=fbEl.parentNode;pb.style.display=sh;pb.nextElementSibling.style.display=sh;lgEl.style.display=sh}
 const hkey=K+"|"+NM.slice(0,K).join("|");
 if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (Observation)</th><th>$x_i$ (Regressor-1)</th><th>Category</th>';for(let c=0;c<K;c++)t+='<th class="r">Fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>Most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
@@ -3375,14 +3383,14 @@ body.innerHTML=h;tw.hidden=!pts.length;if(thDirty&&!tw.hidden){thDirty=false;tex
 function sync(){const f=fit(),ev=f.pr?f:null;[...body.rows].forEach((tr,i)=>{const p=pts[i];if(!p)return;const inp=tr.querySelector("input");if(document.activeElement!==inp){inp.value=p.x===null?"":p.x;inp.classList.remove("bad")}
 const cs=tr.querySelectorAll(".lg-pf");if(ev&&ok(p)){const pv=ev.pr([p.x]);let b=0;pv.forEach((v,c)=>{cs[c].textContent=v.toFixed(4);if(v>pv[b])b=c});tr.querySelector(".lg-mp").textContent=NM[b]}else{cs.forEach(c=>c.textContent="–");tr.querySelector(".lg-mp").textContent="–"}})}
 function all(rebuild){grow();ctl();plot();panel();if(rebuild)tb();else sync();if(rebuild){ew();if(hintEl.textContent===NMSG){clearTimeout(ftm);rest()}}}
-let et=0;function ew(){clearTimeout(et);if(pts.length||(brush===0&&foc===0&&mode==="add"&&V.x0===0&&V.x1===10&&NM.slice(0,K).every((n,i)=>n==="Category-"+(i+1))))return;et=setTimeout(()=>{if(pts.length)return;NM=["Category-1","Category-2","Category-3","Category-4"];brush=0;foc=0;mode="add";V={x0:0,x1:10};setMsg(BM(brush));all(true)},4000)}
+let et=0;function ew(){clearTimeout(et);if(pts.length||(brush===0&&foc===0&&mode==="add"&&V.x0===0&&V.x1===10&&NM.slice(0,K).every((n,i)=>n==="Category-"+(i+1))&&RF<0))return;et=setTimeout(()=>{if(pts.length)return;RF=-1;NM=["Category-1","Category-2","Category-3","Category-4"];brush=0;foc=0;mode="add";V={x0:0,x1:10};setMsg(BM(brush));all(true)},4000)}
 /* editing the plot */
 const pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 /* wait period after Clear: the panel is inactive until the reset happens */
 let lockI=0;
 function lockSet(on){const P=q(".bc-p");P.classList.toggle("lg-wait",on);P.querySelectorAll(":scope>.bc-bar,:scope>.lr-main,:scope>.lr-tw").forEach(e=>{e.inert=on})}
 function lockOn(){clearTimeout(et);clearInterval(lockI);let n=4;const say=()=>{clearTimeout(ftm);hintEl.style.color="";hintEl.textContent="Everything cleared. Resetting, please wait… ready in "+n+" s."};lockSet(true);say();
-lockI=setInterval(()=>{if(!root.isConnected){clearInterval(lockI);return}n--;if(n>0){say();return}clearInterval(lockI);lockI=0;lockSet(false);NM=["Category-1","Category-2","Category-3","Category-4"];brush=0;foc=0;mode="add";V={x0:0,x1:10};setMsg(BM(brush));all(true)},1000)}
+lockI=setInterval(()=>{if(!root.isConnected){clearInterval(lockI);return}n--;if(n>0){say();return}clearInterval(lockI);lockI=0;lockSet(false);RF=-1;NM=["Category-1","Category-2","Category-3","Category-4"];brush=0;foc=0;mode="add";V={x0:0,x1:10};setMsg(BM(brush));all(true)},1000)}
 const toX=sx=>V.x0+(sx-ML)/PW*(V.x1-V.x0);
 const hit=(sx,sy)=>{let b=-1,bd=130;pts.forEach((p,i)=>{if(!ok(p)||p.x<V.x0||p.x>V.x1)return;const d=(X(p.x)-sx)**2+(Y(p.c===foc?1:0)-sy)**2;if(d<bd){bd=d;b=i}});return b};
 const tip=document.createElement("div");tip.className="lr-tip lg-tip";tip.hidden=true;const dots=[0,1,2,3].map(c=>{const d=document.createElement("div");d.className="lr-tdot";d.style.borderColor=CL(c);d.hidden=true;mainEl.append(d);return d});mainEl.append(tip);
@@ -3405,10 +3413,11 @@ barEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retu
 if(b.dataset.b!==undefined){mode="add";brush=+b.dataset.b;setMsg(BM(brush));ctl();return}
 if(b.dataset.m==="del"){mode="del";setMsg("Click a data point to delete it.");ctl();return}
 if(b.dataset.a==="clr"){pts=[];V={x0:0,x1:10};all(true);lockOn()}});
-barEl.addEventListener("change",e=>{const s=e.target.closest("select");if(!s)return;const k=s.selectedIndex-1;if(k<0)return;const x=EX[+s.options[s.selectedIndex].value];K=x[2].length;NM=x[2].concat(["Category-1","Category-2","Category-3","Category-4"].slice(x[2].length));pts=x[3].map(p=>({x:p[0],c:p[1]}));V=Object.assign({},x[1]);foc=0;brush=0;mode="add";setMsg(BM(brush));all(true);note("Loaded the example \u201c"+x[0]+"\u201d. You can edit it freely.")});
+barEl.addEventListener("change",e=>{const s=e.target.closest("select");if(!s)return;const k=s.selectedIndex-1;if(k<0)return;const x=EX[+s.options[s.selectedIndex].value];if(K!==x[2].length)RF=-1;K=x[2].length;NM=x[2].concat(["Category-1","Category-2","Category-3","Category-4"].slice(x[2].length));pts=x[3].map(p=>({x:p[0],c:p[1]}));V=Object.assign({},x[1]);foc=0;brush=0;mode="add";setMsg(BM(brush));all(true);note("Loaded the example \u201c"+x[0]+"\u201d. You can edit it freely.")});
 q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,c:Math.min(brush,K-1)});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
 fbEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;foc=+b.dataset.f;ctl();plot()});
-root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===K)return;const lost=pts.filter(p=>p.c>=k).length;K=k;if(lost){pts=pts.filter(p=>p.c<K)}brush=Math.min(brush,K-1);foc=Math.min(foc,K-1);all(true);setMsg(BM(brush));if(lost)note(lost+" data point"+(lost>1?"s":"")+" in the removed categor"+(lost>1?"ies":"y")+" deleted.")});
+q(".lg-rfs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RF=+b.dataset.rf;all(true)});
+root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===K)return;const lost=pts.filter(p=>p.c>=k).length;K=k;RF=-1;if(lost){pts=pts.filter(p=>p.c<K)}brush=Math.min(brush,K-1);foc=Math.min(foc,K-1);all(true);setMsg(BM(brush));if(lost)note(lost+" data point"+(lost>1?"s":"")+" in the removed categor"+(lost>1?"ies":"y")+" deleted.")});
 body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm);rest();return}}t.classList.remove("bad");pts[+t.dataset.i].x=v;grow();plot();panel();sync();clearTimeout(ftm);rest()});
 body.addEventListener("change",e=>{const t=e.target;if(t.tagName!=="SELECT")return;pts[+t.dataset.i].c=+t.value;ctl();plot();panel();sync()});
 body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;pts.splice(+b.dataset.i,1);all(true)});
