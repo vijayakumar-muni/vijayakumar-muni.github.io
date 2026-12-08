@@ -3257,7 +3257,7 @@ for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,
 for(let k=0;k<=5;k++){const v=k/5,y=Y(v);h+='<line class="lr-gl" x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'"/><text class="lr-tt lr-tl" x="'+(ML-5)+'" y="'+(y+3.5)+'">'+String(v)+'</text>'}
 if(V.x0<0&&V.x1>0)h+='<line class="lr-z" x1="'+X(0)+'" y1="'+MT+'" x2="'+X(0)+'" y2="'+(H-MB)+'"/>';
 h+='<line class="lr-ax" x1="'+ML+'" y1="'+(H-MB)+'" x2="'+(W-MR)+'" y2="'+(H-MB)+'"/><line class="lr-ax" x1="'+ML+'" y1="'+MT+'" x2="'+ML+'" y2="'+(H-MB)+'"/>';
-if(ev){h+='<g clip-path="url(#lgClip)">';const order=[...Array(K).keys()].filter(k=>k!==foc).concat(foc);
+if(ev){h+='<g clip-path="url(#lgClip)">';const order=[foc];
 for(const k of order){const pp=[];for(let i=0;i<=240;i++){const x=V.x0+(V.x1-V.x0)*i/240;pp.push(X(x).toFixed(2)+","+Y(ev.pr([x])[k]).toFixed(2))}h+='<polyline class="lg-cv'+(k===foc?" on":"")+'" fill="none" style="stroke:'+CL(k)+'" points="'+pp.join(" ")+'"/>'}
 if(hov!==null&&hov>=V.x0&&hov<=V.x1){h+='<line class="lg-gd" x1="'+X(hov)+'" y1="'+MT+'" x2="'+X(hov)+'" y2="'+(H-MB)+'"/>'}
 h+='</g>'}
@@ -3306,7 +3306,7 @@ function ctl(){hintK.textContent=KM();let h='';for(let c=0;c<K;c++)h+='<button t
 h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"><option>Examples…</option>'+EX.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join("")+'</select><button type="button" data-a="clr">Clear</button>';barEl.innerHTML=h;
 let g="";for(let c=0;c<K;c++)g+='<button type="button" data-f="'+c+'" class="'+(foc===c?"on":"")+'">'+NM[c]+'</button>';fbEl.innerHTML=g;
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
-let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';for(let c=0;c<K;c++)l+='<span class="lg-fp"><i class="lg-k'+(c===foc?" on":"")+'" style="border-top-color:'+CL(c)+'"></i>Fitted $\\mathcal{P}('+CT(c)+')$</span>';lgEl.innerHTML=l;lgFp(fit().pr);tex(lgEl);{const sh=pts.length?"":"none",pb=fbEl.parentNode;pb.style.display=sh;pb.nextElementSibling.style.display=sh;lgEl.style.display=sh}
+let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span class="lg-fp"><i class="lg-k on" style="border-top-color:'+CL(foc)+'"></i>Fitted $\\mathcal{P}('+CT(foc)+')$</span>';lgEl.innerHTML=l;lgFp(fit().pr);tex(lgEl);{const sh=pts.length?"":"none",pb=fbEl.parentNode;pb.style.display=sh;pb.nextElementSibling.style.display=sh;lgEl.style.display=sh}
 const hkey=K+"|"+NM.slice(0,K).join("|");
 if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (Observation)</th><th>$x_i$ (Regressor-1)</th><th>Category</th>';for(let c=0;c<K;c++)t+='<th class="r">Fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>Most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
 const ykey=foc+"|"+hkey;if(ykey!==yKey){yKey=ykey;ylab.innerHTML="$\\mathcal{P}("+CT(foc)+")$";tex(ylab)}}
@@ -3327,7 +3327,7 @@ let tbusy=false,tnext=null;
 function tipPlace(px,top){let L=px+14;const w=tip.offsetWidth,mw=mainEl.getBoundingClientRect().width;if(L+w>mw)L=px-14-w;if(L<0)L=0;tip.style.left=L+"px";tip.style.top=top+"px"}
 function tipPaint(j){tnext=j;if(tbusy)return;tbusy=true;const run=()=>{const a=tnext;tnext=null;tbuf.innerHTML=a.html;const done=()=>{if(hov===null){tbusy=false;tnext=null;return}tip.innerHTML=tbuf.innerHTML;tip.hidden=false;tipPlace(a.px,a.top);if(tnext)run();else tbusy=false};try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([tbuf]).then(done,done);else done()}catch(_){done()}};run()}
 function tipAt(sx){const f=fit();if(!f.pr||sx<ML||sx>W-MR){tipHide();return}hov=toX(sx);plot();const pv=f.pr([hov]),r=svg.getBoundingClientRect(),m=mainEl.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k;
-dots.forEach((d,c)=>{if(c<K){d.style.left=(r.left-m.left+X(hov)*k)+"px";d.style.top=(r.top-m.top+Y(pv[c])*k)+"px";d.hidden=false}else d.hidden=true});
+dots.forEach((d,c)=>{if(c===foc){d.style.left=(r.left-m.left+X(hov)*k)+"px";d.style.top=(r.top-m.top+Y(pv[c])*k)+"px";d.hidden=false}else d.hidden=true});
 tipPaint({px,top:r.top-m.top+MT*k+6,html:'<div>$x='+r4(hov)+'$</div>'+pv.map((v,c)=>'<div>'+icon(c)+'$\\mathcal{P}('+CT(c)+')='+v.toFixed(4)+'$</div>').join("")})}
 svg.addEventListener("pointerdown",e=>{tipHide();const[sx,sy]=pos(e),i=hit(sx,sy);
 if(mode==="del"){if(i>=0){pts.splice(i,1);all(true)}return}
