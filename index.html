@@ -570,6 +570,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .lg-fp .lg-k{opacity:.55}
 .lg-fp .lg-k.on{opacity:1}
 .lg-lg>span{display:inline-flex;align-items:center;gap:.15rem}
+.lg-wait>.bc-bar,.lg-wait>.lr-main,.lg-wait>.lr-tw{opacity:.45;pointer-events:none;user-select:none}
 .lg-tip{white-space:nowrap;font-size:.78rem;line-height:1.5}
 .lg-th{font-weight:600;margin-bottom:.1rem}
 .lg-tb{min-width:0}
@@ -3318,6 +3319,11 @@ function all(rebuild){grow();ctl();plot();panel();if(rebuild)tb();else sync();if
 let et=0;function ew(){clearTimeout(et);if(pts.length||(brush===0&&foc===0&&mode==="add"&&V.x0===0&&V.x1===10&&NM.slice(0,K).every((n,i)=>n==="Category-"+(i+1))))return;et=setTimeout(()=>{if(pts.length)return;NM=["Category-1","Category-2","Category-3","Category-4"];brush=0;foc=0;mode="add";V={x0:0,x1:10};setMsg(BM(brush));all(true)},4000)}
 /* editing the plot */
 const pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+/* wait period after Clear: the panel is inactive until the reset happens */
+let lockI=0;
+function lockSet(on){const P=q(".bc-p");P.classList.toggle("lg-wait",on);P.querySelectorAll(":scope>.bc-bar,:scope>.lr-main,:scope>.lr-tw").forEach(e=>{e.inert=on})}
+function lockOn(){clearTimeout(et);clearInterval(lockI);let n=4;const say=()=>{clearTimeout(ftm);hintEl.style.color="";hintEl.textContent="Everything cleared. Resetting, please wait… ready in "+n+" s."};lockSet(true);say();
+lockI=setInterval(()=>{if(!root.isConnected){clearInterval(lockI);return}n--;if(n>0){say();return}clearInterval(lockI);lockI=0;lockSet(false);NM=["Category-1","Category-2","Category-3","Category-4"];brush=0;foc=0;mode="add";V={x0:0,x1:10};setMsg(BM(brush));all(true)},1000)}
 const toX=sx=>V.x0+(sx-ML)/PW*(V.x1-V.x0);
 const hit=(sx,sy)=>{let b=-1,bd=130;pts.forEach((p,i)=>{if(!ok(p)||p.x<V.x0||p.x>V.x1)return;const d=(X(p.x)-sx)**2+(Y(p.c===foc?1:0)-sy)**2;if(d<bd){bd=d;b=i}});return b};
 const tip=document.createElement("div");tip.className="lr-tip lg-tip";tip.hidden=true;const dots=[0,1,2,3].map(c=>{const d=document.createElement("div");d.className="lr-tdot";d.style.borderColor=CL(c);d.hidden=true;mainEl.append(d);return d});mainEl.append(tip);
@@ -3339,7 +3345,7 @@ const up=()=>{if(drag>=0){drag=-1;ctl()}};svg.addEventListener("pointerup",up);s
 barEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
 if(b.dataset.b!==undefined){mode="add";brush=+b.dataset.b;setMsg(BM(brush));ctl();return}
 if(b.dataset.m==="del"){mode="del";setMsg("Click a data point to delete it.");ctl();return}
-if(b.dataset.a==="clr"){pts=[];V={x0:0,x1:10};setMsg(BM(brush));all(true);note("Everything cleared. Choose a category, then click on the plot to add data points.")}});
+if(b.dataset.a==="clr"){pts=[];V={x0:0,x1:10};all(true);lockOn()}});
 barEl.addEventListener("change",e=>{const s=e.target.closest("select");if(!s)return;const k=s.selectedIndex-1;if(k<0)return;const x=EX[+s.options[s.selectedIndex].value];K=x[2].length;NM=x[2].concat(["Category-1","Category-2","Category-3","Category-4"].slice(x[2].length));pts=x[3].map(p=>({x:p[0],c:p[1]}));V=Object.assign({},x[1]);foc=0;brush=0;mode="add";setMsg(BM(brush));all(true);note("Loaded the example \u201c"+x[0]+"\u201d. You can edit it freely.")});
 q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,c:Math.min(brush,K-1)});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
 fbEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;foc=+b.dataset.f;ctl();plot()});
