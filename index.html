@@ -3382,7 +3382,7 @@ h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#1000
 let g="";for(let c=0;c<K;c++)g+='<button type="button" data-f="'+c+'" class="'+(foc===c?"on":"")+'">'+NM[c]+'</button>';fbEl.innerHTML=g;
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
 {const R=rf();let s="";for(let c=0;c<K;c++)s+='<button type="button" data-rf="'+c+'" class="'+(c===R?"on":"")+'">'+NM[c]+'</button>';q(".lg-rfs").innerHTML=s}
-let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span class="lg-fp"><i class="lg-k on" style="border-top-color:'+CL(foc)+'"></i>Fitted $\\mathcal{P}('+CT(foc)+')$</span>';lgEl.innerHTML=l;lgFp(fit().pr);tex(lgEl);{const sh=pts.length?"":"none",pb=fbEl.parentNode;pb.style.display=sh;pb.nextElementSibling.style.display=sh;lgEl.style.display=sh}
+let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+pts.filter(p=>p.c===c).length+')</span>';l+='<span class="lg-fp"><i class="lg-k on" style="border-top-color:'+CL(foc)+'"></i>Fitted $\\mathcal{P}('+CT(foc)+')$</span>';lgEl.innerHTML=l;lgFp(fit().pr);tex(lgEl);{lgEl.style.display=pts.length?"":"none"}
 const hkey=K+"|"+NM.slice(0,K).join("|");
 if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (Observation)</th><th>$x_i$ (Regressor-1)</th><th>Category</th>';for(let c=0;c<K;c++)t+='<th class="r">Fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>Most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
 const ykey=foc+"|"+hkey;if(ykey!==yKey){yKey=ykey;ylab.innerHTML="$\\mathcal{P}("+CT(foc)+")$";tex(ylab)}}
