@@ -2134,7 +2134,9 @@ const EX=[
 /* wait period after Clear: the demo is inactive until the reset happens */
 let lockI=0;
 function lockSet(on){const P=q(".bc-p");P.classList.toggle("lf-wait",on);P.querySelectorAll(":scope>.bc-bar,:scope>.bc-grid,:scope>.bc-res,:scope>.bc-d").forEach(e=>{e.inert=on})}
-function lockOn(){clearTimeout(emptyCheck.t);emptyCheck.t=0;clearInterval(lockI);let n=4;const say=()=>{clearTimeout(flash.t);herr="";hint="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s.";draw()};lockSet(true);say();
+/* switching between the two tabs rebuilds the demo: the wait period then continues in the new tab */
+setTimeout(()=>{const r=(window.__lfLk||0)-Date.now();if(r>0)lockOn(Math.ceil(r/1000))},0);
+function lockOn(n0){if(!n0)window.__lfLk=Date.now()+4000;clearTimeout(emptyCheck.t);emptyCheck.t=0;clearInterval(lockI);let n=n0||4;const say=()=>{clearTimeout(flash.t);herr="";hint="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s.";draw()};lockSet(true);say();
 lockI=setInterval(()=>{if(!root.isConnected){clearInterval(lockI);return}n--;if(n>0){say();return}clearInterval(lockI);lockI=0;lockSet(false);hint="";if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");bIn.checked=false;{const b1=q('[data-n="1"]'),r1=q('[data-s="rnd"]');b1&&b1.click();r1&&r1.click()}draw()},1000)}
 root.addEventListener("click",e=>{if(e.target.closest('[data-a="clr"]'))lockOn()});
 const HINT={lead:"Click an agent to make it the leader (there is only one; click it again to make it a follower). "+(root.classList.contains("lf-p2")?"The leader may change its state and ignores incoming communications.":"The leader keeps its state constant and ignores incoming communications.")+"",node:"Click empty space to add an agent (up to $10$). Drag an agent to move it.",edge:"Click the source agent, then the target agent (the same agent twice makes a self-communication). The communication gets the weight typed above; weight 0 removes it. Tick \u201cBoth ways\u201d to add the opposite communication as well.",del:"Click an agent to delete it.",deled:"Click the source agent, then the agent that receives the communication, to delete it (the direction must match; with \u201cBoth ways\u201d ticked both directions are deleted)."};
@@ -2929,7 +2931,8 @@ root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;roo
 /* wait period after Clear (tab 1): the panel is inactive until the reset happens */
 let lk1=0;
 function lockSet1(on){const P=q(".lr-p1>.bc-p");P.classList.toggle("lr-wait",on);P.querySelectorAll(":scope>*:not(.bc-hint)").forEach(e=>{e.inert=on})}
-function lockOn1(){clearTimeout(et1);clearInterval(lk1);let n=4;const say=()=>{clearTimeout(ftm);hintEl.style.color="";hintEl.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet1(true);say();
+setTimeout(()=>{const r=(window.__lrLk||0)-Date.now();if(r>0&&!q(".lr-p1").hidden)lockOn1(Math.ceil(r/1000))},0);
+function lockOn1(n0){if(!n0)window.__lrLk=Date.now()+4000;clearTimeout(et1);clearInterval(lk1);let n=n0||4;const say=()=>{clearTimeout(ftm);hintEl.style.color="";hintEl.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet1(true);say();
 lk1=setInterval(()=>{if(!root.isConnected){clearInterval(lk1);return}n--;if(n>0){say();return}clearInterval(lk1);lk1=0;lockSet1(false);q('[data-m="add"]').click();q('[data-d="1"]').click();rsBox.checked=true;V={x0:0,x1:10,y0:0,y1:10};setHint();all(true)},1000)}
 q('[data-a="clr"]').onclick=()=>{pts=[];V={x0:0,x1:10,y0:0,y1:10};all(true);lockOn1()};
 q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,y:null});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
@@ -3098,7 +3101,8 @@ p2.querySelectorAll("[data-z2]").forEach(b=>b.onclick=()=>{const z=b.dataset.z2;
 /* wait period after Clear (tab 2): the panel is inactive until the reset happens */
 let lk2=0;
 function lockSet2(on){const P=p2.querySelector(":scope>.bc-p");P.classList.toggle("lr-wait",on);P.querySelectorAll(":scope>*:not(.bc-hint)").forEach(e=>{e.inert=on})}
-function lockOn2(){clearTimeout(et2);clearInterval(lk2);let n=4;const say=()=>{clearTimeout(ftm2);hint2.style.color="";hint2.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet2(true);say();
+setTimeout(()=>{const r=(window.__lrLk||0)-Date.now();if(r>0&&!p2.hidden)lockOn2(Math.ceil(r/1000))},0);
+function lockOn2(n0){if(!n0)window.__lrLk=Date.now()+4000;clearTimeout(et2);clearInterval(lk2);let n=n0||4;const say=()=>{clearTimeout(ftm2);hint2.style.color="";hint2.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet2(true);say();
 lk2=setInterval(()=>{if(!root.isConnected){clearInterval(lk2);return}n--;if(n>0){say();return}clearInterval(lk2);lk2=0;lockSet2(false);p2.querySelector('[data-d2="1"]').click();rs2.checked=true;az=.75;el=.5;R={a:[0,10],b:[0,10],y:[0,10]};hint2.style.color="";hint2.textContent=H2;all2(true)},1000)}
 p2.querySelector('[data-a2="clr"]').onclick=()=>{P=[];R={a:[0,10],b:[0,10],y:[0,10]};all2(true);lockOn2()};
 p2.querySelector('[data-a2="add"]').onclick=()=>{if(P.length>=MAXN2){flash2("At most "+MAXN2+" data points.");return}P.push({a:null,b:null,y:null});all2(true);tw2.scrollTop=tw2.scrollHeight;const r=tb2.rows[tb2.rows.length-1];if(r)r.querySelector("input").focus({preventScroll:true})};
@@ -3201,7 +3205,8 @@ th3.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)retu
 /* wait period after Clear (tab 3): the panel is inactive until the reset happens */
 let lk3=0;
 function lockSet3(on){const P=p3.querySelector(":scope>.bc-p");P.classList.toggle("lr-wait",on);P.querySelectorAll(":scope>*:not(.bc-hint)").forEach(e=>{e.inert=on})}
-function lockOn3(){clearTimeout(et3);clearInterval(lk3);let n=4;const say=()=>{clearTimeout(ftm3);hint3.style.color="";hint3.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet3(true);say();
+setTimeout(()=>{const r=(window.__lrLk||0)-Date.now();if(r>0&&!p3.hidden)lockOn3(Math.ceil(r/1000))},0);
+function lockOn3(n0){if(!n0)window.__lrLk=Date.now()+4000;clearTimeout(et3);clearInterval(lk3);let n=n0||4;const say=()=>{clearTimeout(ftm3);hint3.style.color="";hint3.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet3(true);say();
 lk3=setInterval(()=>{if(!root.isConnected){clearInterval(lk3);return}n--;if(n>0){say();return}clearInterval(lk3);lk3=0;lockSet3(false);hint3.style.color="";hint3.textContent=H3;setK(3)},1000)}
 p3.querySelector('[data-a3="clr"]').onclick=()=>{P3=[];all3(true);lockOn3()};
 p3.querySelector('[data-a3="add"]').onclick=()=>{if(P3.length>=MAXN3){flash3("At most "+MAXN3+" data points.");return}P3.push(blank());all3(true);tw3.scrollTop=tw3.scrollHeight;const r=tb3.rows[tb3.rows.length-1];if(r)r.querySelector("input").focus({preventScroll:true})};
