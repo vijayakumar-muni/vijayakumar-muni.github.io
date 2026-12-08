@@ -152,6 +152,7 @@ body.dopen #snd{display:none}
 .dm-bar input.dm-w,.dm-ex{font:400 .8rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:.2rem .4rem}
 .dm-ex{color:var(--mute)}
 .dm-ex option{color:var(--ink);background:var(--card)}
+.dm-wait>.dm-bar,.dm-wait>.dm-sw,.dm-wait>.dm-cap,.dm-wait>.dm-mat,.dm-wait>.dm-lp,.dm-wait>.dm-res{opacity:.45;pointer-events:none;user-select:none}
 .dm-hint{font-size:.82rem;color:var(--mute);margin-bottom:.4rem;min-height:1.2em}
 .dm-svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;touch-action:none}
 .dm-n circle.b{fill:url(#dmBall);stroke:#8a6410;stroke-width:1;cursor:pointer}
@@ -1392,8 +1393,13 @@ const badEntry=()=>{nodes=[];S=[];sel=new Set();src=-1;full();say("Each entry of
 mat.addEventListener("change",e=>{const t=e.target;if(!(t.dataset&&t.dataset.i))return;const s=t.value.trim();if(s===""){t.value="0";t.classList.remove("bad")}else if(parseRat(s)===null)badEntry();else{const nv=nz(s);if(nv!==t.value){t.value=nv;S[+t.dataset.i][+t.dataset.j]=nv;t.classList.remove("bad");hl=[];io=null;drawG();drawRes();tex()}}});
 mat.addEventListener("input",e=>{const t=e.target;if(!t.dataset.i)return;const s=t.value.trim();if(s!==""&&parseRat(s)===null&&!/^[+\-\u2212]?\d*\.?$|^[+\-\u2212]?\d+(\.\d+)?\s*\/\s*\d*\.?$/.test(s)){badEntry();return}S[+t.dataset.i][+t.dataset.j]=t.value;t.classList.toggle("bad",parseRat(t.value)===null);hl=[];io=null;drawG();drawRes();tex()});
 {const wb=q(".dm-w");wb.addEventListener("change",()=>{wb.value=nz(wb.value)});wb.addEventListener("input",()=>{const v=wb.value.trim();if(v!==""&&!parseRat(v)){wb.classList.add("bad");say(WMSG,1,1)}else{wb.classList.remove("bad");if(curH===WMSG)setHint(HINT[mode])}})}
+/* wait period after Clear: the demo is inactive until the reset happens */
+let lockI=0;
+function lockSet(on){root.classList.toggle("dm-wait",on);root.querySelectorAll(":scope>.dm-bar,:scope>.dm-sw,:scope>.dm-cap,:scope>.dm-mat,:scope>.dm-lp,:scope>.dm-res").forEach(e=>{e.inert=on})}
+function lockOn(){clearTimeout(emptyCheck.t);emptyCheck.t=0;clearInterval(lockI);let n=4;const msg=()=>{clearTimeout(say.t);setHint("Everything cleared. Resetting, please wait\u2026 ready in "+n+" s.")};lockSet(true);msg();
+lockI=setInterval(()=>{if(!root.isConnected){clearInterval(lockI);return}n--;if(n>0){msg();return}clearInterval(lockI);lockI=0;lockSet(false);if(mode!=="node")setMode("node");const w1=q(".dm-w");w1.value="1";w1.classList.remove("bad");q(".dm-bi").checked=false;setHint(HINT.node);drawG()},1000)}
 q(".dm-bar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=b.dataset.m;
-if(m=="clr"){nodes=[];S=[];sel=new Set();src=-1;full();say("Everything cleared. Choose \u201cAgent\u201d, then click empty space to add agents.");emptyCheck(true);return}
+if(m=="clr"){nodes=[];S=[];sel=new Set();src=-1;full();lockOn();return}
 setMode(m);setHint(HINT[m]);drawG()});
 const cen=()=>{if(!nodes.length)return;const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),dx=W/2-(Math.min(...xs)+Math.max(...xs))/2,dy=H/2-(Math.min(...ys)+Math.max(...ys))/2;nodes.forEach(n=>{n.x+=dx;n.y+=dy})};
 q(".dm-ex").addEventListener("change",e=>{const ex=EX[e.target.value];if(!ex)return;nodes=ex.n.map(([x,y])=>({x,y}));cen();S=Array.from({length:nodes.length},()=>Array(nodes.length).fill(""));ex.e.forEach(([j,i,w])=>S[i-1][j-1]=String(w));sel=new Set();src=-1;full();say("Loaded the example \u201c"+e.target.value+"\u201d. Its weights are preset. You can edit it freely.");e.target.selectedIndex=0});
