@@ -152,6 +152,12 @@ body.dopen #snd{display:none}
 .dm-bar input.dm-w,.dm-ex{font:400 .8rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:.2rem .4rem}
 .dm-ex{color:var(--mute)}
 .dm-ex option{color:var(--ink);background:var(--card)}
+body #lgdemo .lr-tip.lg-tip{line-height:1.5;padding:.5rem .75rem}
+body #lgdemo .lr-tip.lg-tip div{margin:.3rem 0;min-height:1.7rem}
+body #lgdemo .lr-ri details.lg-nrd{background:var(--chip);border:1px solid #b5ae9d}
+body #lgdemo .lr-ri details.lg-nrd:not([open]){padding-bottom:0}
+@supports (color:color-mix(in srgb,red,blue)){body #lgdemo .lr-ri details.lg-nrd{background:color-mix(in srgb,var(--mute) 10%,var(--chip));border-color:color-mix(in srgb,var(--mute) 45%,transparent)}}
+body #lgdemo .lr-ri details.lg-nrd[open]{padding-bottom:.9rem}
 body #lgdemo .lr-ri details.lg-nrd{padding-bottom:0.7rem;color:var(--mute)}
 @supports (color:color-mix(in srgb,red,blue)){body #lgdemo .lr-ri details.lg-nrd{color:color-mix(in srgb,var(--ink) 72%,var(--chip))}}
 body #lgdemo .lg-nrd .lg-itw{margin-bottom:.15rem}
@@ -3442,11 +3448,11 @@ const tip=document.createElement("div");tip.className="lr-tip lg-tip";tip.hidden
 function tipHide(){tnext=null;tip.hidden=true;dots.forEach(d=>d.hidden=true);if(hov!==null){hov=null;plot()}}
 const tbuf=document.createElement("div");tbuf.className="lr-tip lg-tip";tbuf.style.cssText="left:0;top:0;visibility:hidden";mainEl.append(tbuf);
 let tbusy=false,tnext=null;
-function tipPlace(px,top){let L=px+14;const w=tip.offsetWidth,mw=mainEl.getBoundingClientRect().width;if(L+w>mw)L=px-14-w;if(L<0)L=0;tip.style.left=L+"px";tip.style.top=top+"px"}
+function tipPlace(px,top){const r=svg.getBoundingClientRect(),m=mainEl.getBoundingClientRect(),lo=r.left-m.left,hi=r.right-m.left,w=tip.offsetWidth,h=tip.offsetHeight;let L=px+14;if(L+w>hi)L=px-14-w;if(L<lo)L=lo;let T=top-h/2;const t0=r.top-m.top,t1=r.bottom-m.top-h;if(T>t1)T=t1;if(T<t0)T=t0;tip.style.left=L+"px";tip.style.top=T+"px"}
 function tipPaint(j){tnext=j;if(tbusy)return;tbusy=true;const run=()=>{const a=tnext;tnext=null;tbuf.innerHTML=a.html;const done=()=>{if(hov===null){tbusy=false;tnext=null;return}tip.innerHTML=tbuf.innerHTML;tip.hidden=false;tipPlace(a.px,a.top);if(tnext)run();else tbusy=false};try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([tbuf]).then(done,done);else done()}catch(_){done()}};run()}
 function tipAt(sx){const f=fit();if(!f.pr||sx<ML||sx>W-MR){tipHide();return}hov=toX(sx);plot();const pv=f.pr([hov]),r=svg.getBoundingClientRect(),m=mainEl.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k;
 dots.forEach((d,c)=>{if(c===foc){d.style.left=(r.left-m.left+X(hov)*k)+"px";d.style.top=(r.top-m.top+Y(pv[c])*k)+"px";d.hidden=false}else d.hidden=true});
-tipPaint({px,top:r.top-m.top+MT*k+6,html:'<div>$x='+r4(hov)+'$</div>'+pv.map((v,c)=>'<div>'+icon(c)+'$\\mathcal{P}('+CT(c)+')='+v.toFixed(4)+'$</div>').join("")})}
+tipPaint({px,top:r.top-m.top+Y(pv[foc])*k,html:'<div>$x='+r4(hov)+'$</div>'+pv.map((v,c)=>'<div>'+icon(c)+'$\\mathcal{P}('+CT(c)+')='+v.toFixed(4)+'$</div>').join("")})}
 svg.addEventListener("pointerdown",e=>{tipHide();const[sx,sy]=pos(e),i=hit(sx,sy);
 if(mode==="del"){if(i>=0){pts.splice(i,1);all(true)}return}
 if(i>=0)drag=i;else{if(sx<ML||sx>W-MR||sy<MT||sy>H-MB)return;if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:r2(toX(sx)),c:brush});drag=pts.length-1;all(true)}
