@@ -1283,8 +1283,8 @@ const sp=document.createElement("div");sp.className="dm-spc";sp.style.cssText="h
 let rq=0;
 function upd(){rq=0;if(!root.offsetParent)return;const cs=getComputedStyle(sw);
 if(cs.position!=="sticky"){sw.classList.remove("dm-pin");sw.style.removeProperty("--dps");sp.style.height="0";return}
-const off=parseFloat(cs.top)||0,h=sw.offsetHeight,k=Math.min(1,Math.max(.3,.34*innerHeight/h));
-sw.style.setProperty("--dps",k.toFixed(4));sp.style.height=Math.round(h*k+8)+"px";
+const off=parseFloat(cs.top)||0,h=sw.offsetHeight,k=Math.min(1,Math.max(.3,.44*innerHeight/h));
+sw.style.setProperty("--dps",k.toFixed(4));sp.style.height="0";
 sw.classList.toggle("dm-pin",sn.getBoundingClientRect().top<off-1)}
 function go(){if(!rq)rq=requestAnimationFrame(upd)}
 addEventListener("scroll",go,{passive:true});addEventListener("resize",go);
