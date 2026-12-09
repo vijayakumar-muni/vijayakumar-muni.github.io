@@ -152,9 +152,16 @@ body.dopen #snd{display:none}
 .dm-bar input.dm-w,.dm-ex{font:400 .8rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:.2rem .4rem}
 .dm-ex{color:var(--mute)}
 .dm-ex option{color:var(--ink);background:var(--card)}
-@media(min-width:761px){body #demo .dm-sw{position:sticky;top:.5rem;z-index:6;transform-origin:top center}
-body #demo .dm-sw.dm-pin{transform:scale(var(--dps,1));box-shadow:0 6px 18px rgba(0,0,0,.28);border-radius:10px;background:var(--card)}}
-@media(min-width:761px) and (max-width:900px){body #demo .dm-sw{top:3.9rem}}
+body #demo .dm-gh{display:none}
+@media(min-width:761px){body #demo .dm-sw{position:sticky;top:2.4rem;z-index:6;transform-origin:top center}
+body #demo .dm-sw.dm-pin{transform:translate(var(--dpx,0px),var(--dpy,0px)) scale(var(--dps,1));box-shadow:0 6px 18px rgba(0,0,0,.28);border-radius:0 0 10px 10px;background:var(--card)}
+body #demo .dm-sw.dm-gone{visibility:hidden;pointer-events:none}
+body #demo .dm-gh{display:none;position:absolute;left:0;bottom:100%;width:calc(100% * var(--dps,1));height:26px;box-sizing:border-box;transform-origin:left bottom;transform:scale(calc(1 / var(--dps,1)));align-items:center;justify-content:space-between;padding:0 .35rem 0 .6rem;background:var(--ink);color:var(--card);border-radius:10px 10px 0 0;cursor:grab;touch-action:none;user-select:none;font:600 .72rem Inter,system-ui,sans-serif}
+body #demo .dm-sw.dm-pin .dm-gh{display:flex}
+body #demo .dm-gh.dm-drag{cursor:grabbing}
+body #demo .dm-gh .dm-gx{background:transparent;border:0;color:inherit;font-size:1.15rem;line-height:1;cursor:pointer;padding:0 .35rem}
+body #demo .dm-gh .dm-gx:hover{opacity:.7}}
+@media(min-width:761px) and (max-width:900px){body #demo .dm-sw{top:5.7rem}}
 body #lrdemo .lr-right,body #lgdemo .lr-right{align-self:start}
 body #djdemo .dj-right.dj-empty{align-self:start}
 body #lrdemo .lr-main,body #lgdemo .lr-main{align-items:start}
@@ -1280,15 +1287,23 @@ root.innerHTML=`<div class="dm-tab"><button type="button" data-t="c" class="on">
 (function(){const sw=root.querySelector(".dm-sw");if(!sw)return;if(window.__dmPinOff)window.__dmPinOff();
 const sn=document.createElement("div");sn.style.cssText="height:0;margin:0;padding:0";sw.parentNode.insertBefore(sn,sw);
 const sp=document.createElement("div");sp.className="dm-spc";sp.style.cssText="height:0;margin:0;padding:0";root.appendChild(sp);
-let rq=0;
+let rq=0,ox=0,oy=0,cx=0,cy=0,closed=false,drag=null;
+const gh=document.createElement("div");gh.className="dm-gh";gh.innerHTML='<span class="dm-gg" title="Drag to move this window; double-click to put it back">\u2807 Graph window</span><button type="button" class="dm-gx" title="Close (it comes back when you scroll up to the demo again)" aria-label="Close graph window">\u00d7</button>';sw.appendChild(gh);
+function apply(){const pin=sw.classList.contains("dm-pin"),r=sw.getBoundingClientRect(),bl=r.left-(pin?cx:0),bt=r.top-(pin?cy:0),a=-bl,b=Math.max(a,innerWidth-r.width-bl),c=30-bt,d=Math.max(c,innerHeight-r.height-bt);ox=Math.min(Math.max(ox,a),b);oy=Math.min(Math.max(oy,c),d);cx=ox;cy=oy;sw.style.setProperty("--dpx",ox+"px");sw.style.setProperty("--dpy",oy+"px")}
+gh.addEventListener("pointerdown",e=>{if(e.target.closest(".dm-gx"))return;drag={x:e.clientX,y:e.clientY,ox:ox,oy:oy};gh.classList.add("dm-drag");try{gh.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+gh.addEventListener("pointermove",e=>{if(!drag)return;ox=drag.ox+e.clientX-drag.x;oy=drag.oy+e.clientY-drag.y;apply()});
+const dend=()=>{drag=null;gh.classList.remove("dm-drag")};gh.addEventListener("pointerup",dend);gh.addEventListener("pointercancel",dend);
+gh.addEventListener("dblclick",e=>{if(e.target.closest(".dm-gx"))return;ox=0;oy=0;apply()});
+gh.querySelector(".dm-gx").addEventListener("click",()=>{closed=true;go()});
 function upd(){rq=0;if(!root.offsetParent)return;const cs=getComputedStyle(sw);
-if(cs.position!=="sticky"){sw.classList.remove("dm-pin");sw.style.removeProperty("--dps");sp.style.height="0";return}
+if(cs.position!=="sticky"){sw.classList.remove("dm-pin");sw.classList.remove("dm-gone");sw.style.removeProperty("--dps");sp.style.height="0";return}
 const off=parseFloat(cs.top)||0,h=sw.offsetHeight,k=Math.min(1,Math.max(.3,.44*innerHeight/h));
 sw.style.setProperty("--dps",k.toFixed(4));sp.style.height="0";
-sw.classList.toggle("dm-pin",sn.getBoundingClientRect().top<off-1)}
+const pin=sn.getBoundingClientRect().top<off-1;if(!pin)closed=false;
+sw.classList.toggle("dm-pin",pin);sw.classList.toggle("dm-gone",pin&&(closed||root.getBoundingClientRect().bottom<160));if(pin)apply()}
 function go(){if(!rq)rq=requestAnimationFrame(upd)}
 addEventListener("scroll",go,{passive:true});addEventListener("resize",go);
-window.__dmPinOff=function(){removeEventListener("scroll",go);removeEventListener("resize",go);sw.classList.remove("dm-pin");sn.remove();sp.remove();window.__dmPinOff=null};
+window.__dmPinOff=function(){gh.remove();removeEventListener("scroll",go);removeEventListener("resize",go);sw.classList.remove("dm-pin");sn.remove();sp.remove();window.__dmPinOff=null};
 go()})();
 const q=s=>root.querySelector(s),svg=q(".dm-svg"),mat=q(".dm-mat"),res=q(".dm-res"),cap=q(".dm-cap"),bm=q(".dm-bm"),st=q(".dm-st");
 const tex=()=>{try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([root]).catch(()=>{})}catch(_){}};
