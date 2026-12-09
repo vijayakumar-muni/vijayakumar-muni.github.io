@@ -152,8 +152,16 @@ body.dopen #snd{display:none}
 .dm-bar input.dm-w,.dm-ex{font:400 .8rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:.2rem .4rem}
 .dm-ex{color:var(--mute)}
 .dm-ex option{color:var(--ink);background:var(--card)}
+body #bcdemo .bc-p:has([data-n='1'].on) .bc-spw{aspect-ratio:480/152}
+body #bcdemo .bc-p:has([data-n='2'].on) .bc-spw{aspect-ratio:480/370}
+body #bcdemo .bc-p:has([data-n='3'].on) .bc-spw{aspect-ratio:480/400}
+body #bcdemo .bc-p .bc-h2[style*='display:none'],body #bcdemo .bc-p .bc-h2[style*='display: none']{display:block!important;visibility:hidden;min-height:2.8rem}
+body #lfdemo .bc-p:has([data-n='1'].on) .bc-spw{aspect-ratio:480/152}
+body #lfdemo .bc-p:has([data-n='2'].on) .bc-spw{aspect-ratio:480/370}
+body #lfdemo .bc-p:has([data-n='3'].on) .bc-spw{aspect-ratio:480/400}
+body #lfdemo .bc-p .bc-h2[style*='display:none'],body #lfdemo .bc-p .bc-h2[style*='display: none']{display:block!important;visibility:hidden;min-height:2.8rem}
 body #bcdemo .bc-p>.bc-grid,body #lfdemo .bc-p>.bc-grid{align-items:stretch}
-body #bcdemo .bc-p>.bc-grid>div:first-child,body #lfdemo .bc-p>.bc-grid>div:first-child{display:flex;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+body #bcdemo .bc-p>.bc-grid>div:first-child,body #lfdemo .bc-p>.bc-grid>div:first-child{display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line);border-radius:10px}
 body #bcdemo .bc-p>.bc-grid>div:first-child>.bc-svg,body #lfdemo .bc-p>.bc-grid>div:first-child>.bc-svg{border:0;border-radius:0;background:transparent}
 body #demo .dm-gh{display:none}
 @media(min-width:761px){body #demo .dm-sw{position:sticky;top:2.4rem;z-index:6;transform-origin:top center}
@@ -1308,6 +1316,11 @@ function go(){if(!rq)rq=requestAnimationFrame(upd)}
 addEventListener("scroll",go,{passive:true});addEventListener("resize",go);
 window.__dmPinOff=function(){gh.remove();removeEventListener("scroll",go);removeEventListener("resize",go);sw.classList.remove("dm-pin");sn.remove();sp.remove();window.__dmPinOff=null};
 go()})();
+(function(){if(window.__bcBand)return;window.__bcBand=1;
+document.addEventListener("pointerdown",function(e){const f=e.target;if(e.button||!f.matches||!f.matches("#bcdemo .bc-p>.bc-grid>div:first-child,#lfdemo .bc-p>.bc-grid>div:first-child"))return;
+const sv=f.querySelector(".bc-svg");if(!sv)return;const r=sv.getBoundingClientRect(),
+o={bubbles:true,cancelable:true,clientX:Math.min(r.right-2,Math.max(r.left+2,e.clientX)),clientY:e.clientY<r.top?r.top+2:r.bottom-2,pointerId:e.pointerId,pointerType:e.pointerType,button:0,buttons:1,isPrimary:true};
+sv.dispatchEvent(new PointerEvent("pointerdown",o));sv.dispatchEvent(new PointerEvent("pointerup",Object.assign({},o,{buttons:0})))},true)})();
 const q=s=>root.querySelector(s),svg=q(".dm-svg"),mat=q(".dm-mat"),res=q(".dm-res"),cap=q(".dm-cap"),bm=q(".dm-bm"),st=q(".dm-st");
 const tex=()=>{try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([root]).catch(()=>{})}catch(_){}};
 const LM=i=>"\\mathsf{"+(i+1)+"}",AT=i=>"$"+LM(i)+"$",SM=l=>"$\\{"+l.map(LM).join(",\\ ")+"\\}$";
