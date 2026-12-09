@@ -152,6 +152,10 @@ body.dopen #snd{display:none}
 .dm-bar input.dm-w,.dm-ex{font:400 .8rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:.2rem .4rem}
 .dm-ex{color:var(--mute)}
 .dm-ex option{color:var(--ink);background:var(--card)}
+body #lrdemo .lr-main,body #lgdemo .lr-main{align-items:start}
+body #bcdemo .bc-grid,body #lfdemo .bc-grid{align-items:start}
+@media(min-width:761px){body #lrdemo .lr-left,body #lgdemo .lg-left{position:sticky;top:4rem;align-self:start}}
+@media(min-width:901px){body #lrdemo .lr-left,body #lgdemo .lg-left{top:1rem}}
 body #lgdemo .lr-tip.lg-tip{line-height:1.5;padding:.5rem .75rem}
 body #lgdemo .lr-tip.lg-tip div{margin:.3rem 0;min-height:1.7rem}
 body #lgdemo .lr-ri details.lg-nrd{background:var(--chip);border:1px solid #b5ae9d}
