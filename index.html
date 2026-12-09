@@ -152,6 +152,13 @@ body.dopen #snd{display:none}
 .dm-bar input.dm-w,.dm-ex{font:400 .8rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:.2rem .4rem}
 .dm-ex{color:var(--mute)}
 .dm-ex option{color:var(--ink);background:var(--card)}
+body #lgdemo .lg-ns{display:block}
+body #lgdemo .lg-ns .lg-itw{overflow-x:auto;overflow-y:hidden;max-height:none;display:inline-block;max-width:100%;vertical-align:top}
+body #lgdemo .lg-it{width:auto}
+body #lgdemo .lg-it th,body #lgdemo .lg-it td{text-align:center}
+body #lgdemo .lg-it tbody th{position:static}
+body #lgdemo .lg-it thead th:not(:first-child){font-family:LRN,MJXTEX,"Times New Roman",serif;font-size:.86rem;font-weight:400;color:var(--ink)}
+body #lgdemo .lg-it thead th:first-child,body #lgdemo .lg-it tbody th{background:var(--card)}
 body #lgdemo .lr-ri li>div{overflow-y:hidden;padding:.3rem 0}
 @media(min-width:761px){body #lgdemo .lr-main{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}}
 body #lgdemo .lg-yl{top:max(calc((30 - 5) / 520 * 100%),1.2rem)}
@@ -3372,8 +3379,8 @@ if(f.status==="ok"){const B=f.B,L=B.map(r=>lin(r[0],r[1],"x")),dn='1+'+L.map(v=>
 h+='the iterations converge to</p><div class="lg-ns">'+iterTable(f)+'<div class="lg-nr">$$'+bs+'=\\begin{bmatrix}'+PM(B.flatMap(r=>[r[0],r[1]])).join('\\\\')+'\\end{bmatrix},$$thus giving$$\\begin{aligned}'+O.map((c,i)=>'\\mathcal{P}('+NT(c)+')&=\\frac{\\mathrm{e}^{'+L[i]+'}}{'+dn+'},\\\\').join('')+'\\mathcal{P}('+NT(ref)+')&=\\frac{1}{'+dn+'}.\\end{aligned}$$</div></div>'}
 else h+='the iterations do not converge.</p><p class="lr-p">The data points of different categories can be separated by thresholds in $x$, so the likelihood keeps increasing as the coefficients grow without bound and <b>no finite maximum-likelihood estimate exists</b>. After '+(f.its.length-1)+' iterations the coefficients are still growing (the largest is '+fx(Math.max(...f.B.map(r=>Math.max(Math.abs(r[0]),Math.abs(r[1])))))+'), and the curves drawn are that iterate, which only approaches step functions. They are not the answer.</p>';
 return h}
-function iterTable(f){let h='<div class="lg-itw"><table class="lg-it"><thead><tr><th>$m$</th><th>$\\boldsymbol{\\beta}^{[m]}$</th></tr></thead><tbody>';
-f.its.forEach((s,i)=>{const w=s.B.flatMap(r=>[r[0],r[1]]),ng=w.some(v=>v<0);h+='<tr><td>'+i+'</td><td>$\\begin{bmatrix}'+w.map(v=>(ng&&!(v<0)?'\\phantom{-}':'')+fx(v).replace('−','{-}')).join('\\\\')+'\\end{bmatrix}$</td></tr>'});return h+'</tbody></table></div>'}
+function iterTable(f){let h='<div class="lg-itw"><table class="lg-it"><thead><tr><th>$m$</th>'+f.its.map((s,i)=>'<th>'+i+'</th>').join('')+'</tr></thead><tbody><tr><th>$\\boldsymbol{\\beta}^{[m]}$</th>';
+f.its.forEach((s,i)=>{const w=s.B.flatMap(r=>[r[0],r[1]]),ng=w.some(v=>v<0);h+='<td>$\\begin{bmatrix}'+w.map(v=>(ng&&!(v<0)?'\\phantom{-}':'')+fx(v).replace('−','{-}')).join('\\\\')+'\\end{bmatrix}$</td>'});return h+'</tr></tbody></table></div>'}
 const fx=v=>{if(!Number.isFinite(v))return"–";const t=Math.abs(v)>=1e5?v.toExponential(3):v.toFixed(Math.abs(v)<1e-4&&v!==0?8:6);return t.replace("-","−")};
 function panel(){const f=fit();let h;
 if(f.status==="none"){h='<div class="lr-res">Add data points to fit by maximum likelihood. Every one of the '+K+' categories needs at least one data point.</div>'}
