@@ -152,6 +152,15 @@ body.dopen #snd{display:none}
 .dm-bar input.dm-w,.dm-ex{font:400 .8rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:.2rem .4rem}
 .dm-ex{color:var(--mute)}
 .dm-ex option{color:var(--ink);background:var(--card)}
+/* justified text everywhere, uniform list offset, centred regression tabs, bc/lf text size */
+html body #bcdemo .bc-pr,html body #lfdemo .bc-pr,html body #bcdemo .bc-case,html body #lfdemo .bc-case,html body #bcdemo .bc-pr li,html body #lfdemo .bc-pr li,html body #bcdemo .bc-case p,html body #lfdemo .bc-case p,html body #bcdemo p.bc-d:not(:nth-of-type(-n+3)),html body #lfdemo p.bc-d:not(:nth-of-type(-n+3)){font-size:.84rem;color:var(--ink)}
+html body #bcdemo .bc-pr ol,html body #lfdemo .bc-pr ol{padding-left:1.62em}
+html body #bcdemo .bc-pr li,html body #lfdemo .bc-pr li{padding-left:0}
+html body #lgdemo .lr-ri ul{padding-left:1.62em!important}
+html body #lrdemo .lr-tab button,html body #lgdemo .lr-tab button{text-align:center}
+@media(min-width:701px){
+html body #lrdemo .lr-ri,html body #lrdemo .lr-ri .lr-p,html body #lgdemo .lr-ri,html body #lgdemo .lr-ri .lr-p,html body #lgdemo .lr-ri li,html body #lgdemo .lr-ri ul,html body #lrdemo .lr-ri li{text-align:justify!important;text-justify:inter-word;hyphens:none}
+html body #lrdemo .lr-ri table,html body #lgdemo .lr-ri table,html body #lrdemo .lr-ri .lr-res,html body #lgdemo .lr-ri .lr-res,html body #lrdemo .lr-ri details,html body #lgdemo .lr-ri details,html body #lrdemo .lr-ri button,html body #lgdemo .lr-ri button{text-align:left!important}
 html body #lgdemo .lg-ot thead th:not(:first-child){font-family:inherit;font-size:.7rem;font-weight:600;color:var(--mute)}
 html body #lgdemo .lr-ri details.lg-nrd{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:0 .7rem;color:var(--ink)}
 @supports (color:color-mix(in srgb,red,blue)){html body #lgdemo .lr-ri details.lg-nrd{color:color-mix(in srgb,var(--ink) 72%,var(--card))}}
