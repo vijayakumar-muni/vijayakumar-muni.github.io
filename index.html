@@ -1636,6 +1636,8 @@ if(top&&wasTop!==true&&s)s.scrollTo({top:0,behavior:"smooth"});
 if(top&&wasTop===false)history.replaceState(null,"",location.pathname);
 lastCur=cur;lastHm=hm;wasTop=top}
 addEventListener("scroll",homeOn,{passive:true});homeOn();
+{const T0=document.title;let raf=0;const setT=()=>{raf=0;const a=document.querySelector("#nav a.on")||document.querySelector("#mnav a.on");const n=a&&!a.classList.contains("home")?a.textContent.trim():"";const t=n?n+" \u2013 "+T0:T0;if(document.title!==t)document.title=t};
+addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(setT)},{passive:true});addEventListener("resize",()=>{if(!raf)raf=requestAnimationFrame(setT)});setT()}
 let st;addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const m=$("#mnav");if(m&&scrollY<250)m.scrollLeft=0},200)},{passive:true});
 $("#copymail").onclick=e=>{e.preventDefault();navigator.clipboard.writeText($("#mail").textContent);e.target.textContent="Copied"};
 document.querySelectorAll(".srch").forEach(i=>i.oninput=()=>{const q=i.value.trim().toLowerCase();if(i.closest("#publications")){QP=q;drawPubs("All")}else{QT=q;drawTalks("All")}});
