@@ -152,6 +152,14 @@ body.dopen #snd{display:none}
 .dm-bar input.dm-w,.dm-ex{font:400 .8rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:.2rem .4rem}
 .dm-ex{color:var(--mute)}
 .dm-ex option{color:var(--ink);background:var(--card)}
+#sbtn{display:none}
+@media(min-width:901px){#sbtn{display:block;position:fixed;top:.9rem;left:280px;width:20px;height:44px;padding:0;border:1px solid rgba(255,255,255,.32);border-left:0;border-radius:0 8px 8px 0;background:var(--navy);color:#fff;font:700 1.15rem/1 Inter,system-ui,sans-serif;opacity:.85;cursor:pointer;z-index:25;transition:left .25s,opacity .2s}
+#sbtn:hover,#sbtn:focus-visible{opacity:1}
+aside{transition:transform .25s,visibility 0s}
+body.nomenu #sbtn{left:0}
+body.nomenu aside{transform:translateX(-100%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+body.nomenu main,body.nomenu footer{margin-left:0}}
+@media print{#sbtn{display:none!important}}
 @media(min-width:761px){body #bcdemo .bc-p>.bc-grid>div:first-child,body #lfdemo .bc-p>.bc-grid>div:first-child{position:relative}
 body #bcdemo .bc-p>.bc-grid>div:first-child>.bc-svg,body #lfdemo .bc-p>.bc-grid>div:first-child>.bc-svg{position:absolute;left:0;top:0;width:100%;height:100%}}
 body #bcdemo .bc-svb>span,body #lfdemo .bc-svb>span{min-width:0;text-align:center}
@@ -1323,6 +1331,9 @@ document.addEventListener("pointerdown",function(e){const f=e.target;if(e.button
 const sv=f.querySelector(".bc-svg");if(!sv)return;const r=sv.getBoundingClientRect(),
 o={bubbles:true,cancelable:true,clientX:Math.min(r.right-2,Math.max(r.left+2,e.clientX)),clientY:e.clientY<r.top?r.top+2:r.bottom-2,pointerId:e.pointerId,pointerType:e.pointerType,button:0,buttons:1,isPrimary:true};
 sv.dispatchEvent(new PointerEvent("pointerdown",o));sv.dispatchEvent(new PointerEvent("pointerup",Object.assign({},o,{buttons:0})))},true)})();
+(function(){if(document.getElementById("sbtn"))return;const b=document.createElement("button"),B=document.body;b.id="sbtn";b.type="button";
+const lab=h=>{b.textContent=h?"\u203A":"\u2039";b.title=h?"Show the left menu":"Hide the left menu to make the page wider";b.setAttribute("aria-label",b.title);b.setAttribute("aria-expanded",h?"false":"true")};lab(false);
+b.onclick=()=>{lab(B.classList.toggle("nomenu"));setTimeout(()=>dispatchEvent(new Event("resize")),300)};B.appendChild(b)})();
 const q=s=>root.querySelector(s),svg=q(".dm-svg"),mat=q(".dm-mat"),res=q(".dm-res"),cap=q(".dm-cap"),bm=q(".dm-bm"),st=q(".dm-st");
 const tex=()=>{try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([root]).catch(()=>{})}catch(_){}};
 const LM=i=>"\\mathsf{"+(i+1)+"}",AT=i=>"$"+LM(i)+"$",SM=l=>"$\\{"+l.map(LM).join(",\\ ")+"\\}$";
@@ -1701,7 +1712,7 @@ function lockSet(on){const P=q(".bc-p");P.classList.toggle("bc-wait",on);P.query
 function lockOn(){clearTimeout(emptyCheck.t);emptyCheck.t=0;clearInterval(lockI);let n=4;const say=()=>{clearTimeout(flash.t);herr="";hint="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s.";draw()};lockSet(true);say();
 lockI=setInterval(()=>{if(!root.isConnected){clearInterval(lockI);return}n--;if(n>0){say();return}clearInterval(lockI);lockI=0;lockSet(false);hint="";if(mode!=="node")setMode("node");wIn.value="1";wIn.classList.remove("bad");bIn.checked=false;{const b1=q('[data-n="1"]'),r1=q('[data-s="rnd"]');b1&&b1.click();r1&&r1.click()}draw()},1000)}
 root.addEventListener("click",e=>{if(e.target.closest('[data-a="clr"]'))lockOn()});
-const W=480,R=18,MAXN=10;let H=300;const fitH=h=>{if(Math.abs(h-H)<.3)return;const d=(h-H)/2;nodes.forEach(p=>{p.y=Math.max(R+2,Math.min(h-R-2,p.y+d))});H=h;svg.setAttribute("viewBox","0 0 "+W+" "+H);draw()};setTimeout(()=>{const fr=svg.parentNode,go=()=>{if(!fr.isConnected)return;const r=fr.getBoundingClientRect();fitH(getComputedStyle(svg).position==="absolute"&&r.width>0?Math.max(300,W*r.height/r.width):300)};new ResizeObserver(go).observe(fr);go()},0);
+const W=480,R=18,MAXN=10;let H=300;const fitH=h=>{if(Math.abs(h-H)<.3)return;nodes.forEach(p=>{if(p.zu===undefined||Math.abs(p.zy-p.y)>.01)p.zu=p.y-H/2;p.y=Math.max(R+2,Math.min(h-R-2,h/2+p.zu));p.zy=p.y});H=h;svg.setAttribute("viewBox","0 0 "+W+" "+H);draw()};setTimeout(()=>{const fr=svg.parentNode,go=()=>{if(!fr.isConnected)return;const r=fr.getBoundingClientRect();fitH(getComputedStyle(svg).position==="absolute"&&r.width>0?Math.max(300,W*r.height/r.width):300)};new ResizeObserver(go).observe(fr);go()},0);
 let nodes=[],edges=[],mode="node",sel=-1,hint="",herr="",pend=null,an=null;
 const EX=[
 ["Two antagonistic camps",[[90,70],[270,70],[270,230],[90,230]],[[1,2,1],[2,1,1],[3,4,1],[4,3,1],[2,3,-1],[3,2,-1],[4,1,-1],[1,4,-1]]],
@@ -2202,7 +2213,8 @@ let root=document.getElementById("lfdemo");if(!root)return;
 {const host=root,m0=window.__lfTab==="m";window.__lfTab="c";host.innerHTML='<div class="dm-tab"><button type="button" data-lt="c" class="'+(m0?"":"on")+'" aria-pressed="'+!m0+'">Leader with a static state</button><button type="button" data-lt="m" class="'+(m0?"on":"")+'" aria-pressed="'+m0+'">Leader with a dynamic state</button></div><div class="lf-p1"'+(m0?" hidden":"")+'></div><div class="lf-p2"'+(m0?"":" hidden")+'></div>';
 root=host.querySelector(m0?".lf-p2":".lf-p1");
 host.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lfTab=b.dataset.lt;const h=host.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}})}
-const W=480,R=18,MAXN=10;let H=300;const fitH=h=>{if(Math.abs(h-H)<.3)return;const d=(h-H)/2;nodes.forEach(p=>{p.y=Math.max(R+2,Math.min(h-R-2,p.y+d))});H=h;svg.setAttribute("viewBox","0 0 "+W+" "+H);draw()};setTimeout(()=>{const fr=svg.parentNode,go=()=>{if(!fr.isConnected)return;const r=fr.getBoundingClientRect();fitH(getComputedStyle(svg).position==="absolute"&&r.width>0?Math.max(300,W*r.height/r.width):300)};new ResizeObserver(go).observe(fr);go()},0);
+const W=480,R=18,MAXN=10;let H=300;const fitH=h=>{if(Math.abs(h-H)<.3)return;nodes.forEach(p=>{if(p.zu===undefined||Math.abs(p.zy-p.y)>.01)p.zu=p.y-H/2;p.y=Math.max(R+2,Math.min(h-R-2,h/2+p.zu));p.zy=p.y});
+H=h;svg.setAttribute("viewBox","0 0 "+W+" "+H);draw()};setTimeout(()=>{const fr=svg.parentNode,go=()=>{if(!fr.isConnected)return;const r=fr.getBoundingClientRect();fitH(getComputedStyle(svg).position==="absolute"&&r.width>0?Math.max(300,W*r.height/r.width):300)};new ResizeObserver(go).observe(fr);go()},0);
 let nodes=[],edges=[],mode="node",sel=-1,hint="",herr="",pend=null,an=null;
 const EX=[
 ["Cooperative MAS",[[60,150],[170,70],[170,230],[290,150]],[[1,2,1],[1,3,1],[2,4,1],[3,4,1],[4,2,0.5],[4,3,0.5]],[1]],
