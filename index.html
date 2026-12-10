@@ -154,6 +154,7 @@ body.dopen #snd{display:none}
 .dm-ex option{color:var(--ink);background:var(--card)}
 .dm-lock{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:0 0 .7rem;padding:.5rem .8rem;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;background:var(--card);color:var(--ink);font-size:.78rem;line-height:1.5;text-align:left}
 .dm-lock[hidden]{display:none}
+.dm-lockmsg{margin:1.1rem 0 .3rem;padding-left:calc(.9rem + 3px);font-size:.82rem;line-height:1.65;color:var(--mute);text-align:left}
 #research>.dm-lock{margin:1.1rem 0 .3rem}
 .dm-lock b{font-weight:600}
 .dm-lock form{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
@@ -1375,7 +1376,7 @@ addEventListener("resize",()=>q(150));document.addEventListener("click",()=>q(40
 let ok=false;try{ok=sessionStorage.getItem(KEY)==="1"}catch(_){}
 if(ok)return;
 const hex=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
-const bars=[],unlock=()=>{try{sessionStorage.setItem(KEY,"1")}catch(_){}{const L=document.querySelector(".demo-lead");if(L&&L.dataset.o!==undefined){L.innerHTML=L.dataset.o;delete L.dataset.o}}bars.forEach(([r,b])=>{b.remove();r.removeAttribute("inert");r.classList.remove("dm-locked")});bars.length=0};
+const bars=[],unlock=()=>{try{sessionStorage.setItem(KEY,"1")}catch(_){}{const L=document.querySelector(".demo-lead");if(L&&L.dataset.o!==undefined){L.innerHTML=L.dataset.o;delete L.dataset.o}}bars.forEach(([r,b])=>{if(b.parentNode){const m=document.createElement("div");m.className="dm-lockmsg";m.setAttribute("role","status");m.textContent="All demos are unlocked now. Click a title to open a demo; click it again to reset and close it.";b.parentNode.insertBefore(m,b);setTimeout(()=>m.remove(),4000)}b.remove();r.removeAttribute("inert");r.classList.remove("dm-locked")});bars.length=0};
 const lock=()=>{const L=document.querySelector(".demo-lead");if(L){L.dataset.o=L.innerHTML;L.textContent="Some interactive demonstrations. Locked by password. Please enter it. Then click a title to open a demo; click it again to reset and close it."}IDS.forEach(id=>{const r=document.getElementById(id);if(!r)return;const b=document.createElement("div");b.className="dm-lock";b.setAttribute("role","group");b.innerHTML='<b>\uD83D\uDD12 '+MSG+'</b><form><input type="password" autocomplete="off" aria-label="Password"><button type="submit">Unlock</button></form><span class="dm-lerr" role="alert"></span>';
 const f=b.querySelector("form"),i=b.querySelector("input"),e=b.querySelector(".dm-lerr");
 f.onsubmit=async ev=>{ev.preventDefault();e.textContent="";try{if((await hex(i.value))===HASH){unlock();return}e.textContent="Wrong password."}catch(_){e.textContent="Could not check the password in this browser."}i.value=""};
