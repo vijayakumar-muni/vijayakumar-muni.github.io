@@ -1636,6 +1636,7 @@ if(top&&wasTop!==true&&s)s.scrollTo({top:0,behavior:"smooth"});
 if(top&&wasTop===false)history.replaceState(null,"",location.pathname);
 lastCur=cur;lastHm=hm;wasTop=top}
 addEventListener("scroll",homeOn,{passive:true});homeOn();
+document.addEventListener("click",e=>{const a=e.target.closest("#nav a,#mnav a");if(!a||a.classList.contains("home")||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const h=a.getAttribute("href");if(!h||h.length<2||h[0]!=="#")return;const t=document.getElementById(h.slice(1));if(!t)return;e.preventDefault();t.scrollIntoView()});
 {const T0=document.title;let raf=0;const setT=()=>{raf=0;const a=document.querySelector("#nav a.on")||document.querySelector("#mnav a.on");const n=a&&!a.classList.contains("home")?a.textContent.trim():"";const t=n?n+" \u2013 "+T0:T0;if(document.title!==t)document.title=t};
 addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(setT)},{passive:true});addEventListener("resize",()=>{if(!raf)raf=requestAnimationFrame(setT)});setT()}
 let st;addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const m=$("#mnav");if(m&&scrollY<250)m.scrollLeft=0},200)},{passive:true});
