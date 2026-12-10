@@ -152,6 +152,11 @@ body.dopen #snd{display:none}
 .dm-bar input.dm-w,.dm-ex{font:400 .8rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:.2rem .4rem}
 .dm-ex{color:var(--mute)}
 .dm-ex option{color:var(--ink);background:var(--card)}
+html body #lgdemo .lr-ri details.lg-nrd{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:0 .7rem;color:var(--ink)}
+@supports (color:color-mix(in srgb,red,blue)){html body #lgdemo .lr-ri details.lg-nrd{color:color-mix(in srgb,var(--ink) 72%,var(--card))}}
+html body #lgdemo .lr-ri details.lg-nrd:not([open]){padding-bottom:0}
+html body #lgdemo .lr-ri details.lg-nrd[open]{padding-bottom:.9rem}
+html body #lgdemo .lr-ri details.lg-nrd>summary{font-size:.78rem;font-weight:400;color:var(--ink);padding:.4rem 0}
 #sbtn{display:none}
 @media(min-width:901px){#sbtn{display:block;position:fixed;top:.9rem;left:280px;width:20px;height:44px;padding:0;border:1px solid rgba(255,255,255,.32);border-left:0;border-radius:0 8px 8px 0;background:var(--navy);color:#fff;font:700 1.15rem/1 Inter,system-ui,sans-serif;opacity:.85;cursor:pointer;z-index:25;transition:left .25s,opacity .2s}
 #sbtn:hover,#sbtn:focus-visible{opacity:1}
@@ -2964,7 +2969,8 @@ const lrWide=h=>{const m=/\\begin\{bmatrix\}((?:(?!\\end\{bmatrix\})[^])*)\\end\
 function lrAb(el){const f=el.__f;el.innerHTML=(lrWide(f)?'<div class="lr-abw"><span>'+(SA?"All columns of $\\mathbf{X}$ and $\\boldsymbol{y}$ are shown (scroll sideways inside the equation).":"The long matrices $\\mathbf{X}$ and $\\boldsymbol{y}$ are shown abbreviated.")+'</span><button type="button" class="lr-ab">'+(SA?"Show fewer columns":"Show all columns")+'</button></div>':"")+(SA?f:abm(f));el.__r=el.innerHTML}
 root.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".lr-ab");if(!b)return;const el=b.closest(".lr-ri");if(!el||!el.__f)return;SA=!SA;lrAb(el);tex(el,1)});
 function tex(el,again){try{if(!again&&el.innerHTML!==el.__r&&el.innerHTML.indexOf("bmatrix")>=0){el.__f=phm(el.innerHTML);lrAb(el)}if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).then(()=>{let any=false;el.querySelectorAll(".lr-eqb").forEach(d=>{const m=d.querySelector("mjx-container");if(m&&m.scrollWidth>m.clientWidth+1){d.innerHTML="$$"+EQV[+d.dataset.i]+"$$";any=true}});return any?MathJax.typesetPromise([el]):0}).catch(()=>{})}catch(_){}}
-let EQV=[];function eqb(one,al){if(!al)return"$$"+one+"$$";EQV.push(al);return'<div class="lr-eqb" data-i="'+(EQV.length-1)+'">$$'+one+'$$</div>'}
+let EQV=[],EQ1=[];function eqb(one,al){if(!al)return"$$"+one+"$$";EQ1.push(one);EQV.push(al);return'<div class="lr-eqb" data-i="'+(EQV.length-1)+'">$$'+one+'$$</div>'}
+let eqT=0;addEventListener("resize",()=>{clearTimeout(eqT);eqT=setTimeout(()=>{root.querySelectorAll(".lr-ri").forEach(el=>{if(!el.offsetParent)return;let c=0;el.querySelectorAll(".lr-eqb").forEach(d=>{const i=+d.dataset.i;if(EQ1[i]!==undefined){d.innerHTML="$$"+EQ1[i]+"$$";c++}});if(c)tex(el,1)})},250)});
 const fmB=v=>{if(v!==0&&Math.abs(v)<1e-3){const[m,e]=v.toExponential(2).split("e");return m.replace("-","{-}")+"\\times10^{"+(+e)+"}"}return M(v)};
 function panelP(f){const k=f.deg+1,P=vp(),nv=v=>String(+(+v).toFixed(4)),bs="\\boldsymbol{\\beta}",b=f.b,pw=j=>j===1?"x":"x^"+j,
 model="y=\\beta_0+"+b.map((_,j)=>j?"\\beta_"+j+pw(j):"").filter(Boolean).join("+"),
