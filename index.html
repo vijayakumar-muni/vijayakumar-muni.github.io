@@ -152,6 +152,14 @@ body.dopen #snd{display:none}
 .dm-bar input.dm-w,.dm-ex{font:400 .8rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:.2rem .4rem}
 .dm-ex{color:var(--mute)}
 .dm-ex option{color:var(--ink);background:var(--card)}
+.dm-lock{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:0 0 .7rem;padding:.5rem .8rem;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;background:var(--card);color:var(--ink);font-size:.78rem;line-height:1.5;text-align:left}
+.dm-lock[hidden]{display:none}
+.dm-lock b{font-weight:600}
+.dm-lock form{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.dm-lock input{font:400 .82rem Inter,sans-serif;width:10rem;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:.15rem .4rem}
+.dm-lock button{font:500 .8rem Inter,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:16px;padding:.15rem .7rem;cursor:pointer}
+.dm-lock .dm-lerr{color:#d63030;font-weight:600}
+.dm-locked{opacity:.45;user-select:none;-webkit-user-select:none}
 .sh-r:not(.sh-l){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
 .sh-l:not(.sh-r){-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 28px),transparent)}
 .sh-l.sh-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
@@ -1362,6 +1370,16 @@ const q=d=>{if(!tm)tm=setTimeout(scan,d||200)};
 const hit=n=>n.nodeType===1&&(n.matches(SEL)||n.querySelector(SEL)||n.closest(SEL));
 new MutationObserver(ms=>{for(const m of ms){if(m.type==="attributes")continue;const t=m.target;if(t.nodeType===1&&t.closest&&t.closest("svg"))continue;if((t.nodeType===1&&t.closest&&t.closest(SEL))||[...m.addedNodes].some(hit)){q();return}}}).observe(document.body,{childList:true,subtree:true});
 addEventListener("resize",()=>q(150));document.addEventListener("click",()=>q(400),true);setTimeout(scan,1500);setTimeout(scan,4500)})();
+(function(){if(window.__dmLock)return;window.__dmLock=1;const IDS=["demo","bcdemo","lfdemo","djdemo","lrdemo","lgdemo"],KEY="dmUnlock",HASH="f0a3d63ff93c260c37be31d0f4292150f1e3446d1105923db2bc1054ac15cada",MSG="These demos are locked. Please enter the password to access these demos.";
+let ok=false;try{ok=sessionStorage.getItem(KEY)==="1"}catch(_){}
+if(ok)return;
+const hex=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
+const bars=[],unlock=()=>{try{sessionStorage.setItem(KEY,"1")}catch(_){}bars.forEach(([r,b])=>{b.remove();r.removeAttribute("inert");r.classList.remove("dm-locked")});bars.length=0};
+const lock=()=>{IDS.forEach(id=>{const r=document.getElementById(id);if(!r)return;const b=document.createElement("div");b.className="dm-lock";b.setAttribute("role","group");b.innerHTML='<b>\uD83D\uDD12 '+MSG+'</b><form><input type="password" autocomplete="off" aria-label="Password"><button type="submit">Unlock</button></form><span class="dm-lerr" role="alert"></span>';
+const f=b.querySelector("form"),i=b.querySelector("input"),e=b.querySelector(".dm-lerr");
+f.onsubmit=async ev=>{ev.preventDefault();e.textContent="";try{if((await hex(i.value))===HASH){unlock();return}e.textContent="Wrong password."}catch(_){e.textContent="Could not check the password in this browser."}i.value=""};
+r.parentNode.insertBefore(b,r);const sy=()=>{b.hidden=r.hidden};sy();new MutationObserver(sy).observe(r,{attributes:true,attributeFilter:["hidden"]});r.setAttribute("inert","");r.classList.add("dm-locked");bars.push([r,b])})};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",lock);else lock()})();
 const q=s=>root.querySelector(s),svg=q(".dm-svg"),mat=q(".dm-mat"),res=q(".dm-res"),cap=q(".dm-cap"),bm=q(".dm-bm"),st=q(".dm-st");
 const tex=()=>{try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([root]).catch(()=>{})}catch(_){}};
 const LM=i=>"\\mathsf{"+(i+1)+"}",AT=i=>"$"+LM(i)+"$",SM=l=>"$\\{"+l.map(LM).join(",\\ ")+"\\}$";
