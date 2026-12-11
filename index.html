@@ -2949,7 +2949,7 @@ setHint(HINT.node);changed();
 try{(()=>{
 let root=document.getElementById("lrdemo");if(!root)return;
 const W=520,H=520,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=50;
-let exN="",exS="";
+let exN="",exS="",exI=0,exM=false;
 let deg=1,pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0,et1=0;
 const EX=[
 ["Rocket propellant data",{x0:0,x1:28,y0:0,y1:2800},[[15.5,2158.7],[23.75,1678.15],[8,2316],[17,2061.3],[5.5,2207.5],[19,1708.3],[24,1784.7],[2.5,2575],[7.5,2357.9],[11,2256.7],[13,2165.2],[3.75,2399.55],[25,1779.8],[9.75,2336.75],[22,1765.3],[18,2053.5],[6,2414.4],[12.5,2200.5],[2,2654.2],[21.5,1753.7]]],
@@ -3025,7 +3025,7 @@ if(same){const d=1+mx*mx;b0=my/d;b1=my*mx/d}
 else{let Sxx=0,Sxy=0;for(const p of P){Sxx+=(p.x-mx)*(p.x-mx);Sxy+=(p.x-mx)*(p.y-my)}b1=Sxy/Sxx;b0=my-b1*mx}
 let se=0,sse=0,syt=0;for(const p of P){const t=b0+b1*p.x,e=p.y-t;se+=e;sse+=e*e;syt+=t}
 return{n,sx,sy,sxx,sxy,b0,b1,b:[b0,b1],ev:x=>b0+b1*x,deg:1,m:same?1:2,same,c:P[0].x,se,sse,syt}}
-function plot(){if(exN&&JSON.stringify(pts)!==exS){exN="";exSel.selectedIndex=0}const f=fit();root.querySelector(".lr-p1 .lr-lg").style.display=f?"":"none";root.querySelector(".lr-p1 .lr-lrd").style.display=f&&rsBox.checked?"":"none";let h='<defs><radialGradient id="lrBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
+function plot(){exM=!!exN&&JSON.stringify(pts)===exS;exSel.selectedIndex=exM?exI:0;const f=fit();root.querySelector(".lr-p1 .lr-lg").style.display=f?"":"none";root.querySelector(".lr-p1 .lr-lrd").style.display=f&&rsBox.checked?"":"none";let h='<defs><radialGradient id="lrBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
 const sx=stepFor(V.x1-V.x0),sy=stepFor(V.y1-V.y0);
 for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,x=X(v);h+='<line class="lr-gl" x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'"/><text class="lr-tt" x="'+x+'" y="'+(H-MB+13)+'">'+String(+v.toFixed(6))+'</text>'}
 for(let k=Math.ceil(V.y0/sy-1e-9);k<=Math.floor(V.y1/sy+1e-9);k++){const v=k*sy,y=Y(v);h+='<line class="lr-gl" x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'"/><text class="lr-tt lr-tl" x="'+(ML-5)+'" y="'+(y+3.5)+'">'+String(+v.toFixed(6))+'</text>'}
@@ -3037,7 +3037,7 @@ if(f.deg===1)h+='<line class="lr-ln" x1="'+X(V.x0)+'" y1="'+Y(f.ev(V.x0))+'" x2=
 else{const pp=[];for(let i=0;i<=200;i++){const x=V.x0+(V.x1-V.x0)*i/200;pp.push(X(x).toFixed(2)+","+Y(f.ev(x)).toFixed(2))}h+='<polyline class="lr-ln" fill="none" points="'+pp.join(" ")+'"/></g>'}}
 h+='<g clip-path="url(#lrClip)">';vp().forEach(p=>{h+='<circle class="lr-pt" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="2.8" fill="url(#lrBall)"/>'});h+='</g>';
 if(!vp().length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to add data points</text>';
-if(exN)h+='<text class="ex-t" x="'+(W-MR-6)+'" y="'+(MT+11)+'" text-anchor="end">'+exN.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>';
+if(exM)h+='<text class="ex-t" x="'+(W-MR-6)+'" y="'+(MT+11)+'" text-anchor="end">'+exN.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>';
 svg.innerHTML=h}
 const abm=h=>h.replace(/\\begin\{bmatrix\}((?:(?!\\end\{bmatrix\})[^])*)\\end\{bmatrix\}\^\\intercal/g,(m,b)=>{const R=b.split("\\\\").map(r=>r.split("&amp;"));if(R[0].length<=6)return m;return"\\begin{bmatrix}"+R.map(r=>r.slice(0,4).concat("\\cdots",r.slice(-1)).join("&amp;")).join("\\\\")+"\\end{bmatrix}^\\intercal"});
 const phm=h=>h.replace(/\\begin\{bmatrix\}((?:(?!\\end\{bmatrix\})[^])*)\\end\{bmatrix\}(?!\^\\intercal)/g,(m,b)=>{const R=b.split("\\\\"),ng=t=>/^\s*(-|\{-\})/.test(t);if(!R.some(ng))return m;return"\\begin{bmatrix}"+R.map(t=>ng(t)?t:"\\phantom{-}"+t).join("\\\\")+"\\end{bmatrix}"});
@@ -3113,7 +3113,7 @@ function lockOn1(n0){if(!n0)window.__lrLk=Date.now()+4000;clearTimeout(et1);clea
 lk1=setInterval(()=>{if(!root.isConnected){clearInterval(lk1);return}n--;if(n>0){say();return}clearInterval(lk1);lk1=0;lockSet1(false);q('[data-m="add"]').click();q('[data-d="1"]').click();rsBox.checked=true;V={x0:0,x1:10,y0:0,y1:10};setHint();all(true)},1000)}
 q('[data-a="clr"]').onclick=()=>{pts=[];V={x0:0,x1:10,y0:0,y1:10};all(true);lockOn1()};
 q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,y:null});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
-exSel.onchange=()=>{const k=exSel.selectedIndex-1;if(k<0)return;const e=EX[k];pts=e[2].map(p=>({x:p[0],y:p[1]}));V=Object.assign({},e[1]);exN=e[0];exS=JSON.stringify(pts);all(true);note("Loaded the example \u201c"+e[0]+"\u201d. You can edit it freely.")};
+exSel.onchange=()=>{const k=exSel.selectedIndex-1;if(k<0)return;const e=EX[k];pts=e[2].map(p=>({x:p[0],y:p[1]}));V=Object.assign({},e[1]);exN=e[0];exS=JSON.stringify(pts);exI=k+1;all(true);note("Loaded the example \u201c"+e[0]+"\u201d. You can edit it freely.")};
 rsBox.onchange=()=>plot();
 const LL=["Best degree-1 polynomial","Best degree-2 polynomial","Best degree-3 polynomial"];
 root.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{deg=+b.dataset.d;root.querySelectorAll("[data-d]").forEach(x=>x.classList.toggle("on",x===b));q(".lr-ll").textContent=LL[deg-1];tipHide();all(false)});
@@ -3131,7 +3131,7 @@ setHint();all(true);
 (()=>{
 const p2=root.querySelector(".lr-p2"),sv=p2.querySelector(".lr-s2"),hint2=p2.querySelector(".lr-h2"),ri=p2.querySelector(".lr-r2"),tw2=p2.querySelector(".lr-tw2"),tb2=p2.querySelector(".lr-tw2 tbody"),ex2=p2.querySelector(".lr-ex2"),rs2=p2.querySelector(".lr-rs2");
 const MAXN2=50,S3=W*.27,CX=W/2,CY=H/2,NC=6;
-let exN2="",exS2="";
+let exN2="",exS2="",exI2=0,exM2=false;
 const EX2=[
 ["Delivery time data",[[7,560,16.68],[3,220,11.5],[3,340,12.03],[4,80,14.88],[6,150,13.75],[7,330,18.11],[2,110,8],[7,210,17.83],[30,1460,79.24],[5,605,21.5],[16,688,40.33],[10,215,21],[4,255,13.5],[6,462,19.75],[9,448,24],[10,776,29],[6,200,15.35],[7,132,19],[3,36,9.5],[17,770,35.1],[10,140,17.9],[26,810,52.32],[9,450,18.75],[8,635,19.83],[4,150,10.75]]],
 ["Kinematic viscosity data",[[0.9189,-10,3.128],[0.9189,0,2.427],[0.9189,10,1.94],[0.9189,20,1.586],[0.9189,30,1.325],[0.9189,40,1.126],[0.9189,50,0.9694],[0.9189,60,0.8473],[0.9189,70,0.7481],[0.9189,80,0.6671],[0.7547,-10,2.27],[0.7547,0,1.819],[0.7547,10,1.489],[0.7547,20,1.246],[0.7547,30,1.062],[0.7547,40,0.916],[0.7547,50,0.8005],[0.7547,60,0.7091],[0.7547,70,0.6345],[0.7547,80,0.5715],[0.5685,-10,1.593],[0.5685,0,1.324],[0.5685,10,1.118],[0.5685,20,0.9576],[0.5685,30,0.8302],[0.5685,40,0.7282],[0.5685,50,0.647],[0.5685,60,0.5784],[0.5685,70,0.5219],[0.5685,80,0.4735],[0.361,-10,1.161],[0.361,0,0.9925],[0.361,10,0.8601],[0.361,20,0.7523],[0.361,30,0.6663],[0.361,40,0.594],[0.361,50,0.5338],[0.361,60,0.4804],[0.361,70,0.4361],[0.361,80,0.4016]]],
@@ -3194,7 +3194,7 @@ const ln3=(A,B,cls)=>{const a=proj(...A),b=proj(...B);return'<line class="'+cls+
 const ticks=k=>{const s=stepFor(R[k][1]-R[k][0]),o=[];for(let i=Math.ceil(R[k][0]/s-1e-9);i<=Math.floor(R[k][1]/s+1e-9);i++)o.push(+(i*s).toFixed(8));return o};
 const lab=(txt,pt,anch,dx,dy)=>'<text class="lr-tt" x="'+(pt[0]+dx).toFixed(1)+'" y="'+(pt[1]+dy).toFixed(1)+'" text-anchor="'+anch+'">'+txt+'</text>';
 const axl=(base,sup,pt)=>'<text class="lr-al" x="'+pt[0].toFixed(1)+'" y="'+pt[1].toFixed(1)+'" text-anchor="middle">'+base+(sup?'<tspan class="lr-su" dy="-6">(1)</tspan>'.replace("(1)",sup):"")+'</text>';
-function plot2(){if(exN2&&JSON.stringify(P)!==exS2){exN2="";ex2.selectedIndex=0}const f=fit2();p2.querySelector(".lr-lg").style.display=f?"":"none";p2.querySelector(".lr-lrd").style.display=f&&rs2.checked?"":"none";let h='<defs><radialGradient id="lrBall2" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs>';
+function plot2(){exM2=!!exN2&&JSON.stringify(P)===exS2;ex2.selectedIndex=exM2?exI2:0;const f=fit2();p2.querySelector(".lr-lg").style.display=f?"":"none";p2.querySelector(".lr-lrd").style.display=f&&rs2.checked?"":"none";let h='<defs><radialGradient id="lrBall2" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs>';
 const tx=ticks("a"),tz=ticks("b"),ty=ticks("y"),X=v=>nrm("a",v),Z=v=>nrm("b",v),Y=v=>nrm("y",v);
 const sx=Math.sin(az),sz=Math.cos(az),ce=Math.cos(el);
 /* back walls = the faces farther from the viewer, floor y=-1 */
@@ -3224,7 +3224,7 @@ for(const lim of[-1,1]){const out=[];poly.forEach((a,k)=>{const b=poly[(k+1)%pol
 if(poly.length>2){const dz=[[u0,w0],[u1,w0],[u1,w1],[u0,w1]].reduce((s,q)=>s+proj(q[0],yp(q[0],q[1]),q[1])[2],0);cells.push([dz,'<polygon class="lr-pl" points="'+poly.map(q=>pj(q[0],q[1],q[2])).join(" ")+'"/>'])}}
 if(dg>1)cells.sort((x,y)=>x[0]-y[0]);cells.forEach(q=>h+=q[1])}
 front.forEach(p=>h+=pdraw(p));
-if(exN2)h+='<text class="ex-t" x="'+(W-14)+'" y="22" text-anchor="end">'+exN2.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>';
+if(exM2)h+='<text class="ex-t" x="'+(W-14)+'" y="22" text-anchor="end">'+exN2.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>';
 sv.innerHTML=h}
 const mon=(i,j)=>(i?(i===1?"x^{(1)}":"\\left(x^{(1)}\\right)^{"+i+"}"):"")+(j?(j===1?"x^{(2)}":"\\left(x^{(2)}\\right)^{"+j+"}"):"");
 function panelS(f){const Q=vp2(),k=f.p,tm=f.terms,nv=v=>String(+(+v).toFixed(4)),mxb=Math.max(...f.b.map(Math.abs)),b=f.b.map(v=>Math.abs(v)<1e-9*mxb?0:v),bs="\\boldsymbol{\\beta}",grp=(i,j)=>i+j<=1?0:i+j,
@@ -3286,7 +3286,7 @@ lk2=setInterval(()=>{if(!root.isConnected){clearInterval(lk2);return}n--;if(n>0)
 p2.querySelector('[data-a2="clr"]').onclick=()=>{P=[];R={a:[0,10],b:[0,10],y:[0,10]};all2(true);lockOn2()};
 p2.querySelector('[data-a2="add"]').onclick=()=>{if(P.length>=MAXN2){flash2("At most "+MAXN2+" data points.");return}P.push({a:null,b:null,y:null});all2(true);tw2.scrollTop=tw2.scrollHeight;const r=tb2.rows[tb2.rows.length-1];if(r)r.querySelector("input").focus({preventScroll:true})};
 ex2.innerHTML="<option>Examples…</option>"+EX2.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join("");
-ex2.onchange=()=>{const k=ex2.selectedIndex-1;if(k<0)return;P=EX2[k][1].map(p=>({a:p[0],b:p[1],y:p[2]}));exN2=EX2[k][0];exS2=JSON.stringify(P);fitR();az=.75;el=.5;all2(true);note2("Loaded the example \u201c"+EX2[k][0]+"\u201d. You can edit it freely.")};
+ex2.onchange=()=>{const k=ex2.selectedIndex-1;if(k<0)return;P=EX2[k][1].map(p=>({a:p[0],b:p[1],y:p[2]}));exN2=EX2[k][0];exS2=JSON.stringify(P);exI2=k+1;fitR();az=.75;el=.5;all2(true);note2("Loaded the example \u201c"+EX2[k][0]+"\u201d. You can edit it freely.")};
 rs2.onchange=()=>plot2();
 const LL2=["Best degree-1 polynomial","Best degree-2 polynomial","Best degree-3 polynomial"];
 p2.querySelectorAll("[data-d2]").forEach(b=>b.onclick=()=>{dg=+b.dataset.d2;p2.querySelectorAll("[data-d2]").forEach(x=>x.classList.toggle("on",x===b));p2.querySelector(".lr-ll2").textContent=LL2[dg-1];tipHide2();all2(false)});
@@ -3301,7 +3301,7 @@ hint2.textContent=H2;all2(true);
 (()=>{
 const p3=root.querySelector(".lr-p3"),hint3=p3.querySelector(".lr-h3"),ri3=p3.querySelector(".lr-r3"),tw3=p3.querySelector(".lr-tw3"),th3=p3.querySelector(".lr-tw3 thead"),tb3=p3.querySelector(".lr-tw3 tbody"),ex3=p3.querySelector(".lr-ex3"),kn=p3.querySelector(".lr-kn");
 const MAXN3=50,MINK=3,MAXK=12;
-let exN3="",exS3="";
+let exN3="",exS3="",exI3=0;
 const EX3=[
 ["(1976) National Football League data",9,[[2113,1985,38.9,64.7,4,868,59.7,2205,1917,10],[2003,2855,38.8,61.3,3,615,55,2096,1575,11],[2957,1737,40.1,60,14,914,65.6,1847,2175,11],[2285,2905,41.6,45.3,-4,957,61.4,1903,2476,13],[2971,1666,39.2,53.8,15,836,66.1,1457,1866,10],[2309,2927,39.7,74.1,8,786,61,1848,2339,11],[2528,2341,38.1,65.4,12,754,66.1,1564,2092,10],[2147,2737,37,78.3,-1,761,58,1821,1909,11],[1689,1414,42.1,47.6,-3,714,57,2577,2001,4],[2566,1838,42.3,54.2,-1,797,58.9,2476,2254,2],[2363,1480,37.3,48,19,984,67.5,1984,2217,7],[2109,2191,39.5,51.9,6,700,57.2,1917,1758,10],[2295,2229,37.4,53.6,-5,1037,58.8,1761,2032,9],[1932,2204,35.1,71.4,3,986,58.6,1709,2025,9],[2213,2140,38.8,58.3,6,819,59.2,1901,1686,6],[1722,1730,36.6,52.6,-19,791,54.4,2288,1835,5],[1498,2072,35.3,59.3,-5,776,49.6,2072,1914,5],[1873,2929,41.1,55.3,10,789,54.3,2861,2496,5],[2118,2268,38.2,69.6,6,582,58.7,2411,2670,6],[1775,1983,39.3,78.3,7,901,51.7,2289,2202,4],[1904,1792,39.7,38.1,-9,734,61.9,2203,1988,3],[1929,1606,39.7,68.8,-21,627,52.7,2592,2324,3],[2080,1492,35.5,68.8,-8,722,57.8,2053,2550,4],[2301,2835,35.3,74.1,2,683,59.7,1979,2110,10],[2040,2416,38.7,50,0,576,54.9,2048,2628,6],[2447,1638,39.9,57.1,-8,848,65.3,1786,1776,8],[1416,2649,37.4,56.3,-22,684,43.8,2876,2524,2],[1503,1503,39.3,47,-9,875,53.5,2560,2241,0]]],
 ["Solar thermal energy test data",5,[[783.35,33.53,40.55,16.66,13.2,271.8],[748.45,36.5,36.19,16.46,14.11,264],[684.45,34.66,37.31,17.66,15.68,238.8],[827.8,33.13,32.52,17.5,10.53,230.7],[860.45,35.75,33.71,16.4,11,251.6],[875.15,34.46,34.14,16.28,11.31,257.9],[909.45,34.6,34.85,16.06,11.96,263.9],[905.55,35.38,35.89,15.93,12.58,266.5],[756,35.85,33.53,16.6,10.66,229.1],[769.35,35.68,33.79,16.41,10.85,239.3],[793.5,35.35,34.72,16.17,11.41,258],[801.65,35.04,35.22,15.92,11.91,257.6],[819.65,34.07,36.5,16.04,12.85,267.3],[808.55,32.2,37.6,16.19,13.58,267],[774.95,34.32,37.89,16.62,14.21,259.6],[711.85,31.08,37.71,17.37,15.56,240.4],[694.85,35.73,37,18.12,15.83,227.2],[638.1,34.11,36.76,18.53,16.41,196],[774.55,34.79,34.62,15.54,13.1,278.7],[757.9,35.77,35.4,15.7,13.63,272.3],[753.35,36.44,35.96,16.45,14.51,267.4],[704.7,37.82,36.26,17.62,15.38,254.5],[666.8,35.07,36.34,18.12,16.1,224.7],[568.55,35.26,35.9,19.05,16.73,181.5],[653.1,35.56,31.84,16.51,10.58,227.5],[704.05,35.73,33.16,16.02,11.28,253.6],[709.6,36.46,33.83,15.89,11.91,263],[726.9,36.26,34.89,15.83,12.65,265.8],[697.15,37.2,36.27,16.71,14.06,263.8]]],
@@ -3352,7 +3352,7 @@ let fc3={k:"",v:null};
 function fit3(){const Q=vp3(),key=K+"|"+Q.map(q=>q.x.slice(0,K).join(",")+","+q.y).join(";");if(fc3.k===key)return fc3.v;const v=fitLin(Q,K);fc3={k:key,v};return v}
 const WORD=["","","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen"];
 const mon3=(j,k)=>k===1?"x":"x^{("+j+")}";
-function panel3(){if(exN3&&JSON.stringify([K,P3])!==exS3){exN3="";ex3.selectedIndex=0}const f=fit3(),k=K,p=k+1,shape=k===1?"straight line":k===2?"plane":"hyperplane";
+function panel3(){ex3.selectedIndex=exN3&&JSON.stringify([K,P3])===exS3?exI3:0;const f=fit3(),k=K,p=k+1,shape=k===1?"straight line":k===2?"plane":"hyperplane";
 if(!f){ri3.innerHTML='<div class="lr-res">Add at least '+WORD[p]+' data points to fit a best degree-1 polynomial by least squares.</div>';return}
 const Q=vp3(),nv=v=>String(+(+v).toPrecision(8)),mxb=Math.max(...f.b.map(Math.abs)),b=f.b.map(v=>Math.abs(v)<1e-9*mxb?0:v),bs="\\boldsymbol{\\beta}",
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
@@ -3391,7 +3391,7 @@ lk3=setInterval(()=>{if(!root.isConnected){clearInterval(lk3);return}n--;if(n>0)
 p3.querySelector('[data-a3="clr"]').onclick=()=>{P3=[];all3(true);lockOn3()};
 p3.querySelector('[data-a3="add"]').onclick=()=>{if(P3.length>=MAXN3){flash3("At most "+MAXN3+" data points.");return}P3.push(blank());all3(true);tw3.scrollTop=tw3.scrollHeight;const r=tb3.rows[tb3.rows.length-1];if(r)r.querySelector("input").focus({preventScroll:true})};
 ex3.innerHTML="<option>Examples…</option>"+EX3.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join("");
-ex3.onchange=()=>{const e=ex3.selectedIndex-1;if(e<0)return;const E=EX3[e];K=E[1];kn.textContent=K;P3=E[2].map(r=>{const p=blank();for(let j=0;j<K;j++)p.x[j]=r[j];p.y=r[K];return p});exN3=E[0];exS3=JSON.stringify([K,P3]);head3();all3(true);note3("Loaded the example \u201c"+E[0]+"\u201d. You can edit it freely.")};
+ex3.onchange=()=>{const e=ex3.selectedIndex-1;if(e<0)return;const E=EX3[e];K=E[1];kn.textContent=K;P3=E[2].map(r=>{const p=blank();for(let j=0;j<K;j++)p.x[j]=r[j];p.y=r[K];return p});exN3=E[0];exS3=JSON.stringify([K,P3]);exI3=e+1;head3();all3(true);note3("Loaded the example \u201c"+E[0]+"\u201d. You can edit it freely.")};
 tb3.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in"))return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm3);rest3();return}}t.classList.remove("bad");const p=P3[+t.dataset.i];if(t.dataset.k==="y")p.y=v;else p.x[+t.dataset.k]=v;panel3();sync3();clearTimeout(ftm3);rest3()});
 tb3.addEventListener("change",e=>{const t=e.target;if(t.classList&&t.classList.contains("lr-in")&&!t.classList.contains("bad")){const v=parseN(t.value);if(v!==null)t.value=String(v)}});
 tb3.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;P3.splice(+b.dataset.i,1);all3(true)});
@@ -3406,7 +3406,7 @@ try{(()=>{
 let root=document.getElementById("lgdemo");if(!root)return;
 const W=520,H=540,ML=56,MR=14,MT=30,MB=52,PW=W-ML-MR,PH=H-MT-MB,MAXN=100,MAXIT=100;
 let K=2,RF=-1,foc=0,brush=0,pts=[],mode="add",V={x0:0,x1:10},drag=-1,ftm=0,hov=null,NM=["Category-1","Category-2","Category-3","Category-4"];
-let exN="",exS="";const exK=()=>JSON.stringify([K,NM.slice(0,K),pts]);function exC(){if(exN&&exK()!==exS){exN="";const e=barEl.querySelector("select.bc-ex");if(e)e.selectedIndex=0}}
+let exN="",exS="",exM=false;const exK=()=>JSON.stringify([K,NM.slice(0,K),pts]);function exC(){exM=!!exN&&exK()===exS;const e=barEl.querySelector("select.bc-ex");if(e){const i=exM?[...e.options].findIndex(o=>o.text===exN):0;e.selectedIndex=i<0?0:i}}
 const EX=[
 ["Space shuttle O-ring status",{yl:"O-ring status",il:"Launch no.",x0:10,x1:30,xl:"Temperature at launch (in $^\\circ\\mathrm{C}$)"},["Failure","No failure"],[[11.67,0],[13.33,0],[13.89,0],[17.22,1],[18.89,1],[19.44,1],[19.44,1],[19.44,1],[20.00,1],[20.56,1],[21.11,1],[21.11,0],[21.11,0],[21.11,0],[22.22,1],[22.78,1],[23.89,1],[23.89,0],[24.44,1],[24.44,1],[25.56,1],[26.11,1],[26.67,1],[27.22,1]]],
 ["Surface-to-air missile firing status",{yl:"Firing status",il:"Test no.",x0:300,x1:1000,xl:"Target speed (in $\\mathrm{km}\\cdot\\mathrm{h}^{-1}$)"},["Hit","Miss"],[[740.8,1],[407.44,0],[907.48,1],[388.92,0],[926,1],[500.04,1],[370.4,0],[870.44,1],[888.96,1],[574.12,0],[444.48,0],[907.48,1],[777.84,1],[611.16,0],[518.56,0],[388.92,0],[555.6,0],[870.44,0],[425.96,1],[796.36,1],[851.92,1],[407.44,0],[463,0],[370.4,0],[722.28,1]]],
@@ -3504,7 +3504,7 @@ if(hov!==null&&hov>=V.x0&&hov<=V.x1){h+='<line class="lg-gd" x1="'+X(hov)+'" y1=
 h+='</g>'}
 h+='<g clip-path="url(#lgClipP)">';vp().forEach(p=>{h+=shape(p.c,X(p.x),Y(p.c===foc?1:0))});h+='</g>';
 if(!vp().length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to add data points</text>';
-if(exN)h+='<text class="ex-t" x="'+(W-MR)+'" y="'+(MT-7)+'" text-anchor="end">'+exN.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>';
+if(exM)h+='<text class="ex-t" x="'+(W-MR)+'" y="'+(MT-7)+'" text-anchor="end">'+exN.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>';
 svg.innerHTML=h}
 function tex(el){try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}}
 const PM=a=>{const g=a.some(v=>r4(v)<0);return a.map(v=>(g&&!(r4(v)<0)?"\\phantom{-}":"")+M(v))};
@@ -3589,7 +3589,7 @@ else{h+='<p class="lr-p">The data points of different categories can be separate
 h=h.split("<th>Regressor-1</th>").join("<th>"+xT().replace(/(\$[^$]*\$)\)/g,'<span style="white-space:nowrap">$1)</span>')+"</th>");h=h.split("<th>Response-1</th>").join("<th>"+yT()+"</th>").split("<th>Probability of Response-1</th>").join("<th>Probability of the observed response</th>").split("<th>Observation</th>").join("<th>"+iT()+"</th>");rightEl.innerHTML=h;tex(rightEl)}
 /* controls built from the current categories */
 function ctl(){exC();hintK.textContent=KM();let h='';for(let c=0;c<K;c++)h+='<button type="button" data-b="'+c+'" class="'+(mode==="add"&&brush===c?"on":"")+'">'+icon(c)+' '+NM[c]+'</button>';
-h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"><option>Examples…</option>'+EX.map((a,k)=>a[2].length===K?'<option value="'+k+'"'+(a[0]===exN?' selected':'')+'>'+a[0]+'</option>':"").join("")+'</select><button type="button" data-a="clr">Clear</button>';barEl.innerHTML=h;
+h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"><option>Examples…</option>'+EX.map((a,k)=>a[2].length===K?'<option value="'+k+'"'+(exM&&a[0]===exN?' selected':'')+'>'+a[0]+'</option>':"").join("")+'</select><button type="button" data-a="clr">Clear</button>';barEl.innerHTML=h;
 let g="";for(let c=0;c<K;c++)g+='<button type="button" data-f="'+c+'" class="'+(foc===c?"on":"")+'">'+NM[c]+'</button>';fbEl.innerHTML=g;
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
 {const R=rf();let s="";for(let c=0;c<K;c++)s+='<button type="button" data-rf="'+c+'" class="'+(c===R?"on":"")+'">'+NM[c]+'</button>';q(".lg-rfs").innerHTML=s}
