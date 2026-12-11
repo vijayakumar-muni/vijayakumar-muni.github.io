@@ -3404,7 +3404,7 @@ hint3.textContent=H3;kn.textContent=K;head3();all3(true);
 /*Logistic regression (maximum likelihood) demo: response with 2, 3 or 4 categories; single regressor*/
 try{(()=>{
 let root=document.getElementById("lgdemo");if(!root)return;
-const W=520,H=540,ML=64,MR=14,MT=30,MB=52,PW=W-ML-MR,PH=H-MT-MB,MAXN=100,MAXIT=100;
+const W=520,H=540,ML=58.5,MR=14,MT=30,MB=52,PW=W-ML-MR,PH=H-MT-MB,MAXN=100,MAXIT=100;
 let K=2,RF=-1,foc=0,brush=0,pts=[],mode="add",V={x0:0,x1:10},drag=-1,ftm=0,hov=null,NM=["Category-1","Category-2","Category-3","Category-4"];
 let exN="",exS="";const exK=()=>JSON.stringify([K,NM.slice(0,K),pts]);function exC(){if(exN&&exK()!==exS){exN="";const e=barEl.querySelector("select.bc-ex");if(e)e.selectedIndex=0}}
 const EX=[
