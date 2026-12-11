@@ -184,7 +184,7 @@ html body #bcdemo .bc-pr,html body #lfdemo .bc-pr,html body #bcdemo .bc-case,htm
 html body #bcdemo .bc-pr ol,html body #lfdemo .bc-pr ol{padding-left:1.62em}
 html body #bcdemo .bc-pr li,html body #lfdemo .bc-pr li{padding-left:0}
 html body #lgdemo .lr-ri ul{padding-left:1.62em!important}
-html body #lrdemo .lr-tab button,html body #lgdemo .lr-tab button{text-align:center}
+html body #lrdemo .lr-tab button,html body #lgdemo .lr-tab button{text-align:left}
 @media(min-width:701px){
 html body #lrdemo .lr-ri,html body #lrdemo .lr-ri .lr-p,html body #lgdemo .lr-ri,html body #lgdemo .lr-ri .lr-p,html body #lgdemo .lr-ri li,html body #lgdemo .lr-ri ul,html body #lrdemo .lr-ri li{text-align:justify!important;text-justify:inter-word;hyphens:none}
 html body #lrdemo .lr-ri table,html body #lgdemo .lr-ri table,html body #lrdemo .lr-ri .lr-res,html body #lgdemo .lr-ri .lr-res,html body #lrdemo .lr-ri details,html body #lgdemo .lr-ri details,html body #lrdemo .lr-ri button,html body #lgdemo .lr-ri button{text-align:left!important}}
@@ -2950,12 +2950,13 @@ try{(()=>{
 let root=document.getElementById("lrdemo");if(!root)return;
 const W=520,H=520,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=50;
 let exN="",exS="",exI=0,exM=false;
+let xl1="",yl1="",il1="",hk="||";
 let deg=1,pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0,et1=0;
 const EX=[
-["Rocket propellant data",{x0:0,x1:28,y0:0,y1:2800},[[15.5,2158.7],[23.75,1678.15],[8,2316],[17,2061.3],[5.5,2207.5],[19,1708.3],[24,1784.7],[2.5,2575],[7.5,2357.9],[11,2256.7],[13,2165.2],[3.75,2399.55],[25,1779.8],[9.75,2336.75],[22,1765.3],[18,2053.5],[6,2414.4],[12.5,2200.5],[2,2654.2],[21.5,1753.7]]],
-["Oxygen purity data",{x0:0,x1:1.8,y0:0,y1:105},[[1.02,86.91],[1.11,89.85],[1.43,90.28],[1.11,86.34],[1.01,92.58],[0.95,87.33],[1.11,86.29],[0.87,91.86],[1.43,95.61],[1.02,89.86],[1.46,96.73],[1.55,99.42],[1.55,98.66],[1.55,96.07],[1.4,93.65],[1.15,87.31],[1.01,95],[0.99,96.85],[0.95,85.2],[0.98,90.56]]],
-["Delivery time data",{x0:0,x1:35,y0:0,y1:85},[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]]],
-["Shelf-stocking data",{x0:0,x1:33,y0:0,y1:13},[[25,10.15],[6,2.96],[8,3],[17,6.88],[2,0.28],[13,5.06],[23,9.14],[30,11.86],[28,11.69],[14,6.04],[19,7.57],[4,1.74],[24,9.38],[1,0.16],[5,1.84]]],
+["Propellant shear strength",{x0:0,x1:28,y0:0,y1:2800,xl:"Age of propellant (in wk)",yl:"Shear strength (in psi)",il:"Sample no."},[[15.5,2158.7],[23.75,1678.15],[8,2316],[17,2061.3],[5.5,2207.5],[19,1708.3],[24,1784.7],[2.5,2575],[7.5,2357.9],[11,2256.7],[13,2165.2],[3.75,2399.55],[25,1779.8],[9.75,2336.75],[22,1765.3],[18,2053.5],[6,2414.4],[12.5,2200.5],[2,2654.2],[21.5,1753.7]]],
+["Oxygen purity",{x0:0,x1:1.8,y0:0,y1:105,xl:"Hydrocarbon level (in %)",yl:"Purity (in %)",il:"Sample no."},[[1.02,86.91],[1.11,89.85],[1.43,90.28],[1.11,86.34],[1.01,92.58],[0.95,87.33],[1.11,86.29],[0.87,91.86],[1.43,95.61],[1.02,89.86],[1.46,96.73],[1.55,99.42],[1.55,98.66],[1.55,96.07],[1.4,93.65],[1.15,87.31],[1.01,95],[0.99,96.85],[0.95,85.2],[0.98,90.56]]],
+["Delivery time",{x0:0,x1:35,y0:0,y1:85,xl:"Number of cases",yl:"Delivery time (in min)",il:"Delivery no."},[[7,16.68],[3,11.5],[3,12.03],[4,14.88],[6,13.75],[7,18.11],[2,8],[7,17.83],[30,79.24],[5,21.5],[16,40.33],[10,21],[4,13.5],[6,19.75],[9,24],[10,29],[6,15.35],[7,19],[3,9.5],[17,35.1],[10,17.9],[26,52.32],[9,18.75],[8,19.83],[4,10.75]]],
+["Shelf-stocking time",{x0:0,x1:33,y0:0,y1:13,xl:"Cases stocked",yl:"Stocking time (in min)",il:"Stocking no."},[[25,10.15],[6,2.96],[8,3],[17,6.88],[2,0.28],[13,5.06],[23,9.14],[30,11.86],[28,11.69],[14,6.04],[19,7.57],[4,1.74],[24,9.38],[1,0.16],[5,1.84]]],
 ["Data points exactly on a line",{x0:0,x1:6,y0:0,y1:12},[[1,3],[2,5],[3,7],[4,9],[5,11]]],
 ["Only two data points",{x0:0,x1:10,y0:0,y1:10},[[2,3],[8,9]]],
 ["All data points have the same regressor",{x0:0,x1:10,y0:0,y1:10},[[5,2],[5,4],[5,7],[5,9]]],
@@ -2969,7 +2970,7 @@ root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-
 <div class="bc-hint"></div>
 <div class="lr-main"><div class="lr-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg>
 <div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button><label><input type="checkbox" class="lr-rs" checked> Residuals</label></div><div class="lr-lg"><span><i class="lr-k ln"></i><span class="lr-ll">Best degree-1 polynomial</span></span><span class="lr-lrd"><i class="lr-k rd"></i>Residual</span></div></div></div><div class="lr-right"><div class="lr-ri"></div></div></div>
-<div class="lr-tw" hidden><table class="lr-tb"><thead><tr><th>$i$ (Observation)</th><th>$x_i$ (Regressor-1)</th><th>$y_i$ (Response-1)</th><th>$\tilde{y}_i$ (Predicted response-1)</th><th>$e_i\triangleq y_i-\tilde{y}_i$ (Residual)</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="lr-tw" hidden><table class="lr-tb"><thead><tr><th>$i$ (Observation no.)</th><th>$x_i$ (Regressor-1)</th><th>$y_i$ (Response-1)</th><th>$\tilde{y}_i$ (Predicted response-1)</th><th>$e_i\triangleq y_i-\tilde{y}_i$ (Residual)</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
 </div></div><div class="lr-p2"${tn===2?"":" hidden"}><div class="bc-p">
 <div class="bc-bar"><select class="bc-ex lr-ex2" aria-label="Examples"></select><button type="button" data-a2="clr">Clear</button></div>
@@ -3070,7 +3071,8 @@ if(f.same)h+='which has infinitely many solutions here: all $x_i$ are equal, so 
 else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best degree-1 polynomial fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^2}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+M(Math.sqrt(f.sse))+'.$$</p>'}
 rightEl.innerHTML=h;tex(rightEl)}
-function tb(){let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input class="lr-in" data-i="'+i+'" data-k="x" inputmode="decimal" aria-label="x of observation '+(i+1)+'"></td><td><input class="lr-in" data-i="'+i+'" data-k="y" inputmode="decimal" aria-label="y of observation '+(i+1)+'"></td><td class="lr-f"></td><td class="lr-e"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
+function hd(){const k=xl1+"|"+yl1+"|"+il1;if(k===hk)return;hk=k;const j=t=>t.lastIndexOf(" ("),ub=t=>j(t)>0&&t.endsWith(")"),cv=t=>ub(t)?t.slice(0,j(t))+", "+t.slice(j(t)+2,-1):t,nm=t=>ub(t)?t.slice(0,j(t)):t,th=body.parentElement.tHead.rows[0].cells;th[0].innerHTML="$i$ ("+(il1||"Observation no.")+")";th[1].innerHTML="$x_i$ ("+(xl1?cv(xl1):"Regressor-1")+")";th[2].innerHTML="$y_i$ ("+(yl1?cv(yl1):"Response-1")+")";th[3].innerHTML="$\\tilde{y}_i$ ("+(yl1?"Predicted "+nm(yl1).replace(/^./,c=>c.toLowerCase()):"Predicted response-1")+")";tex(body.parentElement.tHead)}
+function tb(){hd();let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input class="lr-in" data-i="'+i+'" data-k="x" inputmode="decimal" aria-label="x of observation '+(i+1)+'"></td><td><input class="lr-in" data-i="'+i+'" data-k="y" inputmode="decimal" aria-label="y of observation '+(i+1)+'"></td><td class="lr-f"></td><td class="lr-e"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
 body.innerHTML=h;tw.hidden=!pts.length;sync()}
 function sync(){const f=fit();const rows=[...body.rows],F=[],E=[];pts.forEach(p=>{if(f&&ok(p)){const t=f.ev(p.x);F.push(t);E.push(p.y-t)}else{F.push(null);E.push(null)}});
 const neg=a=>a.some(v=>v!==null&&+v.toFixed(4)<0),nf=neg(F),ne=neg(E),fx=(v,n)=>{if(v===null)return"–";const t=v.toFixed(4),m=+t<0,u=t.replace("-","");return(m?"\u2212":n?'<span class="lr-ph">\u2212</span>':"")+u};
@@ -3111,9 +3113,9 @@ function lockSet1(on){const P=q(".lr-p1>.bc-p");P.classList.toggle("lr-wait",on)
 setTimeout(()=>{const r=(window.__lrLk||0)-Date.now();if(r>0&&!q(".lr-p1").hidden)lockOn1(Math.ceil(r/1000))},0);
 function lockOn1(n0){if(!n0)window.__lrLk=Date.now()+4000;clearTimeout(et1);clearInterval(lk1);let n=n0||4;const say=()=>{clearTimeout(ftm);hintEl.style.color="";hintEl.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet1(true);say();
 lk1=setInterval(()=>{if(!root.isConnected){clearInterval(lk1);return}n--;if(n>0){say();return}clearInterval(lk1);lk1=0;lockSet1(false);q('[data-m="add"]').click();q('[data-d="1"]').click();rsBox.checked=true;V={x0:0,x1:10,y0:0,y1:10};setHint();all(true)},1000)}
-q('[data-a="clr"]').onclick=()=>{pts=[];V={x0:0,x1:10,y0:0,y1:10};all(true);lockOn1()};
+q('[data-a="clr"]').onclick=()=>{pts=[];V={x0:0,x1:10,y0:0,y1:10};xl1=yl1=il1="";all(true);lockOn1()};
 q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,y:null});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
-exSel.onchange=()=>{const k=exSel.selectedIndex-1;if(k<0)return;const e=EX[k];pts=e[2].map(p=>({x:p[0],y:p[1]}));V=Object.assign({},e[1]);exN=e[0];exS=JSON.stringify(pts);exI=k+1;all(true);note("Loaded the example \u201c"+e[0]+"\u201d. You can edit it freely.")};
+exSel.onchange=()=>{const k=exSel.selectedIndex-1;if(k<0)return;const e=EX[k];pts=e[2].map(p=>({x:p[0],y:p[1]}));V=Object.assign({},e[1]);exN=e[0];exS=JSON.stringify(pts);exI=k+1;xl1=e[1].xl||"";yl1=e[1].yl||"";il1=e[1].il||"";all(true);note("Loaded the example \u201c"+e[0]+"\u201d. You can edit it freely.")};
 rsBox.onchange=()=>plot();
 const LL=["Best degree-1 polynomial","Best degree-2 polynomial","Best degree-3 polynomial"];
 root.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{deg=+b.dataset.d;root.querySelectorAll("[data-d]").forEach(x=>x.classList.toggle("on",x===b));q(".lr-ll").textContent=LL[deg-1];tipHide();all(false)});
