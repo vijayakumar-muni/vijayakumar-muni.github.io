@@ -152,6 +152,9 @@ body.dopen #snd{display:none}
 .dm-bar input.dm-w,.dm-ex{font:400 .8rem Inter,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:.2rem .4rem}
 .dm-ex{color:var(--mute)}
 .dm-ex option{color:var(--ink);background:var(--card)}
+html body #lgdemo .lg-pw{margin-bottom:1.5rem}
+html body #lgdemo .lg-xl{left:calc((44 + 231) / 520 * 100%);top:calc(100% - .3rem);transform:translateX(-50%)}
+@media(max-width:600px){html body #lgdemo .lg-pw{margin-bottom:1.2rem}html body #lgdemo .lg-xl{font-size:.64rem;top:calc(100% - .2rem)}}
 .sv-t.sv-t.sv-t,.sv-b.sv-b.sv-b{--mh:linear-gradient(#000,#000);--mv:linear-gradient(#000,#000);-webkit-mask-image:var(--mh),var(--mv);mask-image:var(--mh),var(--mv);-webkit-mask-composite:source-in;mask-composite:intersect}
 .sv-b.sv-b.sv-b:not(.sv-t){--mv:linear-gradient(to bottom,#000 calc(100% - 24px),transparent)}
 .sv-t.sv-t.sv-t:not(.sv-b){--mv:linear-gradient(to top,#000 calc(100% - 24px),transparent)}
@@ -3423,7 +3426,7 @@ root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
 <div class="bc-bar lr-md lg-rfb"><span class="lr-zl">Reference category:</span><span class="lg-rfs"></span></div>
 <div class="bc-bar lg-br"></div>
 <div class="bc-hint lg-hb"></div>
-<div class="lr-main"><div class="lg-left"><div class="lg-pw"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted probability curves"></svg><span class="lg-yl"></span><span class="lg-xl"><span style="font-size:.85em">Regressor-1</span></span></div>
+<div class="lr-main"><div class="lg-left"><div class="lg-pw"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted probability curves"></svg><span class="lg-yl"></span><span class="lg-xl">$\text{Regressor-1}$</span></div>
 <div class="lr-below"><div class="bc-bar lr-md"><span class="lr-zl">Probability of:</span><span class="lg-fb"></span></div><div class="lg-note">A dot at height 1 belongs to the category whose probability is shown; every other dot is at height 0.</div><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg lg-lg"></div></div></div>
 <div class="lr-right"><div class="lr-ri"></div></div></div>
 <div class="lr-tw" hidden><table class="lr-tb lg-tb"><thead></thead><tbody></tbody></table></div>
@@ -3431,7 +3434,7 @@ root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
 </div>`;
 wireTabs();
 const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".lg-hb"),hintK=q(".lg-hk"),rightEl=q(".lr-ri"),tw=q(".lr-tw"),thead=q(".lg-tb thead"),body=q(".lg-tb tbody"),barEl=q(".lg-br"),fbEl=q(".lg-fb"),lgEl=q(".lg-lg"),mainEl=q(".lr-main"),ylab=q(".lg-yl");
-let thKey="",thDirty=false,yKey="",xlKey="",XL="",XLn=null;const xT=()=>NM===XLn&&XL?XL:"Regressor-1";const ok=p=>p.x!==null,vp=()=>pts.filter(ok);
+let thKey="",thDirty=false,yKey="",xlKey="",XL="",XLn=null;const xT=()=>NM===XLn&&XL?XL:"Regressor-1";const xP=s=>"$"+s.split("$").map((t,i)=>i%2?t:(t?"\\text{"+t+"}":"")).join("")+"$";const ok=p=>p.x!==null,vp=()=>pts.filter(ok);
 const r2=v=>Math.round(v*100)/100||0,r4=v=>{const t=+(+v).toFixed(4);return Object.is(t,-0)?0:t},M=v=>String(r4(v)).replace("-","{-}");
 const parseN=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
 const X=x=>ML+(x-V.x0)/(V.x1-V.x0)*PW,Y=y=>H-MB-y*PH;
@@ -3583,7 +3586,7 @@ root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.
 let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+(n=>n?n+" data point"+(n>1?"s":""):"no data points")(pts.filter(p=>p.c===c).length)+')</span>';l+='<span class="lg-fp"><i class="lg-k on" style="border-top-color:'+CL(foc)+'"></i>Fitted $\\mathcal{P}('+CT(foc)+')$</span>';lgEl.innerHTML=l;lgFp(fit().pr);tex(lgEl);{lgEl.style.display=pts.length?"":"none"}
 const XT=xT(),hkey=K+"|"+NM.slice(0,K).join("|")+"|"+XT;
 if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (Observation)</th><th>'+XT+'</th><th>Response-1</th>';for(let c=0;c<K;c++)t+='<th class="r">Fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>Most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
-{const xe=q(".lg-xl");if(xe&&xlKey!==XT){xlKey=XT;xe.innerHTML='<span style="font-size:.85em">'+XT+'</span>';tex(xe)}}const ykey=foc+"|"+hkey;if(ykey!==yKey){yKey=ykey;ylab.innerHTML="$\\mathcal{P}("+CT(foc)+")$";tex(ylab)}}
+{const xe=q(".lg-xl");if(xe&&xlKey!==XT){xlKey=XT;xe.innerHTML=xP(XT);tex(xe)}}const ykey=foc+"|"+hkey;if(ykey!==yKey){yKey=ykey;ylab.innerHTML="$\\mathcal{P}("+CT(foc)+")$";tex(ylab)}}
 function tb(){let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input class="lr-in" data-i="'+i+'" inputmode="decimal" aria-label="x of observation '+(i+1)+'"></td><td><select class="lr-in lg-sel" data-i="'+i+'" aria-label="category of observation '+(i+1)+'">'+NM.slice(0,K).map((n,c)=>'<option value="'+c+'"'+(p.c===c?" selected":"")+'>'+n+'</option>').join("")+'</select></td>'+NM.slice(0,K).map(()=>'<td class="r lg-pf"></td>').join("")+'<td class="lg-mp"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
 body.innerHTML=h;tw.hidden=!pts.length;if(thDirty&&!tw.hidden){thDirty=false;tex(thead)}sync()}
 function sync(){const f=fit(),ev=f.pr?f:null;[...body.rows].forEach((tr,i)=>{const p=pts[i];if(!p)return;const inp=tr.querySelector("input");if(document.activeElement!==inp){inp.value=p.x===null?"":p.x;inp.classList.remove("bad")}
