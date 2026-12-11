@@ -3397,9 +3397,10 @@ const W=520,H=520,ML=44,MR=14,MT=30,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=50,MAXIT=10
 let K=2,RF=-1,foc=0,brush=0,pts=[],mode="add",V={x0:0,x1:10},drag=-1,ftm=0,hov=null,NM=["Category-1","Category-2","Category-3","Category-4"];
 const EX=[
 ["Pass or Fail",{x0:0,x1:6},["Pass","Fail"],[[0.5,1],[0.75,1],[1,1],[1.25,1],[1.5,1],[1.75,1],[1.75,0],[2,1],[2.25,0],[2.5,1],[2.75,0],[3,1],[3.25,0],[3.5,1],[4,0],[4.25,0],[4.5,0],[4.75,0],[5,0],[5.5,0]]],
-["Space Shuttle O-ring failure",{x0:50,x1:85},["Failure","No failure"],[[66,1],[70,0],[69,1],[68,1],[67,1],[72,1],[73,1],[70,1],[57,0],[63,0],[70,0],[78,1],[67,1],[53,0],[67,1],[75,1],[70,1],[81,1],[76,1],[79,1],[75,0],[76,1],[58,0]]],
+["Space Shuttle O-ring failure",{x0:50,x1:85,xl:"Temperature (in $^\\circ\\mathrm{F}$)"},["Failure","No failure"],[[66,1],[70,0],[69,1],[68,1],[67,1],[72,1],[73,1],[70,1],[57,0],[63,0],[70,0],[78,1],[67,1],[53,0],[67,1],[75,1],[70,1],[81,1],[76,1],[79,1],[75,0],[76,1],[58,0]]],
+["Missile test firings",{x0:150,x1:550,xl:"Speed (in $\\mathrm{km}\\cdot\\mathrm{h}^{-1}$)"},["Hit","Miss"],[[740.8,1],[407.44,0],[907.48,1],[388.92,0],[926,1],[500.04,1],[370.4,0],[870.44,1],[888.96,1],[574.12,0],[444.48,0],[907.48,1],[777.84,1],[611.16,0],[518.56,0],[388.92,0],[555.6,0],[870.44,0],[425.96,1],[796.36,1],[851.92,1],[407.44,0],[463,0],[370.4,0],[722.28,1]]],
 ["Customer purchase",{x0:0,x1:20},["Buy","No buy"],[[0.3,1],[2.7,1],[4.8,1],[5.2,0],[6,0],[7,1],[7.4,1],[7.9,1],[8.9,1],[10.1,0],[10.5,1],[11.7,1],[12.5,0],[12.5,0],[12.7,1],[12.8,0],[13.4,0],[13.4,0],[13.6,1],[14.3,1],[14.4,0],[15.2,0],[16.7,0],[17.1,1],[17.2,1],[17.3,0],[17.6,0],[18.1,0],[19.3,0],[19.9,0]]],
-["Disease and age",{x0:15,x1:85},["Disease","No disease"],[[20,1],[20,1],[21,1],[21,1],[21,1],[22,1],[26,1],[29,1],[31,1],[32,1],[32,1],[33,1],[37,1],[37,1],[38,1],[39,1],[40,1],[41,1],[42,1],[42,1],[48,1],[51,1],[52,1],[53,1],[57,0],[57,1],[61,1],[62,0],[64,1],[65,1],[66,0],[68,0],[68,1],[69,0],[74,0],[74,0],[76,1],[77,0],[79,0],[79,1]]],
+["Disease and age",{x0:15,x1:85,xl:"Age (in years)"},["Disease","No disease"],[[20,1],[20,1],[21,1],[21,1],[21,1],[22,1],[26,1],[29,1],[31,1],[32,1],[32,1],[33,1],[37,1],[37,1],[38,1],[39,1],[40,1],[41,1],[42,1],[42,1],[48,1],[51,1],[52,1],[53,1],[57,0],[57,1],[61,1],[62,0],[64,1],[65,1],[66,0],[68,0],[68,1],[69,0],[74,0],[74,0],[76,1],[77,0],[79,0],[79,1]]],
 ["Strongly overlapping categories",{x0:0,x1:10},["Pass","Fail"],[[0.4,1],[0.4,1],[0.6,0],[0.6,1],[0.7,0],[1.2,0],[1.4,0],[1.5,1],[1.8,1],[2.4,1],[3.1,1],[3.1,1],[3.2,0],[4.2,1],[4.2,1],[4.5,0],[5.3,1],[5.4,0],[5.5,0],[5.8,0],[6.3,1],[6.4,0],[6.5,0],[6.8,0],[7.3,0],[7.6,0],[7.9,0],[8.6,0],[9.8,0],[9.8,0]]],
 ["Perfectly separated (no finite estimate)",{x0:0,x1:10},["Pass","Fail"],[[2,1],[4,0],[6,0],[8,0]]],
 ["Only one category present",{x0:0,x1:10},["Pass","Fail"],[[2,0],[4,0],[6,0],[8,0]]],
@@ -3422,7 +3423,7 @@ root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
 <div class="bc-bar lr-md lg-rfb"><span class="lr-zl">Reference category:</span><span class="lg-rfs"></span></div>
 <div class="bc-bar lg-br"></div>
 <div class="bc-hint lg-hb"></div>
-<div class="lr-main"><div class="lg-left"><div class="lg-pw"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted probability curves"></svg><span class="lg-yl"></span><span class="lg-xl">$x$</span></div>
+<div class="lr-main"><div class="lg-left"><div class="lg-pw"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted probability curves"></svg><span class="lg-yl"></span><span class="lg-xl"><span style="font-size:.85em">Regressor-1</span></span></div>
 <div class="lr-below"><div class="bc-bar lr-md"><span class="lr-zl">Probability of:</span><span class="lg-fb"></span></div><div class="lg-note">A dot at height 1 belongs to the category whose probability is shown; every other dot is at height 0.</div><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg lg-lg"></div></div></div>
 <div class="lr-right"><div class="lr-ri"></div></div></div>
 <div class="lr-tw" hidden><table class="lr-tb lg-tb"><thead></thead><tbody></tbody></table></div>
@@ -3430,7 +3431,7 @@ root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
 </div>`;
 wireTabs();
 const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".lg-hb"),hintK=q(".lg-hk"),rightEl=q(".lr-ri"),tw=q(".lr-tw"),thead=q(".lg-tb thead"),body=q(".lg-tb tbody"),barEl=q(".lg-br"),fbEl=q(".lg-fb"),lgEl=q(".lg-lg"),mainEl=q(".lr-main"),ylab=q(".lg-yl");
-let thKey="",thDirty=false,yKey="";const ok=p=>p.x!==null,vp=()=>pts.filter(ok);
+let thKey="",thDirty=false,yKey="",xlKey="",XL="",XLn=null;const xT=()=>NM===XLn&&XL?XL:"Regressor-1";const ok=p=>p.x!==null,vp=()=>pts.filter(ok);
 const r2=v=>Math.round(v*100)/100||0,r4=v=>{const t=+(+v).toFixed(4);return Object.is(t,-0)?0:t},M=v=>String(r4(v)).replace("-","{-}");
 const parseN=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
 const X=x=>ML+(x-V.x0)/(V.x1-V.x0)*PW,Y=y=>H-MB-y*PH;
@@ -3572,7 +3573,7 @@ for(let k=0;k<K-1;k++)h+='\\eta_'+(k+1)+'&='+lin(B[k][0],B[k][1],"x")+'\\\\';
 h+='\\end{aligned}$$$$\\mathcal{P}('+"\\text{Category-}k"+')=\\frac{\\mathrm{e}^{\\eta_k}}{1+'+[...Array(K-1).keys()].map(k=>'\\mathrm{e}^{\\eta_'+(k+1)+'}').join('+')+'},\\quad\\mathcal{P}('+NT(ref)+')=\\frac{1}{1+'+[...Array(K-1).keys()].map(k=>'\\mathrm{e}^{\\eta_'+(k+1)+'}').join('+')+'}.$$'}
 h+='<p class="lr-p">The maximum of the $\\ln$-likelihood is $\\ell='+M(f.ll)+'$.</p>'+iterTable(f)}
 else{h+='<p class="lr-p">The data points of different categories can be separated by thresholds in $x$, so the likelihood keeps increasing as the coefficients grow without bound and <b>no finite maximum-likelihood estimate exists</b>. After '+(f.its.length-1)+' iterations the coefficients are still growing (the largest is '+fx(Math.max(...f.B.map(r=>Math.max(Math.abs(r[0]),Math.abs(r[1])))))+'), and the curves drawn are that iterate, which only approaches step functions. They are not the answer.</p>'}}
-rightEl.innerHTML=h;tex(rightEl)}
+h=h.split("<th>Regressor-1</th>").join("<th>"+xT()+"</th>");rightEl.innerHTML=h;tex(rightEl)}
 /* controls built from the current categories */
 function ctl(){hintK.textContent=KM();let h='';for(let c=0;c<K;c++)h+='<button type="button" data-b="'+c+'" class="'+(mode==="add"&&brush===c?"on":"")+'">'+icon(c)+' '+NM[c]+'</button>';
 h+='<button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"><option>Examples…</option>'+EX.map((a,k)=>a[2].length===K?'<option value="'+k+'">'+a[0]+'</option>':"").join("")+'</select><button type="button" data-a="clr">Clear</button>';barEl.innerHTML=h;
@@ -3580,9 +3581,9 @@ let g="";for(let c=0;c<K;c++)g+='<button type="button" data-f="'+c+'" class="'+(
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
 {const R=rf();let s="";for(let c=0;c<K;c++)s+='<button type="button" data-rf="'+c+'" class="'+(c===R?"on":"")+'">'+NM[c]+'</button>';q(".lg-rfs").innerHTML=s}
 let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+(n=>n?n+" data point"+(n>1?"s":""):"no data points")(pts.filter(p=>p.c===c).length)+')</span>';l+='<span class="lg-fp"><i class="lg-k on" style="border-top-color:'+CL(foc)+'"></i>Fitted $\\mathcal{P}('+CT(foc)+')$</span>';lgEl.innerHTML=l;lgFp(fit().pr);tex(lgEl);{lgEl.style.display=pts.length?"":"none"}
-const hkey=K+"|"+NM.slice(0,K).join("|");
-if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (Observation)</th><th>$x_i$ (Regressor-1)</th><th>Category</th>';for(let c=0;c<K;c++)t+='<th class="r">Fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>Most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
-const ykey=foc+"|"+hkey;if(ykey!==yKey){yKey=ykey;ylab.innerHTML="$\\mathcal{P}("+CT(foc)+")$";tex(ylab)}}
+const XT=xT(),hkey=K+"|"+NM.slice(0,K).join("|")+"|"+XT;
+if(hkey!==thKey){thKey=hkey;let t='<tr><th>$i$ (Observation)</th><th>'+XT+'</th><th>Response-1</th>';for(let c=0;c<K;c++)t+='<th class="r">Fitted $\\mathcal{P}('+CT(c)+')$</th>';t+='<th>Most probable</th><th></th></tr>';thead.innerHTML=t;thDirty=true}
+{const xe=q(".lg-xl");if(xe&&xlKey!==XT){xlKey=XT;xe.innerHTML='<span style="font-size:.85em">'+XT+'</span>';tex(xe)}}const ykey=foc+"|"+hkey;if(ykey!==yKey){yKey=ykey;ylab.innerHTML="$\\mathcal{P}("+CT(foc)+")$";tex(ylab)}}
 function tb(){let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input class="lr-in" data-i="'+i+'" inputmode="decimal" aria-label="x of observation '+(i+1)+'"></td><td><select class="lr-in lg-sel" data-i="'+i+'" aria-label="category of observation '+(i+1)+'">'+NM.slice(0,K).map((n,c)=>'<option value="'+c+'"'+(p.c===c?" selected":"")+'>'+n+'</option>').join("")+'</select></td>'+NM.slice(0,K).map(()=>'<td class="r lg-pf"></td>').join("")+'<td class="lg-mp"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
 body.innerHTML=h;tw.hidden=!pts.length;if(thDirty&&!tw.hidden){thDirty=false;tex(thead)}sync()}
 function sync(){const f=fit(),ev=f.pr?f:null;[...body.rows].forEach((tr,i)=>{const p=pts[i];if(!p)return;const inp=tr.querySelector("input");if(document.activeElement!==inp){inp.value=p.x===null?"":p.x;inp.classList.remove("bad")}
@@ -3618,7 +3619,7 @@ barEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retu
 if(b.dataset.b!==undefined){mode="add";brush=+b.dataset.b;setMsg(BM(brush));ctl();return}
 if(b.dataset.m==="del"){mode="del";setMsg("Click a data point to delete it.");ctl();return}
 if(b.dataset.a==="clr"){pts=[];V={x0:0,x1:10};all(true);lockOn()}});
-barEl.addEventListener("change",e=>{const s=e.target.closest("select");if(!s)return;const k=s.selectedIndex-1;if(k<0)return;const x=EX[+s.options[s.selectedIndex].value];if(K!==x[2].length)RF=-1;K=x[2].length;NM=x[2].concat(["Category-1","Category-2","Category-3","Category-4"].slice(x[2].length));pts=x[3].map(p=>({x:p[0],c:p[1]}));V=Object.assign({},x[1]);foc=0;brush=0;mode="add";setMsg(BM(brush));all(true);note("Loaded the example \u201c"+x[0]+"\u201d. You can edit it freely.")});
+barEl.addEventListener("change",e=>{const s=e.target.closest("select");if(!s)return;const k=s.selectedIndex-1;if(k<0)return;const x=EX[+s.options[s.selectedIndex].value];if(K!==x[2].length)RF=-1;K=x[2].length;NM=x[2].concat(["Category-1","Category-2","Category-3","Category-4"].slice(x[2].length));pts=x[3].map(p=>({x:p[0],c:p[1]}));V=Object.assign({},x[1]);XLn=NM;XL=x[1].xl||"";foc=0;brush=0;mode="add";setMsg(BM(brush));all(true);note("Loaded the example \u201c"+x[0]+"\u201d. You can edit it freely.")});
 q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,c:Math.min(brush,K-1)});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
 fbEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;foc=+b.dataset.f;ctl();plot()});
 q(".lg-rfs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RF=+b.dataset.rf;all(true)});
