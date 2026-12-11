@@ -3107,8 +3107,8 @@ function lineAt(sx,sy,tol){const f=fit();if(!f||sx<ML||sx>W-MR||sy<MT||sy>H-MB)r
 const x=V.x0+(sx-ML)/PW*(V.x1-V.x0),dx=(V.x1-V.x0)*1e-3,y=f.ev(x),ly=Y(y),sl=(Y(f.ev(x+dx))-ly)/(X(x+dx)-X(x));
 if(sy!==null&&Math.abs(sy-ly)/Math.sqrt(1+sl*sl)>tol||ly<MT||ly>H-MB)return null;return{x,y,ly}}
 function tipAt(sx,L){const r=svg.getBoundingClientRect(),m=mainEl.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k,py=r.top-m.top+L.ly*k,fm=v=>String(r4(v)).replace("-","\u2212");
-tip.innerHTML='<span class="lr-bm"><span>'+fm(L.x)+'</span><span>'+fm(L.y)+'</span></span>';tip.hidden=dot.hidden=false;
-dot.style.left=px+"px";dot.style.top=py+"px";const tw_=tip.offsetWidth,th=tip.offsetHeight;let Lf=px+12,T=py-th-10;if(Lf+tw_>m.width)Lf=px-12-tw_;if(Lf<0)Lf=0;if(T<0)T=py+12;tip.style.left=Lf+"px";tip.style.top=T+"px"}
+tip.innerHTML=(()=>{const sp=t=>{const k=t.lastIndexOf(" ("),e=k>0&&t.endsWith(")");return[e?t.slice(0,k):t,e?t.slice(k+2,-1).replace(/^in\s+/,""):""]},a=sp(xl1||"Regressor-1"),c=sp(yl1||"Response-1"),u=v=>v?"\u2009"+v:"";return'<div>'+a[0]+' = '+fm(L.x)+u(a[1])+'</div><div>Predicted '+c[0].replace(/^./,m=>m.toLowerCase())+' = '+fm(L.y)+u(c[1])+'</div>'})();tip.hidden=dot.hidden=false;
+dot.style.left=px+"px";dot.style.top=py+"px";const tw_=tip.offsetWidth,th=tip.offsetHeight;let Lf=px+12,T=py-th-10;if(Lf+tw_>r.right-m.left)Lf=px-12-tw_;if(Lf<r.left-m.left)Lf=r.left-m.left;if(T<0)T=py+12;tip.style.left=Lf+"px";tip.style.top=T+"px"}
 function tipShow(e){if(drag>=0||e.pointerType==="touch")return;const[sx,sy]=pos(e);if(hit(sx,sy)>=0){tipHide();return}const L=lineAt(sx,sy,6);if(L)tipAt(sx,L);else tipHide()}
 svg.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tipHide()});
 svg.addEventListener("pointermove",e=>{if(tipDrag){const[sx,sy]=pos(e),L=lineAt(Math.max(ML,Math.min(W-MR,sx)),null,0);if(L)tipAt(Math.max(ML,Math.min(W-MR,sx)),L);return}tipShow(e);if(drag<0)return;const[sx,sy]=pos(e),[x,y]=toData(Math.max(ML,Math.min(W-MR,sx)),Math.max(MT,Math.min(H-MB,sy)));pts[drag].x=r2(x);pts[drag].y=r2(y);plot();panel();sync()});
