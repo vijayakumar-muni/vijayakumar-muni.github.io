@@ -2958,7 +2958,7 @@ let root=document.getElementById("lrdemo");if(!root)return;
 const W=520,HP=520,H=540,MR=14,MT=30,MB=52,PH=H-MT-MB,MAXN=50;
 let ML=58.5,PW=W-ML-MR;
 let exN="",exS="",exI=0,exM=false;
-let xl1="",yl1="",il1="",hk="";
+let xl1="",yl1="",il1="",hk="";const cvl=t=>{const k=t.lastIndexOf(" (");return k>0&&t.endsWith(")")?t.slice(0,k)+", "+t.slice(k+2,-1):t};
 let deg=1,pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0,et1=0;
 const EX=[
 ["Propellant shear strength",{x0:0,x1:28,y0:0,y1:2800,xl:"Age of propellant (in wk)",yl:"Shear strength (in psi)",il:"Sample no."},[[15.5,2158.7],[23.75,1678.15],[8,2316],[17,2061.3],[5.5,2207.5],[19,1708.3],[24,1784.7],[2.5,2575],[7.5,2357.9],[11,2256.7],[13,2165.2],[3.75,2399.55],[25,1779.8],[9.75,2336.75],[22,1765.3],[18,2053.5],[6,2414.4],[12.5,2200.5],[2,2654.2],[21.5,1753.7]]],
@@ -3063,7 +3063,7 @@ rows=Array.from({length:k},(_,j)=>j?P.map(p=>nv(Math.pow(p.x,j))).join('&'):P.ma
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
 tm=b.map((v,j)=>j?(v<0?"-":"+")+fmB(Math.abs(v))+"\\,"+pw(j):""),
 eq=f.deg===1?"y="+fmB(b[0])+tm.join("")+".":eqb("y="+fmB(b[0])+tm.join("")+".","\\begin{aligned}y&="+fmB(b[0])+tm[1]+(f.deg===3?tm[2]+"\\\\&\\quad{}"+tm[3]:"\\\\&\\quad{}"+tm[2])+".\\end{aligned}");
-let h='For the given ($n='+f.n+'$) data points and the model$$'+model+',$$we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+P.map(p=>nv(p.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
+let h='For the given ($n='+f.n+'$) data points'+(xl1&&yl1?' (regressor $x$: '+cvl(xl1)+'; response $y$: '+cvl(yl1)+')':'')+' and the model$$'+model+',$$we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+P.map(p=>nv(p.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.same)h+='which has infinitely many solutions here: the $x_i$ take only '+f.m+' distinct value'+(f.m>1?'s':'')+', fewer than '+k+', so the columns of $\\mathbf{X}$ are linearly dependent, yet every solution gives the same best degree-'+f.deg+' polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best degree-'+f.deg+' polynomial fit to the given data points as'+(f.deg===1?'$$'+eq+'$$':eq)+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^'+k+'}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+M(Math.sqrt(f.sse))+'.$$</p>';
@@ -3073,7 +3073,7 @@ if(!f&&deg>1){rightEl.innerHTML='<div class="lr-res">Add at least two data point
 if(!f){h='<div class="lr-res">Add at least two data points to fit a straight line by least squares.</div>'}
 else{const bv="\\begin{bmatrix}"+M(f.b0)+"\\\\"+M(f.b1)+"\\end{bmatrix}",a=Math.abs(r4(f.b1)),eq="y="+M(f.b0)+(f.b1<0&&r4(f.b1)!==0?"-":"+")+a+"\\,x",bs="\\boldsymbol{\\beta}";
 const P=vp(),nv=v=>String(+(+v).toFixed(4)),row=k=>P.map(p=>nv(p[k])).join('&');
-h='For the given ($n='+f.n+'$) data points and the model$$y=\\beta_0+\\beta_1x,$$we have$$\\mathbf{X}=\\begin{bmatrix}'+P.map(()=>'1').join('&')+'\\\\'+row('x')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
+h='For the given ($n='+f.n+'$) data points'+(xl1&&yl1?' (regressor $x$: '+cvl(xl1)+'; response $y$: '+cvl(yl1)+')':'')+' and the model$$y=\\beta_0+\\beta_1x,$$we have$$\\mathbf{X}=\\begin{bmatrix}'+P.map(()=>'1').join('&')+'\\\\'+row('x')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
 if(f.same)h+='which has infinitely many solutions here: all $x_i$ are equal, so the two columns of $\\mathbf{X}$ are linearly dependent and every line through $('+M(f.c)+',\\,'+M(f.sy/f.n)+')$ is equally good. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best degree-1 polynomial fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^2}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+M(Math.sqrt(f.sse))+'.$$</p>'}
