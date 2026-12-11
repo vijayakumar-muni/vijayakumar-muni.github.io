@@ -3620,7 +3620,7 @@ function tipPlace(px,top){const r=svg.getBoundingClientRect(),m=mainEl.getBoundi
 function tipPaint(j){tnext=j;if(tbusy)return;tbusy=true;const run=()=>{const a=tnext;tnext=null;tbuf.innerHTML=a.html;const done=()=>{if(hov===null){tbusy=false;tnext=null;return}tip.innerHTML=tbuf.innerHTML;tip.hidden=false;tipPlace(a.px,a.top);if(tnext)run();else tbusy=false};try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([tbuf]).then(done,done);else done()}catch(_){done()}};run()}
 function tipAt(sx){const f=fit();if(!f.pr||sx<ML||sx>W-MR){tipHide();return}hov=toX(sx);plot();const pv=f.pr([hov]),r=svg.getBoundingClientRect(),m=mainEl.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k;
 dots.forEach((d,c)=>{if(c===foc){d.style.left=(r.left-m.left+X(hov)*k)+"px";d.style.top=(r.top-m.top+Y(pv[c])*k)+"px";d.hidden=false}else d.hidden=true});
-tipPaint({px,top:r.top-m.top+Y(pv[foc])*k,html:'<div>$x='+r4(hov)+'$</div>'+pv.map((v,c)=>'<div>'+icon(c)+'$\\mathcal{P}('+CT(c)+')='+v.toFixed(4)+'$</div>').join("")})}
+tipPaint({px,top:r.top-m.top+Y(pv[foc])*k,html:'<div>'+(t=>{const k=t.lastIndexOf(" ("),e=k>0&&t.endsWith(")"),u=e?t.slice(k+2,-1).replace(/^in\s+/,""):"";return xP(e?t.slice(0,k):t).slice(0,-1)+"="+r4(hov)+(u?"\\,"+xP(u).slice(1,-1):"")+"$"})(xT())+'</div>'+pv.map((v,c)=>'<div>'+icon(c)+'$\\mathcal{P}('+CT(c)+')='+v.toFixed(4)+'$</div>').join("")})}
 svg.addEventListener("pointerdown",e=>{tipHide();const[sx,sy]=pos(e),i=hit(sx,sy);
 if(mode==="del"){if(i>=0){pts.splice(i,1);all(true)}return}
 if(i>=0)drag=i;else{if(sx<ML||sx>W-MR||sy<MT||sy>H-MB)return;if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:r2(toX(sx)),c:brush});drag=pts.length-1;all(true)}
