@@ -704,6 +704,13 @@ body #lrdemo .lr-tb th,body #lrdemo .lr-tb td,body #lgdemo .lr-tb th,body #lgdem
 .lg-xl{left:calc((520 - 14 - 5) / 520 * 100%);top:calc((520 - 32 - 5) / 520 * 100%);transform:translate(-100%,-100%)}
 .lg-yl{left:calc((44 + 3) / 520 * 100%);top:calc((30 - 5) / 520 * 100%);transform:translateY(-100%)}
 .lg-yl mjx-container,.lg-xl mjx-container{margin:0!important}
+.lr-pw{position:relative;min-width:0}
+.lr-xl,.lr-yl{position:absolute;pointer-events:none;color:var(--mute);font-size:.86rem;line-height:1;white-space:nowrap}
+.lr-xl{left:calc((520 - 14) / 520 * 100%);top:calc(510 / 540 * 100%);transform:translateX(-100%)}
+.lr-yl{right:calc((520 - 12) / 520 * 100%);top:calc(30 / 540 * 100%);transform:rotate(-90deg);transform-origin:100% 0}
+.lr-xl mjx-container,.lr-yl mjx-container{margin:0!important}
+@media(max-width:600px){.lr-xl,.lr-yl{font-size:.64rem}}
+html body #lrdemo .lr-p1 .bc-ph{transform:translateY(-10px)}
 html body #lgdemo .lg-pw .lg-yl{left:auto;right:calc((520 - 12) / 520 * 100%);top:calc(30 / 540 * 100%);transform:rotate(-90deg);transform-origin:100% 0}
 .ex-t{fill:var(--mute);font-size:12px;font-style:italic;pointer-events:none}
 #lgdemo .lr-tdot{border:1.5px solid var(--c0)}
@@ -2948,9 +2955,10 @@ setHint(HINT.node);changed();
 /*Linear regression (least squares) demo, simple regression*/
 try{(()=>{
 let root=document.getElementById("lrdemo");if(!root)return;
-const W=520,H=520,ML=44,MR=14,MT=14,MB=32,PW=W-ML-MR,PH=H-MT-MB,MAXN=50;
+const W=520,HP=520,H=540,MR=14,MT=30,MB=52,PH=H-MT-MB,MAXN=50;
+let ML=58.5,PW=W-ML-MR;
 let exN="",exS="",exI=0,exM=false;
-let xl1="",yl1="",il1="",hk="||";
+let xl1="",yl1="",il1="",hk="";
 let deg=1,pts=[],mode="add",V={x0:0,x1:10,y0:0,y1:10},drag=-1,ftm=0,et1=0;
 const EX=[
 ["Propellant shear strength",{x0:0,x1:28,y0:0,y1:2800,xl:"Age of propellant (in wk)",yl:"Shear strength (in psi)",il:"Sample no."},[[15.5,2158.7],[23.75,1678.15],[8,2316],[17,2061.3],[5.5,2207.5],[19,1708.3],[24,1784.7],[2.5,2575],[7.5,2357.9],[11,2256.7],[13,2165.2],[3.75,2399.55],[25,1779.8],[9.75,2336.75],[22,1765.3],[18,2053.5],[6,2414.4],[12.5,2200.5],[2,2654.2],[21.5,1753.7]]],
@@ -2968,7 +2976,7 @@ root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-
 <div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic lr-bi" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="11.6" fill="url(#lrBI)" stroke="#8a6410" stroke-width=".8"/></svg> Data point</button><button type="button" data-m="del">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
 <div class="bc-bar lr-md"><span class="lr-zl">Model</span><button type="button" data-d="1" class="on">Polynomial (degree 1)</button><button type="button" data-d="2">Polynomial (degree 2)</button><button type="button" data-d="3">Polynomial (degree 3)</button></div>
 <div class="bc-hint"></div>
-<div class="lr-main"><div class="lr-left"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg>
+<div class="lr-main"><div class="lr-left"><div class="lr-pw"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg><span class="lr-yl"></span><span class="lr-xl"></span></div>
 <div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button><label><input type="checkbox" class="lr-rs" checked> Residuals</label></div><div class="lr-lg"><span><i class="lr-k ln"></i><span class="lr-ll">Best degree-1 polynomial</span></span><span class="lr-lrd"><i class="lr-k rd"></i>Residual</span></div></div></div><div class="lr-right"><div class="lr-ri"></div></div></div>
 <div class="lr-tw" hidden><table class="lr-tb"><thead><tr><th>$i$ (Observation no.)</th><th>$x_i$ (Regressor-1)</th><th>$y_i$ (Response-1)</th><th>$\tilde{y}_i$ (Predicted response-1)</th><th>$e_i\triangleq y_i-\tilde{y}_i$ (Residual)</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
@@ -2976,7 +2984,7 @@ root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-
 <div class="bc-bar"><select class="bc-ex lr-ex2" aria-label="Examples"></select><button type="button" data-a2="clr">Clear</button></div>
 <div class="bc-bar lr-md"><span class="lr-zl">Model</span><button type="button" data-d2="1" class="on">Polynomial (degree 1)</button><button type="button" data-d2="2">Polynomial (degree 2)</button><button type="button" data-d2="3">Polynomial (degree 3)</button></div>
 <div class="bc-hint lr-h2"></div>
-<div class="lr-main"><div class="lr-left"><svg class="bc-svg lr-s2" viewBox="0 0 ${W} ${H}" role="img" aria-label="Three-dimensional scatter plot with the fitted plane"></svg>
+<div class="lr-main"><div class="lr-left"><svg class="bc-svg lr-s2" viewBox="0 0 ${W} ${HP}" role="img" aria-label="Three-dimensional scatter plot with the fitted plane"></svg>
 <div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z2="out">Zoom out</button><button type="button" data-z2="in">Zoom in</button><button type="button" data-z2="fit">Fit to data</button><label><input type="checkbox" class="lr-rs2" checked> Residuals</label></div><div class="lr-lg"><span><i class="lr-k pl"></i><span class="lr-ll2">Best degree-1 polynomial</span></span><span class="lr-lrd"><i class="lr-k rd"></i>Residual</span></div></div></div><div class="lr-right"><div class="lr-ri lr-r2"></div></div></div>
 <div class="lr-tw lr-tw2" hidden><table class="lr-tb"><thead><tr><th>$i$ (Observation)</th><th>$x_i^{(1)}$ (Regressor-1)</th><th>$x_i^{(2)}$ (Regressor-2)</th><th>$y_i$ (Response-1)</th><th>$\tilde{y}_i$ (Predicted response-1)</th><th>$e_i\triangleq y_i-\tilde{y}_i$ (Residual)</th><th></th></tr></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a2="add">+ Add observation</button></div>
@@ -3026,13 +3034,12 @@ if(same){const d=1+mx*mx;b0=my/d;b1=my*mx/d}
 else{let Sxx=0,Sxy=0;for(const p of P){Sxx+=(p.x-mx)*(p.x-mx);Sxy+=(p.x-mx)*(p.y-my)}b1=Sxy/Sxx;b0=my-b1*mx}
 let se=0,sse=0,syt=0;for(const p of P){const t=b0+b1*p.x,e=p.y-t;se+=e;sse+=e*e;syt+=t}
 return{n,sx,sy,sxx,sxy,b0,b1,b:[b0,b1],ev:x=>b0+b1*x,deg:1,m:same?1:2,same,c:P[0].x,se,sse,syt}}
-function plot(){exM=!!exN&&JSON.stringify(pts)===exS;exSel.selectedIndex=exM?exI:0;const f=fit();root.querySelector(".lr-p1 .lr-lg").style.display=f?"":"none";root.querySelector(".lr-p1 .lr-lrd").style.display=f&&rsBox.checked?"":"none";let h='<defs><radialGradient id="lrBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
+function plot(){exM=!!exN&&JSON.stringify(pts)===exS;exSel.selectedIndex=exM?exI:0;{const s0=stepFor(V.y1-V.y0);let w=0;for(let k=Math.ceil(V.y0/s0-1e-9);k<=Math.floor(V.y1/s0+1e-9);k++){let a=0;for(const c of String(+(k*s0).toFixed(6)))a+=c==="."?2.8:c==="-"?3.7:5.5;if(a>w)w=a}ML=Math.max(54,45+w);PW=W-ML-MR}const f=fit();root.querySelector(".lr-p1 .lr-lg").style.display=f?"":"none";root.querySelector(".lr-p1 .lr-lrd").style.display=f&&rsBox.checked?"":"none";let h='<defs><radialGradient id="lrBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><clipPath id="lrClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
 const sx=stepFor(V.x1-V.x0),sy=stepFor(V.y1-V.y0);
 for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,x=X(v);h+='<line class="lr-gl" x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'"/><text class="lr-tt" x="'+x+'" y="'+(H-MB+13)+'">'+String(+v.toFixed(6))+'</text>'}
 for(let k=Math.ceil(V.y0/sy-1e-9);k<=Math.floor(V.y1/sy+1e-9);k++){const v=k*sy,y=Y(v);h+='<line class="lr-gl" x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'"/><text class="lr-tt lr-tl" x="'+(ML-5)+'" y="'+(y+3.5)+'">'+String(+v.toFixed(6))+'</text>'}
 if(V.x0<0&&V.x1>0)h+='<line class="lr-z" x1="'+X(0)+'" y1="'+MT+'" x2="'+X(0)+'" y2="'+(H-MB)+'"/>';if(V.y0<0&&V.y1>0)h+='<line class="lr-z" x1="'+ML+'" y1="'+Y(0)+'" x2="'+(W-MR)+'" y2="'+Y(0)+'"/>';
 h+='<line class="lr-ax" x1="'+ML+'" y1="'+(H-MB)+'" x2="'+(W-MR)+'" y2="'+(H-MB)+'"/><line class="lr-ax" x1="'+ML+'" y1="'+MT+'" x2="'+ML+'" y2="'+(H-MB)+'"/>';
-h+='<text class="lr-al" x="'+(W-MR-4)+'" y="'+(H-MB-6)+'" text-anchor="end">x</text><text class="lr-al" x="'+(ML+7)+'" y="'+(MT+11)+'">y</text>';
 if(f){h+='<g clip-path="url(#lrClip)">';if(rsBox.checked)for(const p of vp()){h+='<line class="lr-rd" x1="'+X(p.x)+'" y1="'+Y(p.y)+'" x2="'+X(p.x)+'" y2="'+Y(f.ev(p.x))+'"/>'}
 if(f.deg===1)h+='<line class="lr-ln" x1="'+X(V.x0)+'" y1="'+Y(f.ev(V.x0))+'" x2="'+X(V.x1)+'" y2="'+Y(f.ev(V.x1))+'"/></g>';
 else{const pp=[];for(let i=0;i<=200;i++){const x=V.x0+(V.x1-V.x0)*i/200;pp.push(X(x).toFixed(2)+","+Y(f.ev(x)).toFixed(2))}h+='<polyline class="lr-ln" fill="none" points="'+pp.join(" ")+'"/></g>'}}
@@ -3071,7 +3078,7 @@ if(f.same)h+='which has infinitely many solutions here: all $x_i$ are equal, so 
 else h+='whose solution is$$'+bs+'='+bv+',$$';
 h+='thus giving the best degree-1 polynomial fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^2}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+M(Math.sqrt(f.sse))+'.$$</p>'}
 rightEl.innerHTML=h;tex(rightEl)}
-function hd(){const k=xl1+"|"+yl1+"|"+il1;if(k===hk)return;hk=k;const j=t=>t.lastIndexOf(" ("),ub=t=>j(t)>0&&t.endsWith(")"),cv=t=>ub(t)?t.slice(0,j(t))+", "+t.slice(j(t)+2,-1):t,nm=t=>ub(t)?t.slice(0,j(t)):t,th=body.parentElement.tHead.rows[0].cells;th[0].innerHTML="$i$ ("+(il1||"Observation no.")+")";th[1].innerHTML="$x_i$ ("+(xl1?cv(xl1):"Regressor-1")+")";th[2].innerHTML="$y_i$ ("+(yl1?cv(yl1):"Response-1")+")";th[3].innerHTML="$\\tilde{y}_i$ ("+(yl1?"Predicted "+nm(yl1).replace(/^./,c=>c.toLowerCase()):"Predicted response-1")+")";tex(body.parentElement.tHead)}
+function hd(){const k=xl1+"|"+yl1+"|"+il1;if(k===hk)return;hk=k;const j=t=>t.lastIndexOf(" ("),ub=t=>j(t)>0&&t.endsWith(")"),cv=t=>ub(t)?t.slice(0,j(t))+", "+t.slice(j(t)+2,-1):t,nm=t=>ub(t)?t.slice(0,j(t)):t,th=body.parentElement.tHead.rows[0].cells;th[0].innerHTML="$i$ ("+(il1||"Observation no.")+")";th[1].innerHTML="$x_i$ ("+(xl1?cv(xl1):"Regressor-1")+")";th[2].innerHTML="$y_i$ ("+(yl1?cv(yl1):"Response-1")+")";th[3].innerHTML="$\\tilde{y}_i$ ("+(yl1?"Predicted "+nm(yl1).replace(/^./,c=>c.toLowerCase()):"Predicted response-1")+")";tex(body.parentElement.tHead);const xP=s=>"$"+s.split("$").map((t,i)=>i%2?t:(t?"\\text{"+t+"}":"")).join("")+"$",xe=q(".lr-xl"),ye=q(".lr-yl");xe.innerHTML=xP(xl1||"Regressor-1");ye.innerHTML=xP(yl1||"Response-1");tex(xe);tex(ye)}
 function tb(){hd();let h="";pts.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input class="lr-in" data-i="'+i+'" data-k="x" inputmode="decimal" aria-label="x of observation '+(i+1)+'"></td><td><input class="lr-in" data-i="'+i+'" data-k="y" inputmode="decimal" aria-label="y of observation '+(i+1)+'"></td><td class="lr-f"></td><td class="lr-e"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
 body.innerHTML=h;tw.hidden=!pts.length;sync()}
 function sync(){const f=fit();const rows=[...body.rows],F=[],E=[];pts.forEach(p=>{if(f&&ok(p)){const t=f.ev(p.x);F.push(t);E.push(p.y-t)}else{F.push(null);E.push(null)}});
@@ -3132,7 +3139,7 @@ setHint();all(true);
 /* ---------- two regressors, single response (tab 2): X=[1 x(1) x(2)] ---------- */
 (()=>{
 const p2=root.querySelector(".lr-p2"),sv=p2.querySelector(".lr-s2"),hint2=p2.querySelector(".lr-h2"),ri=p2.querySelector(".lr-r2"),tw2=p2.querySelector(".lr-tw2"),tb2=p2.querySelector(".lr-tw2 tbody"),ex2=p2.querySelector(".lr-ex2"),rs2=p2.querySelector(".lr-rs2");
-const MAXN2=50,S3=W*.27,CX=W/2,CY=H/2,NC=6;
+const MAXN2=50,S3=W*.27,CX=W/2,CY=HP/2,NC=6;
 let exN2="",exS2="",exI2=0,exM2=false;
 const EX2=[
 ["Delivery time data",[[7,560,16.68],[3,220,11.5],[3,340,12.03],[4,80,14.88],[6,150,13.75],[7,330,18.11],[2,110,8],[7,210,17.83],[30,1460,79.24],[5,605,21.5],[16,688,40.33],[10,215,21],[4,255,13.5],[6,462,19.75],[9,448,24],[10,776,29],[6,200,15.35],[7,132,19],[3,36,9.5],[17,770,35.1],[10,140,17.9],[26,810,52.32],[9,450,18.75],[8,635,19.83],[4,150,10.75]]],
@@ -3272,7 +3279,7 @@ const a=R.a[0]+(q[0]+1)/2*da,b=R.b[0]+(q[2]+1)/2*db;return{a,b,y:f.ev(a,b)}}}g0=
 function tipAt2(sx,sy){const L=surfAt(sx,sy);if(!L){tipHide2();return}const r=sv.getBoundingClientRect(),m=main2.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k,py=r.top-m.top+sy*k,fm=v=>String(r4(v)).replace("-","\u2212");
 tip2.innerHTML='<span class="lr-bm"><span>'+fm(L.a)+'</span><span>'+fm(L.b)+'</span><span>'+fm(L.y)+'</span></span>';tip2.hidden=dot2.hidden=false;
 dot2.style.left=px+"px";dot2.style.top=py+"px";const tw_=tip2.offsetWidth,th=tip2.offsetHeight;let Lf=px+12,T=py-th-10;if(Lf+tw_>m.width)Lf=px-12-tw_;if(Lf<0)Lf=0;if(T<0)T=py+12;tip2.style.left=Lf+"px";tip2.style.top=T+"px"}
-const pos2=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+const pos2=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*HP/r.height]};
 /* rotation by dragging (a tap on a touch screen shows the coordinates instead) */
 sv.addEventListener("pointerdown",e=>{tipHide2();rot={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,mv:false};try{sv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
 sv.addEventListener("pointermove",e=>{if(!rot){if(e.pointerType!=="touch"){const[sx,sy]=pos2(e);tipAt2(sx,sy)}return}if(Math.hypot(e.clientX-rot.x0,e.clientY-rot.y0)>4)rot.mv=true;if(!rot.mv)return;tipHide2();az-=(e.clientX-rot.x)*.01;el=Math.max(.05,Math.min(1.45,el+(e.clientY-rot.y)*.008));rot.x=e.clientX;rot.y=e.clientY;plot2()});
