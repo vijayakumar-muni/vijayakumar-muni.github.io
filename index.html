@@ -704,6 +704,7 @@ body #lrdemo .lr-tb th,body #lrdemo .lr-tb td,body #lgdemo .lr-tb th,body #lgdem
 .lg-xl{left:calc((520 - 14 - 5) / 520 * 100%);top:calc((520 - 32 - 5) / 520 * 100%);transform:translate(-100%,-100%)}
 .lg-yl{left:calc((44 + 3) / 520 * 100%);top:calc((30 - 5) / 520 * 100%);transform:translateY(-100%)}
 .lg-yl mjx-container,.lg-xl mjx-container{margin:0!important}
+html body #lgdemo .lg-pw .lg-yl{left:auto;right:calc((520 - 12) / 520 * 100%);top:calc(30 / 540 * 100%);transform:rotate(-90deg);transform-origin:100% 0}
 .ex-t{fill:var(--mute);font-size:12px;font-style:italic;pointer-events:none}
 #lgdemo .lr-tdot{border:1.5px solid var(--c0)}
 .lg-tip div{display:flex;align-items:center;gap:.25rem}
@@ -3403,7 +3404,7 @@ hint3.textContent=H3;kn.textContent=K;head3();all3(true);
 /*Logistic regression (maximum likelihood) demo: response with 2, 3 or 4 categories; single regressor*/
 try{(()=>{
 let root=document.getElementById("lgdemo");if(!root)return;
-const W=520,H=540,ML=44,MR=14,MT=30,MB=52,PW=W-ML-MR,PH=H-MT-MB,MAXN=100,MAXIT=100;
+const W=520,H=540,ML=64,MR=14,MT=30,MB=52,PW=W-ML-MR,PH=H-MT-MB,MAXN=100,MAXIT=100;
 let K=2,RF=-1,foc=0,brush=0,pts=[],mode="add",V={x0:0,x1:10},drag=-1,ftm=0,hov=null,NM=["Category-1","Category-2","Category-3","Category-4"];
 let exN="",exS="";const exK=()=>JSON.stringify([K,NM.slice(0,K),pts]);function exC(){if(exN&&exK()!==exS){exN="";const e=barEl.querySelector("select.bc-ex");if(e)e.selectedIndex=0}}
 const EX=[
