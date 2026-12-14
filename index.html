@@ -156,7 +156,7 @@ html body #lgdemo .lg-yl{top:max(calc((30 - 5) / 540 * 100%),1.2rem)}
 html body #lgdemo .bc-ph{transform:translateY(-10px)}
 html body #lgdemo .lg-xl{left:calc((520 - 14) / 520 * 100%);top:calc(510 / 540 * 100%);transform:translateX(-100%)}
 @media(max-width:600px){html body #lgdemo .lg-xl{font-size:.64rem}html body #lgdemo .lg-yl{top:max(calc((30 - 5) / 540 * 100%),1rem)}}
-.sv-t.sv-t.sv-t,.sv-b.sv-b.sv-b{--mh:linear-gradient(#000,#000);--mv:linear-gradient(#000,#000);-webkit-mask-image:var(--mh),var(--mv);mask-image:var(--mh),var(--mv);-webkit-mask-composite:source-in;mask-composite:intersect}
+.sv-t.sv-t.sv-t,.sv-b.sv-b.sv-b{--mh:linear-gradient(#000,#000);--mv:linear-gradient(#000,#000);-webkit-mask-image:linear-gradient(#000,#000),var(--mh),var(--mv);mask-image:linear-gradient(#000,#000),var(--mh),var(--mv);-webkit-mask-position:right top,0 0,0 0;mask-position:right top,0 0,0 0;-webkit-mask-size:var(--sbw,0px) 100%,100% 100%,100% 100%;mask-size:var(--sbw,0px) 100%,100% 100%,100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-over,source-in;mask-composite:add,intersect}
 .sv-b.sv-b.sv-b:not(.sv-t){--mv:linear-gradient(to bottom,#000 calc(100% - 24px),transparent)}
 .sv-t.sv-t.sv-t:not(.sv-b){--mv:linear-gradient(to bottom,#000 var(--hh,0px),transparent var(--hh,0px),#000 calc(var(--hh,0px) + 24px))}
 .sv-t.sv-t.sv-t.sv-b{--mv:linear-gradient(to bottom,#000 var(--hh,0px),transparent var(--hh,0px),#000 calc(var(--hh,0px) + 24px),#000 calc(100% - 24px),transparent)}
@@ -1412,7 +1412,7 @@ f.onsubmit=async ev=>{ev.preventDefault();e.textContent="";try{if((await hex(i.v
 if(id==="demo"){const g=document.querySelector(".demo-grp");g.parentNode.insertBefore(b,g)}r.setAttribute("inert","");r.classList.add("dm-locked");bars.push([r,b])})};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",lock);else lock()})();
 (function(){const SEL='.lr-tw,.lg-itw,.bc-svl',seen=new WeakSet();let tm=0;
-const upd=e=>{const m=e.scrollHeight-e.clientHeight,y=e.scrollTop,th=e.querySelector("thead th");e.style.setProperty("--hh",(th?Math.max(0,th.getBoundingClientRect().bottom-e.getBoundingClientRect().top):0)+"px");e.classList.toggle("sv-t",m>=2&&y>2);e.classList.toggle("sv-b",m>=2&&y<m-2)};
+const upd=e=>{const m=e.scrollHeight-e.clientHeight,y=e.scrollTop,th=e.querySelector("thead th");e.style.setProperty("--sbw",Math.max(0,e.offsetWidth-e.clientWidth-2*e.clientLeft)+"px");e.style.setProperty("--hh",(th?Math.max(0,th.getBoundingClientRect().bottom-e.getBoundingClientRect().top):0)+"px");e.classList.toggle("sv-t",m>=2&&y>2);e.classList.toggle("sv-b",m>=2&&y<m-2)};
 const scan=()=>{tm=0;document.querySelectorAll(SEL).forEach(e=>{if(!e.closest("#bcdemo,#lfdemo,#lrdemo,#lgdemo"))return;if(!seen.has(e)){seen.add(e);e.addEventListener("scroll",()=>upd(e),{passive:true})}upd(e)})};
 const q=d=>{if(!tm)tm=setTimeout(scan,d||200)};
 const hit=n=>n.nodeType===1&&(n.matches(SEL)||n.querySelector(SEL)||n.closest(SEL));
@@ -2977,7 +2977,7 @@ const EX=[
 ["Toluene–tetralin viscosity",{xl:"Temperature (in °C)",yl:"Viscosity (in mPa·s)",il:"Run no."},[[24.9,1.133],[35.0,0.9772],[44.9,0.8532],[55.1,0.755],[65.2,0.6723],[75.2,0.6021],[85.2,0.542],[95.2,0.5074]]],
 ["Vapor pressure of water",{xl:"Temperature (in °C)",yl:"Vapor pressure (in mmHg)",il:"Measurement no."},[[0,4.6],[10,9.2],[20,17.5],[30,31.8],[40,55.3],[50,92.5],[60,149.4],[70,233.7],[80,355.1],[90,525.8],[100,760]]],
 ["Nebulae clusters",{xl:"Distance (in Mpc)",yl:"Recession velocity (in km·s⁻¹)",il:"Cluster no."},[[1.8,890],[7.25,3810],[7.0,4638],[9.0,4820],[11.0,5230],[13.8,7500],[22.0,11800],[32.0,19600],[4.2,2350],[2.15,630]]],
-["Ozone exceedance days (from 1976)",{xl:"Seasonal meteorological index (in °C)",yl:"Days above 0.20 ppm (in days/yr)",il:"Year no."},[[16.7,91],[17.1,105],[18.2,106],[18.1,108],[17.2,88],[18.2,91],[16.0,58],[17.2,82],[18.0,81],[17.2,65],[16.9,61],[17.1,48],[18.2,61],[17.3,43],[17.5,33],[16.6,36]]],
+["Ozone exceedance days",{xl:"Seasonal meteorological index (in °C)",yl:"Days above 0.20 ppm (in days/yr)",il:"Year no."},[[16.7,91],[17.1,105],[18.2,106],[18.1,108],[17.2,88],[18.2,91],[16.0,58],[17.2,82],[18.0,81],[17.2,65],[16.9,61],[17.1,48],[18.2,61],[17.3,43],[17.5,33],[16.6,36]]],
 ["Bacteria and exposure time",{xl:"Exposure time (in min)",yl:"Number of bacteria"},[[1,175],[2,108],[3,95],[4,82],[5,71],[6,50],[7,49],[8,31],[9,28],[10,17],[11,16],[12,11]]],
 ["Butterflies on forest patches",{xl:"Forest patch area (in ha)",yl:"Number of butterfly species",il:"Reserve no."},[[1,14],[1,50],[1,55],[1,34],[1,40],[1,57],[10,43],[10,103],[10,33],[10,53],[10,50],[100,110],[100,70],[100,119],[100,60],[1000,145]]],
 ["Corn yield and rainfall",{xl:"Annual rainfall (in mm)",yl:"Corn yield (in t·ha⁻¹)",il:"Year no."},[[243.8,1.54],[327.7,2.12],[251.5,1.75],[221,1.73],[172.7,1.36],[317.5,2],[330.2,2.31],[256.5,1.88],[256.5,1.9],[256.5,2.01],[274.3,2.13],[198.1,1.22],[411.5,2.26],[358.1,1.9],[269.2,2.03],[254,2.28],[292.1,2.32],[345.4,1.98],[307.3,1.91],[304.8,2.03],[236.2,2.19],[195.6,1.89],[279.4,2.32],[175.3,1.68],[241.3,1.91],[419.1,2.09],[236.2,1.86],[238.8,2.2],[221,1.88],[241.3,2.21],[294.6,2.4],[307.3,2.21],[203.2,2.23],[271.8,2.3],[353.1,1.68],[287,2.39],[294.6,1.99],[264.2,2.05]]],
