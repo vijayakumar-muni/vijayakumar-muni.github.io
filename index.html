@@ -3477,7 +3477,7 @@ const icon=c=>'<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"
 const tn=window.__lgTab==="3"?3:window.__lgTab==="2"?2:1;window.__lgTab="1";
 const TB='<div class="dm-tab lr-tab">'+[["1","Single-regressor, single-response"],["2","Two-regressors, single-response"],["3","More-than-two-regressors, single-response"]].map(a=>'<button type="button" data-lp="'+a[0]+'" class="'+(+a[0]===tn?"on":"")+'" aria-pressed="'+(+a[0]===tn)+'">'+a[1]+'</button>').join("")+'</div>';
 const wireTabs=()=>root.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lgTab=b.dataset.lp;const h=root.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}});
-if(tn!==1){root.innerHTML=TB+'<div class="bc-hint">This tab is built next.</div>';wireTabs();return}
+if(tn===2){lgTab2();return}if(tn!==1){root.innerHTML=TB+'<div class="bc-hint">This tab is built next.</div>';wireTabs();return}
 const GR=(id,cx,cy,a,b,c)=>'<radialGradient id="'+id+'" cx=".5" cy=".5" r=".5" fx="'+cx+'" fy="'+cy+'"><stop offset="0" stop-color="'+a+'"/><stop offset=".45" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
 const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("lgG0",".34",".32","#e9fdff","#22d3ee","#0e7490")+GR("lgG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("lgG2",".34",".32","#ffe8fa","#e61eb8","#78095f")+GR("lgG3",".34",".32","#f6ffd9","#84cc16","#3f6212")+'</defs></svg>';
 root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
@@ -3698,7 +3698,224 @@ root.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const z=b.dataset.z;
 tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 const setPd=()=>{const w=svg.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(svg)}catch(_){}
 setMsg(BM(brush));all(true);tex(q(".lg-xl"));
-window.__lg={fitMN,get pts(){return pts},get K(){return K}};
+function lgTab2(){
+const MAXN2=100,HP=520,CX=W/2,CY=HP/2,S3=W*.27,DN=["Category-1","Category-2","Category-3","Category-4"];
+let K2=2,RF2=-1,foc2=0,P=[],NM2=DN.slice(),L2={},az=.75,el=.5,rot=null,ftm2=0,et2=0,R={a:[0,10],b:[0,10]},hk2="",exN2="",exS2="",lk2=0;
+const EXL=[
+["Catholic church stance in Latin America",{xl:"Increase in competing religious groups (in %)",x2:"Repression score",yl:"Church stance",il:"Country no."},["Anti-authoritarian","Pro-authoritarian"],[[1.2,4.7,1],[2.1,5.2,1],[2.7,5.3,1],[2.9,3.7,0],[3.1,3,1],[4.1,4.3,1],[4.4,5.7,0],[5.5,4.4,0],[5.6,4.3,0],[6.3,3.5,1],[12,4.8,0],[15.5,5,0]]],
+["New vehicle purchase status",{xl:"Family income (in USD thousands)",x2:"Age of oldest vehicle (in yr)",yl:"Purchase status",il:"Family no."},["Purchase","No purchase"],[[45,2,1],[40,4,1],[60,3,0],[50,2,0],[55,2,1],[50,5,0],[35,7,0],[65,2,0],[53,2,1],[48,1,1],[37,5,0],[31,7,0],[40,4,0],[75,2,1],[43,9,0],[49,2,1],[37.5,4,0],[71,1,1],[34,5,1],[27,6,1]]],
+["Sore throat status after surgery",{xl:"Duration of surgery (in min)",x2:"Airway device (0 = laryngeal mask airway, 1 = tracheal tube)",yl:"Sore throat status",il:"Patient no."},["Sore throat","No sore throat"],[[45,0,1],[15,0,1],[40,0,0],[83,1,0],[90,1,0],[25,1,0],[35,0,0],[65,0,0],[95,0,0],[35,0,0],[75,0,0],[45,1,0],[50,1,1],[75,1,0],[30,0,1],[25,0,0],[20,1,1],[60,1,0],[70,1,0],[30,0,0],[60,0,0],[61,0,1],[65,0,0],[15,1,1],[20,1,1],[45,0,0],[15,1,1],[25,0,0],[15,1,1],[30,0,0],[40,0,0],[15,1,1],[135,1,0],[20,1,1],[40,1,1]]]
+];
+const solveN=(A,r)=>{const k=r.length,m=A.map((row,i)=>row.concat(r[i]));for(let c=0;c<k;c++){let p=c;for(let i=c+1;i<k;i++)if(Math.abs(m[i][c])>Math.abs(m[p][c]))p=i;[m[c],m[p]]=[m[p],m[c]];if(!(Math.abs(m[c][c])>0))return null;for(let i=c+1;i<k;i++){const f=m[i][c]/m[c][c];for(let j=c;j<=k;j++)m[i][j]-=f*m[c][j]}}const x=new Array(k).fill(0);for(let i=k-1;i>=0;i--){let s=m[i][k];for(let j=i+1;j<k;j++)s-=m[i][j]*x[j];x[i]=s/m[i][i]}return x.every(Number.isFinite)?x:null};
+function probsZ(B,z,K){const d=z.length,e=[];let m=0;for(let k=0;k<K-1;k++){let s=0;for(let j=0;j<d;j++)s+=B[k][j]*z[j];e.push(s);if(s>m)m=s}const w=e.map(v=>Math.exp(v-m)),w0=Math.exp(-m),t=w0+w.reduce((a,b)=>a+b,0);return w.map(v=>v/t).concat(w0/t)}
+function fitMN(Xr,y,K){const n=Xr.length,d=Xr[0].length,cnt=new Array(K).fill(0);y.forEach(c=>cnt[c]++);
+const miss=cnt.map((c,k)=>c?-1:k).filter(k=>k>=0);if(miss.length)return{status:"empty",miss};
+const mu=new Array(d).fill(0),sd=new Array(d).fill(1);
+for(let j=1;j<d;j++){let s=0;for(const r of Xr)s+=r[j];mu[j]=s/n;let v=0;for(const r of Xr)v+=(r[j]-mu[j])**2;sd[j]=Math.sqrt(v/n);if(!(sd[j]>1e-12*(1+Math.abs(mu[j]))))return{status:"rank"};}
+const Z=Xr.map(r=>r.map((v,j)=>j?(v-mu[j])/sd[j]:1));
+/* full column rank of Z: Cholesky of the scaled Gram matrix */
+{const G=Array.from({length:d},()=>new Array(d).fill(0));for(const z of Z)for(let a=0;a<d;a++)for(let b=0;b<d;b++)G[a][b]+=z[a]*z[b]/n;const Lc=Array.from({length:d},()=>new Array(d).fill(0));
+for(let i=0;i<d;i++)for(let j=0;j<=i;j++){let s=G[i][j];for(let k=0;k<j;k++)s-=Lc[i][k]*Lc[j][k];if(i===j){if(!(s>1e-10))return{status:"rank"};Lc[i][i]=Math.sqrt(s)}else Lc[i][j]=s/Lc[j][j]}}
+const p=(K-1)*d,R=y.map(c=>{const a=new Array(K-1).fill(0);if(c<K-1)a[c]=1;return a});
+const ll=B=>{let s=0;for(let i=0;i<n;i++){let m=0;const e=[];for(let k=0;k<K-1;k++){let t=0;for(let j=0;j<d;j++)t+=B[k][j]*Z[i][j];e.push(t);if(t>m)m=t}let a=Math.exp(-m);for(const t of e)a+=Math.exp(t-m);s+=(y[i]<K-1?e[y[i]]:0)-(m+Math.log(a))}return s};
+const back=B=>B.map(b=>{const o=new Array(d).fill(0);let c=b[0];for(let j=1;j<d;j++){o[j]=b[j]/sd[j];c-=b[j]*mu[j]/sd[j]}o[0]=c;return o});
+let B=Array.from({length:K-1},()=>new Array(d).fill(0)),L=ll(B);const its=[{B:back(B),ll:L,t:1}];let conv=false,bad=false;
+for(let it=1;it<=MAXIT;it++){const g=new Array(p).fill(0),A=Array.from({length:p},()=>new Array(p).fill(0));
+for(let i=0;i<n;i++){const P=probsZ(B,Z[i],K);for(let k=0;k<K-1;k++){const r=R[i][k]-P[k];for(let j=0;j<d;j++)g[k*d+j]+=r*Z[i][j]}
+for(let k=0;k<K-1;k++)for(let l=0;l<K-1;l++){const w=P[k]*((k===l?1:0)-P[l]);if(w===0)continue;for(let a=0;a<d;a++){const za=w*Z[i][a];for(let b=0;b<d;b++)A[k*d+a][l*d+b]+=za*Z[i][b]}}}
+const dl=solveN(A,g);if(!dl){bad=true;break}
+let t=1,B2,L2;for(;;){B2=B.map((b,k)=>b.map((v,j)=>v+t*dl[k*d+j]));L2=ll(B2);if(L2>=L-1e-12||t<1e-12)break;t/=2}
+if(!(L2>=L-1e-9)||!Number.isFinite(L2)){conv=true;break}
+let st=0;for(let a=0;a<p;a++)st=Math.max(st,Math.abs(t*dl[a]));B=B2;L=L2;its.push({B:back(B),ll:L,t});if(st<1e-10){conv=true;break}}
+const Bo=back(B);
+const pr=x=>{const z=[1];for(let j=1;j<d;j++)z.push(x[j-1]);const e=[];let m=0;for(let k=0;k<K-1;k++){let s=0;for(let j=0;j<d;j++)s+=Bo[k][j]*z[j];e.push(s);if(s>m)m=s}const w=e.map(v=>Math.exp(v-m)),w0=Math.exp(-m),t=w0+w.reduce((a,b)=>a+b,0);return w.map(v=>v/t).concat(w0/t)};
+return{status:(conv&&!bad)?"ok":"sep",B:Bo,ll:L,its,pr,n,d,K,cnt}}
+const r4=v=>{const t=+(+v).toFixed(4);return Object.is(t,-0)?0:t},M=v=>String(r4(v)).replace("-","{-}"),r2=v=>Math.round(v*100)/100||0;
+const parseN=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
+const stepFor=r=>{const raw=r/6,e=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e};
+const fx=v=>{if(!Number.isFinite(v))return"\u2013";const t=Math.abs(v)>=1e5?v.toExponential(3):v.toFixed(Math.abs(v)<1e-4&&v!==0?8:6);return t.replace("-","\u2212")};
+const PM=a=>{const g=a.some(v=>r4(v)<0);return a.map(v=>(g&&!(r4(v)<0)?"\\phantom{-}":"")+M(v))};
+const NT=c=>"\\text{"+NM2[c]+"}",CL=c=>"var(--c"+c+")";
+const SH="M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0";
+const icon=c=>'<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"><path class="lg-s'+c+'" d="'+SH+'"/></svg>';
+const GR=(id,cx,cy,a,b,c)=>'<radialGradient id="'+id+'" cx=".5" cy=".5" r=".5" fx="'+cx+'" fy="'+cy+'"><stop offset="0" stop-color="'+a+'"/><stop offset=".45" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
+const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("lgG0",".34",".32","#e9fdff","#22d3ee","#0e7490")+GR("lgG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("lgG2",".34",".32","#ffe8fa","#e61eb8","#78095f")+GR("lgG3",".34",".32","#f6ffd9","#84cc16","#3f6212")+'</defs></svg>';
+root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
+<div class="bc-bar lr-md"><span class="lr-zl">Number of categories:</span><span class="lg-kb"><button type="button" data-k="2" class="on">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button></span></div>
+<div class="bc-hint lg-hk"></div>
+<div class="bc-bar lr-md lg-rfb"><span class="lr-zl">Reference category:</span><span class="lg-rfs"></span></div>
+<div class="bc-bar lg-br"><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
+<div class="bc-hint lg-hb"></div>
+<div class="lr-main"><div class="lg-left"><svg class="bc-svg lr-s2 lg-s3d" viewBox="0 0 ${W} ${HP}" role="img" aria-label="Three-dimensional scatter plot with the fitted probability surface"></svg>
+<div class="lr-below"><div class="bc-bar lr-md"><span class="lr-zl">Probability of:</span><span class="lg-fb"></span></div><div class="lg-note">A dot at height 1 belongs to the category whose probability is shown; every other dot is at height 0.</div><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg lg-lg"></div></div></div>
+<div class="lr-right"><div class="lr-ri"></div></div></div>
+<div class="lr-tw" hidden><table class="lr-tb lg-tb"><thead></thead><tbody></tbody></table></div>
+<div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
+</div>`;
+const wireK=()=>root.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lgTab=b.dataset.lp;const h=root.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}});wireK();
+const q=s=>root.querySelector(s),sv=q(".lg-s3d"),hintEl=q(".lg-hb"),hintK=q(".lg-hk"),rightEl=q(".lr-ri"),tw=q(".lr-tw"),thead=q(".lg-tb thead"),body=q(".lg-tb tbody"),barEl=q(".lg-br"),exEl=q(".lg-br select"),fbEl=q(".lg-fb"),lgEl=q(".lg-lg"),mainEl=q(".lr-main");
+const CW=["","","two","three","four"],KM=()=>"Response comes in "+CW[K2]+" categories, which are mutually exclusive, collectively exhaustive and nominal (unordered). Enter up to "+MAXN2+" observations from the "+CW[K2]+" categories combined in the table below.",H2="Drag the plot to rotate it. Hover over the fitted surface (or tap it) to read off the regressors and the probabilities of the categories.";
+const sp2=t=>{const k=t.lastIndexOf(" ("),e=k>0&&t.endsWith(")");return[e?t.slice(0,k):t,e?t.slice(k+2,-1):""]},cv2=t=>{const a=sp2(t);return a[1]?a[0]+", "+a[1]:a[0]},lb2=()=>!!(L2.xl&&L2.x2&&L2.yl);
+const xT=()=>L2.xl?cv2(L2.xl):"Regressor-1",x2T=()=>L2.x2?cv2(L2.x2):"Regressor-2",yT=()=>L2.yl?cv2(L2.yl):"Response-1",iT=()=>L2.il||"Observation";
+const dsc=()=>lb2()?' (<span style="white-space:nowrap">regressor $x^{(1)}$:</span> '+cv2(L2.xl)+'; <span style="white-space:nowrap">regressor $x^{(2)}$:</span> '+cv2(L2.x2)+'; <span style="white-space:nowrap">response:</span> '+cv2(L2.yl)+')':'';
+const ok2=p=>p.a!==null&&p.b!==null,vp2=()=>P.filter(ok2);
+const NMSG2="Enter a real number in each highlighted cell (for example 3, -2.5 or .5).";
+let msg2="";
+function rest2(){const b=body.querySelector(".lr-in.bad");hintEl.style.color=b?"#d63030":"";hintEl.textContent=b?NMSG2:msg2}
+function flash2(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm2);ftm2=setTimeout(rest2,4000)}
+function note2(t){hintEl.textContent=t;hintEl.style.color="";clearTimeout(ftm2);ftm2=setTimeout(rest2,4000)}
+function setMsg2(t){msg2=t;clearTimeout(ftm2);rest2()}
+const tex=el=>{try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}};
+/* ---- ranges of the two regressors ---- */
+const nice=(a,b)=>{const s=stepFor(Math.max(b-a,1e-9));return[Math.floor(a/s+1e-9)*s,Math.ceil(b/s-1e-9)*s]};
+const KEYS=["a","b"];
+function fitR(){const Q=vp2();KEYS.forEach(k=>{if(!Q.length){R[k]=[0,10];return}const v=Q.map(p=>p[k]);let a=Math.min(...v),b=Math.max(...v);const d=b-a;R[k]=d>1e-12?[a-.08*d,b+.08*d]:[a-1,b+1]})}
+function ensure(){const Q=vp2();KEYS.forEach(k=>{if(!Q.length)return;const v=Q.map(p=>p[k]);let a=R[k][0],b=R[k][1],ch=false;const mn=Math.min(...v),mx=Math.max(...v);if(mn<a){a=mn-.05*(b-mn);ch=true}if(mx>b){b=mx+.05*(mx-a);ch=true}if(ch)R[k]=nice(a,b)})}
+function zoom2(k){KEYS.forEach(q=>{const c=(R[q][0]+R[q][1])/2,h=(R[q][1]-R[q][0])/2*k;R[q]=nice(c-h,c+h)})}
+/* ---- maximum likelihood: reference category chosen by the visitor (the last category by default) ---- */
+const rf2=()=>RF2>=0&&RF2<K2?RF2:K2-1;
+let fc={k:"",v:null};
+function fit2(){const Q=vp2();if(!Q.length)return{status:"none"};const R0=rf2(),key=K2+"|"+R0+"|"+Q.map(p=>p.a+","+p.b+","+p.c).join(";");if(fc.k===key)return fc.v;
+const pm=[...Array(K2).keys()].filter(c=>c!==R0).concat(R0),iv=[];pm.forEach((c,i)=>{iv[c]=i});
+const f=fitMN(Q.map(p=>[1,p.a,p.b]),Q.map(p=>iv[p.c]),K2);
+if(f.miss)f.miss=f.miss.map(k=>pm[k]).sort((a,b)=>a-b);
+if(f.pr){const p0=f.pr;f.pr=x=>{const w=p0(x),o=new Array(K2);pm.forEach((c,i)=>{o[c]=w[i]});return o}}
+f.ref=R0;f.O=pm.slice(0,K2-1);fc={k:key,v:f};return f}
+/* ---- 3-D view: x(1) -> X, x(2) -> Z, probability -> up; box scaled to [-1,1]^3 ---- */
+const nA=v=>(v-R.a[0])/(R.a[1]-R.a[0])*2-1,nB=v=>(v-R.b[0])/(R.b[1]-R.b[0])*2-1,nY=v=>v*2-1;
+const proj=(X,Y,Z)=>{const c=Math.cos(az),s=Math.sin(az),ce=Math.cos(el),se=Math.sin(el),x1=X*c-Z*s,z1=X*s+Z*c;return[CX+S3*x1,CY-S3*(Y*ce-z1*se),Y*se+z1*ce]};
+const pj=(X,Y,Z)=>{const p=proj(X,Y,Z);return p[0].toFixed(1)+","+p[1].toFixed(1)};
+const ln3=(A,B,cls)=>{const a=proj(...A),b=proj(...B);return'<line class="'+cls+'" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'"/>'};
+const ticks=k=>{const s=stepFor(R[k][1]-R[k][0]),o=[];for(let i=Math.ceil(R[k][0]/s-1e-9);i<=Math.floor(R[k][1]/s+1e-9);i++)o.push(+(i*s).toFixed(8));return o};
+const lab=(txt,pt,anch,dx,dy)=>'<text class="lr-tt" x="'+(pt[0]+dx).toFixed(1)+'" y="'+(pt[1]+dy).toFixed(1)+'" text-anchor="'+anch+'">'+txt+'</text>';
+const axl=(base,sup,pt)=>'<text class="lr-al" x="'+pt[0].toFixed(1)+'" y="'+pt[1].toFixed(1)+'" text-anchor="middle">'+base+(sup?'<tspan class="lr-su" dy="-6">'+sup+'</tspan>':"")+'</text>';
+const YT_=[0,.2,.4,.6,.8,1];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let exM2=false,exI2=0;
+const exK=()=>JSON.stringify([K2,NM2.slice(0,K2),P]);
+function exC(){exM2=!!exN2&&exK()===exS2;const e=exEl;if(e){const i=exM2?[...e.options].findIndex(o=>o.text===exN2):0;e.selectedIndex=i<0?0:i}}
+function plot2(){exC();const f=fit2(),ev=f.pr?f:null;lgFp(ev);let h='';
+const tx=ticks("a"),tz=ticks("b"),X=nA,Z=nB,Y=nY;
+const Xb=Math.sin(az)*Math.cos(el)>0?-1:1,Zb=Math.cos(az)*Math.cos(el)>0?-1:1,Xf=-Xb,Zf=-Zb;
+for(const v of tx){h+=ln3([X(v),-1,-1],[X(v),-1,1],"lr-gl")+ln3([X(v),-1,Zb],[X(v),1,Zb],"lr-gl")}
+for(const v of tz){h+=ln3([-1,-1,Z(v)],[1,-1,Z(v)],"lr-gl")+ln3([Xb,-1,Z(v)],[Xb,1,Z(v)],"lr-gl")}
+for(const v of YT_){h+=ln3([-1,Y(v),Zb],[1,Y(v),Zb],"lr-gl")+ln3([Xb,Y(v),-1],[Xb,Y(v),1],"lr-gl")}
+const vc=[[-1,-1],[-1,1],[1,-1],[1,1]].map(c=>({X:c[0],Z:c[1],sx:proj(c[0],0,c[1])[0]})).sort((p,q)=>p.sx-q.sx)[0];
+h+=ln3([-1,-1,Zf],[1,-1,Zf],"lr-ax")+ln3([Xf,-1,-1],[Xf,-1,1],"lr-ax")+ln3([vc.X,-1,vc.Z],[vc.X,1,vc.Z],"lr-ax");
+for(const v of tx)h+=lab(String(v),proj(X(v),-1,Zf*1.1),"middle",0,11);
+for(const v of tz)if(Math.abs(Z(v)-Zf)>1e-9)h+=lab(String(v),proj(Xf*1.1,-1,Z(v)),"middle",0,11);
+for(const v of YT_)h+=lab(String(v),proj(vc.X,Y(v),vc.Z),"end",-6,3.5);
+{const C0=proj(0,0,0),lbl=(t,x,y,an)=>{const w=t.length*3.1,c=Math.abs(Math.cos(an*Math.PI/180)),n=Math.abs(Math.sin(an*Math.PI/180)),hx=c*w+n*8,hy=n*w+c*8;x=Math.max(hx+2,Math.min(W-hx-2,x));y=Math.max(hy+2,Math.min(HP-hy-2,y));return'<text class="lr-al" style="font-style:normal;font-size:12px" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+an.toFixed(1)+')" y="4" text-anchor="middle">'+esc(t)+'</text>'},
+ed=(A,B,t)=>{const a=proj(...A),b=proj(...B),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=b[0]-a[0],dy=b[1]-a[1],Ln=Math.hypot(dx,dy)||1;let nx=-dy/Ln,ny=dx/Ln;if(nx*(m[0]-C0[0])+ny*(m[1]-C0[1])<0){nx=-nx;ny=-ny}let an=Ln<12?0:Math.atan2(dy,dx)*180/Math.PI;if(an>90)an-=180;else if(an<-90)an+=180;return lbl(t,m[0]+nx*40,m[1]+ny*40,an)},
+yv=proj(vc.X,0,vc.Z),twd=3*5.6+8;
+h+=ed([-1,-1,Zf],[1,-1,Zf],lb2()?cv2(L2.xl):"x(1)")+ed([Xf,-1,-1],[Xf,-1,1],lb2()?cv2(L2.x2):"x(2)")+lbl("P("+NM2[foc2]+")",yv[0]-6-twd-14,yv[1],-90)}
+const cam=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)];let front=[],back=[];
+const surfN=(xn,zn)=>Y(ev.pr([R.a[0]+(xn+1)/2*(R.a[1]-R.a[0]),R.b[0]+(zn+1)/2*(R.b[1]-R.b[0])])[foc2]);
+const side=p=>{if(!ev)return true;const P0=[X(p.a),Y(p.c===foc2?1:0),Z(p.b)];let prev=P0[1]-surfN(P0[0],P0[2]);for(let s=.03;s<4;s+=.03){const qq=[P0[0]+s*cam[0],P0[1]+s*cam[1],P0[2]+s*cam[2]];if(Math.abs(qq[0])>1.0001||Math.abs(qq[2])>1.0001||Math.abs(qq[1])>1.3)break;const sn=surfN(qq[0],qq[2]),gg=qq[1]-sn;if((gg>=0)!==(prev>=0)&&Math.abs(sn)<=1)return false;prev=gg}return true};
+for(const p of vp2())(side(p)?front:back).push(p);
+const dep=p=>proj(X(p.a),Y(p.c===foc2?1:0),Z(p.b))[2];
+const pdraw=p=>{const a=proj(X(p.a),Y(p.c===foc2?1:0),Z(p.b));return'<path class="lg-pt lg-s'+p.c+'" transform="translate('+a[0].toFixed(1)+' '+a[1].toFixed(1)+')" d="'+SH+'"/>'};
+back.sort((p,q)=>dep(p)-dep(q));front.sort((p,q)=>dep(p)-dep(q));
+back.forEach(p=>h+=pdraw(p));
+if(ev){const yp=(u,w)=>Y(ev.pr([R.a[0]+(u+1)/2*(R.a[1]-R.a[0]),R.b[0]+(w+1)/2*(R.b[1]-R.b[0])])[foc2]),NCc=16,cells=[];
+for(let i=0;i<NCc;i++)for(let j=0;j<NCc;j++){const u0=-1+2*i/NCc,u1=-1+2*(i+1)/NCc,w0=-1+2*j/NCc,w1=-1+2*(j+1)/NCc,pl=[[u0,yp(u0,w0),w0],[u1,yp(u1,w0),w0],[u1,yp(u1,w1),w1],[u0,yp(u0,w1),w1]],dz=[[u0,w0],[u1,w0],[u1,w1],[u0,w1]].reduce((s,qq,k)=>s+proj(qq[0],pl[k][1],qq[1])[2],0);cells.push([dz,'<polygon class="lr-pl" style="fill:'+CL(foc2)+';stroke:'+CL(foc2)+'" points="'+pl.map(t=>pj(t[0],t[1],t[2])).join(" ")+'"/>'])}
+cells.sort((x,y)=>x[0]-y[0]);cells.forEach(t=>h+=t[1])}
+front.forEach(p=>h+=pdraw(p));
+if(!vp2().length)h+='<text class="bc-ph" x="'+W/2+'" y="'+HP/2+'">Add observations in the table below</text>';
+if(exM2)h+='<text class="ex-t" x="'+(W-14)+'" y="22" text-anchor="end">'+esc(exN2)+'</text>';
+sv.innerHTML=h}
+function lgFp(e){lgEl.querySelectorAll(".lg-fp").forEach(s=>s.style.display=e?"":"none")}
+/* ---- right-hand panel: the derivation ---- */
+const lin3=(b0,b1,b2)=>{const a=[r4(b0),r4(b1),r4(b2)],v=["","x^{(1)}","x^{(2)}"];let s="";a.forEach((c,i)=>{if(c===0&&!(i===0&&a.every(t=>t===0)))return;if(i===0){s+=M(c);return}const m=Math.abs(c)===1?"":String(Math.abs(c));s+=(s===""?(c<0?"{-}":""):(c<0?"-":"+"))+m+"\\,"+v[i]});return s||"0"};
+const X3="\\begin{bmatrix}1\\\\x_i^{(1)}\\\\x_i^{(2)}\\end{bmatrix}",X33="\\begin{bmatrix}1&x_i^{(1)}&x_i^{(2)}\\\\x_i^{(1)}&\\left(x_i^{(1)}\\right)^2&x_i^{(1)}x_i^{(2)}\\\\x_i^{(2)}&x_i^{(1)}x_i^{(2)}&\\left(x_i^{(2)}\\right)^2\\end{bmatrix}";
+const NW=s=>s.replace(/(\$[^$]*\$)\)/g,'<span style="white-space:nowrap">$1)</span>');
+function oTable(f,bin){const Q=vp2(),O=f.O,R0=f.ref,a0=O[0];let h='<div class="lg-itw"><table class="lg-it lg-ot"><thead><tr><th>'+iT()+'</th><th>'+NW('$x_i^{(1)}$ ('+xT()+')')+'</th><th>'+NW('$x_i^{(2)}$ ('+x2T()+')')+'</th><th>'+(bin?'Bernoulli random variable':'Categorical random variable')+'</th><th>'+yT()+'</th><th>Probability of the observed response</th></tr></thead><tbody>';
+Q.forEach((p,i)=>{const j=i+1;h+='<tr><td>$'+j+'$</td><td>$x_{'+j+'}^{(1)}='+M(p.a)+'$</td><td>$x_{'+j+'}^{(2)}='+M(p.b)+'$</td><td>$R_{'+j+'}$</td><td style="white-space:nowrap">'+NM2[p.c]+' ($'+(bin?'r_{'+j+','+NT(a0)+'}='+(p.c===a0?1:0):O.map(c=>'r_{'+j+','+NT(c)+'}='+(p.c===c?1:0)).join(',\\ '))+'$)</td><td>$'+(bin?(p.c===a0?'p_{'+j+','+NT(a0)+'}':'1-p_{'+j+','+NT(a0)+'}'):(p.c!==R0?'p_{'+j+','+NT(p.c)+'}':'1-'+O.map(c=>'p_{'+j+','+NT(c)+'}').join('-')))+'$</td></tr>'});
+return h+'</tbody></table></div>'}
+function iterTable(f){let h='<div class="lg-itw"><table class="lg-it"><thead><tr><th>$m$</th>'+f.its.map((s,i)=>'<th>'+i+'</th>').join('')+'</tr></thead><tbody><tr><th>$\\boldsymbol{\\beta}^{[m]}$</th>';
+f.its.forEach(s=>{const w=s.B.flatMap(r=>[r[0],r[1],r[2]]),ng=w.some(v=>v<0);h+='<td>$\\begin{bmatrix}'+w.map(v=>(ng&&!(v<0)?'\\phantom{-}':'')+fx(v).replace('\u2212','{-}')).join('\\\\')+'\\end{bmatrix}$</td>'});return h+'</tr></tbody></table></div>'}
+const SEPT=f=>'<p class="lr-p">The data points of '+(K2===2?'the two categories':'different categories')+' can be separated by '+(K2===2?'a plane':'planes')+' in the $\\left(x^{(1)},x^{(2)}\\right)$-plane, so the likelihood keeps increasing as the coefficients grow without bound and <b>no finite maximum-likelihood estimate exists</b>. After '+(f.its.length-1)+' iterations the coefficients are still growing (the largest is '+fx(Math.max(...f.B.map(r=>Math.max(Math.abs(r[0]),Math.abs(r[1]),Math.abs(r[2])))))+'), and the surface drawn is that iterate, which only approaches a step. It is not the answer.</p>';
+function desc2b(f){const n=f.n,bs="\\boldsymbol{\\beta}",a0=f.O[0],R0=f.ref,sp="^{("+NT(R0)+")}",eta="\\beta_0"+sp+"+\\beta_1"+sp+"x^{(1)}+\\beta_2"+sp+"x^{(2)}",etai="\\beta_0"+sp+"+\\beta_1"+sp+"x_i^{(1)}+\\beta_2"+sp+"x_i^{(2)}";
+let h='For the given ($n='+n+'$) data points'+dsc()+', the logit model is$$\\ln\\frac{\\mathcal{P}('+NT(a0)+')}{\\mathcal{P}('+NT(R0)+')}='+eta+',$$which gives$$\\mathcal{P}('+NT(a0)+')=\\frac{\\mathrm{e}^{['+eta+']}}{1+\\mathrm{e}^{['+eta+']}}\\;\\;\\text{and}\\;\\;\\mathcal{P}('+NT(R0)+')=\\frac{1}{1+\\mathrm{e}^{['+eta+']}}.$$'+oTable(f,true);
+h+='<ul style="text-align:left;margin:.7rem 0 .35rem;padding-left:1.2rem"><li>$R_i$ takes the observed value $r_{i,'+NT(a0)+'}$ <span style="white-space:nowrap">($=1$ if</span> observation $i$ is '+NM2[a0]+'; $=0$ otherwise)</li><li><div style="overflow-x:auto;white-space:nowrap">$p_{i,'+NT(a0)+'}\\triangleq\\mathcal{P}('+NT(a0)+' \\mid x^{(1)}=x_i^{(1)},x^{(2)}=x_i^{(2)})=\\frac{\\mathrm{e}^{['+etai+']}}{1+\\mathrm{e}^{['+etai+']}}$</div></li></ul>';
+h+='<p class="lr-p">The maximum-likelihood coefficients satisfy$$\\mathbf{g}('+bs+')\\triangleq\\begin{bmatrix}g_0('+bs+')\\\\g_1('+bs+')\\\\g_2('+bs+')\\end{bmatrix}=\\sum_{i=1}^{'+n+'}(p_{i,'+NT(a0)+'}-r_{i,'+NT(a0)+'})'+X3+'=\\begin{bmatrix}0\\\\0\\\\0\\end{bmatrix}\\triangleq\\mathbf{0},$$where $\\mathbf{g}:\\mathbb{R}^3\\to\\mathbb{R}^3$ and $'+bs+'\\triangleq\\begin{bmatrix}\\beta_0'+sp+'\\\\\\beta_1'+sp+'\\\\\\beta_2'+sp+'\\end{bmatrix}$.';
+const ok=f.status==="ok";
+if(ok){const B=f.B,L=lin3(B[0][0],B[0][1],B[0][2]);h+=' Solving this equation by the Newton&ndash;Raphson method gives$$'+bs+'=\\begin{bmatrix}'+PM(B[0]).join('\\\\')+'\\end{bmatrix},$$thus giving$$\\mathcal{P}('+NT(a0)+')=\\frac{\\mathrm{e}^{'+L+'}}{1+\\mathrm{e}^{'+L+'}}\\;\\;\\text{and}\\;\\;\\mathcal{P}('+NT(R0)+')=\\frac{1}{1+\\mathrm{e}^{'+L+'}}.$$<p class="lr-p">The maximum of the $\\ln$-likelihood is $\\ell='+M(f.ll)+'$.</p>'}else h+='</p>';
+h+='<details class="lg-nrd"'+(ok?' ontoggle="window.lgNR=this.open"'+(window.lgNR?' open':''):' open')+'><summary>Show the Newton&ndash;Raphson steps</summary><p class="lr-p">The Newton&ndash;Raphson iteration is$$'+bs+'^{[m]}='+bs+'^{[m-1]}-\\mathbf{J}^{-1}\\big('+bs+'^{[m-1]}\\big)\\,\\mathbf{g}\\big('+bs+'^{[m-1]}\\big),$$where the Jacobian is$$\\mathbf{J}('+bs+')=\\begin{bmatrix}\\dfrac{\\partial g_0}{\\partial\\beta_0}&\\dfrac{\\partial g_0}{\\partial\\beta_1}&\\dfrac{\\partial g_0}{\\partial\\beta_2}\\\\[2ex]\\dfrac{\\partial g_1}{\\partial\\beta_0}&\\dfrac{\\partial g_1}{\\partial\\beta_1}&\\dfrac{\\partial g_1}{\\partial\\beta_2}\\\\[2ex]\\dfrac{\\partial g_2}{\\partial\\beta_0}&\\dfrac{\\partial g_2}{\\partial\\beta_1}&\\dfrac{\\partial g_2}{\\partial\\beta_2}\\end{bmatrix}=\\sum_{i=1}^{'+n+'}p_{i,'+NT(a0)+'}\\left(1-p_{i,'+NT(a0)+'}\\right)'+X33+',$$evaluated at $'+bs+'^{[m-1]}$.';
+h+='</p><p class="lr-p">'+(ok?'Iteration table:':'By taking $'+bs+'^{[0]}=\\mathbf{0}$, ');
+if(ok)h+='</p>'+iterTable(f)+'</details>';else h+='the iterations do not converge.</p></details>'+SEPT(f);
+return h}
+function desc2m(f){const n=f.n,ref=f.ref,O=f.O,bs="\\boldsymbol{\\beta}",sp="^{("+NT(ref)+")}",bt=c=>"\\beta_{"+NT(c)+",0}"+sp+"+\\beta_{"+NT(c)+",1}"+sp+"x^{(1)}+\\beta_{"+NT(c)+",2}"+sp+"x^{(2)}",Tm=c=>"\\mathrm{e}^{["+bt(c)+"]}",den="1+"+O.map(Tm).join("+"),
+bi=c=>"\\beta_{"+NT(c)+",0}"+sp+"+\\beta_{"+NT(c)+",1}"+sp+"x_i^{(1)}+\\beta_{"+NT(c)+",2}"+sp+"x_i^{(2)}",Ti=c=>"\\mathrm{e}^{["+bi(c)+"]}";
+let h='For the given ($n='+n+'$) data points'+dsc()+', the logit models are$$\\begin{aligned}'+O.map(c=>'\\ln\\frac{\\mathcal{P}('+NT(c)+')}{\\mathcal{P}('+NT(ref)+')}&='+bt(c)).join(',\\\\[1.6ex]')+',\\end{aligned}$$which gives$$\\begin{aligned}'+O.map(c=>'\\mathcal{P}('+NT(c)+')&=\\frac{'+Tm(c)+'}{'+den+'},\\\\[1.6ex]').join('')+'\\mathcal{P}('+NT(ref)+')&=\\frac{1}{'+den+'}.\\end{aligned}$$'+oTable(f,false);
+h+='<ul style="text-align:left;margin:.7rem 0 .35rem;padding-left:1.2rem"><li>$R_i$ takes the observed category, with '+O.map(c=>'$r_{i,'+NT(c)+'}$ <span style="white-space:nowrap">($=1$ if</span> observation $i$ is '+NM2[c]+'; $=0$ otherwise)').join(', ')+'</li>'+O.map(c=>'<li><div style="overflow-x:auto;white-space:nowrap">$p_{i,'+NT(c)+'}\\triangleq\\mathcal{P}('+NT(c)+' \\mid x^{(1)}=x_i^{(1)},x^{(2)}=x_i^{(2)})=\\frac{'+Ti(c)+'}{1+'+O.map(Ti).join('+')+'}$</div></li>').join('')+'</ul>';
+h+='<p class="lr-p">The maximum-likelihood coefficients satisfy$$\\begin{aligned}\\mathbf{g}('+bs+')&\\triangleq\\begin{bmatrix}'+O.map(c=>'\\mathbf{g}_{'+NT(c)+'}('+bs+')').join('\\\\')+'\\end{bmatrix}\\\\&=\\begin{bmatrix}'+O.map(c=>'\\displaystyle\\sum_{i=1}^{'+n+'}\\left(p_{i,'+NT(c)+'}-r_{i,'+NT(c)+'}\\right)'+X3).join('\\\\')+'\\end{bmatrix}\\\\&=\\begin{bmatrix}'+O.map(c=>'\\mathbf{0}').join('\\\\')+'\\end{bmatrix}\\triangleq\\mathbf{0},\\end{aligned}$$where $\\mathbf{g}:\\mathbb{R}^{'+3*(K2-1)+'}\\to\\mathbb{R}^{'+3*(K2-1)+'}$ and $'+bs+'\\triangleq\\begin{bmatrix}'+O.map(c=>'\\beta_{'+NT(c)+',0}'+sp+'\\\\\\beta_{'+NT(c)+',1}'+sp+'\\\\\\beta_{'+NT(c)+',2}'+sp).join('\\\\')+'\\end{bmatrix}$.';
+const ok=f.status==="ok",B=ok?f.B:null;
+if(ok){const LL=B.map(r=>lin3(r[0],r[1],r[2])),dn='1+'+LL.map(v=>'\\mathrm{e}^{'+v+'}').join('+');
+h+=' Solving this equation by the Newton&ndash;Raphson method gives$$'+bs+'=\\begin{bmatrix}'+PM(B.flatMap(r=>[r[0],r[1],r[2]])).join('\\\\')+'\\end{bmatrix},$$thus giving$$\\begin{aligned}'+O.map((c,i)=>'\\mathcal{P}('+NT(c)+')&=\\frac{\\mathrm{e}^{'+LL[i]+'}}{'+dn+'},\\\\[1.6ex]').join('')+'\\mathcal{P}('+NT(ref)+')&=\\frac{1}{'+dn+'}.\\end{aligned}$$<p class="lr-p">Choosing another reference category changes the coefficients but not the fitted probabilities.</p><p class="lr-p">The maximum of the $\\ln$-likelihood is $\\ell='+M(f.ll)+'$.</p>'}else h+='</p>';
+h+='<details class="lg-nrd"'+(ok?' ontoggle="window.lgNR=this.open"'+(window.lgNR?' open':''):' open')+'><summary>Show the Newton&ndash;Raphson steps</summary><p class="lr-p">The Newton&ndash;Raphson iteration is$$'+bs+'^{[m]}='+bs+'^{[m-1]}-\\mathbf{J}^{-1}\\big('+bs+'^{[m-1]}\\big)\\,\\mathbf{g}\\big('+bs+'^{[m-1]}\\big),$$where$$\\mathbf{J}('+bs+'^{[m-1]})=\\begin{bmatrix}'+O.map(c=>O.map(d=>'\\dfrac{\\partial\\mathbf{g}_{'+NT(c)+'}}{\\partial'+bs+'_{'+NT(d)+'}}\\bigg|_{'+bs+'^{[m-1]}}').join('&')).join('\\\\[2ex]')+'\\end{bmatrix}\\ {\\small\\text{is the Jacobian}}$$with the block in row $r$ and column $s$ equal to$$\\frac{\\partial\\mathbf{g}_r}{\\partial'+bs+'_s}\\bigg|_{'+bs+'^{[m-1]}}=\\sum_{i=1}^{'+n+'}p_{i,r}\\left(\\delta_{rs}-p_{i,s}\\right)'+X33+',$$where $r$ and $s$ are the non-reference categories ('+O.map(c=>NM2[c]).join(', ')+'), $\\delta_{rs}=1$ if $r=s$ and $\\delta_{rs}=0$ otherwise, $'+bs+'_s=\\begin{bmatrix}\\beta_{s,0}\\\\\\beta_{s,1}\\\\\\beta_{s,2}\\end{bmatrix}$, and every $p_{i,r}$ is evaluated at $'+bs+'^{[m-1]}$.';
+h+='</p><p class="lr-p">'+(ok?'Iteration table:':'By taking $'+bs+'^{[0]}=\\mathbf{0}$, ');
+if(ok)h+='</p>'+iterTable(f)+'</details>';else h+='the iterations do not converge.</p></details>'+SEPT(f);
+return h}
+function panel2(){const f=fit2();let h;
+if(f.status==="none")h='<div class="lr-res">Add observations to fit by maximum likelihood. Every one of the '+K2+' categories needs at least one observation.</div>';
+else if(f.status==="empty")h='<div class="lr-res">No observation is in '+f.miss.map(k=>NM2[k]).join(" or ")+' yet. The maximum-likelihood estimate needs at least one observation in each of the '+K2+' categories; otherwise the probability of an empty category is driven to 0 and no finite coefficients exist.</div>';
+else if(f.status==="rank")h='<div class="lr-res">The columns of $\\mathbf{X}=\\begin{bmatrix}\\mathbf{1}&\\mathbf{x}^{(1)}&\\mathbf{x}^{(2)}\\end{bmatrix}$ are linearly dependent: $x^{(1)}$ or $x^{(2)}$ is the same for all observations, or the two regressors are exactly linearly related. Then infinitely many coefficient vectors give the same fitted probabilities. Add observations that break this relation.</div>';
+else h=K2===2?desc2b(f):desc2m(f);
+rightEl.innerHTML=h;tex(rightEl)}
+/* ---- controls, table and events ---- */
+function ctl2(){exC();hintK.textContent=KM();
+{const R0=rf2();let s="";for(let c=0;c<K2;c++)s+='<button type="button" data-rf="'+c+'" class="'+(c===R0?"on":"")+'">'+NM2[c]+'</button>';q(".lg-rfs").innerHTML=s}
+let g="";for(let c=0;c<K2;c++)g+='<button type="button" data-f="'+c+'" class="'+(foc2===c?"on":"")+'">'+NM2[c]+'</button>';fbEl.innerHTML=g;
+root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K2));
+const cnt=c=>P.filter(p=>p.c===c).length;let l="";for(let c=0;c<K2;c++)l+='<span>'+icon(c)+NM2[c]+' ('+(n=>n?n+" observation"+(n>1?"s":""):"no observations")(cnt(c))+')</span>';l+='<span class="lg-fp"><i class="lr-k pl" style="background:transparent;border:2px solid '+CL(foc2)+'"></i>Fitted $\\mathcal{P}('+NT(foc2)+')$</span>';lgEl.innerHTML=l;lgFp(fit2().pr);tex(lgEl);lgEl.style.display=P.length?"":"none";
+const opts='<option>Examples\u2026</option>'+EXL.map((a,k)=>a[2].length===K2?'<option value="'+k+'"'+(exM2&&a[0]===exN2?' selected':'')+'>'+a[0]+'</option>':"").join("");if(exEl.dataset.ok!==String(K2)){exEl.innerHTML=opts;exEl.dataset.ok=K2;exC()}
+const hkey=K2+"|"+NM2.slice(0,K2).join("|")+"|"+JSON.stringify(L2);
+if(hkey!==hk2){hk2=hkey;const ab=q('[data-a="add"]');ab.textContent="+ Add "+(L2.il?L2.il.replace(/ no\.$/,"").replace(/^./,c=>c.toLowerCase()):"observation");
+let t='<tr><th>$i$ ('+iT()+')</th><th>'+NW('$x_i^{(1)}$ ('+xT()+')')+'</th><th>'+NW('$x_i^{(2)}$ ('+x2T()+')')+'</th><th>'+yT()+'</th>';for(let c=0;c<K2;c++)t+='<th class="r">Fitted $\\mathcal{P}('+NT(c)+')$</th>';t+='<th>Most probable outcome</th><th></th></tr>';thead.innerHTML=t;thDirty=true}}
+let thDirty=false;
+function tb(){let h="";P.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td><td><input class="lr-in" data-i="'+i+'" data-k="a" inputmode="decimal" aria-label="x(1) of observation '+(i+1)+'"></td><td><input class="lr-in" data-i="'+i+'" data-k="b" inputmode="decimal" aria-label="x(2) of observation '+(i+1)+'"></td><td><select class="lr-in lg-sel" data-i="'+i+'" aria-label="category of observation '+(i+1)+'">'+NM2.slice(0,K2).map((n,c)=>'<option value="'+c+'"'+(p.c===c?" selected":"")+'>'+n+'</option>').join("")+'</select></td>'+NM2.slice(0,K2).map(()=>'<td class="r lg-pf"></td>').join("")+'<td class="lg-mp"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
+body.innerHTML=h;tw.hidden=!P.length;if(thDirty&&!tw.hidden){thDirty=false;tex(thead)}sync()}
+function sync(){const f=fit2(),ev=f.pr?f:null;[...body.rows].forEach((tr,i)=>{const p=P[i];if(!p)return;const ins=tr.querySelectorAll("input");["a","b"].forEach((k,j)=>{if(document.activeElement!==ins[j]){ins[j].value=p[k]===null?"":p[k];ins[j].classList.remove("bad")}});
+const cs=tr.querySelectorAll(".lg-pf");if(ev&&ok2(p)){const pv=ev.pr([p.a,p.b]);let b=0;pv.forEach((v,c)=>{cs[c].textContent=v.toFixed(4);if(v>pv[b])b=c});tr.querySelector(".lg-mp").textContent=NM2[b]}else{cs.forEach(c=>c.textContent="\u2013");tr.querySelector(".lg-mp").textContent="\u2013"}})}
+function all2(rebuild){ensure();ctl2();plot2();panel2();if(rebuild)tb();else sync();if(rebuild){ew2();if(hintEl.textContent===NMSG2){clearTimeout(ftm2);rest2()}}}
+const defs2=()=>{RF2=-1;NM2=DN.slice();L2={};foc2=0;az=.75;el=.5;R={a:[0,10],b:[0,10]};setMsg2(H2)};
+function ew2(){clearTimeout(et2);if(P.length||(foc2===0&&RF2<0&&NM2.slice(0,K2).every((n,i)=>n===DN[i])&&az===.75&&el===.5&&R.a[0]===0&&R.a[1]===10&&R.b[0]===0&&R.b[1]===10&&!Object.keys(L2).length))return;et2=setTimeout(()=>{if(P.length)return;defs2();all2(true)},4000)}
+function lockSet(on){const Pn=q(".bc-p");Pn.classList.toggle("lg-wait",on);Pn.querySelectorAll(":scope>.bc-bar,:scope>.lr-main,:scope>.lr-tw").forEach(e=>{e.inert=on})}
+function lockOn(){clearTimeout(et2);clearInterval(lk2);let n=4;const say=()=>{clearTimeout(ftm2);hintEl.style.color="";hintEl.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet(true);say();
+lk2=setInterval(()=>{if(!root.isConnected){clearInterval(lk2);return}n--;if(n>0){say();return}clearInterval(lk2);lk2=0;lockSet(false);defs2();all2(true)},1000)}
+/* tip under the pointer: the point of the fitted surface */
+const tip=document.createElement("div"),tdot=document.createElement("div");tip.className="lr-tip lg-tip";tdot.className="lr-tdot";tip.hidden=tdot.hidden=true;mainEl.append(tdot,tip);
+const tipHide=()=>{tip.hidden=tdot.hidden=true};
+function surfAt(sx,sy){const f=fit2();if(!f.pr)return null;const x1r=(sx-CX)/S3,y2=(CY-sy)/S3,s=Math.sin(az),cc=Math.cos(az),se=Math.sin(el),ce=Math.cos(el),da=R.a[1]-R.a[0],db=R.b[1]-R.b[0];
+const at=t=>{const z1=-y2*se+t*ce;return[x1r*cc+z1*s,y2*ce+t*se,-x1r*s+z1*cc]},sf=(xn,zn)=>nY(f.pr([R.a[0]+(xn+1)/2*da,R.b[0]+(zn+1)/2*db])[foc2]),gg=t=>{const o=at(t);return o[1]-sf(o[0],o[2])};
+let g0=gg(2.2);for(let t=2.19;t>=-2.2;t-=.01){const g1=gg(t);if((g1>=0)!==(g0>=0)){let lo=t,hi=t+.01;for(let k=0;k<30;k++){const mid=(lo+hi)/2;if((gg(mid)>=0)===(gg(lo)>=0))lo=mid;else hi=mid}const o=at((lo+hi)/2);
+if(Math.abs(o[0])<=1&&Math.abs(o[2])<=1&&Math.abs(o[1])<=1){for(const pt of vp2()){const w=proj(nA(pt.a),nY(pt.c===foc2?1:0),nB(pt.b));if((w[0]-sx)**2+(w[1]-sy)**2<90)return null}
+const a=R.a[0]+(o[0]+1)/2*da,b=R.b[0]+(o[2]+1)/2*db;return{a,b,pv:f.pr([a,b])}}}g0=g1}return null}
+function tipAt(sx,sy){const L=surfAt(sx,sy);if(!L){tipHide();return}const r=sv.getBoundingClientRect(),m=mainEl.getBoundingClientRect(),k=r.width/W,px=r.left-m.left+sx*k,py=r.top-m.top+sy*k,fm=v=>String(r4(v)).replace("-","\u2212"),u=v=>v?"\u2009"+v.replace(/^in\s+/,""):"",a=sp2(L2.xl||"Regressor-1"),b=sp2(L2.x2||"Regressor-2");
+tip.innerHTML='<div>'+a[0]+' = '+fm(L.a)+u(a[1])+'</div><div>'+b[0]+' = '+fm(L.b)+u(b[1])+'</div>'+L.pv.map((v,c)=>'<div>'+icon(c)+'P('+esc(NM2[c])+') = '+v.toFixed(4)+'</div>').join("");tip.hidden=tdot.hidden=false;
+tdot.style.left=px+"px";tdot.style.top=py+"px";tdot.style.borderColor=CL(foc2);const tw_=tip.offsetWidth,th=tip.offsetHeight;let Lf=px+12,T=py-th-10;if(Lf+tw_>m.width)Lf=px-12-tw_;if(Lf<0)Lf=0;if(T<0)T=py+12;tip.style.left=Lf+"px";tip.style.top=T+"px"}
+const pos=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*HP/r.height]};
+sv.addEventListener("pointerdown",e=>{tipHide();rot={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,mv:false};try{sv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+sv.addEventListener("pointermove",e=>{if(!rot){if(e.pointerType!=="touch"){const[sx,sy]=pos(e);tipAt(sx,sy)}return}if(Math.hypot(e.clientX-rot.x0,e.clientY-rot.y0)>4)rot.mv=true;if(!rot.mv)return;tipHide();az-=(e.clientX-rot.x)*.01;el=Math.max(.05,Math.min(1.45,el+(e.clientY-rot.y)*.008));rot.x=e.clientX;rot.y=e.clientY;plot2()});
+sv.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")tipHide()});
+const up=e=>{if(rot&&!rot.mv&&e&&e.type==="pointerup"&&e.pointerType==="touch"){const[sx,sy]=pos(e);tipAt(sx,sy)}rot=null};sv.addEventListener("pointerup",up);sv.addEventListener("pointercancel",up);
+root.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z==="out")zoom2(2);else if(z==="in")zoom2(.5);else{fitR();az=.75;el=.5}ensure();plot2()});
+barEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.a==="clr"){P=[];L2={};NM2=DN.slice();R={a:[0,10],b:[0,10]};exN2="";all2(true);lockOn()}});
+exEl.onchange=()=>{const k=exEl.selectedIndex-1;if(k<0)return;const x=EXL[+exEl.options[exEl.selectedIndex].value];if(K2!==x[2].length)RF2=-1;K2=x[2].length;NM2=x[2].concat(DN.slice(x[2].length));P=x[3].map(p=>({a:p[0],b:p[1],c:p[2]}));L2=Object.assign({},x[1]);exN2=x[0];exS2=exK();foc2=0;fitR();az=.75;el=.5;setMsg2(H2);all2(true);note2("Loaded the example \u201c"+x[0]+"\u201d. You can edit it freely.")};
+q('[data-a="add"]').onclick=()=>{if(P.length>=MAXN2){flash2("At most "+MAXN2+" observations.");return}P.push({a:null,b:null,c:0});all2(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r)r.querySelector("input").focus({preventScroll:true})};
+fbEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;foc2=+b.dataset.f;ctl2();plot2()});
+q(".lg-rfs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RF2=+b.dataset.rf;all2(true)});
+root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===K2)return;K2=k;RF2=-1;P=[];L2={};NM2=DN.slice();foc2=0;R={a:[0,10],b:[0,10]};exN2="";all2(true);setMsg2(H2)});
+body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm2);rest2();return}}t.classList.remove("bad");P[+t.dataset.i][t.dataset.k]=v;ensure();plot2();panel2();sync();clearTimeout(ftm2);rest2()});
+body.addEventListener("change",e=>{const t=e.target;if(t.tagName==="SELECT"){P[+t.dataset.i].c=+t.value;ctl2();plot2();panel2();sync();return}if(t.classList&&t.classList.contains("lr-in")&&!t.classList.contains("bad")){const v=parseN(t.value);if(v!==null)t.value=String(v)}});
+body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;P.splice(+b.dataset.i,1);all2(true)});
+["click","input","change","pointerdown","keydown"].forEach(t=>root.addEventListener(t,()=>clearTimeout(et2),true));
+tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
+const setPd=()=>{const w=sv.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(sv)}catch(_){}
+setMsg2(H2);all2(true);
+window.__lg2={get P(){return P},get K(){return K2},fit2};
+}window.__lg={fitMN,get pts(){return pts},get K(){return K}};
 })()}catch(e){console.error("[lgdemo]",e)}
 </script>
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
