@@ -3477,7 +3477,7 @@ const icon=c=>'<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"
 const tn=window.__lgTab==="3"?3:window.__lgTab==="2"?2:1;window.__lgTab="1";
 const TB='<div class="dm-tab lr-tab">'+[["1","Single-regressor, single-response"],["2","Two-regressors, single-response"],["3","More-than-two-regressors, single-response"]].map(a=>'<button type="button" data-lp="'+a[0]+'" class="'+(+a[0]===tn?"on":"")+'" aria-pressed="'+(+a[0]===tn)+'">'+a[1]+'</button>').join("")+'</div>';
 const wireTabs=()=>root.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__lgTab=b.dataset.lp;const h=root.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}});
-if(tn===2){lgTab2();return}if(tn!==1){root.innerHTML=TB+'<div class="bc-hint">This tab is built next.</div>';wireTabs();return}
+if(tn===2){lgTab2();return}if(tn===3){lgTab3();return}if(tn!==1){root.innerHTML=TB+'<div class="bc-hint">This tab is built next.</div>';wireTabs();return}
 const GR=(id,cx,cy,a,b,c)=>'<radialGradient id="'+id+'" cx=".5" cy=".5" r=".5" fx="'+cx+'" fy="'+cy+'"><stop offset="0" stop-color="'+a+'"/><stop offset=".45" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
 const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("lgG0",".34",".32","#e9fdff","#22d3ee","#0e7490")+GR("lgG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("lgG2",".34",".32","#ffe8fa","#e61eb8","#78095f")+GR("lgG3",".34",".32","#f6ffd9","#84cc16","#3f6212")+'</defs></svg>';
 root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
@@ -3917,7 +3917,158 @@ tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)r
 const setPd=()=>{const w=sv.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(sv)}catch(_){}
 setMsg2(H2);all2(true);
 window.__lg2={get P(){return P},get K(){return K2},fit2};
-}window.__lg={fitMN,get pts(){return pts},get K(){return K}};
+}
+function lgTab3(){
+const MAXN3=100,MINK=3,MAXK=12,DN=["Category-1","Category-2","Category-3","Category-4"];
+let K3=2,RF3=-1,k=3,P=[],NM3=DN.slice(),L3={xl:[],yl:"",il:""},ftm3=0,et3=0,lk3=0,exN3="",exS3="",hk3="";
+const solveN=(A,r)=>{const k=r.length,m=A.map((row,i)=>row.concat(r[i]));for(let c=0;c<k;c++){let p=c;for(let i=c+1;i<k;i++)if(Math.abs(m[i][c])>Math.abs(m[p][c]))p=i;[m[c],m[p]]=[m[p],m[c]];if(!(Math.abs(m[c][c])>0))return null;for(let i=c+1;i<k;i++){const f=m[i][c]/m[c][c];for(let j=c;j<=k;j++)m[i][j]-=f*m[c][j]}}const x=new Array(k).fill(0);for(let i=k-1;i>=0;i--){let s=m[i][k];for(let j=i+1;j<k;j++)s-=m[i][j]*x[j];x[i]=s/m[i][i]}return x.every(Number.isFinite)?x:null};
+function probsZ(B,z,K){const d=z.length,e=[];let m=0;for(let k=0;k<K-1;k++){let s=0;for(let j=0;j<d;j++)s+=B[k][j]*z[j];e.push(s);if(s>m)m=s}const w=e.map(v=>Math.exp(v-m)),w0=Math.exp(-m),t=w0+w.reduce((a,b)=>a+b,0);return w.map(v=>v/t).concat(w0/t)}
+function fitMN(Xr,y,K){const n=Xr.length,d=Xr[0].length,cnt=new Array(K).fill(0);y.forEach(c=>cnt[c]++);
+const miss=cnt.map((c,k)=>c?-1:k).filter(k=>k>=0);if(miss.length)return{status:"empty",miss};
+const mu=new Array(d).fill(0),sd=new Array(d).fill(1);
+for(let j=1;j<d;j++){let s=0;for(const r of Xr)s+=r[j];mu[j]=s/n;let v=0;for(const r of Xr)v+=(r[j]-mu[j])**2;sd[j]=Math.sqrt(v/n);if(!(sd[j]>1e-12*(1+Math.abs(mu[j]))))return{status:"rank"};}
+const Z=Xr.map(r=>r.map((v,j)=>j?(v-mu[j])/sd[j]:1));
+/* full column rank of Z: Cholesky of the scaled Gram matrix */
+{const G=Array.from({length:d},()=>new Array(d).fill(0));for(const z of Z)for(let a=0;a<d;a++)for(let b=0;b<d;b++)G[a][b]+=z[a]*z[b]/n;const Lc=Array.from({length:d},()=>new Array(d).fill(0));
+for(let i=0;i<d;i++)for(let j=0;j<=i;j++){let s=G[i][j];for(let k=0;k<j;k++)s-=Lc[i][k]*Lc[j][k];if(i===j){if(!(s>1e-10))return{status:"rank"};Lc[i][i]=Math.sqrt(s)}else Lc[i][j]=s/Lc[j][j]}}
+const p=(K-1)*d,R=y.map(c=>{const a=new Array(K-1).fill(0);if(c<K-1)a[c]=1;return a});
+const ll=B=>{let s=0;for(let i=0;i<n;i++){let m=0;const e=[];for(let k=0;k<K-1;k++){let t=0;for(let j=0;j<d;j++)t+=B[k][j]*Z[i][j];e.push(t);if(t>m)m=t}let a=Math.exp(-m);for(const t of e)a+=Math.exp(t-m);s+=(y[i]<K-1?e[y[i]]:0)-(m+Math.log(a))}return s};
+const back=B=>B.map(b=>{const o=new Array(d).fill(0);let c=b[0];for(let j=1;j<d;j++){o[j]=b[j]/sd[j];c-=b[j]*mu[j]/sd[j]}o[0]=c;return o});
+let B=Array.from({length:K-1},()=>new Array(d).fill(0)),L=ll(B);const its=[{B:back(B),ll:L,t:1}];let conv=false,bad=false;
+for(let it=1;it<=MAXIT;it++){const g=new Array(p).fill(0),A=Array.from({length:p},()=>new Array(p).fill(0));
+for(let i=0;i<n;i++){const P=probsZ(B,Z[i],K);for(let k=0;k<K-1;k++){const r=R[i][k]-P[k];for(let j=0;j<d;j++)g[k*d+j]+=r*Z[i][j]}
+for(let k=0;k<K-1;k++)for(let l=0;l<K-1;l++){const w=P[k]*((k===l?1:0)-P[l]);if(w===0)continue;for(let a=0;a<d;a++){const za=w*Z[i][a];for(let b=0;b<d;b++)A[k*d+a][l*d+b]+=za*Z[i][b]}}}
+const dl=solveN(A,g);if(!dl){bad=true;break}
+let t=1,B2,L2;for(;;){B2=B.map((b,k)=>b.map((v,j)=>v+t*dl[k*d+j]));L2=ll(B2);if(L2>=L-1e-12||t<1e-12)break;t/=2}
+if(!(L2>=L-1e-9)||!Number.isFinite(L2)){conv=true;break}
+let st=0;for(let a=0;a<p;a++)st=Math.max(st,Math.abs(t*dl[a]));B=B2;L=L2;its.push({B:back(B),ll:L,t});if(st<1e-10){conv=true;break}}
+const Bo=back(B);
+const pr=x=>{const z=[1];for(let j=1;j<d;j++)z.push(x[j-1]);const e=[];let m=0;for(let k=0;k<K-1;k++){let s=0;for(let j=0;j<d;j++)s+=Bo[k][j]*z[j];e.push(s);if(s>m)m=s}const w=e.map(v=>Math.exp(v-m)),w0=Math.exp(-m),t=w0+w.reduce((a,b)=>a+b,0);return w.map(v=>v/t).concat(w0/t)};
+return{status:(conv&&!bad)?"ok":"sep",B:Bo,ll:L,its,pr,n,d,K,cnt}}
+const EXL3=[
+["Diabetes status (simulated)",3,["Diabetic", "Non-diabetic"],[[55,22.1,5.5,0],[38,23.4,5.1,1],[67,26.3,5.3,0],[32,22.1,4.8,1],[43,28.1,5.4,1],[55,31.8,5.8,1],[56,24.9,5.8,0],[48,23.4,4.4,1],[52,24.2,4.7,0],[44,20.3,4.9,1],[61,29.9,5.9,1],[37,31.1,5.6,1],[55,28.9,5.3,1],[45,23.6,6.1,0],[59,23.8,4.7,1],[63,28,4.3,1],[49,31.1,6.1,0],[69,28.4,5.9,1],[60,29.7,6.1,1],[58,21.5,5,1],[63,27.2,4.9,1],[40,27.3,6.7,0],[54,31.9,5.8,1],[41,27,4.4,1],[39,28.7,3.6,1],[41,34.9,5.1,1],[58,26.3,6.9,0],[45,24.6,4.9,1],[52,25.7,6.6,1],[65,24.3,5.6,1],[50,28.7,5.4,1],[50,20.3,4.6,1],[46,30.1,7,0],[31,21.3,4.4,1],[72,31.2,4.9,1],[60,24,5.4,1],[69,21.8,5,0],[54,23.3,6.6,1],[49,20.4,8.1,1],[61,23,3.9,0],[42,28.3,5.9,1],[61,29.5,8.2,0],[61,27.2,4.8,1],[50,26.7,7.8,0],[42,23.7,7,1],[41,25.9,5.8,1],[58,25.9,6.6,1],[68,24.3,7,0],[40,28,6.2,1],[34,30.1,6.7,1],[46,29.4,4.6,1],[44,22.6,5.1,1],[54,20.8,4.1,1],[42,22.6,5,0],[42,27.5,5.8,1],[34,22.1,4.8,1],[39,28.6,5.7,1],[51,31.6,3.7,1],[56,28.1,5.8,0],[39,30.3,5,1]],{"il":"Patient no.","xl":["Age (in yr)","Body mass index (in kg·m⁻²)","Fasting plasma glucose (in mmol·L⁻¹)"],"yl":"Diabetes status"}],
+["Heart disease status (simulated)",4,["Heart disease", "No heart disease"],[[57,153,4.3,160,1],[61,127,6.9,137,1],[57,118,5.3,145,1],[42,145,5.3,139,1],[62,136,5.9,147,1],[58,147,5,127,0],[49,126,5.2,141,0],[59,107,5.8,146,0],[57,130,5.7,143,1],[57,124,4.2,151,1],[54,145,6.2,144,1],[59,135,4.8,165,1],[47,104,4.3,144,1],[53,112,4.5,147,0],[50,147,5,137,0],[59,144,7,139,0],[54,121,4.2,125,1],[51,132,5.6,160,1],[47,140,3.3,127,1],[52,140,5.4,135,0],[54,147,6.3,157,1],[52,136,5.2,158,1],[66,130,4.8,142,1],[63,128,5.6,110,1],[30,150,6.1,158,0],[37,95,6.1,155,1],[52,130,7.4,122,0],[50,133,5.6,165,1],[56,108,4.8,136,0],[56,138,5.3,127,0],[73,121,5.3,152,1],[44,147,5.5,146,1],[51,130,5.4,154,1],[72,143,5.6,118,0],[60,153,3.7,186,0],[60,139,6.2,138,0],[49,117,4.8,119,0],[39,106,4.2,162,1],[56,162,6,143,0],[55,130,6.7,156,0],[43,120,5.9,143,0],[48,134,5.6,149,1],[53,129,4.5,155,0],[45,146,8.3,135,0],[53,133,6.3,164,0],[55,132,4.3,141,0],[54,120,4.6,133,1],[49,140,5.5,152,1],[59,114,3.8,159,1],[62,143,5.6,145,0],[57,158,4.9,133,1],[47,106,6.6,162,1],[61,95,6.4,115,0],[49,142,3.2,129,1],[62,175,5.4,151,1],[44,115,3.8,123,0],[62,111,6.5,151,1],[54,142,5.6,149,0],[43,118,5.9,168,1],[51,123,4.3,132,1],[54,126,7.2,137,0],[56,141,7.4,157,0],[45,125,4.3,101,1],[44,137,5.8,200,1],[56,129,4.7,136,1],[50,118,5.4,135,0],[56,127,4.1,167,1],[61,116,7.3,149,1],[39,132,4.4,114,1],[56,113,5.1,163,1]],{"il":"Patient no.","xl":["Age (in yr)","Resting systolic blood pressure (in mmHg)","Total cholesterol (in mmol·L⁻¹)","Maximum heart rate (in min⁻¹)"],"yl":"Heart disease status"}],
+["Soil type (simulated)",3,["Red soil", "Black soil", "Alluvial soil"],[[5,0.24,41,0],[7,0.59,34,2],[7.6,1.1,44,1],[5.9,0.76,21,2],[8.3,1.18,28,2],[6.7,0.41,34,2],[5.6,0.2,23,0],[7.3,1.05,31,0],[7.7,0.71,55,1],[7.1,0.57,27,0],[6.4,0.96,53,1],[7,1.41,17,2],[8.2,0.92,26,2],[6,1,41,2],[7,0.27,39,2],[7.2,0.66,32,2],[7.5,1.11,36,2],[6.1,1.07,14,2],[7.6,1.23,70,1],[8.9,1.25,39,2],[5.5,0.26,26,0],[7,0.2,28,0],[5.6,0.41,20,2],[8.5,0.8,66,1],[7.1,1.07,55,1],[6.9,0.54,37,1],[6.9,0.62,40,2],[5,0.75,18,0],[8.1,1.34,57,1],[5.7,0.82,19,2],[7.6,1.53,70,1],[8,0.81,12,2],[6.3,0.55,31,1],[8.7,0.99,33,2],[7.1,1,25,0],[6.7,0.79,46,0],[6.2,0.91,25,0],[5.8,0.7,17,2],[6,0.9,8,0],[8,0.51,63,1],[5.1,0.48,26,0],[7.9,0.6,25,1],[7.3,0.62,8,0],[6.6,0.76,36,1],[7,0.9,27,0],[7,0.55,34,1],[5.7,0.74,28,0],[7.8,0.83,59,1],[7.3,0.99,46,1],[5.5,0.9,31,0],[7.9,0.69,64,1],[8.1,0.49,31,0],[5,0.2,22,0],[7.2,1.23,53,2],[6.6,1.21,27,1],[7.4,1.04,45,2],[8,0.34,64,1],[8.1,0.82,30,1],[6.6,0.28,33,0],[7.2,0.83,17,0]],{"il":"Sample no.","xl":["Soil pH","Organic carbon (in %)","Clay content (in %)"],"yl":"Soil type"}],
+["Rice variety (simulated)",4,["Variety 1", "Variety 2", "Variety 3", "Variety 4"],[[5.9,2.1,16.2,17.2,1],[6.5,2.8,16.9,29.3,0],[6,1.6,16.4,16.7,3],[7.9,2.3,11.9,31.2,3],[5.6,1.7,18.7,13.7,2],[6.1,2,21.2,19.7,2],[7.9,1.6,18.9,27.4,1],[5.9,2,20.1,16.4,2],[5.3,1.6,24.9,23.5,2],[5.2,2.4,21.8,23,2],[6.7,1.8,17.9,26.8,3],[7.2,2.2,23.2,21,1],[6,1.7,15.6,18.8,0],[7.5,1.4,18.9,17,1],[7.3,2.2,23.1,27.2,1],[7.3,1.7,23.5,23.3,1],[5.6,2.7,17.4,20.2,0],[6.5,2,24,16.4,0],[6.7,2,18.7,23.7,3],[5.8,1.6,22.9,27,3],[7,2.6,20.3,11.1,2],[7.8,2,24.2,20.5,0],[6.4,2.2,17.2,32.7,3],[6.1,2,26.1,26.1,1],[6,2.3,19.6,20.5,3],[7.5,2,19.7,18.2,1],[4.9,2.3,24,15,2],[8.1,2.4,19.2,16.6,1],[6.6,2.2,15.7,20.6,0],[6.2,2.6,25.8,14.1,0],[4.4,2.1,26,18.6,2],[7.8,2.1,17.2,21.1,0],[5.8,2.1,21.9,21.4,0],[6.5,2.3,28,22,2],[5.5,2.1,19.3,19.3,2],[4.6,2.4,26.1,16.5,2],[7,2.2,14,24.2,3],[5.9,1.7,15.6,21.2,3],[5,2.1,19.1,25,2],[7,2.1,27.6,26.7,1],[6.6,2.5,23.2,14.9,2],[6.5,2.2,11.5,28.3,3],[5.4,2.4,21.1,17.2,0],[6.6,2.3,15.6,19.8,3],[6.3,1.5,25.8,30.2,1],[5.1,1.8,21,16,0],[5,1.8,17.3,20.5,0],[6.3,2,24.5,15.4,1],[5,2.2,20.2,14.9,0],[6.8,1.5,17.6,27.4,3],[6.6,2.1,19.5,18.2,3],[6.1,2.2,24.5,16.4,2],[6,1.9,20.2,20.6,0],[6.9,1.6,18.1,26.1,3],[5.9,1.7,15.6,22.4,1],[5.2,2.1,21.1,14.7,2],[5.6,2.3,15.1,21.6,0],[6.5,2.3,18.8,21.1,1],[6.4,1.9,16,17.7,1],[7.1,1.7,20.6,19.2,3]],{"il":"Grain sample no.","xl":["Grain length (in mm)","Grain width (in mm)","Thousand-grain weight (in g)","Amylose content (in %)"],"yl":"Rice variety"}]
+];
+const r4=v=>{const t=+(+v).toFixed(4);return Object.is(t,-0)?0:t},M=v=>String(r4(v)).replace("-","{-}");
+const parseN=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
+const fx=v=>{if(!Number.isFinite(v))return"\u2013";const t=Math.abs(v)>=1e5?v.toExponential(3):v.toFixed(Math.abs(v)<1e-4&&v!==0?8:6);return t.replace("-","\u2212")};
+const NT=c=>"\\text{"+NM3[c]+"}",NW=s=>s.replace(/(\$[^$]*\$)\)/g,'<span style="white-space:nowrap">$1)</span>');
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const tex=el=>{try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}};
+root.innerHTML=TB+String.raw`<div class="bc-p">
+<div class="bc-bar lr-md"><span class="lr-zl">Number of categories:</span><span class="lg-kb"><button type="button" data-k="2" class="on">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button></span></div>
+<div class="bc-hint lg-hk"></div>
+<div class="bc-bar lr-md lg-rfb"><span class="lr-zl">Reference category:</span><span class="lg-rfs"></span></div>
+<div class="bc-bar lg-br"><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
+<div class="bc-bar lr-md"><span class="lr-zl">Number of regressors</span><span class="lr-kn">3</span><button type="button" data-a="addc">+ Add regressor</button></div>
+<div class="bc-hint lg-hb"></div>
+<div class="lr-tw lr-tw3"><table class="lr-tb lg-tb"><thead></thead><tbody></tbody></table></div>
+<div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
+<div class="lr-right lr-r3w"><div class="lr-ri"></div></div>
+</div>`;
+wireTabs();
+if(!document.getElementById("lg4css")){const st=document.createElement("style");st.id="lg4css";st.textContent="#lgdemo .lr-tw3 .lg-sel{width:auto;min-width:7.5rem}";document.head.appendChild(st)}
+const q=s=>root.querySelector(s),hintEl=q(".lg-hb"),hintK=q(".lg-hk"),rightEl=q(".lr-ri"),tw=q(".lr-tw"),thead=q(".lg-tb thead"),body=q(".lg-tb tbody"),exEl=q(".lg-br select"),kn=q(".lr-kn");
+const CW=["","","two","three","four"],WORD=["","","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen"];
+const KM=()=>"Response comes in "+CW[K3]+" categories, which are mutually exclusive, collectively exhaustive and nominal (unordered). Enter up to "+MAXN3+" observations from the "+CW[K3]+" categories combined in the table below.";
+const H3="Add a regressor with the button, or delete one with the cross on its column ("+MINK+" to "+MAXK+" regressors). No plot is drawn here, since a picture is possible only for up to two regressors.";
+const sp3=t=>{const j=t.lastIndexOf(" ("),e=j>0&&t.endsWith(")");return[e?t.slice(0,j):t,e?t.slice(j+2,-1):""]},cv3=t=>{const a=sp3(t);return a[1]?a[0]+", "+a[1]:a[0]};
+const nm3=j=>L3.xl[j]?cv3(L3.xl[j]):"Regressor-"+(j+1),lb3=()=>!!L3.yl&&Array.from({length:k},(_,j)=>L3.xl[j]).every(Boolean);
+const yT=()=>L3.yl?cv3(L3.yl):"Response-1",iT=()=>L3.il||"Observation";
+const dsc=()=>lb3()?' ('+Array.from({length:k},(_,j)=>'<span style="white-space:nowrap">regressor $x^{('+(j+1)+')}$:</span> '+cv3(L3.xl[j])).join('; ')+'; <span style="white-space:nowrap">response:</span> '+cv3(L3.yl)+')':'';
+const blank=()=>({x:new Array(MAXK).fill(null),c:0}),ok3=p=>p.x.slice(0,k).every(v=>v!==null),vp=()=>P.filter(ok3);
+const NMSG3="Enter a real number in each highlighted cell (for example 3, -2.5 or .5).";
+let msg3="";
+function rest3(){const b=body.querySelector(".lr-in.bad");hintEl.style.color=b?"#d63030":"";hintEl.textContent=b?NMSG3:msg3}
+function flash3(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm3);ftm3=setTimeout(rest3,4000)}
+function note3(t){hintEl.textContent=t;hintEl.style.color="";clearTimeout(ftm3);ftm3=setTimeout(rest3,4000)}
+function setMsg3(t){msg3=t;clearTimeout(ftm3);rest3()}
+/* ---- maximum likelihood: reference category chosen by the visitor (the last by default) ---- */
+const rf3=()=>RF3>=0&&RF3<K3?RF3:K3-1;
+let fc={k:"",v:null};
+function fit3(){const Q=vp();if(!Q.length)return{status:"none"};const R0=rf3(),key=K3+"|"+R0+"|"+k+"|"+Q.map(p=>p.x.slice(0,k).join(",")+","+p.c).join(";");if(fc.k===key)return fc.v;
+const pm=[...Array(K3).keys()].filter(c=>c!==R0).concat(R0),iv=[];pm.forEach((c,i)=>{iv[c]=i});
+const f=fitMN(Q.map(p=>[1].concat(p.x.slice(0,k))),Q.map(p=>iv[p.c]),K3);
+if(f.miss)f.miss=f.miss.map(j=>pm[j]).sort((a,b)=>a-b);
+if(f.pr){const p0=f.pr;f.pr=x=>{const w=p0(x),o=new Array(K3);pm.forEach((c,i)=>{o[c]=w[i]});return o}}
+f.ref=R0;f.O=pm.slice(0,K3-1);fc={k:key,v:f};return f}
+/* ---- right-hand panel: the derivation, written with the vector x = [1, x(1), ..., x(k)] ---- */
+const vdots=(f,j0)=>k<=3?Array.from({length:k},(_,j)=>f(j+1)).join(j0):f(1)+j0+f(2)+j0+"\\vdots"+j0+f(k);
+const XV=suf=>"\\begin{bmatrix}1\\\\"+(k<=3?Array.from({length:k},(_,j)=>"x"+suf+"^{("+(j+1)+")}").join("\\\\"):"x"+suf+"^{(1)}\\\\x"+suf+"^{(2)}\\\\\\vdots\\\\x"+suf+"^{("+k+")}")+"\\end{bmatrix}";
+const XEQ=()=>{const e=j=>'x^{('+j+')}=x_i^{('+j+')}';return k<=3?Array.from({length:k},(_,j)=>e(j+1)).join(','):e(1)+',\\dots,'+e(k)};
+const bterm=(c,sp,sf,j)=>"\\beta_{"+NT(c)+","+j+"}"+sp+(j?"x"+sf+"^{("+j+")}":"");
+const bt=(c,sp,sf)=>{const t=Array.from({length:k+1},(_,j)=>bterm(c,sp,sf,j));return k<=3?t.join("+"):t.slice(0,3).join("+")+"+\\cdots+"+t[k]};
+const linK=b=>{const a=b.map(r4);let s="";a.forEach((c,i)=>{if(c===0&&!(i===0&&a.every(t=>t===0)))return;if(i===0){s+=M(c);return}const m=Math.abs(c)===1?"":String(Math.abs(c));s+=(s===""?(c<0?"{-}":""):(c<0?"-":"+"))+m+"\\,x^{("+i+")}"});return s||"0"};
+function oTable(f){const Q=vp(),O=f.O,R0=f.ref,bin=K3===2,a0=O[0];let h='<div class="lg-itw"><table class="lg-it lg-ot"><thead><tr><th>$i$</th>';
+for(let j=1;j<=k;j++)h+='<th>$x_i^{('+j+')}$</th>';h+='<th>'+(bin?'Bernoulli random variable':'Categorical random variable')+'</th><th>'+yT()+'</th><th>Probability of the observed response</th></tr></thead><tbody>';
+Q.forEach((p,i)=>{const j=i+1;h+='<tr><td>$'+j+'$</td>';for(let t=0;t<k;t++)h+='<td>$x_{'+j+'}^{('+(t+1)+')}='+M(p.x[t])+'$</td>';
+h+='<td>$R_{'+j+'}$</td><td style="white-space:nowrap">'+esc(NM3[p.c])+' ($'+(bin?'r_{'+j+','+NT(a0)+'}='+(p.c===a0?1:0):O.map(c=>'r_{'+j+','+NT(c)+'}='+(p.c===c?1:0)).join(',\\ '))+'$)</td><td>$'+(bin?(p.c===a0?'p_{'+j+','+NT(a0)+'}':'1-p_{'+j+','+NT(a0)+'}'):(p.c!==R0?'p_{'+j+','+NT(p.c)+'}':'1-'+O.map(c=>'p_{'+j+','+NT(c)+'}').join('-')))+'$</td></tr>'});
+return h+'</tbody></table></div>'}
+function coefTable(f){const O=f.O;let h='<div class="lg-itw"><table class="lg-it"><thead><tr><th></th>'+O.map((c,i)=>'<th>$\\boldsymbol{\\beta}_{'+NT(c)+'}^{('+NT(f.ref)+')}$</th>').join('')+'</tr></thead><tbody>';
+for(let j=0;j<=k;j++){h+='<tr><th>$\\beta_{\\cdot,'+j+'}$ ('+(j?'$x^{('+j+')}$':'intercept')+')</th>'+f.B.map(r=>'<td>$'+M(r[j])+'$</td>').join('')+'</tr>'}return h+'</tbody></table></div>'}
+function iterTable(f){const tot=(K3-1)*(k+1),big=tot>10;let h='<div class="lg-itw"><table class="lg-it"><thead><tr><th>$m$</th>'+f.its.map((s,i)=>'<th>'+i+'</th>').join('')+'</tr></thead><tbody><tr><th>$\\ell\\big(\\boldsymbol{\\beta}^{[m]}\\big)$</th>'+f.its.map(s=>'<td>$'+fx(s.ll).replace('\u2212','{-}')+'$</td>').join('')+'</tr>';
+if(!big){h+='<tr><th>$\\boldsymbol{\\beta}^{[m]}$</th>';f.its.forEach(s=>{const w=s.B.flat(),ng=w.some(v=>v<0);h+='<td>$\\begin{bmatrix}'+w.map(v=>(ng&&!(v<0)?'\\phantom{-}':'')+fx(v).replace('\u2212','{-}')).join('\\\\')+'\\end{bmatrix}$</td>'})+'</tr>';h+='</tr>'}
+return h+'</tbody></table></div>'+(big?'<p class="lr-p">The coefficient vector has '+tot+' entries, too many to list for every iteration; the table shows the $\\ln$-likelihood $\\ell$, which increases from one iteration to the next.</p>':'')}
+const SEPT=f=>'<p class="lr-p">The data points of '+(K3===2?'the two categories':'different categories')+' can be separated by '+(K3===2?'a hyperplane':'hyperplanes')+' in the space of the regressors, so the likelihood keeps increasing as the coefficients grow without bound and <b>no finite maximum-likelihood estimate exists</b>. After '+(f.its.length-1)+' iterations the coefficients are still growing (the largest is '+fx(Math.max(...f.B.map(r=>Math.max(...r.map(Math.abs)))))+'). The fitted probabilities shown in the table below are those of that iterate, which only approaches a step. They are not the answer.</p>';
+function desc3(f){const n=f.n,ref=f.ref,O=f.O,bs="\\boldsymbol{\\beta}",sp="^{("+NT(ref)+")}",one=O.length===1,dm=(K3-1)*(k+1),
+Tm=c=>"\\mathrm{e}^{["+bt(c,sp,"")+"]}",den="1+"+O.map(Tm).join("+"),Ti=c=>"\\mathrm{e}^{["+bt(c,sp,"_i")+"]}",
+bvec=c=>"\\boldsymbol{\\beta}_{"+NT(c)+"}"+sp;
+let h='For the given ($n='+n+'$) data points'+dsc()+', the logit '+(one?'model is':'models are')+'$$\\begin{aligned}'+O.map(c=>'\\ln\\frac{\\mathcal{P}('+NT(c)+')}{\\mathcal{P}('+NT(ref)+')}&='+bt(c,sp,"")).join(',\\\\[1.6ex]')+',\\end{aligned}$$which gives$$\\begin{aligned}'+O.map(c=>'\\mathcal{P}('+NT(c)+')&=\\frac{'+Tm(c)+'}{'+den+'},\\\\[1.6ex]').join('')+'\\mathcal{P}('+NT(ref)+')&=\\frac{1}{'+den+'}.\\end{aligned}$$'+oTable(f);
+h+='<ul style="text-align:left;margin:.7rem 0 .35rem;padding-left:1.2rem"><li>$R_i$ takes the observed '+(one?'value':'category')+', with '+O.map(c=>'$r_{i,'+NT(c)+'}$ <span style="white-space:nowrap">($=1$ if</span> observation $i$ is '+esc(NM3[c])+'; $=0$ otherwise)').join(', ')+'</li>'+O.map(c=>'<li><div style="overflow-x:auto;white-space:nowrap">$p_{i,'+NT(c)+'}\\triangleq\\mathcal{P}('+NT(c)+' \\mid '+XEQ()+')=\\frac{'+Ti(c)+'}{1+'+O.map(Ti).join('+')+'}$</div></li>').join('')+'<li>$\\mathbf{x}_i\\triangleq'+XV("_i")+'$ and '+O.map(c=>'$'+bvec(c)+'\\triangleq\\begin{bmatrix}\\beta_{'+NT(c)+',0}'+sp+'\\\\\\beta_{'+NT(c)+',1}'+sp+'\\\\\\vdots\\\\\\beta_{'+NT(c)+','+k+'}'+sp+'\\end{bmatrix}$').join(', ')+'</li></ul>';
+h+='<p class="lr-p">The maximum-likelihood coefficients satisfy$$\\mathbf{g}('+bs+')\\triangleq'+(one?'\\sum_{i=1}^{'+n+'}\\left(p_{i,'+NT(O[0])+'}-r_{i,'+NT(O[0])+'}\\right)\\mathbf{x}_i':'\\begin{bmatrix}'+O.map(c=>'\\displaystyle\\sum_{i=1}^{'+n+'}\\left(p_{i,'+NT(c)+'}-r_{i,'+NT(c)+'}\\right)\\mathbf{x}_i').join('\\\\')+'\\end{bmatrix}')+'=\\mathbf{0},$$where $\\mathbf{g}:\\mathbb{R}^{'+dm+'}\\to\\mathbb{R}^{'+dm+'}$ and $'+bs+'\\triangleq'+(one?bvec(O[0]):'\\begin{bmatrix}'+O.map(bvec).join('\\\\')+'\\end{bmatrix}')+'$.';
+const ok=f.status==="ok";
+if(ok){h+=' Solving this equation by the Newton&ndash;Raphson method gives the coefficients'+coefTable(f);
+if(one&&k<=4){const L=linK(f.B[0]);h+='thus giving$$\\mathcal{P}('+NT(O[0])+')=\\frac{\\mathrm{e}^{'+L+'}}{1+\\mathrm{e}^{'+L+'}}\;\;\\text{and}\;\;\\mathcal{P}('+NT(ref)+')=\\frac{1}{1+\\mathrm{e}^{'+L+'}}.$$'}
+else h+='<p class="lr-p">Inserting these coefficients into the formulas above gives the fitted probabilities (also listed for every observation in the table of the observations).</p>';
+h+='<p class="lr-p">Choosing another reference category changes the coefficients but not the fitted probabilities.</p><p class="lr-p">The maximum of the $\\ln$-likelihood is $\\ell='+M(f.ll)+'$.</p>'}
+h+='<details class="lg-nrd"'+(ok?' ontoggle="window.lgNR=this.open"'+(window.lgNR?' open':''):' open')+'><summary>Show the Newton&ndash;Raphson steps</summary><p class="lr-p">The Newton&ndash;Raphson iteration is$$'+bs+'^{[m]}='+bs+'^{[m-1]}-\\mathbf{J}^{-1}\\big('+bs+'^{[m-1]}\\big)\\,\\mathbf{g}\\big('+bs+'^{[m-1]}\\big),$$where the Jacobian'+(one?' is$$\\mathbf{J}('+bs+')=\\sum_{i=1}^{'+n+'}p_{i,'+NT(O[0])+'}\\left(1-p_{i,'+NT(O[0])+'}\\right)\\mathbf{x}_i\\mathbf{x}_i^\\intercal,$$':' has the blocks$$\\frac{\\partial\\mathbf{g}_r}{\\partial'+bs+'_s}\\bigg|_{'+bs+'^{[m-1]}}=\\sum_{i=1}^{'+n+'}p_{i,r}\\left(\\delta_{rs}-p_{i,s}\\right)\\mathbf{x}_i\\mathbf{x}_i^\\intercal,$$where $r$ and $s$ are the non-reference categories ('+O.map(c=>esc(NM3[c])).join(', ')+') and $\\delta_{rs}=1$ if $r=s$ and $\\delta_{rs}=0$ otherwise,')+' evaluated at $'+bs+'^{[m-1]}$.</p><p class="lr-p">'+(ok?'Iteration table:':'By taking $'+bs+'^{[0]}=\\mathbf{0}$, ');
+if(ok)h+='</p>'+iterTable(f)+'</details>';else h+='the iterations do not converge.</p></details>'+SEPT(f);
+return h}
+function panel3(){const f=fit3();let h;
+if(f.status==="none")h='<div class="lr-res">Add observations to fit by maximum likelihood. Every one of the '+K3+' categories needs at least one observation.</div>';
+else if(f.status==="empty")h='<div class="lr-res">No observation is in '+f.miss.map(j=>esc(NM3[j])).join(" or ")+' yet. The maximum-likelihood estimate needs at least one observation in each of the '+K3+' categories; otherwise the probability of an empty category is driven to 0 and no finite coefficients exist.</div>';
+else if(f.status==="rank")h='<div class="lr-res">The columns of $\\mathbf{X}=\\begin{bmatrix}\\mathbf{1}&\\mathbf{x}^{(1)}&\\cdots&\\mathbf{x}^{('+k+')}\\end{bmatrix}$ are linearly dependent: some regressor is the same for all observations, or some regressors are exactly linearly related, or there are fewer than '+(k+1)+' observations. Then infinitely many coefficient vectors give the same fitted probabilities. Add observations that break this relation.</div>';
+else h=desc3(f);
+rightEl.innerHTML=h;tex(rightEl)}
+/* ---- controls, table and events ---- */
+const exC=()=>{const e=exEl,i=exN3&&JSON.stringify([K3,k,NM3.slice(0,K3),P.map(p=>[p.x.slice(0,k),p.c])])===exS3?[...e.options].findIndex(o=>o.text===exN3):0;e.selectedIndex=i<0?0:i};
+function ctl3(){exC();hintK.textContent=KM();kn.textContent=k;
+{const R0=rf3();let s="";for(let c=0;c<K3;c++)s+='<button type="button" data-rf="'+c+'" class="'+(c===R0?"on":"")+'">'+esc(NM3[c])+'</button>';q(".lg-rfs").innerHTML=s}
+root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K3));
+const opts='<option>Examples\u2026</option>'+EXL3.map((a,j)=>a[2].length===K3?'<option value="'+j+'">'+a[0]+'</option>':"").join("");if(exEl.dataset.ok!==K3+"|"+exN3){exEl.innerHTML=opts;exEl.dataset.ok=K3+"|"+exN3;exC()}
+const hkey=K3+"|"+k+"|"+NM3.slice(0,K3).join("|")+"|"+JSON.stringify(L3);
+if(hkey!==hk3){hk3=hkey;const ab=q('[data-a="add"]');ab.textContent="+ Add "+(L3.il?L3.il.replace(/ no\.$/,"").replace(/^./,c=>c.toLowerCase()):"observation");
+let t='<tr><th>$i$ ('+iT()+')</th>';for(let j=0;j<k;j++)t+='<th>'+NW('$x_i^{('+(j+1)+')}$ ('+nm3(j)+')')+'<button type="button" class="lr-x lr-cx" data-c="'+j+'" aria-label="Delete regressor '+(j+1)+'">&#10005;</button></th>';
+t+='<th>'+yT()+'</th>';for(let c=0;c<K3;c++)t+='<th class="r">Fitted $\\mathcal{P}('+NT(c)+')$</th>';t+='<th>Most probable outcome</th><th></th></tr>';thead.innerHTML=t;tex(thead)}}
+function tb(){let h="";P.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td>';for(let j=0;j<k;j++)h+='<td><input class="lr-in" data-i="'+i+'" data-k="'+j+'" inputmode="decimal" aria-label="x('+(j+1)+') of observation '+(i+1)+'"></td>';
+h+='<td><select class="lr-in lg-sel" data-i="'+i+'" aria-label="category of observation '+(i+1)+'">'+NM3.slice(0,K3).map((n,c)=>'<option value="'+c+'"'+(p.c===c?" selected":"")+'>'+esc(n)+'</option>').join("")+'</select></td>'+NM3.slice(0,K3).map(()=>'<td class="r lg-pf"></td>').join("")+'<td class="lg-mp"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
+body.innerHTML=h;sync()}
+function sync(){const f=fit3(),ev=f.pr?f:null;[...body.rows].forEach((tr,i)=>{const p=P[i];if(!p)return;const ins=tr.querySelectorAll("input");for(let j=0;j<k;j++)if(document.activeElement!==ins[j]){ins[j].value=p.x[j]===null?"":p.x[j];ins[j].classList.remove("bad")}
+const cs=tr.querySelectorAll(".lg-pf");if(ev&&ok3(p)){const pv=ev.pr(p.x.slice(0,k));let b=0;pv.forEach((v,c)=>{cs[c].textContent=v.toFixed(4);if(v>pv[b])b=c});tr.querySelector(".lg-mp").textContent=NM3[b]}else{cs.forEach(c=>c.textContent="\u2013");tr.querySelector(".lg-mp").textContent="\u2013"}})}
+function all3(rebuild){ctl3();panel3();if(rebuild)tb();else sync();if(rebuild){ew3();if(hintEl.textContent===NMSG3){clearTimeout(ftm3);rest3()}}}
+const defs3=()=>{RF3=-1;NM3=DN.slice();L3={xl:[],yl:"",il:""};k=3;setMsg3(H3)};
+function ew3(){clearTimeout(et3);if(P.length||(RF3<0&&k===3&&NM3.slice(0,K3).every((n,i)=>n===DN[i])&&!L3.yl&&!L3.xl.length))return;et3=setTimeout(()=>{if(P.length)return;defs3();all3(true)},4000)}
+function lockSet(on){const Pn=q(".bc-p");Pn.classList.toggle("lr-wait",on);Pn.querySelectorAll(":scope>*:not(.bc-hint)").forEach(e=>{e.inert=on})}
+function lockOn(){clearTimeout(et3);clearInterval(lk3);let n=4;const say=()=>{clearTimeout(ftm3);hintEl.style.color="";hintEl.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet(true);say();
+lk3=setInterval(()=>{if(!root.isConnected){clearInterval(lk3);return}n--;if(n>0){say();return}clearInterval(lk3);lk3=0;lockSet(false);defs3();all3(true)},1000)}
+q('[data-a="clr"]').onclick=()=>{P=[];L3={xl:[],yl:"",il:""};NM3=DN.slice();exN3="";all3(true);lockOn()};
+exEl.onchange=()=>{const j=exEl.selectedIndex-1;if(j<0)return;const x=EXL3[+exEl.options[exEl.selectedIndex].value];if(K3!==x[2].length)RF3=-1;K3=x[2].length;NM3=x[2].concat(DN.slice(x[2].length));k=x[1];P=x[3].map(r=>{const p=blank();for(let t=0;t<k;t++)p.x[t]=r[t];p.c=r[k];return p});L3={il:x[4].il,xl:x[4].xl.slice(),yl:x[4].yl};exN3=x[0];exS3=JSON.stringify([K3,k,NM3.slice(0,K3),P.map(p=>[p.x.slice(0,k),p.c])]);setMsg3(H3);all3(true);note3("Loaded the example \u201c"+x[0]+"\u201d. You can edit it freely.")};
+q('[data-a="add"]').onclick=()=>{if(P.length>=MAXN3){flash3("At most "+MAXN3+" observations.");return}P.push(blank());all3(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r)r.querySelector("input").focus({preventScroll:true})};
+q('[data-a="addc"]').onclick=()=>{if(k>=MAXK){flash3("At most "+MAXK+" regressors.");return}k++;if(L3.xl.length){L3.xl=[];L3.yl=L3.yl}exN3="";setMsg3(H3);all3(true)};
+thead.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;if(k<=MINK){flash3("At least "+MINK+" regressors are required in this section.");return}const c=+b.dataset.c;if(L3.xl.length)L3.xl.splice(c,1);P.forEach(p=>{p.x.splice(c,1);p.x.push(null)});k--;exN3="";setMsg3(H3);all3(true)});
+q(".lg-rfs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RF3=+b.dataset.rf;all3(true)});
+root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const j=+b.dataset.k;if(j===K3)return;K3=j;RF3=-1;P=[];L3={xl:[],yl:"",il:""};NM3=DN.slice();exN3="";all3(true);setMsg3(H3)});
+body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm3);rest3();return}}t.classList.remove("bad");P[+t.dataset.i].x[+t.dataset.k]=v;panel3();sync();clearTimeout(ftm3);rest3()});
+body.addEventListener("change",e=>{const t=e.target;if(t.tagName==="SELECT"){P[+t.dataset.i].c=+t.value;ctl3();panel3();sync();return}if(t.classList&&t.classList.contains("lr-in")&&!t.classList.contains("bad")){const v=parseN(t.value);if(v!==null)t.value=String(v)}});
+body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;P.splice(+b.dataset.i,1);all3(true)});
+["click","input","change","pointerdown","keydown"].forEach(t=>root.addEventListener(t,()=>clearTimeout(et3),true));
+tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
+setMsg3(H3);all3(true);
+window.__lg3={get P(){return P},get K(){return K3},get k(){return k},fit3};
+}
+window.__lg={fitMN,get pts(){return pts},get K(){return K}};
 })()}catch(e){console.error("[lgdemo]",e)}
 </script>
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
