@@ -948,6 +948,10 @@ body #kndemo .lg-it th{background:var(--card)}
 .kn-ob .lr-zl:not(:first-child){margin-left:.6rem}
 #kndemo .lg-it tr.kn-cur td{background:var(--chip)}
 #kndemo .lg-sel{width:auto;min-width:7.5rem}
+.kn-ps input[type=range]{width:9rem}
+.kn-inf{min-width:2rem}
+.kn-inf.on{background:var(--ink);color:var(--card)}
+.kn-pv{display:inline-block;min-width:4.2rem;font-weight:600;color:var(--ink)}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -4174,7 +4178,7 @@ try{(()=>{
 let root=document.getElementById("kndemo");if(!root)return;
 const W=520,H=540,ML=56,MR=14,MT=30,MB=52,PW=W-ML-MR,PH=H-MT-MB,MAXN=100,GN=46;
 const DN=["Category-1","Category-2","Category-3","Category-4"];
-let K=2,NM=DN.slice(),pts=[],Q=null,kk=3,met="e",scl=false,wt="e",reg=true,mode="add",brush=0,V={x0:0,x1:10,y0:0,y1:10},drag=-1,dragQ=false,ftm=0,msg="";
+let K=2,NM=DN.slice(),pts=[],Q=null,kk=3,pw=2,scl=false,wt="e",reg=true,mode="add",brush=0,V={x0:0,x1:10,y0:0,y1:10},drag=-1,dragQ=false,ftm=0,msg="";
 let L={},LBn=null,exN="",exS="",exM=false;const exK=()=>JSON.stringify([K,NM.slice(0,K),pts,Q&&[Q.x,Q.y]]);
 const EX=[["Catholic church stance in Latin America",{xl:"Increase in competing religious groups (in %)",x2:"Repression score",yl:"Church stance",il:"Country no."},["Anti-authoritarian","Pro-authoritarian"],[[1.2,4.7,1],[2.1,5.2,1],[2.7,5.3,1],[2.9,3.7,0],[3.1,3,1],[4.1,4.3,1],[4.4,5.7,0],[5.5,4.4,0],[5.6,4.3,0],[6.3,3.5,1],[12,4.8,0],[15.5,5,0]]],
 ["New vehicle purchase status",{xl:"Family income (in USD thousands)",x2:"Age of oldest vehicle (in yr)",yl:"Purchase status",il:"Family no."},["Purchase","No purchase"],[[45,2,1],[40,4,1],[60,3,0],[50,2,0],[55,2,1],[50,5,0],[35,7,0],[65,2,0],[53,2,1],[48,1,1],[37,5,0],[31,7,0],[40,4,0],[75,2,1],[43,9,0],[49,2,1],[37.5,4,0],[71,1,1],[34,5,1],[27,6,1]]],
@@ -4195,7 +4199,7 @@ root.innerHTML=DEFS+String.raw`<div class="bc-p">
 <div class="bc-bar lg-br"></div>
 <div class="bc-hint lg-hb"></div>
 <div class="bc-bar lr-md kn-kb"><span class="lr-zl">Number of neighbours $k$:</span><span class="kn-ks"><button type="button" data-kd="-1" aria-label="Decrease k">&minus;</button><input type="range" min="1" max="1" step="1" value="3" aria-label="Number of neighbours k"><button type="button" data-kd="1" aria-label="Increase k">+</button><b class="kn-kv">$k=3$</b></span></div>
-<div class="bc-bar lr-md kn-ob"><span class="lr-zl">Distance:</span><span class="lg-kb" data-g="met"><button type="button" data-v="e" class="on">Euclidean</button><button type="button" data-v="m">Manhattan</button></span><span class="lr-zl">Votes:</span><span class="lg-kb" data-g="wt"><button type="button" data-v="e" class="on">Equal</button><button type="button" data-v="i">Inverse-distance</button></span></div>
+<div class="bc-bar lr-md kn-ob"><span class="lr-zl">Distance power $p$:</span><span class="kn-ks kn-ps"><button type="button" data-pd="-1" aria-label="Decrease p">&minus;</button><input type="range" min="1" max="10" step="0.5" value="2" aria-label="Distance power p"><button type="button" data-pd="1" aria-label="Increase p">+</button><button type="button" data-pi="1" aria-label="p equals infinity" class="kn-inf">&infin;</button><b class="kn-pv">$p=2$</b></span><span class="lr-zl">Votes:</span><span class="lg-kb" data-g="wt"><button type="button" data-v="e" class="on">Equal</button><button type="button" data-v="i">Inverse-distance</button></span></div>
 <div class="bc-bar lr-md kn-ob"><span class="lr-zl">Regressors:</span><span class="lg-kb" data-g="scl"><button type="button" data-v="0" class="on">As entered</button><button type="button" data-v="1">Standardised</button></span><span class="lr-zl">Decision regions:</span><span class="lg-kb" data-g="reg"><button type="button" data-v="1" class="on">Show</button><button type="button" data-v="0">Hide</button></span></div>
 <div class="lr-main"><div class="lg-left"><div class="lg-pw"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot of the data points, the query point and its nearest neighbours"></svg><span class="lg-yl"></span><span class="lg-xl"></span></div>
 <div class="lr-below"><div class="lr-lg lg-lg"></div><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div></div></div>
@@ -4228,7 +4232,8 @@ function zoom(f){const cx=(V.x0+V.x1)/2,hx=(V.x1-V.x0)/2*f,cy=(V.y0+V.y1)/2,hy=(
 function fitView(){const P=vp();if(!P.length){V={x0:0,x1:10,y0:0,y1:10};return}const rg=a=>{const lo=Math.min(...a),hi=Math.max(...a),d=hi-lo;return d>0?[lo-.08*d,hi+.08*d]:[lo-1,hi+1]},a=rg(P.map(p=>p.x)),b=rg(P.map(p=>p.y));V={x0:a[0],x1:a[1],y0:b[0],y1:b[1]}}
 /* ---- k nearest neighbours ---- */
 function scales(P){if(!scl||P.length<2)return[1,1,false,false];const f=a=>{const m=a.reduce((s,v)=>s+v,0)/a.length,v=a.reduce((s,t)=>s+(t-m)**2,0)/(a.length-1);return Math.sqrt(v)},s1=f(P.map(p=>p.x)),s2=f(P.map(p=>p.y));return[s1>0?s1:1,s2>0?s2:1,!(s1>0),!(s2>0)]}
-function distOf(a,b,S){const dx=Math.abs(a.x-b.x)/S[0],dy=Math.abs(a.y-b.y)/S[1];return met==="e"?Math.sqrt(dx*dx+dy*dy):dx+dy}
+function distOf(a,b,S){const dx=Math.abs(a.x-b.x)/S[0],dy=Math.abs(a.y-b.y)/S[1];return pw===1?dx+dy:pw===2?Math.sqrt(dx*dx+dy*dy):pw===Infinity?Math.max(dx,dy):Math.pow(Math.pow(dx,pw)+Math.pow(dy,pw),1/pw)}
+const pTx=()=>pw===Infinity?"$p=\\infty$":"$p="+pw+"$";
 /* neighbours of (x,y) among P (excluding index ex of P): the k smallest distances, ties broken by the order of the observations */
 function nbrs(P,x,y,S,kq,ex){const a=[];const o={x:x,y:y};P.forEach((p,i)=>{if(i!==ex)a.push({i,d:distOf(o,p,S)})});a.sort((u,v)=>u.d-v.d||u.i-v.i);return a.slice(0,Math.min(kq,a.length))}
 /* class probabilities and the predicted category (ties: the category holding the nearest of the tied neighbours) */
@@ -4236,7 +4241,7 @@ function vote(P,nb){const w=nb.map(t=>1),z=nb.some(t=>t.d===0);if(wt==="i")nb.fo
 const kEff=n=>Math.max(1,Math.min(kk,n));
 /* regions: predicted category at the centre of every cell of a GN x GN grid */
 let rgKey="",rgVal=null;
-function regions(P,S){const key=JSON.stringify([P.map(p=>[p.x,p.y,p.c]),kEff(P.length),met,wt,S,K,V]);if(key===rgKey)return rgVal;const g=new Array(GN*GN);const kq=kEff(P.length);for(let r=0;r<GN;r++)for(let c=0;c<GN;c++){const x=V.x0+(c+.5)/GN*(V.x1-V.x0),y=V.y1-(r+.5)/GN*(V.y1-V.y0);g[r*GN+c]=vote(P,nbrs(P,x,y,S,kq,-1)).win}rgKey=key;rgVal=g;return g}
+function regions(P,S){const key=JSON.stringify([P.map(p=>[p.x,p.y,p.c]),kEff(P.length),String(pw),wt,S,K,V]);if(key===rgKey)return rgVal;const g=new Array(GN*GN);const kq=kEff(P.length);for(let r=0;r<GN;r++)for(let c=0;c<GN;c++){const x=V.x0+(c+.5)/GN*(V.x1-V.x0),y=V.y1-(r+.5)/GN*(V.y1-V.y0);g[r*GN+c]=vote(P,nbrs(P,x,y,S,kq,-1)).win}rgKey=key;rgVal=g;return g}
 /* leave-one-out classification error for k = 1..n-1 with the current distance, votes and scaling */
 function loo(P,S){const n=P.length,out=[];if(n<2)return out;const D=P.map((p,i)=>{const a=[];P.forEach((u,j)=>{if(j!==i)a.push({i:j,d:distOf(p,u,S)})});a.sort((u,v)=>u.d-v.d||u.i-v.i);return a});const km=Math.min(n-1,15);for(let k=1;k<=km;k++){let e=0;for(let i=0;i<n;i++){if(vote(P,D[i].slice(0,k)).win!==P[i].c)e++}out.push({k,e,n})}return out}
 /* ---- messages ---- */
@@ -4270,10 +4275,12 @@ const fx=v=>{if(!Number.isFinite(v))return"–";return(Math.abs(v)>=1e5?v.toExpo
 function panel(){const P=vp(),n=P.length;let h;
 if(!n){rightEl.innerHTML='<div class="lr-res">Add data points to classify a query point by its nearest neighbours. Every category may have any number of data points, including none.</div>';return}
 if(!Q){rightEl.innerHTML='<div class="lr-res">Place the query point on the plot, to be classified from its nearest neighbours.</div>';return}
-const S=scales(P),kq=kEff(P.length),nb=nbrs(P,Q.x,Q.y,S,kq,-1),vt=vote(P,nb),eu=met==="e",wi=wt==="i";
+const S=scales(P),kq=kEff(P.length),nb=nbrs(P,Q.x,Q.y,S,kq,-1),vt=vote(P,nb),wi=wt==="i";
 const sc1=scl&&P.length>=2,s1=S[0],s2=S[1],qv='$\\mathbf{x}_0=\\left(x_0^{(1)},x_0^{(2)}\\right)=('+M(Q.x)+',\\,'+M(Q.y)+')$';
-const dd=eu?(sc1?'d_i=\\sqrt{\\left(\\frac{x_0^{(1)}-x_i^{(1)}}{s_1}\\right)^2+\\left(\\frac{x_0^{(2)}-x_i^{(2)}}{s_2}\\right)^2}':'d_i=\\sqrt{\\left(x_0^{(1)}-x_i^{(1)}\\right)^2+\\left(x_0^{(2)}-x_i^{(2)}\\right)^2}'):(sc1?'d_i=\\frac{\\left|x_0^{(1)}-x_i^{(1)}\\right|}{s_1}+\\frac{\\left|x_0^{(2)}-x_i^{(2)}\\right|}{s_2}':'d_i=\\left|x_0^{(1)}-x_i^{(1)}\\right|+\\left|x_0^{(2)}-x_i^{(2)}\\right|');
-h='For the given ($n='+n+'$) data points'+dsc()+' and the query point '+qv+', the '+(eu?'Euclidean':'Manhattan')+' distance from the query point to observation $i$ is$$'+dd+(sc1?',':'.')+'$$';
+const A1=sc1?'\\frac{\\left|x_0^{(1)}-x_i^{(1)}\\right|}{s_1}':'\\left|x_0^{(1)}-x_i^{(1)}\\right|',A2=sc1?'\\frac{\\left|x_0^{(2)}-x_i^{(2)}\\right|}{s_2}':'\\left|x_0^{(2)}-x_i^{(2)}\\right|';
+const dd=pw===1?'d_i='+A1+'+'+A2:pw===2?'d_i=\\sqrt{\\left('+A1+'\\right)^2+\\left('+A2+'\\right)^2}':pw===Infinity?'d_i=\\max\\left\\{'+A1+',\\,'+A2+'\\right\\}':'d_i=\\left(\\left('+A1+'\\right)^{p}+\\left('+A2+'\\right)^{p}\\right)^{1/p}';
+const dn=pw===1?'Manhattan ($p=1$)':pw===2?'Euclidean ($p=2$)':pw===Infinity?'Chebyshev ($p=\\infty$)':'Minkowski with $p='+pw+'$';
+h='For the given ($n='+n+'$) data points'+dsc()+' and the query point '+qv+', the '+dn+' distance from the query point to observation $i$ is$$'+dd+(sc1?',':'.')+'$$';
 if(sc1)h+='where $s_1='+fx(S[0])+'$ and $s_2='+fx(S[1])+'$ are the sample standard deviations of the two regressors'+(S[2]||S[3]?' (a regressor whose values are all equal is left unscaled, with $s=1$)':'')+'. ';
 h+='The $k='+kq+'$ observations with the smallest distances form the neighbour set $\\mathcal{N}_k(\\mathbf{x}_0)$ (equal distances are ordered by observation number):';
 const xh='<th>$x_i^{(1)}$</th><th>$x_i^{(2)}$</th>';
@@ -4293,7 +4300,7 @@ h+='<button type="button" data-m="q" class="'+(mode==="q"?"on":"")+'">'+qicon+' 
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
 const n=vp().length,ke=kEff(n);rng.max=Math.max(1,n);rng.value=ke;rng.disabled=!n;root.querySelectorAll("[data-kd]").forEach(b=>b.disabled=!n);
 const kt="$k="+ke+"$";if(kv.dataset.t!==kt){kv.dataset.t=kt;kv.textContent=kt;tex(kv)}
-root.querySelectorAll('[data-g="met"] button').forEach(b=>b.classList.toggle("on",b.dataset.v===met));root.querySelectorAll('[data-g="wt"] button').forEach(b=>b.classList.toggle("on",b.dataset.v===wt));root.querySelectorAll('[data-g="scl"] button').forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===scl));root.querySelectorAll('[data-g="reg"] button').forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===reg));
+{const pr=q('.kn-ps input'),inf=pw===Infinity;pr.disabled=inf;if(!inf)pr.value=pw;root.querySelectorAll("[data-pd]").forEach(b=>b.disabled=inf);q(".kn-inf").classList.toggle("on",inf);const pt=pTx(),pe=q(".kn-pv");if(pe.dataset.t!==pt){pe.dataset.t=pt;pe.textContent=pt;tex(pe)}}root.querySelectorAll('[data-g="wt"] button').forEach(b=>b.classList.toggle("on",b.dataset.v===wt));root.querySelectorAll('[data-g="scl"] button').forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===scl));root.querySelectorAll('[data-g="reg"] button').forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===reg));
 let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+(m=>m?m+" data point"+(m>1?"s":""):"no data points")(pts.filter(p=>p.c===c).length)+')</span>';l+='<span>'+qicon+'Query point</span><span><i class="kn-lr"></i>Nearest neighbours</span>';lgEl.innerHTML=l;lgEl.style.display=pts.length?"":"none";
 const XT=xT(),X2=x2T(),YT=yT(),hkey=K+"|"+NM.slice(0,K).join("|")+"|"+XT+"|"+X2+"|"+YT+"|"+iT();
 if(hkey!==thKey){thKey=hkey;{const ab=q('[data-a="add"]');if(ab)ab.textContent="+ Add "+(NM===LBn&&L.il?L.il.replace(/ no\.$/,"").replace(/^./,c=>c.toLowerCase()):"observation")}thead.innerHTML='<tr><th>$i$ ('+iT()+')</th><th>$x_i^{(1)}$ ('+hl(NM===LBn&&L.xl?cv(L.xl):"Regressor-1")+')</th><th>$x_i^{(2)}$ ('+hl(NM===LBn&&L.x2?cv(L.x2):"Regressor-2")+')</th><th>'+YT+'</th><th>Leave-one-out prediction</th><th></th></tr>';thDirty=true}
@@ -4334,17 +4341,20 @@ barEl.addEventListener("change",e=>{const s=e.target.closest("select");if(!s)ret
 function exC(){exM=!!exN&&exK()===exS;const e=barEl.querySelector("select.bc-ex");if(e){const i=exM?[...e.options].findIndex(o=>o.text===exN):0;e.selectedIndex=i<0?0:i}}
 q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,y:null,c:Math.min(brush,K-1)});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
 root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===K)return;K=k;pts=[];Q=null;NM=DN.slice();brush=0;mode="add";V={x0:0,x1:10,y0:0,y1:10};all(true);setMsg(curMsg())});
+q(".kn-ps input").addEventListener("input",e=>{pw=+e.target.value;all(false)});
+root.querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{if(pw===Infinity)return;pw=Math.max(1,Math.min(10,pw+ +b.dataset.pd*.5));all(false)});
+q(".kn-inf").onclick=()=>{pw=pw===Infinity?2:Infinity;all(false)};
 rng.addEventListener("input",()=>{kk=+rng.value;all(false)});
 root.querySelectorAll("[data-kd]").forEach(b=>b.onclick=()=>{const n=vp().length;kk=Math.max(1,Math.min(n,kEff(n)+ +b.dataset.kd));all(false)});
-root.querySelectorAll("[data-g] button").forEach(b=>b.onclick=()=>{const g=b.parentElement.dataset.g,v=b.dataset.v;if(g==="met")met=v;else if(g==="wt")wt=v;else if(g==="scl")scl=v==="1";else reg=v==="1";all(false)});
+root.querySelectorAll("[data-g] button").forEach(b=>b.onclick=()=>{const g=b.parentElement.dataset.g,v=b.dataset.v;if(g==="wt")wt=v;else if(g==="scl")scl=v==="1";else reg=v==="1";all(false)});
 body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm);rest();return}}t.classList.remove("bad");pts[+t.dataset.i][t.dataset.a]=v;defQ();grow();plot();panel();sync();ctl();clearTimeout(ftm);rest()});
 body.addEventListener("change",e=>{const t=e.target;if(t.tagName!=="SELECT")return;pts[+t.dataset.i].c=+t.value;ctl();plot();panel();sync()});
 body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;pts.splice(+b.dataset.i,1);defQ();all(true)});
 root.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z==="out")zoom(2);else if(z==="in")zoom(.5);else fitView();all(false)});
 tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 const setPd=()=>{const w=svg.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(svg)}catch(_){}
-setMsg(curMsg());all(true);tex(xlab);tex(ylab);tex(kv);
-window.__kn={get st(){return{K,kk,met,wt,scl,n:vp().length,Q}},nbrs:(x,y)=>{const P=vp();return nbrs(P,x,y,scales(P),kEff(P.length),-1)},vote:(x,y)=>{const P=vp();return vote(P,nbrs(P,x,y,scales(P),kEff(P.length),-1))},loo:()=>{const P=vp();return loo(P,scales(P))},setQ:(x,y)=>{Q={x,y};all(false)}};
+setMsg(curMsg());all(true);tex(xlab);tex(ylab);tex(kv);tex(q(".kn-pv"));tex(q(".kn-ob"));
+window.__kn={get st(){return{K,kk,pw,wt,scl,n:vp().length,Q}},nbrs:(x,y)=>{const P=vp();return nbrs(P,x,y,scales(P),kEff(P.length),-1)},vote:(x,y)=>{const P=vp();return vote(P,nbrs(P,x,y,scales(P),kEff(P.length),-1))},loo:()=>{const P=vp();return loo(P,scales(P))},setQ:(x,y)=>{Q={x,y};all(false)}};
 })()}catch(e){console.error("[kndemo]",e)}
 </script>
 <script data-goatcounter="https://vijayakumar-muni.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
