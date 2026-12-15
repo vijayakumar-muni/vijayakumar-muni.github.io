@@ -768,7 +768,7 @@ html body #lgdemo .lg-pw .lg-yl{left:auto;right:calc((520 - 12) / 520 * 100%);to
 #lfdemo .lf-cr:first-child{border-top:0}
 #lfdemo .lf-cl>div{display:flex;gap:.4rem;align-items:flex-start;margin-top:.15rem}
 #lfdemo .lf-cl>div>span{flex:none}
-#lfdemo .lf-rt{text-align:left}
+#lfdemo .lf-rt{text-align:left}@media(min-width:641px){#lfdemo .lf-cr.lf-mv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 #lfdemo .lf-bw{position:relative;align-self:stretch;margin:.1rem 0}
 #lfdemo .lf-bwl{transform:scaleX(-1)}
 #lfdemo .lf-bw svg{position:absolute;left:0;top:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6}
@@ -2725,7 +2725,7 @@ else if(I.m=="vel")d="$"+X+"(t)="+X+"(0)+"+bx("v")+"t,\\ "+bx("v")+"="+vec(I.w)+
 else if(I.m=="acc")d="$"+X+"(t)="+X+"(0)+\\tfrac12"+bx("a")+"t^2,\\ "+bx("a")+"="+vec(I.w)+"$";
 else d=I.n==1?"$x_{"+LM(I.l)+"}(t)=x_{"+LM(I.l)+"}(0)\\cos("+s+"t)$":"$"+X+"(t)$ rotates in the plane of its first two coordinates with the angular frequency $"+s+"$ (a third coordinate is multiplied by $\\cos("+s+"t)$)";
 Promise.resolve().then(rdUpd);
-return'<div class="lf-cr"><div class="lf-cl"><b>Motion of the leader: '+MOT[I.m][0]+'</b>'+ck(I.p4,"Property 4: The velocity of the leader tends to zero")+ck(I.p5,"Property 5: The state of the leader converges")+'</div><div class="lf-rt">'+d+'</div></div>'};
+return'<div class="lf-cr lf-mv"><div class="lf-cl"><b>Motion of the leader: '+MOT[I.m][0]+'</b>'+ck(I.p4,"Property 4: The velocity of the leader tends to zero")+ck(I.p5,"Property 5: The state of the leader converges")+'</div><div class="lf-rt">'+d+'</div></div>'};
 function rdUpd(){const els=resEl.querySelectorAll(".lf-rd");if(!els.length||lead()<0)return;const P=pos(SIM.t),l=lead(),n=nn();els.forEach(e=>{const i=+e.dataset.i,cf=+e.dataset.c;let s=0;for(let k=0;k<n;k++){const d=P[i][k]-cf*P[l][k];s+=d*d}e.textContent=fv(Math.sqrt(s))})}
 let sig="";
 {const d0=drawSP;drawSP=function(){const r=d0.apply(this,arguments);if(lead()>=0&&SIM.hd<0){const sg2=[MO.m,MO.s,lead(),nn(),st(nodes[lead()]).join(",")].join("|");if(sg2!==sig){sig=sg2;if(resEl.querySelector(".lf-rs"))verdict()}}rdUpd();return r}}
