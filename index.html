@@ -1234,7 +1234,7 @@ const DW=4200,MV=2400,mvt=k=>k<EV.length-1&&EV[k].v!==EV[k+1].v?MV:0;
 const tS=[];let acc=0;EV.forEach((e,k)=>{tS.push(acc);acc+=DW+mvt(k)});const TOT=acc;
 const where=c=>{let k=0;while(k<EV.length-1&&c>=tS[k+1])k++;const o=c-tS[k];if(o<DW||!mvt(k))return{k,m:false,f:0};return{k,m:true,f:Math.min(1,(o-DW)/mvt(k))}};
 const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let cur=0,playing=!reduced,vis=false,hold=0,last=0,key="",started=false;
+let cur=0,playing=false,vis=false,hold=0,last=0,key="",started=false;
 root.innerHTML='<div class="mp-map" style="display:grid;place-items:center;color:#9fb3c8;font-size:.85rem">Loading map…</div>';
 function init(){const L=window.L;
 root.innerHTML=`<div class="mp-map"></div><div class="mp-ctl"><button type="button" class="mp-btn" data-a="p" aria-label="Previous stop">‹</button><button type="button" class="mp-btn" data-a="pl" aria-label="Pause">❚❚</button><button type="button" class="mp-btn" data-a="n" aria-label="Next stop">›</button><button type="button" class="mp-btn" data-a="r" aria-label="Restart journey" title="Restart from the beginning">↺</button><input class="mp-rng" type="range" min="0" max="${TOT}" step="20" value="0" aria-label="Position in the journey"><span class="mp-cnt"></span></div><div class="mp-c"></div>`;
@@ -3746,7 +3746,7 @@ root.innerHTML=TB+DEFS+String.raw`<div class="bc-p">
 <div class="bc-bar lr-md lg-rfb"><span class="lr-zl">Reference category:</span><span class="lg-rfs"></span></div>
 <div class="bc-bar lg-br"><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
 <div class="bc-hint lg-hb"></div>
-<div class="lr-main"><div class="lg-left"><svg class="bc-svg lr-s2 lg-s3d" viewBox="0 0 ${W} ${HP}" role="img" aria-label="Three-dimensional scatter plot with the fitted probability surface"></svg>
+<div class="lr-main"><div class="lg-left"><div class="bc-spw lg3w"><svg class="bc-svg lr-s2 lg-s3d" viewBox="0 0 ${W} ${HP}" role="img" aria-label="Three-dimensional scatter plot with the fitted probability surface"></svg><span class="lg3l" data-k="x1"></span><span class="lg3l" data-k="x2"></span><span class="lg3l" data-k="y"></span></div>
 <div class="lr-below"><div class="bc-bar lr-md"><span class="lr-zl">Probability of:</span><span class="lg-fb"></span></div><div class="lg-note">A dot at height 1 belongs to the category whose probability is shown; every other dot is at height 0.</div><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div><div class="lr-lg lg-lg"></div></div></div>
 <div class="lr-right"><div class="lr-ri"></div></div></div>
 <div class="lr-tw" hidden><table class="lr-tb lg-tb"><thead></thead><tbody></tbody></table></div>
@@ -3765,7 +3765,7 @@ function rest2(){const b=body.querySelector(".lr-in.bad");hintEl.style.color=b?"
 function flash2(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm2);ftm2=setTimeout(rest2,4000)}
 function note2(t){hintEl.textContent=t;hintEl.style.color="";clearTimeout(ftm2);ftm2=setTimeout(rest2,4000)}
 function setMsg2(t){msg2=t;clearTimeout(ftm2);rest2()}
-const tex=el=>{try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}};
+const LB={};if(!document.getElementById("lg3css")){const st=document.createElement("style");st.id="lg3css";st.textContent=".lg3w{container-type:inline-size}.lg3w .lg3l{position:absolute;pointer-events:none;color:var(--mute);font-size:.86rem;font-size:max(.58rem,calc(100cqw*13/520));line-height:1;white-space:nowrap;transform-origin:50% 50%}.lg3w .lg3l mjx-container{margin:0!important}";document.head.appendChild(st)}const placeLB=()=>{[].forEach.call(root.querySelectorAll(".lg3l"),e=>{const o=LB[e.dataset.k];if(!o){e.hidden=true;return}e.hidden=false;e.style.left=(o.x/W*100).toFixed(2)+"%";e.style.top=(o.y/HP*100).toFixed(2)+"%";e.style.transform="translate(-50%,-50%) rotate("+o.an.toFixed(1)+"deg)";if(e.dataset.t!==o.tx){e.dataset.t=o.tx;e.innerHTML=o.tx;tex(e)}})};const tex=el=>{try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}};
 /* ---- ranges of the two regressors ---- */
 const nice=(a,b)=>{const s=stepFor(Math.max(b-a,1e-9));return[Math.floor(a/s+1e-9)*s,Math.ceil(b/s-1e-9)*s]};
 const KEYS=["a","b"];
@@ -3805,10 +3805,10 @@ h+=ln3([-1,-1,Zf],[1,-1,Zf],"lr-ax")+ln3([Xf,-1,-1],[Xf,-1,1],"lr-ax")+ln3([vc.X
 for(const v of tx)h+=lab(String(v),proj(X(v),-1,Zf*1.1),"middle",0,11);
 for(const v of tz)if(Math.abs(Z(v)-Zf)>1e-9)h+=lab(String(v),proj(Xf*1.1,-1,Z(v)),"middle",0,11);
 for(const v of YT_)h+=lab(String(v),proj(vc.X,Y(v),vc.Z),"end",-6,3.5);
-{const C0=proj(0,0,0),lbl=(t,x,y,an)=>{const w=t.length*3.1,c=Math.abs(Math.cos(an*Math.PI/180)),n=Math.abs(Math.sin(an*Math.PI/180)),hx=c*w+n*8,hy=n*w+c*8;x=Math.max(hx+2,Math.min(W-hx-2,x));y=Math.max(hy+2,Math.min(HP-hy-2,y));return'<text class="lr-al" style="font-style:normal;font-size:12px" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+an.toFixed(1)+')" y="4" text-anchor="middle">'+esc(t)+'</text>'},
-ed=(A,B,t)=>{const a=proj(...A),b=proj(...B),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=b[0]-a[0],dy=b[1]-a[1],Ln=Math.hypot(dx,dy)||1;let nx=-dy/Ln,ny=dx/Ln;if(nx*(m[0]-C0[0])+ny*(m[1]-C0[1])<0){nx=-nx;ny=-ny}let an=Ln<12?0:Math.atan2(dy,dx)*180/Math.PI;if(an>90)an-=180;else if(an<-90)an+=180;return lbl(t,m[0]+nx*40,m[1]+ny*40,an)},
+{const C0=proj(0,0,0),lbl=(t,x,y,an,key,tx)=>{const w=t.length*3.1,c=Math.abs(Math.cos(an*Math.PI/180)),n=Math.abs(Math.sin(an*Math.PI/180)),hx=c*w+n*8,hy=n*w+c*8;x=Math.max(hx+2,Math.min(W-hx-2,x));y=Math.max(hy+2,Math.min(HP-hy-2,y));LB[key]={x,y,an,tx};return''},
+ed=(A,B,t,key,tx)=>{const a=proj(...A),b=proj(...B),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],dx=b[0]-a[0],dy=b[1]-a[1],Ln=Math.hypot(dx,dy)||1;let nx=-dy/Ln,ny=dx/Ln;if(nx*(m[0]-C0[0])+ny*(m[1]-C0[1])<0){nx=-nx;ny=-ny}let an=Ln<12?0:Math.atan2(dy,dx)*180/Math.PI;if(an>90)an-=180;else if(an<-90)an+=180;return lbl(t,m[0]+nx*40,m[1]+ny*40,an,key,tx)},
 yv=proj(vc.X,0,vc.Z),twd=3*5.6+8;
-h+=ed([-1,-1,Zf],[1,-1,Zf],lb2()?cv2(L2.xl):"x(1)")+ed([Xf,-1,-1],[Xf,-1,1],lb2()?cv2(L2.x2):"x(2)")+lbl("P("+NM2[foc2]+")",yv[0]-6-twd-14,yv[1],-90)}
+const TT=t=>"\\text{"+String(t).replace(/[\\{}]/g,"").replace(/([%#&_^~$])/g,"\\$1")+"}";h+=ed([-1,-1,Zf],[1,-1,Zf],lb2()?cv2(L2.xl):"x(1)","x1",lb2()?"$"+TT(cv2(L2.xl))+"$":"$x^{(1)}$")+ed([Xf,-1,-1],[Xf,-1,1],lb2()?cv2(L2.x2):"x(2)","x2",lb2()?"$"+TT(cv2(L2.x2))+"$":"$x^{(2)}$")+lbl("P("+NM2[foc2]+")",yv[0]-6-twd-14,yv[1],-90,"y","$\\mathcal{P}("+TT(NM2[foc2])+")$")}
 const cam=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)];let front=[],back=[];
 const surfN=(xn,zn)=>Y(ev.pr([R.a[0]+(xn+1)/2*(R.a[1]-R.a[0]),R.b[0]+(zn+1)/2*(R.b[1]-R.b[0])])[foc2]);
 const side=p=>{if(!ev)return true;const P0=[X(p.a),Y(p.c===foc2?1:0),Z(p.b)];let prev=P0[1]-surfN(P0[0],P0[2]);for(let s=.03;s<4;s+=.03){const qq=[P0[0]+s*cam[0],P0[1]+s*cam[1],P0[2]+s*cam[2]];if(Math.abs(qq[0])>1.0001||Math.abs(qq[2])>1.0001||Math.abs(qq[1])>1.3)break;const sn=surfN(qq[0],qq[2]),gg=qq[1]-sn;if((gg>=0)!==(prev>=0)&&Math.abs(sn)<=1)return false;prev=gg}return true};
@@ -3822,7 +3822,7 @@ for(let i=0;i<NCc;i++)for(let j=0;j<NCc;j++){const u0=-1+2*i/NCc,u1=-1+2*(i+1)/N
 cells.sort((x,y)=>x[0]-y[0]);cells.forEach(t=>h+=t[1])}
 front.forEach(p=>h+=pdraw(p));
 if(!vp2().length)h+='<text class="bc-ph" x="'+W/2+'" y="'+HP/2+'">Add observations in the table below</text>';
-if(exM2)h+='<text class="ex-t" x="'+(W-14)+'" y="22" text-anchor="end">'+esc(exN2)+'</text>';
+if(exM2)h+='<text class="ex-t" x="'+(W-14)+'" y="22" text-anchor="end">'+esc(exN2)+'</text>';queueMicrotask(placeLB);
 sv.innerHTML=h}
 function lgFp(e){lgEl.querySelectorAll(".lg-fp").forEach(s=>s.style.display=e?"":"none")}
 /* ---- right-hand panel: the derivation ---- */
