@@ -936,8 +936,8 @@ body #kndemo .lg-it th{background:var(--card)}
 .kn-rg{opacity:.17;stroke:none;pointer-events:none}
 .kn-nl{stroke:#f08c00;stroke-width:1.1;stroke-dasharray:4 3;pointer-events:none}
 .kn-ring{fill:none;stroke:#f08c00;stroke-width:1.2;pointer-events:none}
-.kn-q{fill:url(#knGq);stroke:#8a6410;stroke-width:1;cursor:grab}
-.kn-qd{fill:url(#knGq);stroke:#8a6410;stroke-width:.8}
+.kn-q{fill:url(#knGq);stroke:#8a6410;stroke-width:.6;cursor:grab}
+.kn-qd{fill:url(#knGq);stroke:#8a6410;stroke-width:.6}
 .kn-lr{display:inline-block;width:1.1rem;height:0;border-top:1.5px dashed #f08c00;vertical-align:middle;margin-right:.25rem}
 .kn-ks{display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap}
 .kn-ks input[type=range]{width:11rem;max-width:42vw;accent-color:var(--gold);cursor:pointer}
@@ -951,6 +951,9 @@ body #kndemo .lg-it th{background:var(--card)}
 .kn-inf{min-width:2rem}
 .kn-inf.on{background:var(--ink);color:var(--card)}
 .kn-qi{width:4.4rem;text-align:center;font:600 .9rem Inter,sans-serif}
+body #kndemo .lg-nrd .lg-itw{display:block;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+body #kndemo .lg-nrd .lg-itw .lg-it thead th{background:var(--chip)}
+@supports (color:color-mix(in srgb,red,blue)){body #kndemo .lg-nrd .lg-itw .lg-it thead th{background:color-mix(in srgb,var(--mute) 10%,var(--chip))}}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -995,7 +998,7 @@ window.addEventListener("pageshow",()=>window.scrollTo(0,0));
 <figure class="fig"><img src="assets/PhD_Award.jpg" alt="Receiving the PhD Degree" loading="lazy"><figcaption>IIST Convocation @VSSC, Thiruvananthapuram, 2019-07-05</figcaption></figure>
 <h3 class="sub">Timeline</h3><div id="tl"></div>
 </section>
-<section id="research"><h2>Research</h2><div class="tags" id="interests"></div></section><section id="tools"><h2>Interactive Tools</h2><div class="demo-grp">Multi-agent systems</div><h3 class="sub">Controllability and observability</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following (asymptotic) coordination</h3><div id="lfdemo"></div><div class="demo-grp">Networks</div><h3 class="sub">Shortest communication-path in an unsigned network (Dijkstra’s algorithm)</h3><div id="djdemo"></div><div class="demo-grp">Data</div><h3 class="sub">Linear regression</h3><div id="lrdemo"></div><h3 class="sub">Logistic regression</h3><div id="lgdemo"></div><h3 class="sub">$k$-nearest neighbours</h3><div id="kndemo"></div></section>
+<section id="research"><h2>Research</h2><div class="tags" id="interests"></div></section><section id="tools"><h2>Interactive Tools</h2><div class="demo-grp">Multi-agent systems</div><h3 class="sub">Controllability and observability</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following (asymptotic) coordination</h3><div id="lfdemo"></div><div class="demo-grp">Networks</div><h3 class="sub">Shortest communication-path in an unsigned network (Dijkstra’s algorithm)</h3><div id="djdemo"></div><div class="demo-grp">Data</div><h3 class="sub">Linear regression</h3><div id="lrdemo"></div><h3 class="sub">Logistic regression</h3><div id="lgdemo"></div><h3 class="sub"><span>$k$-nearest neighbours</span></h3><div id="kndemo"></div></section>
 <section id="publications"><h2>Publications</h2><input class="srch" type="search" placeholder="Search publications…" aria-label="Search publications"><div class="bar" id="pubbar"></div><h3 class="sub" id="hpubs">Journal Articles</h3><div id="pubs"></div><h3 class="sub" id="hres">Scholarly and Educational Resources</h3><div id="res"></div></section>
 <section id="talks-and-media"><h2>Talks and Media</h2><h3 class="sub">Map</h3><div id="tmap"></div><input class="srch" type="search" placeholder="Search talks and media…" aria-label="Search talks and media"><div class="bar" id="tbar"></div><h3 class="sub" id="hinv">Invited Talks</h3><div id="talklist"></div><h3 class="sub" id="hconf">Conference Presentations</h3><div id="confs"></div><h3 class="sub" id="hmed">Media</h3><div id="media"></div></section>
 <section id="education-and-positions"><h2>Education and Positions</h2><h3 class="sub">Education</h3><div id="edu"></div><h3 class="sub">Positions</h3><div id="pos"></div></section>
@@ -4189,7 +4192,7 @@ const BM=c=>"Click on the plot to add a "+(NM[c]!=="Category-"+(c+1)?'<span clas
 const QM="Click on the plot to place the query point. Drag the query point on the plot to move it.";
 const SHP="M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0";
 const icon=c=>'<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"><path class="kn-s'+c+'" d="'+SHP+'"/></svg>';
-const qicon='<svg class="lg-ic" viewBox="-4.6 -4.6 9.2 9.2" aria-hidden="true"><path class="kn-qd" d="M0 -3.8L3.8 0L0 3.8L-3.8 0Z"/></svg>';
+const qicon='<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"><path class="kn-qd" d="'+SHP+'"/></svg>';
 const GR=(id,cx,cy,a,b,c)=>'<radialGradient id="'+id+'" cx=".5" cy=".5" r=".5" fx="'+cx+'" fy="'+cy+'"><stop offset="0" stop-color="'+a+'"/><stop offset=".45" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
 const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("knG0",".34",".32","#e9fdff","#22d3ee","#0e7490")+GR("knG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("knG2",".34",".32","#ffe8fa","#e61eb8","#78095f")+GR("knG3",".34",".32","#f6ffd9","#84cc16","#3f6212")+GR("knGq",".34",".32","#fffbe8","#f2b92c","#a8780f")+'</defs></svg>';
 root.innerHTML=DEFS+String.raw`<div class="bc-p">
@@ -4264,7 +4267,7 @@ h+='<g clip-path="url(#knClipP)">';
 if(Q)nb.forEach(t=>{const p=P[t.i];h+='<line class="kn-nl" x1="'+X(Q.x)+'" y1="'+Y(Q.y)+'" x2="'+X(p.x)+'" y2="'+Y(p.y)+'"/>'});
 P.forEach((p,i)=>{if(ns.has(i))h+='<circle class="kn-ring" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="7.6"/>'});
 P.forEach(p=>{h+='<path class="lg-pt kn-s'+p.c+'" transform="translate('+X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)+')" d="'+SHP+'"/>'});
-if(Q)h+='<path class="kn-q" transform="translate('+X(Q.x).toFixed(1)+' '+Y(Q.y).toFixed(1)+')" d="M0 -8.5L8.5 0L0 8.5L-8.5 0Z"/>';
+if(Q)h+='<path class="kn-q" transform="translate('+X(Q.x).toFixed(1)+' '+Y(Q.y).toFixed(1)+')" d="M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0"/>';
 h+='</g>';
 if(!pts.length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to add data points</text>';
 if(exM)h+='<text class="ex-t" x="'+(W-MR)+'" y="'+(MT-7)+'" text-anchor="end">'+exN.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>';
@@ -4277,22 +4280,20 @@ if(!Q){rightEl.innerHTML='<div class="lr-res">Place the query point on the plot,
 const S=scales(P),kq=kEff(P.length),nb=nbrs(P,Q.x,Q.y,S,kq,-1),vt=vote(P,nb),wi=wt!=="e";
 const sc1=sc!=="n"&&P.length>=2,sy=sc==="m"?"r":"s",s1=S[0],s2=S[1],qv='$$\\boldsymbol{x}_0=\\begin{bmatrix}x_0^{(1)}\\\\x_0^{(2)}\\end{bmatrix}=\\begin{bmatrix}'+M(Q.x)+'\\\\'+M(Q.y)+'\\end{bmatrix},$$';
 const A1=sc1?'\\frac{\\left|x_0^{(1)}-x_i^{(1)}\\right|}{'+sy+'_1}':'\\left|x_0^{(1)}-x_i^{(1)}\\right|',A2=sc1?'\\frac{\\left|x_0^{(2)}-x_i^{(2)}\\right|}{'+sy+'_2}':'\\left|x_0^{(2)}-x_i^{(2)}\\right|';
-const dd=pw===1?'d_i='+A1+'+'+A2:pw===2?'d_i=\\sqrt{\\left('+A1+'\\right)^2+\\left('+A2+'\\right)^2}':pw===Infinity?'d_i=\\max\\left\\{'+A1+',\\,'+A2+'\\right\\}':'d_i=\\left(\\left('+A1+'\\right)^{q}+\\left('+A2+'\\right)^{q}\\right)^{1/q}';
-const dn=pw===1?'Manhattan ($q=1$)':pw===2?'Euclidean ($q=2$)':pw===Infinity?'Chebyshev ($q=\\infty$)':'Minkowski with $q='+String(+pw.toFixed(6))+'$';
-const nm=pw===1||pw===2||pw===Infinity;const wtx=wt==="i"?'$w_i=1/d_i$':'$w_i=1/d_i^{2}$';
-h='For the given ($n='+n+'$) data points'+dsc()+' and the query point'+qv+'the category of the query point is predicted in four steps.';
-h+='<p class="lr-p"><b>Step 1: distances.</b> Write$$\\boldsymbol{x}_i=\\begin{bmatrix}x_i^{(1)}\\\\x_i^{(2)}\\end{bmatrix}$$for the regressor values of observation $i$. The '+dn+' distance from the query point $\\boldsymbol{x}_0$ to observation $i$ is$$'+dd+(sc1?',':'.')+'$$';
-if(!nm)h+='where $q='+String(+pw.toFixed(6))+'$ is the distance power chosen above ($q=1$ is the Manhattan distance, $q=2$ the Euclidean distance). ';
-if(sc1)h+='Here $'+sy+'_1='+fx(S[0])+'$ and $'+sy+'_2='+fx(S[1])+'$ are the '+(sc==="m"?'ranges (largest minus smallest value)':'sample standard deviations')+' of the two regressors in the $n='+n+'$ data points'+(sc==="m"?', so each regressor is rescaled to the interval $[0,1]$':', so each regressor is rescaled to mean $0$ and standard deviation $1$')+(S[2]||S[3]?' (a regressor whose values are all equal is left unscaled, with $'+sy+'=1$)':'')+'. ';
-h+='</p><p class="lr-p"><b>Step 2: neighbours.</b> The $k='+kq+'$ observations with the smallest distances are the neighbours of the query point (equal distances are ordered by observation number):</p>';
+const wtx=wt==="i"?'$w_i=1/d_i$':'$w_i=1/d_i^{2}$',qs=String(+pw.toFixed(6));
+const dg=pw===Infinity?'d_i=\\max\\left\\{'+A1+',\\,'+A2+'\\right\\}':'d_i=\\left(\\left('+A1+'\\right)^{q}+\\left('+A2+'\\right)^{q}\\right)^{1/q}';
+h='For the given ($n='+n+'$) data points'+dsc()+' and the query point'+qv+'the category of the query point is predicted in three steps.';
+h+='<p class="lr-p"><b>Step 1: Distances and neighbours.</b> The distance from the query point to observation $i$ is$$'+dg+','+'$$';
+h+=(pw===Infinity?'where $q=\\infty$ is the distance power chosen above (the limit of the formula as $q$ grows). ':'where $q='+qs+'$ is the distance power chosen above'+(sc1?', ':'. '));
+if(sc1)h+=(pw===Infinity?'Here ':'')+'$'+sy+'_1='+fx(S[0])+'$ and $'+sy+'_2='+fx(S[1])+'$ are the '+(sc==="m"?'ranges (largest minus smallest value)':'sample standard deviations')+' of the two regressors in the $n='+n+'$ data points'+(sc==="m"?', so each regressor is rescaled to the interval $[0,1]$':', so each regressor is rescaled to mean $0$ and standard deviation $1$')+(S[2]||S[3]?' (a regressor whose values are all equal is left unscaled, with $'+sy+'=1$)':'')+'. ';
+h+='The $k='+kq+'$ observations with the smallest distances are the neighbours of the query point (equal distances are ordered by observation number):</p>';
 h+='<div class="lg-itw"><table class="lg-it lg-ot"><thead><tr><th>Rank</th><th>$i$</th><th>$x_i^{(1)}$</th><th>$x_i^{(2)}$</th><th>$d_i$</th><th>'+hl(yT())+'</th>'+(wi?'<th>$w_i$</th>':'')+'</tr></thead><tbody>';
 nb.forEach((t,j)=>{const p=P[t.i];h+='<tr><td>$'+(j+1)+'$</td><td>$'+(pts.indexOf(p)+1)+'$</td><td>$'+M(p.x)+'$</td><td>$'+M(p.y)+'$</td><td>$'+fx(t.d).replace("−","{-}")+'$</td><td style="white-space:nowrap">'+NM[p.c]+'</td>'+(wi?'<td>$'+fx(vt.w[j]).replace("−","{-}")+'$</td>':'')+'</tr>'});
 h+='</tbody></table></div>';
 const pc=c=>'\\hat{\\mathcal{P}}('+NT(c)+'\\mid\\boldsymbol{x}_0)';
-if(!wi)h+='<p class="lr-p"><b>Step 3: votes.</b> Each neighbour votes for its own category. Let $m_c$ be the number of the $k$ neighbours in category $c$. The estimated probability of category $c$ is its share of the votes,$$\\hat{\\mathcal{P}}(c\\mid\\boldsymbol{x}_0)=\\frac{m_c}{k},$$which gives$$\\begin{aligned}'+[...Array(K).keys()].map(c=>pc(c)+'&=\\frac{'+vt.s[c]+'}{'+kq+'}='+r4(vt.p[c])).join('\\\\')+'.\\end{aligned}$$</p>';
-else h+='<p class="lr-p"><b>Step 3: votes.</b> Closer neighbours get a larger vote: neighbour $i$ has the weight '+wtx+(nb.some(t=>t.d===0)?' (an observation at distance $0$ gets $w_i=1$ and the others $w_i=0$)':'')+'. Let $W_c$ be the sum of the weights of the neighbours in category $c$, and $W$ the sum of all $k$ weights. The estimated probability of category $c$ is its share of the total weight,$$\\hat{\\mathcal{P}}(c\\mid\\boldsymbol{x}_0)=\\frac{W_c}{W},$$which gives$$\\begin{aligned}'+[...Array(K).keys()].map(c=>pc(c)+'&=\\frac{'+r4(vt.s[c])+'}{'+r4(vt.tot)+'}='+r4(vt.p[c])).join('\\\\')+'.\\end{aligned}$$</p>';
-h+='<p class="lr-p"><b>Step 4: prediction.</b> The predicted category is the one with the largest estimated probability.</p>';
-h+='<div class="lr-res"><b>Predicted category: '+NM[vt.win]+'</b>'+(vt.tied?' (the categories '+vt.p.map((v,c)=>vt.tied&&Math.abs(v-Math.max(...vt.p))<1e-12?NM[c]:"").filter(Boolean).join(" and ")+' tie; the one holding the nearest of the tied neighbours is taken)':'')+'</div>';
+if(!wi)h+='<p class="lr-p"><b>Step 2: Votes.</b> Each neighbour votes for its own category. Let $m_c$ be the number of the $k$ neighbours in category $c$. The estimated probability of category $c$ is its share of the votes,$$\\hat{\\mathcal{P}}(c\\mid\\boldsymbol{x}_0)=\\frac{m_c}{k},$$which gives$$\\begin{aligned}'+[...Array(K).keys()].map(c=>pc(c)+'&=\\frac{'+vt.s[c]+'}{'+kq+'}='+r4(vt.p[c])).join('\\\\')+'.\\end{aligned}$$</p>';
+else h+='<p class="lr-p"><b>Step 2: Votes.</b> Closer neighbours get a larger vote: neighbour $i$ has the weight '+wtx+(nb.some(t=>t.d===0)?' (an observation at distance $0$ gets $w_i=1$ and the others $w_i=0$)':'')+'. Let $W_c$ be the sum of the weights of the neighbours in category $c$, and $W$ the sum of all $k$ weights. The estimated probability of category $c$ is its share of the total weight,$$\\hat{\\mathcal{P}}(c\\mid\\boldsymbol{x}_0)=\\frac{W_c}{W},$$which gives$$\\begin{aligned}'+[...Array(K).keys()].map(c=>pc(c)+'&=\\frac{'+r4(vt.s[c])+'}{'+r4(vt.tot)+'}='+r4(vt.p[c])).join('\\\\')+'.\\end{aligned}$$</p>';
+h+='<div class="lr-res"><b>Step 3: Predicted category (largest estimated probability): '+NM[vt.win]+'</b>'+(vt.tied?' (the categories '+vt.p.map((v,c)=>vt.tied&&Math.abs(v-Math.max(...vt.p))<1e-12?NM[c]:"").filter(Boolean).join(" and ")+' tie; the one holding the nearest of the tied neighbours is taken)':'')+'</div>';
 const lo=loo(P,kq);
 if(lo.length){const best=Math.min(...lo.map(t=>t.e));h+='<details class="lg-nrd"'+(window.knLO?' open':'')+' ontoggle="window.knLO=this.open"><summary>Show the leave-one-out error for each $k$</summary><p class="lr-p">To judge a value of $k$, each data point is hidden in turn and predicted from its $k$ nearest neighbours among the other $n-1$ data points, with the distance, votes and scaling chosen above'+(sc1?' (the scaling constants are recomputed from those $n-1$ observations in every case, so that the left-out observation does not influence them)':'')+'. The error is the share of wrongly predicted data points:$$\\text{error}(k)=\\frac{\\text{number of wrongly predicted data points}}{n}.$$The smallest error is marked with a star.</p><div class="lg-itw"><table class="lg-it"><thead><tr><th>$k$</th><th>Misclassified</th><th>Error</th></tr></thead><tbody>'+lo.map(t=>'<tr'+(t.k===kq?' class="kn-cur"':'')+'><td>$'+t.k+'$</td><td>$'+t.e+'$ of $'+t.n+'$</td><td>$'+r4(t.e/t.n)+'$'+(t.e===best?' &#9733;':'')+'</td></tr>').join('')+'</tbody></table></div>'+(n-1>15?'<p class="lr-p">Only $k\\le15$ is shown.</p>':'')+'<p class="lr-p">For the current $k='+lo.kc+'$, the leave-one-out predictions give the following confusion matrix (rows: observed category; columns: predicted category), with accuracy $'+(lo.cm.reduce((a,r,c)=>a+r[c],0))+'/'+n+'='+r4(lo.cm.reduce((a,r,c)=>a+r[c],0)/n)+'$.</p><div class="lg-itw"><table class="lg-it"><thead><tr><th style="white-space:nowrap">Observed \\ predicted</th>'+NM.slice(0,K).map(m=>'<th style="white-space:nowrap">'+m+'</th>').join('')+'</tr></thead><tbody>'+lo.cm.map((r,c)=>'<tr><td style="white-space:nowrap">'+NM[c]+'</td>'+r.map(v=>'<td>$'+v+'$</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>'}
 rightEl.innerHTML=h;tex(rightEl)}
