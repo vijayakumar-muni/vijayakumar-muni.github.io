@@ -141,7 +141,7 @@ body.dopen #snd{display:none}
 .mp-tip{background:#14284b;color:#fff;border:0;font:600 .72rem Inter,sans-serif;padding:.2rem .5rem;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .mp-tip::before{border-top-color:#14284b!important}
 @media(max-width:600px){.mp-map{height:300px}}
-#demo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;margin:.4rem 0 1rem}
+#demo{--tr:#7c3aed;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;margin:.4rem 0 1rem
 .dm-p{font-size:.82rem;color:var(--mute);margin-bottom:.6rem}
 .dm-bar{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin-bottom:.4rem}
 .dm-bar button,.dm-ch button{font:500 .8rem Inter,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:16px;padding:.25rem .75rem;cursor:pointer}
@@ -352,7 +352,7 @@ main p,main li,.meta,.dm-cap{text-align:justify;text-justify:inter-word;hyphens:
 .bc-n circle.b{stroke-width:1;cursor:pointer}
 .bc-n.src circle.b{stroke:var(--ink);stroke-width:4}
 .bc-n text{fill:#2a1c00;font:400 15px Inter,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(255,246,214,.75);stroke-width:2px}
-.bc-n.cb text{fill:#06203f;stroke:rgba(222,238,255,.75)}
+.bc-n.cb text{fill:#0f172a;stroke:rgba(241,245,249,.75)}#bcdemo,#lfdemo{--s1:#22d3ee;--s2:#3b82f6;--s3:#e61eb8;--s4:#84cc16;--s5:#0e7490;--s6:#1e3a8a;--s7:#78095f;--s8:#3f6212;--s9:#94a3b8;--s10:#475569}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #bcdemo,:root:not([data-theme=light]) #lfdemo{--s1:#22d3ee;--s2:#3b82f6;--s3:#e61eb8;--s4:#84cc16;--s5:#67e8f9;--s6:#93c5fd;--s7:#f0abfc;--s8:#bef264;--s9:#94a3b8;--s10:var(--ink)}:root:not([data-theme=light]) #demo{--tr:#a78bfa}}:root[data-theme=dark] #bcdemo,:root[data-theme=dark] #lfdemo{--s1:#22d3ee;--s2:#3b82f6;--s3:#e61eb8;--s4:#84cc16;--s5:#67e8f9;--s6:#93c5fd;--s7:#f0abfc;--s8:#bef264;--s9:#94a3b8;--s10:var(--ink)}:root[data-theme=dark] #demo{--tr:#a78bfa}
 .bc-l{font:400 12px Inter,sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
 .bc-right{border:1px dashed var(--line);border-radius:10px;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;color:var(--mute);font-size:.92rem}
 .bc-res{margin-top:12px;line-height:1.6}
@@ -1547,7 +1547,7 @@ let d="";for(let i=0;i<=n;i++){const p0=pts[Math.max(i-1,0)],p1=pts[Math.min(i+1
 d+=(i?"L":"M")+(pts[i][0]-ty/tl*o).toFixed(1)+" "+(pts[i][1]+tx/tl*o).toFixed(1)}return d}
 let raf=0;function sigTick(ts){raf=0;if(!io)return;const t=ts/1000;svg.querySelectorAll(".dm-sig").forEach(p=>p.setAttribute("d",waveD(p.dataset.w,t)));raf=requestAnimationFrame(sigTick)}
 function sigStart(){try{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return}catch(_){}if(!raf)raf=requestAnimationFrame(sigTick)}
-function ioLayer(){if(!io)return"";const out=io.out,col=out?"#8b5cf6":"#3b82f6",mk=out?"dmP":"dmB";
+function ioLayer(){if(!io)return"";const out=io.out,col=out?"var(--tr)":"var(--ink)",mk=out?"dmP":"dmB";
 const des=io.groups.map(g=>g.reduce((s,[a])=>s+nodes[a].x,0)/g.length),ord=des.map((_,k)=>k).sort((a,b)=>des[a]-des[b]),xs=[];let prev=-1e9;
 const sp=Math.min(68,(W-64)/Math.max(io.groups.length-1,1));ord.forEach(k=>{xs[k]=Math.max(des[k],prev+sp,32);prev=xs[k]});const over=Math.max(...xs)-(W-34);if(over>0)xs.forEach((_,k)=>xs[k]-=over);io.auto=xs.map(x=>[x,-30]);
 io.wv=[];let s="";io.groups.forEach((g,k)=>{const[sx,sy]=io.pos?io.pos[k]:io.auto[k];
@@ -1565,7 +1565,7 @@ const P=out?[n.x-ex*(R+1),n.y-ey*(R+1)]:[sx+fx*17,sy+fy*17],Q=out?[sx+fx*19,sy+f
 const d=c?`M${P[0]} ${P[1]}Q${cx} ${cy} ${Q[0]} ${Q[1]}`:`M${P[0]} ${P[1]}L${Q[0]} ${Q[1]}`;
 const gw=[P[0],P[1],c?cx:"",c?cy:"",Q[0],Q[1]].join();io.wv.push({P,C:c?[cx,cy]:[(P[0]+Q[0])/2,(P[1]+Q[1])/2],Q,w});s+=`<path class="dm-sig" data-w="${gw}" d="${waveD(gw,0)}" fill="none" stroke="${col}" stroke-width="1.1" marker-end="url(#${mk})"/>`})});
 return s}
-function gainLabels(){if(!io||!io.wv)return"";const col=io.out?"#8b5cf6":"#3b82f6",WV=io.wv,at=(o,u)=>{const v=1-u;return[v*v*o.P[0]+2*v*u*o.C[0]+u*u*o.Q[0],v*v*o.P[1]+2*v*u*o.C[1]+u*u*o.Q[1]]},
+function gainLabels(){if(!io||!io.wv)return"";const col=io.out?"var(--tr)":"var(--ink)",WV=io.wv,at=(o,u)=>{const v=1-u;return[v*v*o.P[0]+2*v*u*o.C[0]+u*u*o.Q[0],v*v*o.P[1]+2*v*u*o.C[1]+u*u*o.Q[1]]},
 smp=WV.map(o=>{const a=[];for(let i=0;i<=20;i++)a.push(at(o,i/20));return a}),placed=[];let s="";
 WV.forEach((o,k)=>{const txt=String(o.w).replace("-","\u2212"),hw=3.4*txt.length+3;let best=null,bs=-1e9;
 for(const u of[.5,.42,.58,.34,.66])for(const sd of[1,-1])for(const off of[11,15,19]){const[mx,my]=at(o,u),[ax,ay]=at(o,Math.min(u+.02,1)),[bx,by]=at(o,Math.max(u-.02,0)),tx=ax-bx,ty=ay-by,tl=Math.hypot(tx,ty)||1,x=mx-ty/tl*off*sd,y=my+tx/tl*off*sd;
@@ -1576,7 +1576,7 @@ placed.forEach(p=>{sc=Math.min(sc,Math.hypot(p[0]-x,p[1]-y)-14)});
 sc-=off*.15+Math.abs(u-.5)*20;if(sc>bs){bs=sc;best=[x,y]}}
 if(best){placed.push(best);s+=`<text class="dm-gl" x="${best[0].toFixed(1)}" y="${best[1].toFixed(1)}" fill="${col}">${txt}</text>`}});
 return s}
-function drawG(){const N=nodes.length;if(!io)bm.innerHTML="";VY=io?-BAND:0;VH=io?H+BAND:H;if(!io)nodes.forEach(n=>{if(n.y<R+4)n.y=R+4});svg.setAttribute("viewBox",`0 ${VY} ${W} ${VH}`);let h=`<defs>${[["g","#1f9d55"],["r","#d63030"]].map(([k,c])=>`<marker id="dm${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}<radialGradient id="dmBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><radialGradient id="dmBallHot" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="dmHalo"><stop offset="0" stop-color="#ffd54a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd54a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient><radialGradient id="dmCore"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><marker id="dmB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b82f6"/></marker><marker id="dmP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b5cf6"/></marker></defs>`;
+function drawG(){const N=nodes.length;if(!io)bm.innerHTML="";VY=io?-BAND:0;VH=io?H+BAND:H;if(!io)nodes.forEach(n=>{if(n.y<R+4)n.y=R+4});svg.setAttribute("viewBox",`0 ${VY} ${W} ${VH}`);let h=`<defs>${[["g","#1f9d55"],["r","#d63030"]].map(([k,c])=>`<marker id="dm${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}<radialGradient id="dmBall" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient><radialGradient id="dmBallHot" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffd54a"/><stop offset="1" stop-color="#d9981a"/></radialGradient><radialGradient id="dmHalo"><stop offset="0" stop-color="#ffd54a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd54a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient><radialGradient id="dmCore"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><marker id="dmB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="dmP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--tr)"/></marker></defs>`;
 if(!N)h+=`<text class="dm-ph" x="${W/2}" y="${H/2}">Click here to construct a MAS</text>`;
 for(let i=0;i<N;i++)for(let j=0;j<N;j++){const v=S[i][j],p=parseRat(v);if(!p||p[0]===0n)continue;const neg=p[0]<0n,c=neg?"#d63030":"#1f9d55",m=neg?"dmr":"dmg",lab=String(v).trim();
 if(i===j){const a=nodes[i];h+=`<path d="M${a.x-8} ${a.y-R+1}C${a.x-34} ${a.y-R*3.2} ${a.x+34} ${a.y-R*3.2} ${a.x+8} ${a.y-R+1}" fill="none" stroke="${c}" stroke-width="0.7" marker-end="url(#${m})"/><text class="dm-l" x="${a.x}" y="${a.y-R*2.4}" fill="${c}">${lab}</text>`;continue}
@@ -1623,7 +1623,7 @@ bmx=(cols,m)=>{const M=Array.from({length:N},()=>Array(m).fill(0));cols.forEach(
 showIO=(tg,set)=>{const m=MM[tg],cols=designIO(RS[tg].P,N,set,m);if(!cols){offIO();drawG();return false}
 io={out:obs,set:set.slice(),groups:cols,dyn:tg};hl=set.slice();hlD=tg;const L=set.length;
 cap.innerHTML=obs?`<b>N<sub>O</sub> = $${m}$</b> distinct output signal${m>1?"s":""} (purple circles) read from the <b>N<sub>S</sub> = $${L}$</b> sensors (glowing agents). An output is a measured signal; a sensor is an agent whose state enters at least one output. ${m<L?"Here each output combines the states of several sensors.":"Here each sensor gives its own output."} Every arrow has a nonzero gain, chosen so that the MAS is observable.`
-:`<b>N<sub>I</sub> = $${m}$</b> distinct control input${m>1?"s":""} (blue signals) acting on the <b>N<sub>L/D</sub> = $${L}$</b> leaders/drivers (glowing agents). An input is an external signal; a leader is an agent that receives at least one input. ${m<L?"Here one input acts on several leaders/drivers.":"Here each leader receives its own control input."} Every arrow has a nonzero gain, chosen so that the MAS is controllable.`;
+:`<b>N<sub>I</sub> = $${m}$</b> distinct control input${m>1?"s":""} (neutral signals) acting on the <b>N<sub>L/D</sub> = $${L}$</b> leaders/drivers (glowing agents). An input is an external signal; a leader is an agent that receives at least one input. ${m<L?"Here one input acts on several leaders/drivers.":"Here each leader receives its own control input."} Every arrow has a nonzero gain, chosen so that the MAS is controllable.`;
 bm.innerHTML=bmx(cols,m);tex();drawG();return true};
 res.querySelectorAll("[data-io]").forEach(b=>b.onclick=()=>{const tg=b.dataset.io;if(io&&io.dyn===tg){hl=[];offIO();mark(tg,null);drawG();return}
 if(sel.size){sel.clear();st.innerHTML="";st.parentNode.classList.remove("dm-hs")}
@@ -2005,7 +2005,7 @@ if(!bs||sc[0]>bs[0]||(sc[0]==bs[0]&&(sc[1]>bs[1]||(sc[1]==bs[1]&&sc[2]>bs[2]))))
 const a=.55,r2=R+40,b=.75,P=(rr,t)=>[n.x+rr*Math.cos(best+t),n.y+rr*Math.sin(best+t)],p1=P(R,-a),c1=P(r2,-b),c2=P(r2,b),p2=P(R+1,a);
 return{d:`M${p1[0]} ${p1[1]}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`,lx:n.x+Math.cos(best)*47,ly:n.y+Math.sin(best)*47}};
 const ball=(id,a,b,c)=>`<radialGradient id="${id}" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
-let h=`<defs>${[["g","#1f9d55"],["r","#d63030"]].map(([k,c])=>`<marker id="bc${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}${ball("bcBA","#fffbe8","#f2b92c","#a8780f")}${ball("bcBB","#eaf2ff","#3b82f6","#1e3a8a")}</defs>`;
+let h=`<defs>${[["g","#1f9d55"],["r","#d63030"]].map(([k,c])=>`<marker id="bc${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}${ball("bcBA","#fffbe8","#f2b92c","#a8780f")}${ball("bcBB","#f1f5f9","#94a3b8","#475569")}</defs>`;
 let lab="";
 edges.forEach(([j,i,w])=>{
 if(j===i){const lp=loopGeom(j),c0=w>0?"#1f9d55":"#d63030";h+=`<path d="${lp.d}" fill="none" stroke="${c0}" stroke-width="1.2" marker-end="url(#${w>0?"bcg":"bcr"})"/>`;lab+=`<text class="bc-l" x="${lp.lx}" y="${lp.ly}" fill="${c0}" dominant-baseline="central">${fmt(w)}</text>`;return}
@@ -2529,7 +2529,7 @@ if(!bs||sc[0]>bs[0]||(sc[0]==bs[0]&&(sc[1]>bs[1]||(sc[1]==bs[1]&&sc[2]>bs[2]))))
 const a=.55,r2=R+40,b=.75,P=(rr,t)=>[n.x+rr*Math.cos(best+t),n.y+rr*Math.sin(best+t)],p1=P(R,-a),c1=P(r2,-b),c2=P(r2,b),p2=P(R+1,a);
 return{d:`M${p1[0]} ${p1[1]}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]}`,lx:n.x+Math.cos(best)*47,ly:n.y+Math.sin(best)*47}};
 const ball=(id,a,b,c)=>`<radialGradient id="${id}" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`;
-let h=`<defs>${[["g","#1f9d55"],["r","#d63030"]].map(([k,c])=>`<marker id="lf${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}${ball("lfBA","#fffbe8","#f2b92c","#a8780f")}${ball("lfBB","#eaf2ff","#3b82f6","#1e3a8a")}${ball("lfHot","#ffffff","#ffd54a","#d9981a")}<radialGradient id="lfHalo"><stop offset="0" stop-color="#ffd54a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd54a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient></defs>`;
+let h=`<defs>${[["g","#1f9d55"],["r","#d63030"]].map(([k,c])=>`<marker id="lf${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")}${ball("lfBA","#fffbe8","#f2b92c","#a8780f")}${ball("lfBB","#f1f5f9","#94a3b8","#475569")}${ball("lfHot","#ffffff","#ffd54a","#d9981a")}<radialGradient id="lfHalo"><stop offset="0" stop-color="#ffd54a" stop-opacity="1"/><stop offset=".55" stop-color="#ffd54a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient></defs>`;
 let lab="";
 edges.forEach(([j,i,w])=>{
 if(j===i){const lp=loopGeom(j),c0=w>0?"#1f9d55":"#d63030";h+=`<path d="${lp.d}" fill="none" stroke="${c0}" stroke-width="1.2" marker-end="url(#${w>0?"lfg":"lfr"})"/>`;lab+=`<text class="bc-l" x="${lp.lx}" y="${lp.ly}" fill="${c0}" dominant-baseline="central">${fmt(w)}</text>`;return}
@@ -2774,7 +2774,7 @@ const P=pos(SIM.t),cells=bcSVl.querySelectorAll(".bc-svb");idx.forEach((i,k)=>{c
 bcSVt.onclick=()=>{bcSVl.hidden=!bcSVl.hidden;bcSVt.setAttribute("aria-expanded",bcSVl.hidden?"false":"true");bcSVk="";bcSV()};
 {const d1=drawAll;drawAll=function(){d1();bcSV()}}
 root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n]"))bcSV()});
-const BCP=[["#2563eb",""],["#7c3aed",""],["#c026d3",""],["#0891b2",""],["#92400e",""],["#475569","5 3"],["#1e3a8a","5 3"],["#818cf8","5 3"],["#701a75","5 3"],["var(--ink)","5 3"]];
+const BCP=[["var(--s1)",""],["var(--s2)",""],["var(--s3)",""],["var(--s4)",""],["var(--s5)",""],["var(--s6)",""],["var(--s7)",""],["var(--s8)",""],["var(--s9)",""],["var(--s10)",""]];
 const bcLg=document.createElement("div");bcLg.className="bc-lg";q(".bc-spw").appendChild(bcLg);let bcLgk="";
 function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
 [...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".74rem"});
@@ -2930,8 +2930,8 @@ const D=i=>"d("+LM(i)+")",setM=l=>"$\\{"+l.map(LM).join(",\\ ")+"\\}$";
 d[src]=0;snap({line:1,msg:"Initialisation: $d("+LM(src)+")=0$ for the leader "+LT(src)+", and $d(v)=\\infty$ for every other agent. Nothing is settled yet."});
 for(;;){let u=-1;for(let i=0;i<n;i++)if(!S[i]&&d[i]<INF&&(u<0||d[i]<d[u]))u=i;
 if(u<0){const rest=[];for(let i=0;i<n;i++)if(!S[i])rest.push(i);
-snap({line:4,msg:rest.length?"Every agent that is not settled, "+setM(rest)+", has $d=\\infty$: it cannot be reached from "+LT(src)+". The algorithm stops. The violet communications form the shortest-path tree."
-:"Every agent is settled. The algorithm stops. The violet communications form the shortest-path tree, and the table lists a shortest path to every agent."});break}
+snap({line:4,msg:rest.length?"Every agent that is not settled, "+setM(rest)+", has $d=\\infty$: it cannot be reached from "+LT(src)+". The algorithm stops. The purple communications form the shortest-path tree."
+:"Every agent is settled. The algorithm stops. The purple communications form the shortest-path tree, and the table lists a shortest path to every agent."});break}
 S[u]=true;ord.push(u);
 const act=out[u].filter(k=>!S[edges[k].b]),skip=out[u].filter(k=>S[edges[k].b]);
 let m="Select the unsettled agent with the smallest $d$: <b>"+LT(u)+"</b>, with $"+D(u)+"="+fmtM(d[u])+"$. This value is final, so "+LT(u)+" joins $S$.";
