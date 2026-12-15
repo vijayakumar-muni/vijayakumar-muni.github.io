@@ -141,7 +141,7 @@ body.dopen #snd{display:none}
 .mp-tip{background:#14284b;color:#fff;border:0;font:600 .72rem Inter,sans-serif;padding:.2rem .5rem;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .mp-tip::before{border-top-color:#14284b!important}
 @media(max-width:600px){.mp-map{height:300px}}
-#demo{--tr:#7c3aed;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;margin:.4rem 0 1rem
+#demo{--tr:#7c3aed;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem 1rem;margin:.4rem 0 1rem}
 .dm-p{font-size:.82rem;color:var(--mute);margin-bottom:.6rem}
 .dm-bar{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin-bottom:.4rem}
 .dm-bar button,.dm-ch button{font:500 .8rem Inter,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:16px;padding:.25rem .75rem;cursor:pointer}
@@ -2165,7 +2165,7 @@ const P=pos(SIM.t),cells=bcSVl.querySelectorAll(".bc-svb");idx.forEach((i,k)=>{c
 bcSVt.onclick=()=>{bcSVl.hidden=!bcSVl.hidden;bcSVt.setAttribute("aria-expanded",bcSVl.hidden?"false":"true");bcSVk="";bcSV()};
 {const d1=drawAll;drawAll=function(){d1();bcSV()}}
 root.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-n]"))bcSV()});
-const BCP=[["#2563eb",""],["#7c3aed",""],["#c026d3",""],["#0891b2",""],["#92400e",""],["#475569","5 3"],["#1e3a8a","5 3"],["#818cf8","5 3"],["#701a75","5 3"],["var(--ink)","5 3"]];
+const BCP=[["var(--s1)",""],["var(--s2)",""],["var(--s3)",""],["var(--s4)",""],["var(--s5)",""],["var(--s6)",""],["var(--s7)",""],["var(--s8)",""],["var(--s9)",""],["var(--s10)",""]];
 const bcLg=document.createElement("div");bcLg.className="bc-lg";q(".bc-spw").appendChild(bcLg);let bcLgk="";
 function bcPaint(){const VI=bcVis(),idx=VI||nodes.map((_,i)=>i);
 [...q(".bc-ov").children].filter(c=>c.classList.contains("bc-xm")).forEach((el,k)=>{const i=idx[k];if(i===undefined)return;el.style.visibility=SIM.t===0&&!SIM.play?"visible":"hidden";el.style.color=BCP[i%10][0];el.style.fontSize=".74rem"});
