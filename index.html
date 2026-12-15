@@ -934,12 +934,11 @@ body #kndemo .lg-it th{background:var(--card)}
 .kn-s0,.kn-s1,.kn-s2,.kn-s3{stroke:none}
 .kn-s0{fill:url(#knG0)}.kn-s1{fill:url(#knG1)}.kn-s2{fill:url(#knG2)}.kn-s3{fill:url(#knG3)}
 .kn-rg{opacity:.17;stroke:none;pointer-events:none}
-.kn-nl{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3;opacity:.55;pointer-events:none}
-.kn-ring{fill:none;stroke:var(--ink);stroke-width:1.5;pointer-events:none}
-.kn-q{fill:var(--card);stroke:var(--ink);stroke-width:2;cursor:grab}
-.kn-qc{fill:var(--ink);pointer-events:none}
-.kn-qd{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
-.kn-lr{display:inline-block;width:1.1rem;height:0;border-top:2px dashed var(--ink);vertical-align:middle;margin-right:.25rem;opacity:.6}
+.kn-nl{stroke:#f08c00;stroke-width:1.1;stroke-dasharray:4 3;pointer-events:none}
+.kn-ring{fill:none;stroke:#f08c00;stroke-width:1.2;pointer-events:none}
+.kn-q{fill:url(#knGq);stroke:#8a6410;stroke-width:1;cursor:grab}
+.kn-qd{fill:url(#knGq);stroke:#8a6410;stroke-width:.8}
+.kn-lr{display:inline-block;width:1.1rem;height:0;border-top:1.5px dashed #f08c00;vertical-align:middle;margin-right:.25rem}
 .kn-ks{display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap}
 .kn-ks input[type=range]{width:11rem;max-width:42vw;accent-color:var(--gold);cursor:pointer}
 .kn-ks input[type=range]:disabled{cursor:default;opacity:.5}
@@ -951,7 +950,7 @@ body #kndemo .lg-it th{background:var(--card)}
 .kn-ps input[type=range]{width:9rem}
 .kn-inf{min-width:2rem}
 .kn-inf.on{background:var(--ink);color:var(--card)}
-.kn-pv{display:inline-block;min-width:4.2rem;font-weight:600;color:var(--ink)}
+.kn-qi{width:4.4rem;text-align:center;font:600 .9rem Inter,sans-serif}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -996,7 +995,7 @@ window.addEventListener("pageshow",()=>window.scrollTo(0,0));
 <figure class="fig"><img src="assets/PhD_Award.jpg" alt="Receiving the PhD Degree" loading="lazy"><figcaption>IIST Convocation @VSSC, Thiruvananthapuram, 2019-07-05</figcaption></figure>
 <h3 class="sub">Timeline</h3><div id="tl"></div>
 </section>
-<section id="research"><h2>Research</h2><div class="tags" id="interests"></div></section><section id="tools"><h2>Interactive Tools</h2><div class="demo-grp">Multi-agent systems</div><h3 class="sub">Controllability and observability</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following (asymptotic) coordination</h3><div id="lfdemo"></div><div class="demo-grp">Networks</div><h3 class="sub">Shortest communication-path in an unsigned network (Dijkstra’s algorithm)</h3><div id="djdemo"></div><div class="demo-grp">Data</div><h3 class="sub">Linear regression</h3><div id="lrdemo"></div><h3 class="sub">Logistic regression</h3><div id="lgdemo"></div><h3 class="sub">k-nearest neighbours</h3><div id="kndemo"></div></section>
+<section id="research"><h2>Research</h2><div class="tags" id="interests"></div></section><section id="tools"><h2>Interactive Tools</h2><div class="demo-grp">Multi-agent systems</div><h3 class="sub">Controllability and observability</h3><div id="demo"></div><h3 class="sub">Asymptotic (bipartite) consensus</h3><div id="bcdemo"></div><h3 class="sub">Leader&ndash;following (asymptotic) coordination</h3><div id="lfdemo"></div><div class="demo-grp">Networks</div><h3 class="sub">Shortest communication-path in an unsigned network (Dijkstra’s algorithm)</h3><div id="djdemo"></div><div class="demo-grp">Data</div><h3 class="sub">Linear regression</h3><div id="lrdemo"></div><h3 class="sub">Logistic regression</h3><div id="lgdemo"></div><h3 class="sub">$k$-nearest neighbours</h3><div id="kndemo"></div></section>
 <section id="publications"><h2>Publications</h2><input class="srch" type="search" placeholder="Search publications…" aria-label="Search publications"><div class="bar" id="pubbar"></div><h3 class="sub" id="hpubs">Journal Articles</h3><div id="pubs"></div><h3 class="sub" id="hres">Scholarly and Educational Resources</h3><div id="res"></div></section>
 <section id="talks-and-media"><h2>Talks and Media</h2><h3 class="sub">Map</h3><div id="tmap"></div><input class="srch" type="search" placeholder="Search talks and media…" aria-label="Search talks and media"><div class="bar" id="tbar"></div><h3 class="sub" id="hinv">Invited Talks</h3><div id="talklist"></div><h3 class="sub" id="hconf">Conference Presentations</h3><div id="confs"></div><h3 class="sub" id="hmed">Media</h3><div id="media"></div></section>
 <section id="education-and-positions"><h2>Education and Positions</h2><h3 class="sub">Education</h3><div id="edu"></div><h3 class="sub">Positions</h3><div id="pos"></div></section>
@@ -4192,14 +4191,14 @@ const SHP="M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0";
 const icon=c=>'<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"><path class="kn-s'+c+'" d="'+SHP+'"/></svg>';
 const qicon='<svg class="lg-ic" viewBox="-4.6 -4.6 9.2 9.2" aria-hidden="true"><path class="kn-qd" d="M0 -3.8L3.8 0L0 3.8L-3.8 0Z"/></svg>';
 const GR=(id,cx,cy,a,b,c)=>'<radialGradient id="'+id+'" cx=".5" cy=".5" r=".5" fx="'+cx+'" fy="'+cy+'"><stop offset="0" stop-color="'+a+'"/><stop offset=".45" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
-const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("knG0",".34",".32","#e9fdff","#22d3ee","#0e7490")+GR("knG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("knG2",".34",".32","#ffe8fa","#e61eb8","#78095f")+GR("knG3",".34",".32","#f6ffd9","#84cc16","#3f6212")+'</defs></svg>';
+const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("knG0",".34",".32","#e9fdff","#22d3ee","#0e7490")+GR("knG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("knG2",".34",".32","#ffe8fa","#e61eb8","#78095f")+GR("knG3",".34",".32","#f6ffd9","#84cc16","#3f6212")+GR("knGq",".34",".32","#fffbe8","#f2b92c","#a8780f")+'</defs></svg>';
 root.innerHTML=DEFS+String.raw`<div class="bc-p">
 <div class="bc-bar lr-md"><span class="lr-zl">Number of categories:</span><span class="lg-kb"><button type="button" data-k="2" class="on">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button></span></div>
 <div class="bc-hint lg-hk"></div>
 <div class="bc-bar lg-br"></div>
 <div class="bc-hint lg-hb"></div>
 <div class="bc-bar lr-md kn-kb"><span class="lr-zl">Number of neighbours $k$:</span><span class="kn-ks"><button type="button" data-kd="-1" aria-label="Decrease k">&minus;</button><input type="range" min="1" max="1" step="1" value="3" aria-label="Number of neighbours k"><button type="button" data-kd="1" aria-label="Increase k">+</button><b class="kn-kv">$k=3$</b></span></div>
-<div class="bc-bar lr-md kn-ob"><span class="lr-zl">Distance power $q$:</span><span class="kn-ks kn-ps"><button type="button" data-pd="-1" aria-label="Decrease q">&minus;</button><input type="range" min="1" max="10" step="0.5" value="2" aria-label="Distance power q"><button type="button" data-pd="1" aria-label="Increase q">+</button><button type="button" data-pi="1" aria-label="q equals infinity" class="kn-inf">&infin;</button><b class="kn-pv">$q=2$</b></span><span class="lr-zl">Votes:</span><span class="lg-kb" data-g="wt"><button type="button" data-v="e" class="on">Equal</button><button type="button" data-v="i">1/d</button><button type="button" data-v="s">1/d&sup2;</button></span></div>
+<div class="bc-bar lr-md kn-ob"><span class="lr-zl">Distance power $q$:</span><span class="kn-ks kn-ps"><button type="button" data-pd="-1" aria-label="Decrease q">&minus;</button><input type="range" min="1" max="10" step="0.01" value="2" aria-label="Distance power q"><button type="button" data-pd="1" aria-label="Increase q">+</button><input type="text" class="lr-in kn-qi" inputmode="decimal" value="2" aria-label="Distance power q, a real number from 1 to 10"><button type="button" data-pi="1" aria-label="q equals infinity" class="kn-inf">&infin;</button></span><span class="lr-zl">Votes:</span><span class="lg-kb" data-g="wt"><button type="button" data-v="e" class="on">Equal</button><button type="button" data-v="i">1/d</button><button type="button" data-v="s">1/d&sup2;</button></span></div>
 <div class="bc-bar lr-md kn-ob"><span class="lr-zl">Regressors:</span><span class="lg-kb" data-g="sc"><button type="button" data-v="n" class="on">As entered</button><button type="button" data-v="m">Min&ndash;max</button><button type="button" data-v="s">Standardised</button></span><span class="lr-zl">Decision regions:</span><span class="lg-kb" data-g="reg"><button type="button" data-v="1" class="on">Show</button><button type="button" data-v="0">Hide</button></span></div>
 <div class="lr-main"><div class="lg-left"><div class="lg-pw"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot of the data points, the query point and its nearest neighbours"></svg><span class="lg-yl"></span><span class="lg-xl"></span></div>
 <div class="lr-below"><div class="lr-lg lg-lg"></div><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button></div></div></div>
@@ -4265,7 +4264,7 @@ h+='<g clip-path="url(#knClipP)">';
 if(Q)nb.forEach(t=>{const p=P[t.i];h+='<line class="kn-nl" x1="'+X(Q.x)+'" y1="'+Y(Q.y)+'" x2="'+X(p.x)+'" y2="'+Y(p.y)+'"/>'});
 P.forEach((p,i)=>{if(ns.has(i))h+='<circle class="kn-ring" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="7.6"/>'});
 P.forEach(p=>{h+='<path class="lg-pt kn-s'+p.c+'" transform="translate('+X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)+')" d="'+SHP+'"/>'});
-if(Q)h+='<path class="kn-q" transform="translate('+X(Q.x).toFixed(1)+' '+Y(Q.y).toFixed(1)+')" d="M0 -8.5L8.5 0L0 8.5L-8.5 0Z"/><circle class="kn-qc" cx="'+X(Q.x).toFixed(1)+'" cy="'+Y(Q.y).toFixed(1)+'" r="1.6"/>';
+if(Q)h+='<path class="kn-q" transform="translate('+X(Q.x).toFixed(1)+' '+Y(Q.y).toFixed(1)+')" d="M0 -8.5L8.5 0L0 8.5L-8.5 0Z"/>';
 h+='</g>';
 if(!pts.length)h+='<text class="bc-ph" x="'+W/2+'" y="'+H/2+'">Click here to add data points</text>';
 if(exM)h+='<text class="ex-t" x="'+(W-MR)+'" y="'+(MT-7)+'" text-anchor="end">'+exN.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>';
@@ -4276,22 +4275,22 @@ function panel(){const P=vp(),n=P.length;let h;
 if(!n){rightEl.innerHTML='<div class="lr-res">Add data points to classify a query point by its nearest neighbours. Every category may have any number of data points, including none.</div>';return}
 if(!Q){rightEl.innerHTML='<div class="lr-res">Place the query point on the plot, to be classified from its nearest neighbours.</div>';return}
 const S=scales(P),kq=kEff(P.length),nb=nbrs(P,Q.x,Q.y,S,kq,-1),vt=vote(P,nb),wi=wt!=="e";
-const sc1=sc!=="n"&&P.length>=2,sy=sc==="m"?"r":"s",s1=S[0],s2=S[1],qv='$\\mathbf{x}_0=\\left(x_0^{(1)},x_0^{(2)}\\right)=('+M(Q.x)+',\\,'+M(Q.y)+')$';
+const sc1=sc!=="n"&&P.length>=2,sy=sc==="m"?"r":"s",s1=S[0],s2=S[1],qv='$$\\boldsymbol{x}_0=\\begin{bmatrix}x_0^{(1)}\\\\x_0^{(2)}\\end{bmatrix}=\\begin{bmatrix}'+M(Q.x)+'\\\\'+M(Q.y)+'\\end{bmatrix},$$';
 const A1=sc1?'\\frac{\\left|x_0^{(1)}-x_i^{(1)}\\right|}{'+sy+'_1}':'\\left|x_0^{(1)}-x_i^{(1)}\\right|',A2=sc1?'\\frac{\\left|x_0^{(2)}-x_i^{(2)}\\right|}{'+sy+'_2}':'\\left|x_0^{(2)}-x_i^{(2)}\\right|';
 const dd=pw===1?'d_i='+A1+'+'+A2:pw===2?'d_i=\\sqrt{\\left('+A1+'\\right)^2+\\left('+A2+'\\right)^2}':pw===Infinity?'d_i=\\max\\left\\{'+A1+',\\,'+A2+'\\right\\}':'d_i=\\left(\\left('+A1+'\\right)^{q}+\\left('+A2+'\\right)^{q}\\right)^{1/q}';
-const dn=pw===1?'Manhattan ($q=1$)':pw===2?'Euclidean ($q=2$)':pw===Infinity?'Chebyshev ($q=\\infty$)':'Minkowski with $q='+pw+'$';
+const dn=pw===1?'Manhattan ($q=1$)':pw===2?'Euclidean ($q=2$)':pw===Infinity?'Chebyshev ($q=\\infty$)':'Minkowski with $q='+String(+pw.toFixed(6))+'$';
 const nm=pw===1||pw===2||pw===Infinity;const wtx=wt==="i"?'$w_i=1/d_i$':'$w_i=1/d_i^{2}$';
-h='For the given ($n='+n+'$) data points'+dsc()+' and the query point '+qv+', the category of the query point is predicted in four steps.';
-h+='<p class="lr-p"><b>Step 1: distances.</b> The '+dn+' distance from the query point to observation $i$ is$$'+dd+(sc1?',':'.')+'$$';
-if(!nm)h+='where $q='+pw+'$ is the distance power chosen above ($q=1$ is the Manhattan distance, $q=2$ the Euclidean distance). ';
+h='For the given ($n='+n+'$) data points'+dsc()+' and the query point'+qv+'the category of the query point is predicted in four steps.';
+h+='<p class="lr-p"><b>Step 1: distances.</b> Write$$\\boldsymbol{x}_i=\\begin{bmatrix}x_i^{(1)}\\\\x_i^{(2)}\\end{bmatrix}$$for the regressor values of observation $i$. The '+dn+' distance from the query point $\\boldsymbol{x}_0$ to observation $i$ is$$'+dd+(sc1?',':'.')+'$$';
+if(!nm)h+='where $q='+String(+pw.toFixed(6))+'$ is the distance power chosen above ($q=1$ is the Manhattan distance, $q=2$ the Euclidean distance). ';
 if(sc1)h+='Here $'+sy+'_1='+fx(S[0])+'$ and $'+sy+'_2='+fx(S[1])+'$ are the '+(sc==="m"?'ranges (largest minus smallest value)':'sample standard deviations')+' of the two regressors in the $n='+n+'$ data points'+(sc==="m"?', so each regressor is rescaled to the interval $[0,1]$':', so each regressor is rescaled to mean $0$ and standard deviation $1$')+(S[2]||S[3]?' (a regressor whose values are all equal is left unscaled, with $'+sy+'=1$)':'')+'. ';
 h+='</p><p class="lr-p"><b>Step 2: neighbours.</b> The $k='+kq+'$ observations with the smallest distances are the neighbours of the query point (equal distances are ordered by observation number):</p>';
 h+='<div class="lg-itw"><table class="lg-it lg-ot"><thead><tr><th>Rank</th><th>$i$</th><th>$x_i^{(1)}$</th><th>$x_i^{(2)}$</th><th>$d_i$</th><th>'+hl(yT())+'</th>'+(wi?'<th>$w_i$</th>':'')+'</tr></thead><tbody>';
 nb.forEach((t,j)=>{const p=P[t.i];h+='<tr><td>$'+(j+1)+'$</td><td>$'+(pts.indexOf(p)+1)+'$</td><td>$'+M(p.x)+'$</td><td>$'+M(p.y)+'$</td><td>$'+fx(t.d).replace("−","{-}")+'$</td><td style="white-space:nowrap">'+NM[p.c]+'</td>'+(wi?'<td>$'+fx(vt.w[j]).replace("−","{-}")+'$</td>':'')+'</tr>'});
 h+='</tbody></table></div>';
-const pc=c=>'\\hat{\\mathcal{P}}('+NT(c)+'\\mid\\mathbf{x}_0)';
-if(!wi)h+='<p class="lr-p"><b>Step 3: votes.</b> Each neighbour votes for its own category. Let $m_c$ be the number of the $k$ neighbours in category $c$. The estimated probability of category $c$ is its share of the votes,$$\\hat{\\mathcal{P}}(c\\mid\\mathbf{x}_0)=\\frac{m_c}{k},$$which gives$$\\begin{aligned}'+[...Array(K).keys()].map(c=>pc(c)+'&=\\frac{'+vt.s[c]+'}{'+kq+'}='+r4(vt.p[c])).join('\\\\')+'.\\end{aligned}$$</p>';
-else h+='<p class="lr-p"><b>Step 3: votes.</b> Closer neighbours get a larger vote: neighbour $i$ has the weight '+wtx+(nb.some(t=>t.d===0)?' (an observation at distance $0$ gets $w_i=1$ and the others $w_i=0$)':'')+'. Let $W_c$ be the sum of the weights of the neighbours in category $c$, and $W$ the sum of all $k$ weights. The estimated probability of category $c$ is its share of the total weight,$$\\hat{\\mathcal{P}}(c\\mid\\mathbf{x}_0)=\\frac{W_c}{W},$$which gives$$\\begin{aligned}'+[...Array(K).keys()].map(c=>pc(c)+'&=\\frac{'+r4(vt.s[c])+'}{'+r4(vt.tot)+'}='+r4(vt.p[c])).join('\\\\')+'.\\end{aligned}$$</p>';
+const pc=c=>'\\hat{\\mathcal{P}}('+NT(c)+'\\mid\\boldsymbol{x}_0)';
+if(!wi)h+='<p class="lr-p"><b>Step 3: votes.</b> Each neighbour votes for its own category. Let $m_c$ be the number of the $k$ neighbours in category $c$. The estimated probability of category $c$ is its share of the votes,$$\\hat{\\mathcal{P}}(c\\mid\\boldsymbol{x}_0)=\\frac{m_c}{k},$$which gives$$\\begin{aligned}'+[...Array(K).keys()].map(c=>pc(c)+'&=\\frac{'+vt.s[c]+'}{'+kq+'}='+r4(vt.p[c])).join('\\\\')+'.\\end{aligned}$$</p>';
+else h+='<p class="lr-p"><b>Step 3: votes.</b> Closer neighbours get a larger vote: neighbour $i$ has the weight '+wtx+(nb.some(t=>t.d===0)?' (an observation at distance $0$ gets $w_i=1$ and the others $w_i=0$)':'')+'. Let $W_c$ be the sum of the weights of the neighbours in category $c$, and $W$ the sum of all $k$ weights. The estimated probability of category $c$ is its share of the total weight,$$\\hat{\\mathcal{P}}(c\\mid\\boldsymbol{x}_0)=\\frac{W_c}{W},$$which gives$$\\begin{aligned}'+[...Array(K).keys()].map(c=>pc(c)+'&=\\frac{'+r4(vt.s[c])+'}{'+r4(vt.tot)+'}='+r4(vt.p[c])).join('\\\\')+'.\\end{aligned}$$</p>';
 h+='<p class="lr-p"><b>Step 4: prediction.</b> The predicted category is the one with the largest estimated probability.</p>';
 h+='<div class="lr-res"><b>Predicted category: '+NM[vt.win]+'</b>'+(vt.tied?' (the categories '+vt.p.map((v,c)=>vt.tied&&Math.abs(v-Math.max(...vt.p))<1e-12?NM[c]:"").filter(Boolean).join(" and ")+' tie; the one holding the nearest of the tied neighbours is taken)':'')+'</div>';
 const lo=loo(P,kq);
@@ -4303,7 +4302,7 @@ h+='<button type="button" data-m="q" class="'+(mode==="q"?"on":"")+'">'+qicon+' 
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
 const n=vp().length,ke=kEff(n);rng.max=Math.max(1,n);rng.value=ke;rng.disabled=!n;root.querySelectorAll("[data-kd]").forEach(b=>b.disabled=!n);
 const kt="$k="+ke+"$";if(kv.dataset.t!==kt){kv.dataset.t=kt;kv.textContent=kt;tex(kv)}
-{const pr=q('.kn-ps input'),inf=pw===Infinity;pr.disabled=inf;if(!inf)pr.value=pw;root.querySelectorAll("[data-pd]").forEach(b=>b.disabled=inf);q(".kn-inf").classList.toggle("on",inf);const pt=pTx(),pe=q(".kn-pv");if(pe.dataset.t!==pt){pe.dataset.t=pt;pe.textContent=pt;tex(pe)}}root.querySelectorAll('[data-g="wt"] button').forEach(b=>b.classList.toggle("on",b.dataset.v===wt));root.querySelectorAll('[data-g="sc"] button').forEach(b=>b.classList.toggle("on",b.dataset.v===sc));root.querySelectorAll('[data-g="reg"] button').forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===reg));
+{const pr=q('.kn-ps input[type=range]'),qi=q(".kn-qi"),inf=pw===Infinity;pr.disabled=inf;if(!inf)pr.value=pw;root.querySelectorAll("[data-pd]").forEach(b=>b.disabled=inf);q(".kn-inf").classList.toggle("on",inf);qi.disabled=inf;if(document.activeElement!==qi||inf){qi.value=inf?"\u221e":String(+pw.toFixed(6));qi.classList.remove("bad")}}
 let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+(m=>m?m+" data point"+(m>1?"s":""):"no data points")(pts.filter(p=>p.c===c).length)+')</span>';l+='<span>'+qicon+'Query point</span><span><i class="kn-lr"></i>Nearest neighbours</span>';lgEl.innerHTML=l;lgEl.style.display=pts.length?"":"none";
 const XT=xT(),X2=x2T(),YT=yT(),hkey=K+"|"+NM.slice(0,K).join("|")+"|"+XT+"|"+X2+"|"+YT+"|"+iT();
 if(hkey!==thKey){thKey=hkey;{const ab=q('[data-a="add"]');if(ab)ab.textContent="+ Add "+(NM===LBn&&L.il?L.il.replace(/ no\.$/,"").replace(/^./,c=>c.toLowerCase()):"observation")}thead.innerHTML='<tr><th>$i$ ('+iT()+')</th><th>$x_i^{(1)}$ ('+hl(NM===LBn&&L.xl?cv(L.xl):"Regressor-1")+')</th><th>$x_i^{(2)}$ ('+hl(NM===LBn&&L.x2?cv(L.x2):"Regressor-2")+')</th><th>'+YT+'</th><th>Leave-one-out prediction</th><th></th></tr>';thDirty=true}
@@ -4344,8 +4343,10 @@ barEl.addEventListener("change",e=>{const s=e.target.closest("select");if(!s)ret
 function exC(){exM=!!exN&&exK()===exS;const e=barEl.querySelector("select.bc-ex");if(e){const i=exM?[...e.options].findIndex(o=>o.text===exN):0;e.selectedIndex=i<0?0:i}}
 q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" data points.");return}pts.push({x:null,y:null,c:Math.min(brush,K-1)});all(true);tw.scrollTop=tw.scrollHeight;const r=body.rows[body.rows.length-1];if(r){const i0=r.querySelector("input");i0.focus({preventScroll:true})}};
 root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===K)return;K=k;pts=[];Q=null;NM=DN.slice();brush=0;mode="add";V={x0:0,x1:10,y0:0,y1:10};all(true);setMsg(curMsg())});
-q(".kn-ps input").addEventListener("input",e=>{pw=+e.target.value;all(false)});
-root.querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{if(pw===Infinity)return;pw=Math.max(1,Math.min(10,pw+ +b.dataset.pd*.5));all(false)});
+q('.kn-ps input[type=range]').addEventListener("input",e=>{pw=+e.target.value;all(false)});
+root.querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{if(pw===Infinity)return;pw=Math.max(1,Math.min(10,+(pw+ +b.dataset.pd*.1).toFixed(6)));all(false)});
+q(".kn-qi").addEventListener("input",e=>{const t=e.target,v=parseN(t.value);if(v===null||v<1||v>10){t.classList.add("bad");flash("Enter a real number from 1 to 10 for q, or use \u221e.");return}t.classList.remove("bad");pw=v;clearTimeout(ftm);rest();all(false)});
+q(".kn-qi").addEventListener("blur",e=>{e.target.classList.remove("bad");e.target.value=pw===Infinity?"\u221e":String(+pw.toFixed(6));clearTimeout(ftm);rest()});
 q(".kn-inf").onclick=()=>{pw=pw===Infinity?2:Infinity;all(false)};
 rng.addEventListener("input",()=>{kk=+rng.value;all(false)});
 root.querySelectorAll("[data-kd]").forEach(b=>b.onclick=()=>{const n=vp().length;kk=Math.max(1,Math.min(n,kEff(n)+ +b.dataset.kd));all(false)});
@@ -4356,7 +4357,7 @@ body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return
 root.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const z=b.dataset.z;if(z==="out")zoom(2);else if(z==="in")zoom(.5);else fitView();all(false)});
 tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 const setPd=()=>{const w=svg.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(svg)}catch(_){}
-setMsg(curMsg());all(true);tex(xlab);tex(ylab);tex(kv);tex(q(".kn-pv"));tex(q(".kn-ob"));
+setMsg(curMsg());all(true);tex(xlab);tex(ylab);tex(kv);tex(q(".kn-ob"));
 window.__kn={get st(){return{K,kk,pw,wt,sc,n:vp().length,Q}},nbrs:(x,y)=>{const P=vp();return nbrs(P,x,y,scales(P),kEff(P.length),-1)},vote:(x,y)=>{const P=vp();return vote(P,nbrs(P,x,y,scales(P),kEff(P.length),-1))},loo:()=>{const P=vp();return loo(P,kEff(P.length))},setQ:(x,y)=>{Q={x,y};all(false)}};
 })()}catch(e){console.error("[kndemo]",e)}
 </script>
