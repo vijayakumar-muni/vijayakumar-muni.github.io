@@ -936,7 +936,7 @@ body #kndemo .lg-it th{background:var(--card)}
 .kn-rg{opacity:.17;stroke:none;pointer-events:none}
 .kn-nl{stroke:#f08c00;stroke-width:1.1;stroke-dasharray:4 3;pointer-events:none}
 .kn-q{fill:url(#knGq);cursor:grab}
-.kn-qd{fill:url(#knGq)}
+.kn-qd{fill:url(#knGq)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #kndemo .kn-q,:root:not([data-theme=light]) #kndemo .kn-qd{fill:url(#knGqd)}}:root[data-theme=dark] #kndemo .kn-q,:root[data-theme=dark] #kndemo .kn-qd{fill:url(#knGqd)}
 .kn-lr{display:inline-block;width:1.1rem;height:0;border-top:1.5px dashed #f08c00;vertical-align:middle;margin-right:.25rem}
 .kn-ks{display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap}
 .kn-ks input[type=range]{width:11rem;max-width:42vw;accent-color:var(--gold);cursor:pointer}
@@ -4194,7 +4194,7 @@ const SHP="M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0";
 const icon=c=>'<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"><path class="kn-s'+c+'" d="'+SHP+'"/></svg>';
 const qicon='<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"><path class="kn-qd" d="'+SHP+'"/></svg>';
 const GR=(id,cx,cy,a,b,c)=>'<radialGradient id="'+id+'" cx=".5" cy=".5" r=".5" fx="'+cx+'" fy="'+cy+'"><stop offset="0" stop-color="'+a+'"/><stop offset=".45" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient>';
-const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("knG0",".34",".32","#e9fdff","#22d3ee","#0e7490")+GR("knG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("knG2",".34",".32","#ffe8fa","#e61eb8","#78095f")+GR("knG3",".34",".32","#f6ffd9","#84cc16","#3f6212")+GR("knGq",".34",".32","#fffbe8","#f2b92c","#a8780f")+'</defs></svg>';
+const DEFS='<svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'+GR("knG0",".34",".32","#e9fdff","#22d3ee","#0e7490")+GR("knG1",".34",".32","#eaf2ff","#3b82f6","#1e3a8a")+GR("knG2",".34",".32","#ffe8fa","#e61eb8","#78095f")+GR("knG3",".34",".32","#f6ffd9","#84cc16","#3f6212")+GR("knGq",".34",".32","#e2e8f0","#475569","#0f172a")+GR("knGqd",".34",".32","#ffffff","#cbd5e1","#64748b")+'</defs></svg>';
 root.innerHTML=DEFS+String.raw`<div class="bc-p">
 <div class="bc-bar lr-md"><span class="lr-zl">Number of categories:</span><span class="lg-kb"><button type="button" data-k="2" class="on">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button></span></div>
 <div class="bc-hint lg-hk"></div>
