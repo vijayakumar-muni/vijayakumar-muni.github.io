@@ -935,7 +935,6 @@ body #kndemo .lg-it th{background:var(--card)}
 .kn-s0{fill:url(#knG0)}.kn-s1{fill:url(#knG1)}.kn-s2{fill:url(#knG2)}.kn-s3{fill:url(#knG3)}
 .kn-rg{opacity:.17;stroke:none;pointer-events:none}
 .kn-nl{stroke:#f08c00;stroke-width:1.1;stroke-dasharray:4 3;pointer-events:none}
-.kn-ring{fill:none;stroke:#f08c00;stroke-width:1.2;pointer-events:none}
 .kn-q{fill:url(#knGq);stroke:#8a6410;stroke-width:.6;cursor:grab}
 .kn-qd{fill:url(#knGq);stroke:#8a6410;stroke-width:.6}
 .kn-lr{display:inline-block;width:1.1rem;height:0;border-top:1.5px dashed #f08c00;vertical-align:middle;margin-right:.25rem}
@@ -954,6 +953,7 @@ body #kndemo .lg-it th{background:var(--card)}
 body #kndemo .lg-nrd .lg-itw{display:block;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
 body #kndemo .lg-nrd .lg-itw .lg-it thead th{background:var(--chip)}
 @supports (color:color-mix(in srgb,red,blue)){body #kndemo .lg-nrd .lg-itw .lg-it thead th{background:color-mix(in srgb,var(--mute) 10%,var(--chip))}}
+#kndemo .lr-res{color:var(--ink)}
 </style>
 <script>MathJax={tex:{inlineMath:[['$','$']],processEscapes:true}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1492,7 +1492,7 @@ const lab=h=>{b.textContent=h?"\u203A":"\u2039";b.title=h?"Show the left menu":"
 b.onclick=()=>{lab(B.classList.toggle("nomenu"));setTimeout(()=>dispatchEvent(new Event("resize")),300)};B.appendChild(b)})();
 (function(){const SEL='.dm-lab,.dm-eq,.bc-d,mjx-container[display="true"],.lr-tw,.lg-itw,#lgdemo .lr-ri li>div',seen=new WeakSet();let tm=0;
 const upd=e=>{const m=e.scrollWidth-e.clientWidth,x=Math.abs(e.scrollLeft);e.classList.toggle("sh-l",m>=2&&x>2);e.classList.toggle("sh-r",m>=2&&x<m-2)};
-const scan=()=>{tm=0;document.querySelectorAll(SEL).forEach(e=>{if(!e.closest("#demo,#bcdemo,#lfdemo,#djdemo,#lrdemo,#lgdemo"))return;if(!seen.has(e)){seen.add(e);e.addEventListener("scroll",()=>upd(e),{passive:true})}upd(e)})};
+const scan=()=>{tm=0;document.querySelectorAll(SEL).forEach(e=>{if(!e.closest("#demo,#bcdemo,#lfdemo,#djdemo,#lrdemo,#lgdemo,#kndemo"))return;if(!seen.has(e)){seen.add(e);e.addEventListener("scroll",()=>upd(e),{passive:true})}upd(e)})};
 const q=d=>{if(!tm)tm=setTimeout(scan,d||200)};
 const hit=n=>n.nodeType===1&&(n.matches(SEL)||n.querySelector(SEL)||n.closest(SEL));
 new MutationObserver(ms=>{for(const m of ms){if(m.type==="attributes")continue;const t=m.target;if(t.nodeType===1&&t.closest&&t.closest("svg"))continue;if((t.nodeType===1&&t.closest&&t.closest(SEL))||[...m.addedNodes].some(hit)){q();return}}}).observe(document.body,{childList:true,subtree:true});
@@ -1518,7 +1518,7 @@ if(id==="demo"){const g=document.querySelector(".demo-grp");g.parentNode.insertB
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",lock);else lock()})();
 (function(){const SEL='.lr-tw,.lg-itw,.bc-svl',seen=new WeakSet();let tm=0;
 const upd=e=>{const m=e.scrollHeight-e.clientHeight,y=e.scrollTop,th=e.querySelector("thead th");e.style.setProperty("--sbw",Math.max(0,e.offsetWidth-e.clientWidth-2*e.clientLeft)+"px");e.style.setProperty("--hh",(th?Math.max(0,th.getBoundingClientRect().bottom-e.getBoundingClientRect().top):0)+"px");e.classList.toggle("sv-t",m>=2&&y>2);e.classList.toggle("sv-b",m>=2&&y<m-2)};
-const scan=()=>{tm=0;document.querySelectorAll(SEL).forEach(e=>{if(!e.closest("#bcdemo,#lfdemo,#lrdemo,#lgdemo"))return;if(!seen.has(e)){seen.add(e);e.addEventListener("scroll",()=>upd(e),{passive:true})}upd(e)})};
+const scan=()=>{tm=0;document.querySelectorAll(SEL).forEach(e=>{if(!e.closest("#bcdemo,#lfdemo,#lrdemo,#lgdemo,#kndemo"))return;if(!seen.has(e)){seen.add(e);e.addEventListener("scroll",()=>upd(e),{passive:true})}upd(e)})};
 const q=d=>{if(!tm)tm=setTimeout(scan,d||200)};
 const hit=n=>n.nodeType===1&&(n.matches(SEL)||n.querySelector(SEL)||n.closest(SEL));
 new MutationObserver(ms=>{for(const m of ms){if(m.type==="attributes")continue;const t=m.target;if(t.nodeType===1&&t.closest&&t.closest("svg"))continue;if((t.nodeType===1&&t.closest&&t.closest(SEL))||[...m.addedNodes].some(hit)){q();return}}}).observe(document.body,{childList:true,subtree:true});
@@ -4265,7 +4265,6 @@ if(P.length&&reg){const g=regions(P,S),cw=PW/GN,ch=PH/GN;h+='<g clip-path="url(#
 const kq=kEff(P.length),nb=Q&&P.length?nbrs(P,Q.x,Q.y,S,kq,-1):[],ns=new Set(nb.map(t=>t.i));
 h+='<g clip-path="url(#knClipP)">';
 if(Q)nb.forEach(t=>{const p=P[t.i];h+='<line class="kn-nl" x1="'+X(Q.x)+'" y1="'+Y(Q.y)+'" x2="'+X(p.x)+'" y2="'+Y(p.y)+'"/>'});
-P.forEach((p,i)=>{if(ns.has(i))h+='<circle class="kn-ring" cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="7.6"/>'});
 P.forEach(p=>{h+='<path class="lg-pt kn-s'+p.c+'" transform="translate('+X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)+')" d="'+SHP+'"/>'});
 if(Q)h+='<path class="kn-q" transform="translate('+X(Q.x).toFixed(1)+' '+Y(Q.y).toFixed(1)+')" d="M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0"/>';
 h+='</g>';
