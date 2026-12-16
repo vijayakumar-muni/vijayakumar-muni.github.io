@@ -4179,7 +4179,7 @@ window.__lg={fitMN,get pts(){return pts},get K(){return K}};
 try{(()=>{
 let root=document.getElementById("kndemo");if(!root)return;
 const tn=window.__knTab==="2"?2:1;window.__knTab="1";const P1=tn===1;const V0=()=>P1?{x0:0,x1:10,y0:-1,y1:1}:{x0:0,x1:10,y0:0,y1:10};
-const W=520,H=P1?260:540,ML=56,MR=14,MT=30,MB=52,PW=W-ML-MR,PH=H-MT-MB,MAXN=100,GN=46,GX=P1?200:GN,GY=P1?1:GN;
+const W=520,H=P1?128:540,ML=56,MR=14,MT=P1?24:30,MB=P1?24:52,PW=W-ML-MR,PH=H-MT-MB,MAXN=100,GN=46,GX=P1?200:GN,GY=P1?1:GN;
 const DN=["Category-1","Category-2","Category-3","Category-4"];
 let K=2,NM=DN.slice(),pts=[],Q=null,kk=3,pw=2,sc="n",wt="e",reg=true,mode="add",brush=0,V=V0(),drag=-1,dragQ=false,ftm=0,msg="";
 let L={},LBn=null,exN="",exS="",exM=false;const exK=()=>JSON.stringify([K,NM.slice(0,K),pts,Q&&[Q.x,Q.y]]);
@@ -4189,8 +4189,9 @@ const EX=[["Catholic church stance in Latin America",{xl:"Increase in competing 
 ["Stream chosen after Class 10 (simulated)",{xl:"Mathematics marks (in %)",x2:"Language marks (in %)",yl:"Chosen stream",il:"Student no."},["Science","Commerce","Arts","Vocational"],[[22,78,2],[28,65,3],[29,67,2],[30,62,1],[33,98,2],[34,57,2],[34,50,3],[40,61,1],[40,62,0],[40,42,2],[40,30,3],[44,68,2],[45,78,2],[46,47,2],[47,36,3],[49,65,1],[49,57,2],[50,75,2],[51,82,2],[52,64,0],[55,73,2],[55,61,1],[56,70,3],[56,49,1],[57,50,2],[57,59,1],[59,81,2],[60,64,1],[60,68,1],[61,64,1],[61,82,2],[61,98,2],[61,45,1],[61,68,1],[63,54,0],[63,86,0],[64,60,1],[66,79,1],[66,69,1],[67,69,1],[67,60,1],[70,56,0],[71,51,0],[73,49,3],[74,60,0],[74,64,0],[75,62,0],[75,58,1],[75,55,0],[78,62,0],[78,83,0],[78,78,2],[79,79,1],[80,82,1],[81,66,0],[86,62,1],[90,64,0],[93,65,0],[93,79,0],[99,68,1]]]];
 const CW=["","","two","three","four"];
 const KM=()=>"Response comes in "+CW[K]+" categories, which are mutually exclusive, collectively exhaustive and nominal (unordered). Add up to "+MAXN+" data points from the "+CW[K]+" categories combined.";
-const BM=c=>"Click on the plot to add a "+(NM[c]!=="Category-"+(c+1)?'<span class="lg-nm">'+NM[c]+'</span>':"Category-"+(c+1))+" data point. Drag a data point or the query point on the plot to move it.";
-const QM="Click on the plot to place the query point. Drag the query point on the plot to move it.";
+const cn=c=>NM[c]!=="Category-"+(c+1)?'<span class="lg-nm">'+NM[c]+'</span>':"Category-"+(c+1);
+const BM=c=>P1?"Click on the axis to place a regressor of "+cn(c)+". Drag it on the axis to change its value.":"Click on the plot to add a "+cn(c)+" data point. Drag a data point or the query point on the plot to move it.";
+const QM=P1?"Click on the axis to place the query regressor. Drag it on the axis to change its value.":"Click on the plot to place the query point. Drag the query point on the plot to move it.";
 const SHP="M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0";
 const icon=c=>'<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"><path class="kn-s'+c+'" d="'+SHP+'"/></svg>';
 const qicon='<svg class="lg-ic" viewBox="-4.2 -4.2 8.4 8.4" aria-hidden="true"><path class="kn-qd" d="'+SHP+'"/></svg>';
@@ -4213,7 +4214,7 @@ root.innerHTML=DEFS+TBK+String.raw`<div class="bc-p">
 </div>`;
 root.querySelectorAll("[data-lp]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;window.__knTab=b.dataset.lp;const h=root.previousElementSibling;if(h&&h.classList.contains("fold")){h.click();h.click()}});
 const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".lg-hb"),hintK=q(".lg-hk"),rightEl=q(".lr-ri"),tw=q(".lr-tw"),thead=q(".lg-tb thead"),body=q(".lg-tb tbody"),barEl=q(".lg-br"),lgEl=q(".lg-lg"),mainEl=q(".lr-main"),ylab=q(".lg-yl"),xlab=q(".lg-xl"),rng=q('.kn-ks input'),kv=q(".kn-kv");
-if(P1){const hd=e=>{if(e){e.style.display="none";const l=e.previousElementSibling;if(l&&l.classList.contains("lr-zl"))l.style.display="none"}};hd(q(".kn-ps"));hd(q('[data-g="sc"]'));ylab.style.display="none";xlab.style.top="calc(("+(H-30)+" / "+H+") * 100%)"}
+if(P1){const hd=e=>{if(e){e.style.display="none";const l=e.previousElementSibling;if(l&&l.classList.contains("lr-zl"))l.style.display="none"}};hd(q(".kn-ps"));hd(q('[data-g="sc"]'));ylab.style.display="none";xlab.style.top="calc(112 / "+H+" * 100%)";root.querySelectorAll(".kn-ob .lr-zl").forEach(l=>{if(l.style.display!=="none")l.style.marginLeft="0"})}
  
 /* ---- labels ---- */
 const R1="Regressor-1";
@@ -4258,19 +4259,19 @@ function rest(){const b=body.querySelector(".lr-in.bad");hintEl.style.color=b?"#
 function flash(t){hintEl.textContent=t;hintEl.style.color="#d63030";clearTimeout(ftm);ftm=setTimeout(rest,4000)}
 function note(t){hintEl.textContent=t;hintEl.style.color="";clearTimeout(ftm);ftm=setTimeout(rest,4000)}
 function setMsg(t){msg=t;clearTimeout(ftm);rest()}
-const curMsg=()=>mode==="q"?QM:mode==="del"?"Click a data point to delete it.":BM(brush);
+const curMsg=()=>mode==="q"?QM:mode==="del"?(P1?"Click a regressor to delete it.":"Click a data point to delete it."):BM(brush);
 /* ---- plot ---- */
 function plot(){exC();const P=vp(),S=scales(P);let h='<defs><clipPath id="knClipP"><rect x="'+ML+'" y="'+(MT-6)+'" width="'+PW+'" height="'+(PH+12)+'"/></clipPath><clipPath id="knClip"><rect x="'+ML+'" y="'+MT+'" width="'+PW+'" height="'+PH+'"/></clipPath></defs>';
 const sx=stepFor(V.x1-V.x0),sy=stepFor(V.y1-V.y0);
-for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,x=X(v);h+='<line class="lr-gl" x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'"/><text class="lr-tt" x="'+x+'" y="'+(H-MB+13)+'">'+String(+v.toFixed(6))+'</text>'}
+for(let k=Math.ceil(V.x0/sx-1e-9);k<=Math.floor(V.x1/sx+1e-9);k++){const v=k*sx,x=X(v);h+=(P1?'<line class="lr-ax" x1="'+x+'" y1="'+Y(0)+'" x2="'+x+'" y2="'+(Y(0)+6)+'"/><text class="lr-tt" x="'+x+'" y="'+(Y(0)+19)+'">':'<line class="lr-gl" x1="'+x+'" y1="'+MT+'" x2="'+x+'" y2="'+(H-MB)+'"/><text class="lr-tt" x="'+x+'" y="'+(H-MB+13)+'">')+String(+v.toFixed(6))+'</text>'}
 if(!P1)for(let k=Math.ceil(V.y0/sy-1e-9);k<=Math.floor(V.y1/sy+1e-9);k++){const v=k*sy,y=Y(v);h+='<line class="lr-gl" x1="'+ML+'" y1="'+y+'" x2="'+(W-MR)+'" y2="'+y+'"/><text class="lr-tt lr-tl" x="'+(ML-5)+'" y="'+(y+3.5)+'">'+String(+v.toFixed(6))+'</text>'}
-if(V.x0<0&&V.x1>0)h+='<line class="lr-z" x1="'+X(0)+'" y1="'+MT+'" x2="'+X(0)+'" y2="'+(H-MB)+'"/>';
-if(P1||V.y0<0&&V.y1>0)h+='<line class="lr-z" x1="'+ML+'" y1="'+Y(0)+'" x2="'+(W-MR)+'" y2="'+Y(0)+'"/>';
-h+='<line class="lr-ax" x1="'+ML+'" y1="'+(H-MB)+'" x2="'+(W-MR)+'" y2="'+(H-MB)+'"/><line class="lr-ax" x1="'+ML+'" y1="'+MT+'" x2="'+ML+'" y2="'+(H-MB)+'"/>';
-if(P.length&&reg){const g=regions(P,S),cw=PW/GX,ch=PH/GY;h+='<g clip-path="url(#knClip)">';for(let c=0;c<K;c++){let d="";for(let r=0;r<GY;r++){let s=-1;for(let j=0;j<=GX;j++){const on=j<GX&&g[r*GX+j]===c;if(on&&s<0)s=j;if(!on&&s>=0){d+="M"+(ML+s*cw).toFixed(1)+" "+(MT+r*ch).toFixed(1)+"h"+((j-s)*cw).toFixed(1)+"v"+ch.toFixed(1)+"h"+(-(j-s)*cw).toFixed(1)+"z";s=-1}}}if(d)h+='<path class="kn-rg" style="fill:'+CL(c)+'" d="'+d+'"/>'}h+='</g>'}
+if(!P1&&V.x0<0&&V.x1>0)h+='<line class="lr-z" x1="'+X(0)+'" y1="'+MT+'" x2="'+X(0)+'" y2="'+(H-MB)+'"/>';
+if(!P1&&V.y0<0&&V.y1>0)h+='<line class="lr-z" x1="'+ML+'" y1="'+Y(0)+'" x2="'+(W-MR)+'" y2="'+Y(0)+'"/>';
+if(P1)h+='<line class="lr-ax" x1="'+ML+'" y1="'+Y(0)+'" x2="'+(W-MR)+'" y2="'+Y(0)+'"/>';else h+='<line class="lr-ax" x1="'+ML+'" y1="'+(H-MB)+'" x2="'+(W-MR)+'" y2="'+(H-MB)+'"/><line class="lr-ax" x1="'+ML+'" y1="'+MT+'" x2="'+ML+'" y2="'+(H-MB)+'"/>';
+if(P.length&&reg){const g=regions(P,S),cw=PW/GX,ch=PH/GY;h+='<g clip-path="url(#knClip)">';for(let c=0;c<K;c++){let d="";for(let r=0;r<GY;r++){let s=-1;for(let j=0;j<=GX;j++){const on=j<GX&&g[r*GX+j]===c;if(on&&s<0)s=j;if(!on&&s>=0){d+="M"+(ML+s*cw).toFixed(1)+" "+(P1?Y(0)-9:MT+r*ch).toFixed(1)+"h"+((j-s)*cw).toFixed(1)+"v"+(P1?18:ch).toFixed(1)+"h"+(-(j-s)*cw).toFixed(1)+"z";s=-1}}}if(d)h+='<path class="kn-rg" style="fill:'+CL(c)+'" d="'+d+'"/>'}h+='</g>'}
 const kq=kEff(P.length),nb=Q&&P.length?nbrs(P,Q.x,Q.y,S,kq,-1):[],ns=new Set(nb.map(t=>t.i));
 h+='<g clip-path="url(#knClipP)">';
-if(Q&&P1&&nb.length){const r=nb[nb.length-1].d,xa=Math.max(ML,X(Q.x-r)),xb=Math.min(W-MR,X(Q.x+r));h+='<rect style="fill:#f08c00;opacity:.1;pointer-events:none" x="'+xa+'" y="'+MT+'" width="'+Math.max(0,xb-xa)+'" height="'+PH+'"/>';nb.forEach(t=>{const p=P[t.i],x1=X(Q.x),x2=X(p.x),hh=Math.min(PH/2-8,8+Math.abs(x2-x1)*.3);h+='<path class="kn-nl" style="fill:none" d="M'+x1+' '+Y(0)+'Q'+(x1+x2)/2+' '+(Y(0)-2*hh)+' '+x2+' '+Y(0)+'"/>'})}
+if(Q&&P1&&nb.length){const r=nb[nb.length-1].d,xa=Math.max(ML,X(Q.x-r)),xb=Math.min(W-MR,X(Q.x+r));h+='<rect style="fill:#f08c00;opacity:.1;pointer-events:none" x="'+xa+'" y="'+(Y(0)-15)+'" width="'+Math.max(0,xb-xa)+'" height="30"/>';nb.forEach(t=>{const p=P[t.i],x1=X(Q.x),x2=X(p.x),hh=Math.min(PH/2-8,8+Math.abs(x2-x1)*.3);h+='<path class="kn-nl" style="fill:none" d="M'+x1+' '+Y(0)+'Q'+(x1+x2)/2+' '+(Y(0)-2*hh)+' '+x2+' '+Y(0)+'"/>'})}
 else if(Q)nb.forEach(t=>{const p=P[t.i];h+='<line class="kn-nl" x1="'+X(Q.x)+'" y1="'+Y(Q.y)+'" x2="'+X(p.x)+'" y2="'+Y(p.y)+'"/>'});
 P.forEach(p=>{h+='<path class="lg-pt kn-s'+p.c+'" transform="translate('+X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)+')" d="'+SHP+'"/>'});
 if(Q)h+='<path class="kn-q" transform="translate('+X(Q.x).toFixed(1)+' '+Y(Q.y).toFixed(1)+')" d="M-2.8 0a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0"/>';
@@ -4283,8 +4284,8 @@ function looH(P,n,kq,sc1){let h="";const lo=loo(P,kq);
 if(lo.length){const best=Math.min(...lo.map(t=>t.e));h+='<details class="lg-nrd"'+(window.knLO?' open':'')+' ontoggle="window.knLO=this.open"><summary>Show the leave-one-out error for each $k$</summary><p class="lr-p">To judge a value of $k$, each data point is hidden in turn and predicted from its $k$ nearest neighbours among the other $n-1$ data points, with the distance, votes and scaling chosen above'+(sc1?' (the scaling constants are recomputed from those $n-1$ observations in every case, so that the left-out observation does not influence them)':'')+'. The error is the share of wrongly predicted data points:$$\\text{error}(k)=\\frac{\\text{number of wrongly predicted data points}}{n}.$$The smallest error is marked with a star.</p><div class="lg-itw"><table class="lg-it"><thead><tr><th>$k$</th><th>Misclassified</th><th>Error</th></tr></thead><tbody>'+lo.map(t=>'<tr'+(t.k===kq?' class="kn-cur"':'')+'><td>$'+t.k+'$</td><td>$'+t.e+'$ of $'+t.n+'$</td><td>$'+(t.e/t.n).toFixed(4)+'$'+(t.e===best?' &#9733;':'')+'</td></tr>').join('')+'</tbody></table></div>'+(n-1>15?'<p class="lr-p">Only $k\\le15$ is shown.</p>':'')+'<p class="lr-p">For the current $k='+lo.kc+'$, the leave-one-out predictions give the following confusion matrix (rows: observed category; columns: predicted category), with accuracy $'+(lo.cm.reduce((a,r,c)=>a+r[c],0))+'/'+n+'='+r4(lo.cm.reduce((a,r,c)=>a+r[c],0)/n)+'$.</p><div class="lg-itw"><table class="lg-it"><thead><tr><th style="white-space:nowrap">Observed \\ predicted</th>'+NM.slice(0,K).map(m=>'<th style="white-space:nowrap">'+m+'</th>').join('')+'</tr></thead><tbody>'+lo.cm.map((r,c)=>'<tr><td style="white-space:nowrap">'+NM[c]+'</td>'+r.map(v=>'<td>$'+v+'$</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>'}
 return h}
 function panel1(){const P=vp(),n=P.length;let h;
-if(!n){rightEl.innerHTML='<div class="lr-res">Add data points to classify a query-regressor by its nearest neighbours. Every category may have any number of data points, including none.</div>';return}
-if(!Q){rightEl.innerHTML='<div class="lr-res">Choose the query-regressor: click Query point above the plot, then click on the plot at the regressor value you want. Its category is then predicted from its nearest neighbours.</div>';return}
+if(!n){rightEl.innerHTML='<div class="lr-res">Add regressors on the axis to classify a query-regressor by its nearest neighbours. Every category may have any number of regressors, including none.</div>';return}
+if(!Q){rightEl.innerHTML='<div class="lr-res">Choose the query-regressor: click Query regressor above the axis, then click on the axis at the regressor value you want. Its category is then predicted from its nearest neighbours.</div>';return}
 const S=scales(P),kq=kEff(P.length),nb=nbrs(P,Q.x,Q.y,S,kq,-1),vt=vote(P,nb),wi=wt!=="e";
 const x0=M(Q.x),ix=t=>pts.indexOf(P[t.i])+1;
 h='For the given ($n='+n+'$) data points'+dsc()+' and the query-regressor $x_0='+x0+'$, the category of the query-regressor is predicted in three steps:';
@@ -4319,12 +4320,12 @@ h+=looH(P,n,kq,sc1);
 rightEl.innerHTML=h;tex(rightEl)}
 /* ---- controls ---- */
 function ctl(){exC();hintK.textContent=KM();let h='';for(let c=0;c<K;c++)h+='<button type="button" data-b="'+c+'" class="'+(mode==="add"&&brush===c?"on":"")+'">'+icon(c)+' '+NM[c]+'</button>';
-h+='<button type="button" data-m="q" class="'+(mode==="q"?"on":"")+'">'+qicon+' Query point</button><button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"><option>Examples…</option>'+EX.map((a,k)=>a[2].length===K?'<option value="'+k+'"'+(exM&&a[0]===exN?' selected':'')+'>'+a[0]+'</option>':"").join('')+'</select><button type="button" data-a="clr">Clear</button>';barEl.innerHTML=h;
+h+='<button type="button" data-m="q" class="'+(mode==="q"?"on":"")+'">'+qicon+(P1?' Query regressor':' Query point')+'</button><button type="button" data-m="del" class="'+(mode==="del"?"on":"")+'">&#10005; '+(P1?'Delete regressor':'Delete data point')+'</button><select class="bc-ex" aria-label="Examples"><option>Examples…</option>'+EX.map((a,k)=>a[2].length===K?'<option value="'+k+'"'+(exM&&a[0]===exN?' selected':'')+'>'+a[0]+'</option>':"").join('')+'</select><button type="button" data-a="clr">Clear</button>';barEl.innerHTML=h;
 root.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",+b.dataset.k===K));
 root.querySelectorAll("[data-g]").forEach(g=>{const c=g.dataset.g==="wt"?wt:g.dataset.g==="sc"?sc:(reg?"1":"0");g.querySelectorAll("button").forEach(b=>{const o=b.dataset.v===c;b.classList.toggle("on",o);b.setAttribute("aria-pressed",o)})});const n=vp().length,ke=kEff(n);rng.max=Math.max(1,n);rng.value=ke;rng.disabled=!n;root.querySelectorAll("[data-kd]").forEach(b=>b.disabled=!n);
 const kt="$k="+ke+"$";if(kv.dataset.t!==kt){kv.dataset.t=kt;kv.textContent=kt;tex(kv)}
 {const pr=q('.kn-ps input[type=range]'),qi=q(".kn-qi"),inf=pw===Infinity;pr.disabled=inf;if(!inf)pr.value=pw;root.querySelectorAll("[data-pd]").forEach(b=>b.disabled=inf);q(".kn-inf").classList.toggle("on",inf);qi.disabled=inf;if(document.activeElement!==qi||inf){qi.value=inf?"\u221e":String(+pw.toFixed(6));qi.classList.remove("bad")}}
-let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+(m=>m?m+" data point"+(m>1?"s":""):"no data points")(pts.filter(p=>p.c===c).length)+')</span>';l+='<span>'+qicon+'Query point</span>'+(P1?'<span><i class="kn-lr"></i>Arc to a nearest neighbour</span><span><i class="kn-lr" style="border:0;height:.7rem;background:#f08c00;opacity:.22"></i>Neighbourhood: all points no farther than the farthest neighbour</span>':'<span><i class="kn-lr"></i>Line to a nearest neighbour (marks the neighbour; its length is not the distance)</span>');lgEl.innerHTML=l;lgEl.style.display=pts.length?"":"none";
+let l="";for(let c=0;c<K;c++)l+='<span>'+icon(c)+NM[c]+' ('+(m=>m?m+(P1?" regressor":" data point")+(m>1?"s":""):(P1?"no regressors":"no data points"))(pts.filter(p=>p.c===c).length)+')</span>';l+='<span>'+qicon+(P1?'Query regressor':'Query point')+'</span>'+(P1?'<span><i class="kn-lr"></i>Arc to a nearest neighbour</span><span><i class="kn-lr" style="border:0;height:.7rem;background:#f08c00;opacity:.22"></i>Neighbourhood: all regressors no farther than the farthest neighbour</span>':'<span><i class="kn-lr"></i>Line to a nearest neighbour (marks the neighbour; its length is not the distance)</span>');lgEl.innerHTML=l;lgEl.style.display=pts.length?"":"none";
 const XT=xT(),X2=x2T(),YT=yT(),hkey=K+"|"+NM.slice(0,K).join("|")+"|"+XT+"|"+X2+"|"+YT+"|"+iT();
 if(hkey!==thKey){thKey=hkey;{const ab=q('[data-a="add"]');if(ab)ab.textContent="+ Add "+(NM===LBn&&L.il?L.il.replace(/ no\.$/,"").replace(/^./,c=>c.toLowerCase()):"observation")}thead.innerHTML='<tr><th>$i$ ('+iT()+')</th>'+(P1?'<th>$x_i$ ('+hl(NM===LBn&&L.xl?cv(L.xl):R1)+')</th>':'<th>$x_i^{(1)}$ ('+hl(NM===LBn&&L.xl?cv(L.xl):R1)+')</th><th>$x_i^{(2)}$ ('+hl(NM===LBn&&L.x2?cv(L.x2):"Regressor-2")+')</th>')+'<th>'+YT+'</th>'+(P1?'<th>$d_i$ (distance from the query-regressor)</th><th>Neighbour</th>':'')+'<th>Leave-one-out prediction</th><th></th></tr>';thDirty=true}
 {const kx=XT+"|"+X2+"|"+YT+"|"+(NM===LBn);if(kx!==xlKey){xlKey=kx;xlab.innerHTML=xP(NM===LBn&&L.xl?cv(L.xl):R1);ylab.innerHTML=xP(NM===LBn&&L.x2?cv(L.x2):"Regressor-2");tex(xlab);tex(ylab)}}}
@@ -4337,14 +4338,14 @@ const defQ=()=>{const P=vp();if(!P1&&P.length&&!Q){Q={x:r2(P.reduce((s,p)=>s+p.x
 let et=0;function ew(){clearTimeout(et);if(pts.length||(brush===0&&mode==="add"&&V.x0===0&&V.x1===10&&V.y0===V0().y0&&V.y1===V0().y1&&NM.slice(0,K).every((m,i)=>m==="Category-"+(i+1))&&!Q))return;et=setTimeout(()=>{if(pts.length)return;NM=DN.slice();brush=0;mode="add";V=V0();Q=null;setMsg(curMsg());all(true)},150)}
 /* ---- editing the plot ---- */
 const pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
-const inP=(sx,sy)=>sx>=ML&&sx<=W-MR&&sy>=MT&&sy<=H-MB;
+const inP=(sx,sy)=>sx>=ML&&sx<=W-MR&&(P1?sy>=0&&sy<=H:sy>=MT&&sy<=H-MB);
 const ty=sy=>P1?0:r2(toY(sy));
 const clampX=sx=>Math.max(ML,Math.min(W-MR,sx)),clampY=sy=>Math.max(MT,Math.min(H-MB,sy));
-const hit=(sx,sy)=>{let b=-1,bd=130;pts.forEach((p,i)=>{if(!ok(p)||p.x<V.x0||p.x>V.x1||p.y<V.y0||p.y>V.y1)return;const d=(X(p.x)-sx)**2+(Y(p.y)-sy)**2;if(d<bd){bd=d;b=i}});return b};
-const hitQ=(sx,sy)=>Q&&(X(Q.x)-sx)**2+(Y(Q.y)-sy)**2<170;
+const hit=(sx,sy)=>{let b=-1,bd=P1?30:130;pts.forEach((p,i)=>{if(!ok(p)||p.x<V.x0||p.x>V.x1||p.y<V.y0||p.y>V.y1)return;const d=(X(p.x)-sx)**2+(P1?0:(Y(p.y)-sy)**2);if(d<bd){bd=d;b=i}});return b};
+const hitQ=(sx,sy)=>Q&&(X(Q.x)-sx)**2+(P1?0:(Y(Q.y)-sy)**2)<(P1?40:170);
 svg.addEventListener("pointerdown",e=>{const[sx,sy]=pos(e);
 if(hitQ(sx,sy)&&mode!=="del"){dragQ=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return}
-const i=hit(sx,sy);
+const i=P1&&mode==="q"?-1:hit(sx,sy);
 if(mode==="del"){if(i>=0){pts.splice(i,1);defQ();all(true)}return}
 if(i>=0)drag=i;else{if(!inP(sx,sy))return;
 if(mode==="q"){Q={x:r2(toX(sx)),y:ty(sy)};dragQ=true;plot();panel();try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return}
