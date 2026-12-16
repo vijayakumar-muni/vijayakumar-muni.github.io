@@ -4027,7 +4027,7 @@ body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return
 tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 const setPd=()=>{const w=sv.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(sv)}catch(_){}
 setMsg2(H2);all2(true);
-window.__lg2={get P(){return P},get K(){return K2},fit2};
+{const c0=ctl2;ctl2=function(){c0.apply(this,arguments);const n=vp2().length,c=barEl.querySelector('[data-a="clr"]');if(c)c.disabled=!P.length;fbEl.querySelectorAll("button").forEach(x=>x.disabled=!n);root.querySelectorAll(".lg-rfs button").forEach(x=>x.disabled=!n)};ctl2()};window.__lg2={get P(){return P},get K(){return K2},fit2};
 }
 function lgTab3(){
 const MAXN3=100,MINK=3,MAXK=12,DN=["Category-1","Category-2","Category-3","Category-4"];
@@ -4177,9 +4177,9 @@ body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return
 ["click","input","change","pointerdown","keydown"].forEach(t=>root.addEventListener(t,()=>clearTimeout(et3),true));
 tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 setMsg3(H3);all3(true);
-window.__lg3={get P(){return P},get K(){return K3},get k(){return k},fit3};
+{const c0=ctl3;ctl3=function(){c0.apply(this,arguments);const n=vp().length,c=root.querySelector('.lg-br [data-a="clr"]');if(c)c.disabled=!P.length;root.querySelectorAll(".lg-rfs button").forEach(x=>x.disabled=!n)};ctl3()};window.__lg3={get P(){return P},get K(){return K3},get k(){return k},fit3};
 }
-window.__lg={fitMN,get pts(){return pts},get K(){return K}};
+{const c0=ctl;ctl=function(){if(!vp().length&&mode==="del"){mode="add";setMsg(BM(brush))}c0.apply(this,arguments);const n=vp().length,d=barEl.querySelector('[data-m="del"]'),c=barEl.querySelector('[data-a="clr"]');if(d)d.disabled=!n;if(c)c.disabled=!pts.length;fbEl.querySelectorAll("button").forEach(x=>x.disabled=!n);root.querySelectorAll(".lg-rfs button").forEach(x=>x.disabled=!n)};ctl()};window.__lg={fitMN,get pts(){return pts},get K(){return K}};
 })()}catch(e){console.error("[lgdemo]",e)}
 /*k-nearest neighbours (classification) demo: tab 1 one regressor, tab 2 two regressors; response with 2, 3 or 4 categories*/
 try{(()=>{
