@@ -4216,7 +4216,7 @@ const q=s=>root.querySelector(s),svg=q(".bc-svg"),hintEl=q(".lg-hb"),hintK=q(".l
 if(P1){const hd=e=>{if(e){e.style.display="none";const l=e.previousElementSibling;if(l&&l.classList.contains("lr-zl"))l.style.display="none"}};hd(q(".kn-ps"));hd(q('[data-g="sc"]'));ylab.style.display="none";xlab.style.top="calc(("+(H-30)+" / "+H+") * 100%)"}
  
 /* ---- labels ---- */
-const R1=P1?"Regressor":"Regressor-1";
+const R1="Regressor-1";
 const sp=t=>{const k=t.lastIndexOf(" ("),e=k>0&&t.endsWith(")");return[e?t.slice(0,k):t,e?t.slice(k+2,-1):""]},cv=t=>{const a=sp(t);return a[1]?a[0]+", "+a[1]:a[0]};
 const lb=()=>NM===LBn&&L.xl&&(P1||L.x2)&&L.yl;
 const xT=()=>NM===LBn&&L.xl?L.xl:R1,x2T=()=>NM===LBn&&L.x2?L.x2:"Regressor-2",yT=()=>NM===LBn&&L.yl?L.yl:"Response-1",iT=()=>NM===LBn&&L.il?L.il:"Observation no.";
