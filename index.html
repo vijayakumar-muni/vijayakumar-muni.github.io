@@ -2890,7 +2890,7 @@ PB.onclick=()=>{if(!nodes.length)return;if(SIM.play)SIM.play=false;else{if(SIM.t
 q('[data-p="rst"]').onclick=()=>{SIM.play=false;SIM.t=0;drawAll()};
 window.__lfSim=simRefresh;simRefresh();
 window.__lf={update:()=>update(),analyse:()=>analyse(),get nodes(){return nodes},get edges(){return edges},sim:SIM,pos:pos};
-})()}catch(e){console.error("[lfdemo]",e)}
+{const R=root,ctl=()=>{const n=nodes.length,ne=edges.length>0;[["edge",!n],["lead",!n],["del",!n],["deled",!ne]].forEach(([m,d])=>{const b=R.querySelector('.bc-bar [data-m="'+m+'"]');if(b)b.disabled=d});const c=R.querySelector('[data-a="clr"]');if(c)c.disabled=!n;wIn.disabled=!n;bIn.disabled=!n;R.querySelectorAll("[data-n],[data-s]").forEach(b=>b.disabled=!n);if(mode!=="node"&&(!n||(mode==="deled"&&!ne))){const h=hint;setMode("node");hint=h}},d0=draw;R.querySelectorAll('[data-n="1"],[data-s="rnd"]').forEach(b=>{b.click=function(){const d=this.disabled;this.disabled=false;HTMLElement.prototype.click.call(this);this.disabled=d}});draw=function(){ctl();return d0.apply(this,arguments)};ctl()}})()}catch(e){console.error("[lfdemo]",e)}
 </script>
 <script>
 /*Dijkstra shortest path demo*/
@@ -3060,7 +3060,7 @@ const cen=()=>{if(!nodes.length)return;const xs=nodes.map(n=>n.x),ys=nodes.map(n
 exSel.onchange=()=>{const k=+exSel.value,a=EX[k];if(exSel.value===""||isNaN(k)||!a){return}
 nodes=a[1].map(p=>({x:p[0],y:p[1]}));cen();edges=[];a[2].forEach(t=>{edges.push({a:t[0],b:t[1],w:t[2]});if(t[3])edges.push({a:t[1],b:t[0],w:t[2]})});src=a[3];pend=null;exSel.selectedIndex=0;changed();info("Loaded the example “"+a[0]+"”. Its weights are preset. You can edit it freely.")};
 setHint(HINT.node);changed();
-})()}catch(e){console.error("[djdemo]",e)}
+{const R=root,fx=()=>{const n=nodes.length,ne=edges.length>0;[["edge",!n],["lead",!n],["del",!n],["deled",!ne]].forEach(([m,d])=>{const b=R.querySelector('.bc-bar [data-m="'+m+'"]');if(b)b.disabled=d});const c=R.querySelector('[data-m="clr"]');if(c)c.disabled=!n;wIn.disabled=!n;bIn.disabled=!n;if(mode!=="node"&&(!n||(mode==="deled"&&!ne))){const was=mode;setMode("node");if(curMsg===HINT[was])hset(HINT.node)}const lg=R.querySelector(".dj-lg");if(lg){const K=[".dj-rc",".dj-rs",".dj-rf",".dj-inf",".dj-eh",".dj-et"];let any=false;lg.querySelectorAll(":scope>span").forEach((sp,k)=>{const on=!!svg.querySelector(K[k]);sp.style.display=on?"":"none";any=any||on});lg.style.display=any?"":"none"}},d0=draw;draw=function(){const r=d0.apply(this,arguments);fx();return r};fx()}})()}catch(e){console.error("[djdemo]",e)}
 </script>
 <script>
 /*Linear regression (least squares) demo, simple regression*/
