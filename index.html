@@ -3556,6 +3556,24 @@ hint3.textContent=H3;kn.textContent=K;head3();all3(true);{const c3=()=>{p3.query
 {const vis1=()=>{if(!fit()||!rsBox.checked)return false;return[...svg.querySelectorAll(".lr-rd")].some(l=>{const x=+l.getAttribute("x1"),a=+l.getAttribute("y1"),b=+l.getAttribute("y2"),lo=Math.min(a,b),hi=Math.max(a,b);return hi-lo>.5&&x>=ML&&x<=ML+PW&&hi>MT&&lo<MT+PH})},c1=()=>{const n=vp().length;q('[data-m="del"]').disabled=!n;q('[data-a="clr"]').disabled=!pts.length;root.querySelectorAll("[data-d]").forEach(x=>x.disabled=n<2);if(!n&&mode==="del")q('[data-m="add"]').click();if(n<2&&deg!==1){const b1=q('[data-d="1"]');b1.disabled=false;b1.click();b1.disabled=true}root.querySelector(".lr-p1 .lr-lrd").style.display=vis1()?"":"none"},pl1=plot;plot=function(){const r=pl1.apply(this,arguments);c1();return r};c1()}{const z1=plot;plot=function(){const r=z1.apply(this,arguments);const z=root.querySelector('.lr-p1 [data-z="fit"]');if(z)z.disabled=!vp().length;return r};plot()}})()}catch(e){console.error("[lrdemo]",e)}
 </script>
 <script>
+/* logistic demos (all three tabs): box for typing the regressor value(s) and reading the fitted probabilities */
+window.lgQB=function(c){
+if(!document.getElementById("lgqbcss")){const st=document.createElement("style");st.id="lgqbcss";st.textContent="body #lgdemo .lg-qb{text-align:left;margin:0 0 .65rem;padding:0 0 .6rem;border-bottom:1px solid var(--line);font-size:.84rem}body #lgdemo .lg-qr{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .55rem;margin:.2rem 0}body #lgdemo .lg-qv{width:6rem;text-align:center;font:400 .99rem \"Times New Roman\",Times,serif;height:25px;box-sizing:border-box;padding-top:0;padding-bottom:0}body #lgdemo .lg-qe{color:#d63030;margin:.2rem 0 0}body #lgdemo .lg-qe:empty{display:none}body #lgdemo .lg-qp{margin:.25rem 0 0}body #lgdemo .lg-qp div{margin:.1rem 0}body #lgdemo .lg-qp .lg-ic{width:.8em;height:.8em;vertical-align:-.05em;margin-right:.35em}";document.head.appendChild(st)}
+const box=document.createElement("div");box.className="lg-qb";c.right.parentNode.insertBefore(box,c.right);
+let n=-1,vals=[],pk="",ins=[],lbs=[],pp=null,er=null;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"),num=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
+const tex=el=>{try{if(!c.root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}};
+const build=m=>{n=m;box.innerHTML=Array.from({length:m},()=>'<div class="lg-qr"><span class="lg-ql"></span><input type="text" class="lr-in lg-qv" inputmode="decimal" autocomplete="off"></div>').join("")+'<div class="lg-qe"></div><div class="lg-qp"></div>';
+ins=[...box.querySelectorAll("input")];lbs=[...box.querySelectorAll(".lg-ql")];er=box.querySelector(".lg-qe");pp=box.querySelector(".lg-qp");pk="";
+ins.forEach((inp,j)=>{inp.value=vals[j]||"";inp.addEventListener("input",()=>{vals[j]=inp.value;sync()})})};
+const sync=()=>{const m=c.n();if(m!==n)build(m);const f=c.fit(),on=!!f.pr;
+lbs.forEach((l,j)=>{const t="Enter "+c.lab(j)+":";if(l.textContent!==t)l.textContent=t});
+ins.forEach(inp=>{inp.disabled=!on;inp.style.opacity=on?"":".45"});
+let bad=false,all=true;const xs=ins.map(inp=>{const t=inp.value.trim();if(t===""){all=false;inp.classList.remove("bad");return null}const v=num(t),b=v===null||Math.abs(v)>1e9;inp.classList.toggle("bad",b);if(b){bad=true;all=false}return v});
+er.textContent=bad?"Enter a real number (for example 3, \u22122.5 or .5).":(on&&f.status!=="ok"?"The Newton\u2013Raphson iterations do not converge for these data, so no probabilities are given.":"");
+let h="";if(on&&all&&f.status==="ok"){const p=f.pr(xs),nm=c.nm();h=p.slice(0,c.K()).map((v,i)=>'<div>'+c.icon(i)+'$\\mathcal{P}(\\text{'+esc(nm[i])+'})='+v.toFixed(4)+'$</div>').join("")}
+if(h!==pk){pk=h;pp.innerHTML=h;if(h)tex(pp)}};
+return{sync}};
 /*Logistic regression (maximum likelihood) demo: response with 2, 3 or 4 categories; single regressor*/
 try{(()=>{
 let root=document.getElementById("lgdemo");if(!root)return;
@@ -4026,7 +4044,7 @@ body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return
 tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 const setPd=()=>{const w=sv.getBoundingClientRect().width;if(w)root.style.setProperty('--pd',(2*2.8*w/W)+'px')};setPd();try{new ResizeObserver(setPd).observe(sv)}catch(_){}
 setMsg2(H2);all2(true);
-{const c0=ctl2;ctl2=function(){c0.apply(this,arguments);const n=vp2().length,c=barEl.querySelector('[data-a="clr"]');if(c)c.disabled=!P.length;fbEl.querySelectorAll("button").forEach(x=>x.disabled=!n);root.querySelectorAll(".lg-rfs button").forEach(x=>x.disabled=!n)};ctl2()};{const c2=ctl2;ctl2=function(){c2.apply(this,arguments);const z=root.querySelector('[data-z="fit"]');if(z)z.disabled=!vp2().length};ctl2()};window.__lg2={get P(){return P},get K(){return K2},fit2};
+{const c0=ctl2;ctl2=function(){c0.apply(this,arguments);const n=vp2().length,c=barEl.querySelector('[data-a="clr"]');if(c)c.disabled=!P.length;fbEl.querySelectorAll("button").forEach(x=>x.disabled=!n);root.querySelectorAll(".lg-rfs button").forEach(x=>x.disabled=!n)};ctl2()};{const c2=ctl2;ctl2=function(){c2.apply(this,arguments);const z=root.querySelector('[data-z="fit"]');if(z)z.disabled=!vp2().length};ctl2()};{const qb=window.lgQB({root,right:rightEl,n:()=>2,lab:j=>j?(L2.x2||"Regressor-2"):(L2.xl||"Regressor-1"),K:()=>K2,nm:()=>NM2,fit:()=>fit2(),icon});const pq=panel2;panel2=function(){pq.apply(this,arguments);qb.sync()};qb.sync()}window.__lg2={get P(){return P},get K(){return K2},fit2};
 }
 function lgTab3(){
 const MAXN3=100,MINK=3,MAXK=12,DN=["Category-1","Category-2","Category-3","Category-4"];
@@ -4176,9 +4194,9 @@ body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return
 ["click","input","change","pointerdown","keydown"].forEach(t=>root.addEventListener(t,()=>clearTimeout(et3),true));
 tw.addEventListener('wheel',e=>{if(e.ctrlKey||tw.scrollHeight<=tw.clientHeight)return;const d=e.deltaMode===1?e.deltaY*16:e.deltaY,t=tw.scrollTop,m=tw.scrollHeight-tw.clientHeight;if((d<0&&t<=0)||(d>0&&t>=m))return;tw.scrollTop=Math.max(0,Math.min(m,t+d));e.preventDefault()},{passive:false});
 setMsg3(H3);all3(true);
-{const c0=ctl3;ctl3=function(){c0.apply(this,arguments);const n=vp().length,c=root.querySelector('.lg-br [data-a="clr"]');if(c)c.disabled=!P.length;root.querySelectorAll(".lg-rfs button").forEach(x=>x.disabled=!n)};ctl3()};window.__lg3={get P(){return P},get K(){return K3},get k(){return k},fit3};
+{const c0=ctl3;ctl3=function(){c0.apply(this,arguments);const n=vp().length,c=root.querySelector('.lg-br [data-a="clr"]');if(c)c.disabled=!P.length;root.querySelectorAll(".lg-rfs button").forEach(x=>x.disabled=!n)};ctl3()};{const qb=window.lgQB({root,right:rightEl,n:()=>k,lab:j=>L3.xl[j]||"Regressor-"+(j+1),K:()=>K3,nm:()=>NM3,fit:()=>fit3(),icon:()=>""});const pq=panel3;panel3=function(){pq.apply(this,arguments);qb.sync()};qb.sync()}window.__lg3={get P(){return P},get K(){return K3},get k(){return k},fit3};
 }
-{const c0=ctl;ctl=function(){if(!vp().length&&mode==="del"){mode="add";setMsg(BM(brush))}c0.apply(this,arguments);const n=vp().length,d=barEl.querySelector('[data-m="del"]'),c=barEl.querySelector('[data-a="clr"]');if(d)d.disabled=!n;if(c)c.disabled=!pts.length;fbEl.querySelectorAll("button").forEach(x=>x.disabled=!n);root.querySelectorAll(".lg-rfs button").forEach(x=>x.disabled=!n)};ctl()};{const c1=ctl;ctl=function(){c1.apply(this,arguments);const z=root.querySelector('[data-z="fit"]');if(z)z.disabled=!vp().length};ctl()};window.__lg={fitMN,get pts(){return pts},get K(){return K}};
+{const c0=ctl;ctl=function(){if(!vp().length&&mode==="del"){mode="add";setMsg(BM(brush))}c0.apply(this,arguments);const n=vp().length,d=barEl.querySelector('[data-m="del"]'),c=barEl.querySelector('[data-a="clr"]');if(d)d.disabled=!n;if(c)c.disabled=!pts.length;fbEl.querySelectorAll("button").forEach(x=>x.disabled=!n);root.querySelectorAll(".lg-rfs button").forEach(x=>x.disabled=!n)};ctl()};{const c1=ctl;ctl=function(){c1.apply(this,arguments);const z=root.querySelector('[data-z="fit"]');if(z)z.disabled=!vp().length};ctl()};{const qb=window.lgQB({root,right:rightEl,n:()=>1,lab:j=>xT(),K:()=>K,nm:()=>NM,fit:()=>fit(),icon});const pq=panel;panel=function(){pq.apply(this,arguments);qb.sync()};qb.sync()}window.__lg={fitMN,get pts(){return pts},get K(){return K}};
 })()}catch(e){console.error("[lgdemo]",e)}
 /*k-nearest neighbours (classification) demo: tab 1 one regressor, tab 2 two regressors; response with 2, 3 or 4 categories*/
 try{(()=>{
