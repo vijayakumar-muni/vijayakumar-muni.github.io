@@ -4406,7 +4406,7 @@ const setPd=()=>{const w=svg.getBoundingClientRect().width;if(w)root.style.setPr
 setMsg(curMsg());all(true);tex(xlab);tex(ylab);tex(kv);tex(q(".kn-ob"));
 window.__kn={get st(){return{K,kk,pw,wt,sc,n:vp().length,Q}},nbrs:(x,y)=>{const P=vp();return nbrs(P,x,y,scales(P),kEff(P.length),-1)},vote:(x,y)=>{const P=vp();return vote(P,nbrs(P,x,y,scales(P),kEff(P.length),-1))},loo:()=>{const P=vp();return loo(P,kEff(P.length))},setQ:(x,y)=>{Q={x,y};all(false)}};
 /* kNN tab 2: estimated probability of every category, drawn together as surfaces over the plane of the two regressors */
-{if(!document.getElementById("kn3css")){const st=document.createElement("style");st.id="kn3css";st.textContent=".kn3p{fill-opacity:.5;stroke-opacity:.4;stroke-width:.5;pointer-events:none}.kn3c0{fill:var(--c0);stroke:var(--c0)}.kn3c1{fill:var(--c1);stroke:var(--c1)}.kn3c2{fill:var(--c2);stroke:var(--c2)}.kn3c3{fill:var(--c3);stroke:var(--c3)}.kn3q{stroke:var(--ink);stroke-width:1;pointer-events:none}";document.head.appendChild(st)}
+{if(!document.getElementById("kn3css")){const st=document.createElement("style");st.id="kn3css";st.textContent=".kn3p{fill-opacity:.5;stroke-opacity:.4;stroke-width:.5;pointer-events:none}.kn3c0{fill:var(--c0);stroke:var(--c0)}.kn3c1{fill:var(--c1);stroke:var(--c1)}.kn3c2{fill:var(--c2);stroke:var(--c2)}.kn3c3{fill:var(--c3);stroke:var(--c3)}.kn3f{fill:color-mix(in srgb,var(--mute) 10%,var(--chip));stroke:none;pointer-events:none}.kn3q{stroke:var(--ink);stroke-width:1;pointer-events:none}";document.head.appendChild(st)}
 let az3=.75,el3=.5,hid3=[],key3="",grd3=null,cur3=null,raf3=0;
 const N3=30,CX3=210,CY3=170,S3=88;
 const grid3=(P,S,kq)=>{const key=JSON.stringify([P.map(p=>[p.x,p.y,p.c]),kq,String(pw),wt,S,K,V]);if(key===key3)return grd3;const m=N3+1,g=[];for(let c=0;c<K;c++)g.push(new Float64Array(m*m));for(let i=0;i<m;i++)for(let j=0;j<m;j++){const p=vote(P,nbrs(P,V.x0+i/N3*(V.x1-V.x0),V.y0+j/N3*(V.y1-V.y0),S,kq,-1)).p;for(let c=0;c<K;c++)g[c][i*m+j]=p[c]}key3=key;grd3=g;return g};
@@ -4419,7 +4419,7 @@ const tx=tk(V.x0,V.x1),ty=tk(V.y0,V.y1),YT=[0,.2,.4,.6,.8,1],Xb=si*ce>0?-1:1,Zb=
 const tt=(s,a,dx,dy,an)=>'<text class="lr-tt" x="'+(a[0]+dx).toFixed(1)+'" y="'+(a[1]+dy).toFixed(1)+'"'+(an?' text-anchor="'+an+'"':'')+'>'+s+'</text>';
 const dot=(a,cl,r)=>'<path class="'+cl+'" style="transform:translate('+a[0].toFixed(1)+'px,'+a[1].toFixed(1)+'px) scale(var(--bk,1))" d="'+SHP+'"/>';
 let h="";
-for(const v of tx)h+=ln([nx(v),-1,-1],[nx(v),-1,1],"lr-gl")+ln([nx(v),-1,Zb],[nx(v),1,Zb],"lr-gl");
+h+="<polygon class=\"kn3f\" points=\""+[[-1,-1],[1,-1],[1,1],[-1,1]].map(c=>{const a=pr(c[0],-1,c[1]);return a[0].toFixed(1)+","+a[1].toFixed(1)}).join(" ")+"\"/>";for(const v of tx)h+=ln([nx(v),-1,-1],[nx(v),-1,1],"lr-gl")+ln([nx(v),-1,Zb],[nx(v),1,Zb],"lr-gl");
 for(const v of ty)h+=ln([-1,-1,ny(v)],[1,-1,ny(v)],"lr-gl")+ln([Xb,-1,ny(v)],[Xb,1,ny(v)],"lr-gl");
 for(const v of YT)h+=ln([-1,2*v-1,Zb],[1,2*v-1,Zb],"lr-gl")+ln([Xb,2*v-1,-1],[Xb,2*v-1,1],"lr-gl");
 P.filter(p=>!hid3.includes(p.c)&&p.x>=V.x0&&p.x<=V.x1&&p.y>=V.y0&&p.y<=V.y1).map(p=>({c:p.c,a:pr(nx(p.x),-1,ny(p.y))})).sort((u,v)=>u.a[2]-v.a[2]).forEach(t=>{h+=dot(t.a,"kn-s"+t.c)});
