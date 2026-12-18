@@ -4391,7 +4391,7 @@ q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" da
 root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===K)return;K=k;pts=[];Q=null;NM=DN.slice();brush=0;mode="add";V=V0();all(true);setMsg(curMsg())});
 q('.kn-ps input[type=range]').addEventListener("input",e=>{pw=+e.target.value;all(false)});
 root.querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{if(pw===Infinity)return;pw=Math.max(1,Math.min(10,+(pw+ +b.dataset.pd*.1).toFixed(6)));all(false)});
-q(".kn-qi").addEventListener("input",e=>{const t=e.target,v=parseN(t.value);if(v===null||v<1||v>10){t.classList.add("bad");flash("Enter a real number from 1 to 10 for q, or use \u221e.");return}t.classList.remove("bad");pw=v;clearTimeout(ftm);rest();all(false)});
+q(".kn-qi").addEventListener("input",e=>{const t=e.target,v=parseN(t.value);if(v===null||v<1||v>10){t.classList.add("bad");flash("Enter a real number from 1 to 10 for $q$, or use \u221e.");return}t.classList.remove("bad");pw=v;clearTimeout(ftm);rest();all(false)});
 q(".kn-qi").addEventListener("blur",e=>{e.target.classList.remove("bad");e.target.value=pw===Infinity?"\u221e":String(+pw.toFixed(6));clearTimeout(ftm);rest()});
 q(".kn-inf").onclick=()=>{pw=pw===Infinity?2:Infinity;all(false)};
 rng.addEventListener("input",()=>{kk=Math.round(+rng.value);all(false)});
