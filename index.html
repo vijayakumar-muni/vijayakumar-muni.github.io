@@ -3637,7 +3637,7 @@ for(let i=0;i<n;i++){const P=probsZ(B,Z[i],K);for(let k=0;k<K-1;k++){const r=R[i
 for(let k=0;k<K-1;k++)for(let l=0;l<K-1;l++){const w=P[k]*((k===l?1:0)-P[l]);if(w===0)continue;for(let a=0;a<d;a++){const za=w*Z[i][a];for(let b=0;b<d;b++)A[k*d+a][l*d+b]+=za*Z[i][b]}}}
 const dl=solveN(A,g);if(!dl){bad=true;break}
 let t=1,B2,L2;for(;;){B2=B.map((b,k)=>b.map((v,j)=>v+t*dl[k*d+j]));L2=ll(B2);if(L2>=L-1e-12||t<1e-12)break;t/=2}
-if(!(L2>=L-1e-9)||!Number.isFinite(L2)){conv=true;break}
+if(!(L2>=L-1e-9)||!Number.isFinite(L2)){bad=true;break}
 let st=0;for(let a=0;a<p;a++)st=Math.max(st,Math.abs(t*dl[a]));B=B2;L=L2;its.push({B:back(B),ll:L,t});if(st<1e-10){conv=true;break}}
 const Bo=back(B);
 const pr=x=>{const z=[1];for(let j=1;j<d;j++)z.push(x[j-1]);const e=[];let m=0;for(let k=0;k<K-1;k++){let s=0;for(let j=0;j<d;j++)s+=Bo[k][j]*z[j];e.push(s);if(s>m)m=s}const w=e.map(v=>Math.exp(v-m)),w0=Math.exp(-m),t=w0+w.reduce((a,b)=>a+b,0);return w.map(v=>v/t).concat(w0/t)};
@@ -3798,7 +3798,7 @@ q('[data-a="add"]').onclick=()=>{if(pts.length>=MAXN){flash("At most "+MAXN+" da
 fbEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;foc=+b.dataset.f;ctl();plot()});
 q(".lg-rfs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RF=+b.dataset.rf;all(true)});
 root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===K)return;K=k;RF=-1;pts=[];NM=["Category-1","Category-2","Category-3","Category-4"];brush=0;foc=0;mode="add";V={x0:0,x1:10};all(true);setMsg(BM(brush))});
-body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm);rest();return}}t.classList.remove("bad");pts[+t.dataset.i].x=v;grow();plot();panel();sync();clearTimeout(ftm);rest()});
+body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm);rest();return}}t.classList.remove("bad");pts[+t.dataset.i].x=v;grow();plot();panel();sync();ctl();clearTimeout(ftm);rest()});
 body.addEventListener("change",e=>{const t=e.target;if(t.tagName!=="SELECT")return;pts[+t.dataset.i].c=+t.value;ctl();plot();panel();sync()});
 body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;pts.splice(+b.dataset.i,1);all(true)});
 const niceV=(x0,x1)=>{const a=stepFor(x1-x0);return{x0:Math.floor(x0/a+1e-9)*a,x1:Math.ceil(x1/a-1e-9)*a}};
@@ -3837,7 +3837,7 @@ for(let i=0;i<n;i++){const P=probsZ(B,Z[i],K);for(let k=0;k<K-1;k++){const r=R[i
 for(let k=0;k<K-1;k++)for(let l=0;l<K-1;l++){const w=P[k]*((k===l?1:0)-P[l]);if(w===0)continue;for(let a=0;a<d;a++){const za=w*Z[i][a];for(let b=0;b<d;b++)A[k*d+a][l*d+b]+=za*Z[i][b]}}}
 const dl=solveN(A,g);if(!dl){bad=true;break}
 let t=1,B2,L2;for(;;){B2=B.map((b,k)=>b.map((v,j)=>v+t*dl[k*d+j]));L2=ll(B2);if(L2>=L-1e-12||t<1e-12)break;t/=2}
-if(!(L2>=L-1e-9)||!Number.isFinite(L2)){conv=true;break}
+if(!(L2>=L-1e-9)||!Number.isFinite(L2)){bad=true;break}
 let st=0;for(let a=0;a<p;a++)st=Math.max(st,Math.abs(t*dl[a]));B=B2;L=L2;its.push({B:back(B),ll:L,t});if(st<1e-10){conv=true;break}}
 const Bo=back(B);
 const pr=x=>{const z=[1];for(let j=1;j<d;j++)z.push(x[j-1]);const e=[];let m=0;for(let k=0;k<K-1;k++){let s=0;for(let j=0;j<d;j++)s+=Bo[k][j]*z[j];e.push(s);if(s>m)m=s}const w=e.map(v=>Math.exp(v-m)),w0=Math.exp(-m),t=w0+w.reduce((a,b)=>a+b,0);return w.map(v=>v/t).concat(w0/t)};
@@ -4019,7 +4019,7 @@ q('[data-a="add"]').onclick=()=>{if(P.length>=MAXN2){flash2("At most "+MAXN2+" d
 fbEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;foc2=+b.dataset.f;ctl2();plot2()});
 q(".lg-rfs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RF2=+b.dataset.rf;all2(true)});
 root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(k===K2)return;K2=k;RF2=-1;P=[];L2={};NM2=DN.slice();foc2=0;R={a:[0,10],b:[0,10]};exN2="";all2(true);setMsg2(H2)});
-body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm2);rest2();return}}t.classList.remove("bad");P[+t.dataset.i][t.dataset.k]=v;ensure();plot2();panel2();sync();clearTimeout(ftm2);rest2()});
+body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm2);rest2();return}}t.classList.remove("bad");P[+t.dataset.i][t.dataset.k]=v;ensure();plot2();panel2();sync();ctl2();clearTimeout(ftm2);rest2()});
 body.addEventListener("change",e=>{const t=e.target;if(t.tagName==="SELECT"){P[+t.dataset.i].c=+t.value;ctl2();plot2();panel2();sync();return}if(t.classList&&t.classList.contains("lr-in")&&!t.classList.contains("bad")){const v=parseN(t.value);if(v!==null)t.value=String(v)}});
 body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;P.splice(+b.dataset.i,1);all2(true)});
 ["click","input","change","pointerdown","keydown"].forEach(t=>root.addEventListener(t,()=>clearTimeout(et2),true));
@@ -4050,7 +4050,7 @@ for(let i=0;i<n;i++){const P=probsZ(B,Z[i],K);for(let k=0;k<K-1;k++){const r=R[i
 for(let k=0;k<K-1;k++)for(let l=0;l<K-1;l++){const w=P[k]*((k===l?1:0)-P[l]);if(w===0)continue;for(let a=0;a<d;a++){const za=w*Z[i][a];for(let b=0;b<d;b++)A[k*d+a][l*d+b]+=za*Z[i][b]}}}
 const dl=solveN(A,g);if(!dl){bad=true;break}
 let t=1,B2,L2;for(;;){B2=B.map((b,k)=>b.map((v,j)=>v+t*dl[k*d+j]));L2=ll(B2);if(L2>=L-1e-12||t<1e-12)break;t/=2}
-if(!(L2>=L-1e-9)||!Number.isFinite(L2)){conv=true;break}
+if(!(L2>=L-1e-9)||!Number.isFinite(L2)){bad=true;break}
 let st=0;for(let a=0;a<p;a++)st=Math.max(st,Math.abs(t*dl[a]));B=B2;L=L2;its.push({B:back(B),ll:L,t});if(st<1e-10){conv=true;break}}
 const Bo=back(B);
 const pr=x=>{const z=[1];for(let j=1;j<d;j++)z.push(x[j-1]);const e=[];let m=0;for(let k=0;k<K-1;k++){let s=0;for(let j=0;j<d;j++)s+=Bo[k][j]*z[j];e.push(s);if(s>m)m=s}const w=e.map(v=>Math.exp(v-m)),w0=Math.exp(-m),t=w0+w.reduce((a,b)=>a+b,0);return w.map(v=>v/t).concat(w0/t)};
@@ -4170,7 +4170,7 @@ q('[data-a="addc"]').onclick=()=>{if(k>=MAXK){flash3("At most "+MAXK+" regressor
 thead.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;if(k<=MINK){flash3("At least "+MINK+" regressors are required in this section.");return}const c=+b.dataset.c;if(L3.xl.length)L3.xl.splice(c,1);P.forEach(p=>{p.x.splice(c,1);p.x.push(null)});k--;exN3="";setMsg3(H3);all3(true)});
 q(".lg-rfs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;RF3=+b.dataset.rf;all3(true)});
 root.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const j=+b.dataset.k;if(j===K3)return;K3=j;RF3=-1;P=[];L3={xl:[],yl:"",il:""};NM3=DN.slice();exN3="";all3(true);setMsg3(H3)});
-body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm3);rest3();return}}t.classList.remove("bad");P[+t.dataset.i].x[+t.dataset.k]=v;panel3();sync();clearTimeout(ftm3);rest3()});
+body.addEventListener("input",e=>{const t=e.target;if(!t.classList.contains("lr-in")||t.tagName==="SELECT")return;const raw=t.value.trim();let v=null;if(raw!==""){v=parseN(raw);if(v===null){t.classList.add("bad");clearTimeout(ftm3);rest3();return}}t.classList.remove("bad");P[+t.dataset.i].x[+t.dataset.k]=v;panel3();sync();ctl3();clearTimeout(ftm3);rest3()});
 body.addEventListener("change",e=>{const t=e.target;if(t.tagName==="SELECT"){P[+t.dataset.i].c=+t.value;ctl3();panel3();sync();return}if(t.classList&&t.classList.contains("lr-in")&&!t.classList.contains("bad")){const v=parseN(t.value);if(v!==null)t.value=String(v)}});
 body.addEventListener("click",e=>{const b=e.target.closest(".lr-x");if(!b)return;P.splice(+b.dataset.i,1);all3(true)});
 ["click","input","change","pointerdown","keydown"].forEach(t=>root.addEventListener(t,()=>clearTimeout(et3),true));
