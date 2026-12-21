@@ -3062,6 +3062,138 @@ setHint(HINT.node);changed();
 {const R=root,fx=()=>{const n=nodes.length,ne=edges.length>0;[["edge",!n],["lead",!n],["del",!n],["deled",!ne]].forEach(([m,d])=>{const b=R.querySelector('.bc-bar [data-m="'+m+'"]');if(b)b.disabled=d});const c=R.querySelector('[data-m="clr"]');if(c)c.disabled=!n;wIn.disabled=!n;bIn.disabled=!n;if(mode!=="node"&&(!n||(mode==="deled"&&!ne))){const was=mode;setMode("node");if(curMsg===HINT[was])hset(HINT.node)}const lg=R.querySelector(".dj-lg");if(lg){const K=[".dj-rc",".dj-rs",".dj-rf",".dj-inf",".dj-eh",".dj-et"];let any=false;lg.querySelectorAll(":scope>span").forEach((sp,k)=>{const on=!!svg.querySelector(K[k]);sp.style.display=on?"":"none";any=any||on});lg.style.display=any?"":"none"}},d0=draw;draw=function(){const r=d0.apply(this,arguments);fx();return r};fx()}})()}catch(e){console.error("[djdemo]",e)}
 </script>
 <script>
+/* linear regression demos (all three tabs): choice of the norm of the residuals, min over beta of ||y-X beta||_q for q in [1,10] or q=infinity (q=2 is the least-squares fit that the demos had before) */
+try{(()=>{
+const QS=[2,2,2,2],CA={k:"",v:null};
+const amax=a=>{let m=0;for(const v of a){const t=Math.abs(v);if(t>m)m=t}return m};
+/* orthonormal basis of the column space of the design matrix R (n rows), modified Gram-Schmidt with re-orthogonalisation */
+function basis(R){const n=R.length,p=R[0].length,B=[];
+for(let j=0;j<p;j++){const v=R.map(r=>r[j]);let n0=0;for(const t of v)n0+=t*t;n0=Math.sqrt(n0);if(!(n0>0))continue;
+for(let pass=0;pass<2;pass++)for(const b of B){let d=0;for(let i=0;i<n;i++)d+=b[i]*v[i];for(let i=0;i<n;i++)v[i]-=d*b[i]}
+let n1=0;for(const t of v)n1+=t*t;n1=Math.sqrt(n1);if(n1>1e-7*n0)B.push(v.map(t=>t/n1))}
+return B}
+/* 1<q<infinity: strictly convex, smooth; damped Newton on sum((e^2+eps^2)^(q/2)) with eps decreasing to 1e-10 */
+function newton(B,y,q){const n=y.length,r=B.length,s=amax(y)||1,Y=y.map(v=>v/s);
+let z=B.map(b=>{let d=0;for(let i=0;i<n;i++)d+=b[i]*Y[i];return d});
+const res=z=>{const e=Y.slice();for(let j=0;j<r;j++){const b=B[j],zj=z[j];for(let i=0;i<n;i++)e[i]-=b[i]*zj}return e};
+const fv=(e,e2)=>{let t=0;for(let i=0;i<n;i++)t+=Math.pow(e[i]*e[i]+e2,q/2);return t};
+for(let ep=1;ep>=0.9e-10;ep*=.25){const e2=ep*ep;
+for(let it=0;it<80;it++){const e=res(z),g=new Array(r).fill(0),H=Array.from({length:r},()=>new Array(r).fill(0)),w1=new Array(n),w2=new Array(n);
+for(let i=0;i<n;i++){const u=e[i]*e[i]+e2,pw=Math.pow(u,q/2-1);w1[i]=q*e[i]*pw;w2[i]=q*pw*((q-1)*e[i]*e[i]+e2)/u}
+for(let j=0;j<r;j++){let t=0;for(let i=0;i<n;i++)t-=B[j][i]*w1[i];g[j]=t;for(let k=j;k<r;k++){let h=0;for(let i=0;i<n;i++)h+=B[j][i]*B[k][i]*w2[i];H[j][k]=H[k][j]=h}}
+let tr=0;for(let j=0;j<r;j++)tr+=H[j][j];for(let j=0;j<r;j++)H[j][j]+=1e-14*tr;
+const L=Array.from({length:r},()=>new Array(r).fill(0));let okc=true;
+for(let i=0;i<r&&okc;i++)for(let j=0;j<=i;j++){let t=H[i][j];for(let k=0;k<j;k++)t-=L[i][k]*L[j][k];if(i===j){if(!(t>0)){okc=false;break}L[i][i]=Math.sqrt(t)}else L[i][j]=t/L[j][j]}
+if(!okc)break;
+const w=new Array(r);for(let i=0;i<r;i++){let t=-g[i];for(let k=0;k<i;k++)t-=L[i][k]*w[k];w[i]=t/L[i][i]}
+const d=new Array(r);for(let i=r-1;i>=0;i--){let t=w[i];for(let k=i+1;k<r;k++)t-=L[k][i]*d[k];d[i]=t/L[i][i]}
+let lam=0;for(let i=0;i<r;i++)lam-=g[i]*d[i];const f0=fv(e,e2);if(!(lam>1e-28*(1+f0)))break;
+let st=1,done=false;for(let h=0;h<50;h++){const z2=z.map((v,i)=>v+st*d[i]);if(fv(res(z2),e2)<=f0-1e-4*st*lam){z=z2;done=true;break}st*=.5}
+if(!done)break;if(lam<1e-26*(1+f0))break}}
+const yh=new Array(n).fill(0);for(let j=0;j<r;j++)for(let i=0;i<n;i++)yh[i]+=B[j][i]*z[j]*s;return yh}
+/* dense two-phase simplex (Bland's rule): min c.x subject to A x=b, x>=0 */
+function lp(A,b,c){const m=A.length,N=c.length,W=N+m,T=[],bs=[];
+for(let i=0;i<m;i++){const sg=b[i]<0?-1:1,row=new Array(W+1).fill(0);for(let j=0;j<N;j++)row[j]=sg*A[i][j];row[N+i]=1;row[W]=sg*b[i];T.push(row);bs.push(N+i)}
+const z=new Array(W+1).fill(0),tol=1e-9;
+const run=lim=>{for(let it=0;it<20000;it++){let e=-1;for(let j=0;j<lim;j++)if(z[j]<-tol){e=j;break}if(e<0)return true;
+let l=-1,best=Infinity;for(let i=0;i<m;i++){const a=T[i][e];if(a>1e-9){const t=T[i][W]/a;if(t<best-1e-12||(Math.abs(t-best)<=1e-12&&bs[i]<bs[l])){best=t;l=i}}}
+if(l<0)return false;
+const pr=T[l],pv=pr[e];for(let j=0;j<=W;j++)pr[j]/=pv;
+for(let i=0;i<m;i++)if(i!==l){const f=T[i][e];if(f!==0){const ri=T[i];for(let j=0;j<=W;j++)ri[j]-=f*pr[j]}}
+{const f=z[e];if(f!==0)for(let j=0;j<=W;j++)z[j]-=f*pr[j]}
+bs[l]=e}return false};
+for(let j=0;j<=W;j++)z[j]=0;for(let i=0;i<m;i++)for(let j=0;j<=W;j++)if(j<N||j===W)z[j]-=T[i][j];
+if(!run(N))return null;
+if(-z[W]>1e-7)return null;
+for(let i=0;i<m;i++)if(bs[i]>=N){let j=-1,bv=1e-7;for(let k=0;k<N;k++)if(Math.abs(T[i][k])>bv){bv=Math.abs(T[i][k]);j=k}
+if(j>=0){const pr=T[i],pv=pr[j];for(let k=0;k<=W;k++)pr[k]/=pv;for(let r=0;r<m;r++)if(r!==i){const f=T[r][j];if(f!==0)for(let k=0;k<=W;k++)T[r][k]-=f*pr[k]}bs[i]=j}}
+for(let j=0;j<=W;j++)z[j]=j<N?c[j]:0;for(let i=0;i<m;i++){const cb=bs[i]<N?c[bs[i]]:0;if(cb!==0)for(let j=0;j<=W;j++)z[j]-=cb*T[i][j]}
+if(!run(N))return null;
+const x=new Array(N).fill(0);for(let i=0;i<m;i++)if(bs[i]<N)x[bs[i]]=T[i][W];
+let val=0;for(let j=0;j<N;j++)val+=c[j]*x[j];
+let strict=true;const inb=new Set(bs);for(let j=0;j<N;j++)if(!inb.has(j)&&z[j]<1e-7){strict=false;break}
+return{x,val,strict}}
+/* q=1 (inf=false) or q=infinity (inf=true) in the orthonormal basis B: exact linear program, plus a test of uniqueness of the fitted vector */
+function exact(B,y,inf){const n=y.length,r=B.length,s=amax(y)||1,Y=y.map(v=>v/s);
+const nz=2*r,build=extra=>{let A=[],b=[],c;
+if(!inf){const N=nz+2*n;c=new Array(N).fill(0);for(let i=0;i<n;i++){c[nz+i]=1;c[nz+n+i]=1}
+for(let i=0;i<n;i++){const row=new Array(N).fill(0);for(let j=0;j<r;j++){row[j]=B[j][i];row[r+j]=-B[j][i]}row[nz+i]=1;row[nz+n+i]=-1;A.push(row);b.push(Y[i])}}
+else{const N=nz+1+2*n;c=new Array(N).fill(0);c[nz]=1;
+for(let i=0;i<n;i++){const r1=new Array(N).fill(0),r2=new Array(N).fill(0);for(let j=0;j<r;j++){r1[j]=r2[j]=B[j][i];r1[r+j]=r2[r+j]=-B[j][i]}r1[nz]=1;r1[nz+1+i]=-1;r2[nz]=-1;r2[nz+1+n+i]=1;A.push(r1);b.push(Y[i]);A.push(r2);b.push(Y[i])}}
+return{A,b,c}};
+const P=build();const sol=lp(P.A,P.b,P.c);if(!sol)return null;
+const zf=x=>{const z=[];for(let j=0;j<r;j++)z.push(x[j]-x[r+j]);return z};
+const z0=zf(sol.x),yh=new Array(n).fill(0);for(let j=0;j<r;j++)for(let i=0;i<n;i++)yh[i]+=B[j][i]*z0[j]*s;
+let uniq=sol.strict;
+if(!uniq){uniq=true;const N=P.c.length,delta=1e-10;
+const A2=P.A.map(row=>row.concat(0)),b2=P.b.slice(),c2=P.c.concat(0);const ex=P.c.concat(1);A2.push(ex);b2.push(sol.val+delta);
+outer:for(let j=0;j<r;j++){const lo=new Array(N+1).fill(0);lo[j]=1;lo[r+j]=-1;
+const a=lp(A2,b2,lo),hi=lo.map(v=>-v),d=lp(A2,b2,hi);if(!a||!d)continue;
+if(-d.val-a.val>1e-6){uniq=false;break outer}}}
+return{yh,uniq}}
+/* fitted vector of the best q-norm fit inside the column space of the design rows */
+function fitted(R,y,q){const B=basis(R);if(!B.length)return null;
+if(q===Infinity||q===1){const r=exact(B,y,q===Infinity);if(!r)return null;return{yh:r.yh,qn:!r.uniq}}
+const yh=newton(B,y,q);return yh.every(Number.isFinite)?{yh,qn:false}:null}
+const qnorm=(e,q)=>{if(q===Infinity)return amax(e);let s=0;if(q===1){for(const v of e)s+=Math.abs(v);return s}for(const v of e)s+=Math.pow(Math.abs(v),q);return Math.pow(s,1/q)};
+/* run a least-squares routine of the page on the fitted vector instead of y: it returns the coefficients of smallest norm, rank and evaluator; then record the q-norm quantities */
+function viaLS(fn,pts,R,q,key){const y=pts.map(p=>p.y),r=fitted(R,y,q);if(!r)return null;
+const f=fn(pts.map((p,i)=>Object.assign({},p,{y:r.yh[i]})));if(!f)return null;
+const e=y.map((v,i)=>v-r.yh[i]);let sse=0;for(const t of e)sse+=t*t;
+f.sse=sse;f.qq=q;f.qn=r.qn;f.qv=qnorm(e,q);return f}
+const cols=(X,m)=>{const n=X.length,mu=new Array(m).fill(0),h=new Array(m).fill(0);for(const r of X)for(let j=0;j<m;j++)mu[j]+=r[j]/n;for(const r of X)for(let j=0;j<m;j++)h[j]=Math.max(h[j],Math.abs(r[j]-mu[j]));return X.map(r=>[1].concat(r.map((v,j)=>(v-mu[j])/(h[j]||1))))};
+const qt=q=>q===Infinity?"\\infty":String(+q.toFixed(6));
+const BS="\\boldsymbol{\\beta}";
+const api={
+q:t=>QS[t],
+reset:()=>{QS[1]=QS[2]=QS[3]=2},
+f1(fn,P,d){const q=QS[1];if(q===2||!P.length)return fn(P);
+const key=d+"|"+q+"|"+P.map(p=>p.x+","+p.y).join(";");if(CA.k===key)return CA.v;
+let v=null;if(fn(P)){const xs=P.map(p=>p.x),c=xs.reduce((a,b)=>a+b,0)/xs.length,h=Math.max(...xs.map(t=>Math.abs(t-c)))||1,R=P.map(p=>{const t=(p.x-c)/h,row=[1];for(let j=1;j<=d;j++)row.push(row[j-1]*t);return row});v=viaLS(fn,P,R,q)}
+CA.k=key;CA.v=v;return v},
+f2(fn,Q,dg,TERMS){const q=QS[2];if(q===2||!fn(Q))return fn(Q);
+const mean=a=>a.reduce((s,t)=>s+t,0)/a.length,A1=Q.map(p=>p.a),A2=Q.map(p=>p.b),c1=mean(A1),c2=mean(A2),h1=amax(A1.map(v=>v-c1))||1,h2=amax(A2.map(v=>v-c2))||1,tm=TERMS[dg>1?dg:1];
+const R=Q.map(p=>{const t1=(p.a-c1)/h1,t2=(p.b-c2)/h2;return tm.map(([i,j])=>Math.pow(t1,i)*Math.pow(t2,j))});
+return viaLS(fn,Q,R,q)},
+f3(fn,Q,k){const q=QS[3];if(q===2||!fn(Q))return fn(Q);
+return viaLS(fn,Q,cols(Q.map(p=>p.x.slice(0,k)),k),q)},
+on:f=>!!f&&f.qq!==undefined,
+the:f=>f&&f.qn?"a":"the",
+ne(f,bs){if(!(f&&f.qq!==undefined))return"Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}"+bs+"=\\mathbf{X}^\\intercal\\boldsymbol{y},$$";
+const q=f.qq,n=f.n,E="\\|\\boldsymbol{y}-\\mathbf{X}"+BS+"\\|",e="e_i=y_i-(\\mathbf{X}"+BS+")_i";
+if(q===1)return"For $q=1$ there is no normal equation, because $"+E+"_1=\\sum_{i=1}^{"+n+"}|e_i|$, with $"+e+"$, is not differentiable. The minimiser solves the linear program$$\\begin{aligned}\\min_{"+BS+",\\,\\boldsymbol{u},\\,\\boldsymbol{v}}\\ &\\sum_{i=1}^{"+n+"}(u_i+v_i)\\\\\\text{subject to}\\ &\\mathbf{X}"+BS+"+\\boldsymbol{u}-\\boldsymbol{v}=\\boldsymbol{y},\\\\&\\boldsymbol{u},\\boldsymbol{v}\\ge\\mathbf{0}.\\end{aligned}$$";
+if(q===Infinity)return"For $q=\\infty$ there is no normal equation, because $"+E+"_\\infty=\\max_i|e_i|$, with $"+e+"$, is not differentiable. The minimiser solves the linear program$$\\begin{aligned}\\min_{"+BS+",\\,t}\\ &t\\\\\\text{subject to}\\ &-t\\le y_i-(\\mathbf{X}"+BS+")_i\\le t,\\\\&i=1,\\dots,"+n+".\\end{aligned}$$";
+return"Normal equation for $q="+qt(q)+"$ (the gradient of $"+E+"_q^q$ vanishes), with $"+e+"$:$$\\mathbf{X}^\\intercal\\boldsymbol{d}=\\mathbf{0},\\quad d_i=\\operatorname{sgn}(e_i)\\,|e_i|^{"+qt(q-1)+"},$$"},
+sol(f,bs,bv){const q=f.qq,lin=q===1||q===Infinity,def=f.same!==undefined?f.same:f.rank<f.p,dg=f.deg||1,nl=bs+"="+bv+",$$";
+let why;if(f.same!==undefined)why=f.deg>1?"the $x_i$ take only "+f.m+" distinct value"+(f.m>1?"s":"")+", fewer than "+(f.deg+1)+", so the columns of $\\mathbf{X}$ are linearly dependent":"all $x_i$ are equal, so the two columns of $\\mathbf{X}$ are linearly dependent";
+else why="the "+f.p+" columns of $\\mathbf{X}$ are linearly dependent (its rank is "+f.rank+")";
+if(f.qn&&!def)return"Here this linear program has more than one solution, all with the same minimum value below, so the best degree-"+dg+" polynomial is not unique; one of them is$$"+nl;
+if(f.qn&&def)return"Here this linear program has more than one solution for the fitted values $\\tilde{y}_i$ and, since the columns of $\\mathbf{X}$ are linearly dependent, each of them has infinitely many coefficient vectors; for one choice of the fitted values, the coefficient vector with the smallest $\\|"+BS+"\\|_2$ is$$"+nl;
+if(def)return(lin?"This linear program has":"which has")+" infinitely many solutions here: "+why+", yet every solution gives the same fitted values $\\tilde{y}_i$. The solution with the smallest $\\|"+BS+"\\|_2$ is$$"+nl;
+return lin?"Solving this linear program by the simplex method gives$$"+nl:"whose solution, found numerically, is$$"+nl},
+fu(f,K,fmt){const q=f.qq,n=f.n;let rhs;
+if(q===1)rhs="\\sum_{i=1}^{"+n+"}|e_i|";else if(q===Infinity)rhs="\\max_{1\\le i\\le "+n+"}|e_i|";else rhs="\\left(\\sum_{i=1}^{"+n+"}|e_i|^{"+qt(q)+"}\\right)^{1/"+qt(q)+"}";
+return"$$\\begin{aligned}\\min_{"+BS+"\\in\\mathbb{R}^"+K+"}\\|\\boldsymbol{y}-\\mathbf{X}"+BS+"\\|_{"+qt(q)+"}&="+rhs+"\\\\&="+fmt(f.qv)+".\\end{aligned}$$</p>"},
+how(t){const q=QS[t];return q===2?"by least squares":q===1?"by minimising the sum of the absolute residuals":q===Infinity?"by minimising the largest absolute residual":"by minimising the "+qt(q)+"-norm of the residuals"},
+bar(root,t,redraw,flash,rest){
+if(!document.getElementById("lrqcss")){const st=document.createElement("style");st.id="lrqcss";st.textContent='html body #lrdemo .kn-qi{font:400 .99rem "Times New Roman",Times,serif;height:25px;box-sizing:border-box;padding-top:0;padding-bottom:0}';document.head.appendChild(st)}
+const bar=root.querySelector('[data-lq="'+t+'"]');if(!bar)return;
+const sl=bar.querySelector("input[type=range]"),ti=bar.querySelector(".kn-qi"),inf=bar.querySelector(".kn-inf"),stp=[...bar.querySelectorAll("[data-qd]")];
+const num=s=>{s=String(s).trim().replace(",",".");return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?+s:null};
+const show=()=>{const q=QS[t],i=q===Infinity;sl.disabled=i;if(!i){sl.value=q;sl.style.setProperty("--kp","calc(6px + (100% - 12px) * "+((Math.min(10,Math.max(1,q))-1)/9)+")")}stp.forEach(b=>b.disabled=i);inf.classList.toggle("on",i);ti.disabled=i;if(document.activeElement!==ti||i){ti.value=i?"\u221e":String(+q.toFixed(6));ti.classList.remove("bad")}};
+const go=()=>{show();redraw()};
+sl.addEventListener("input",e=>{QS[t]=+e.target.value;go()});
+stp.forEach(b=>b.onclick=()=>{if(QS[t]===Infinity)return;QS[t]=Math.max(1,Math.min(10,+(QS[t]+ +b.dataset.qd*.1).toFixed(6)));go()});
+const hint=bar.parentNode.querySelector(".bc-hint"),tx=el=>{try{if(!root.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})}catch(_){}};
+ti.addEventListener("input",e=>{const el=e.target,v=num(el.value);if(v===null||v<1||v>10){el.classList.add("bad");flash("Enter a real number from 1 to 10 for $q$, or use \u221e.");if(hint)tx(hint);return}el.classList.remove("bad");QS[t]=v;rest();sl.value=v;sl.style.setProperty("--kp","calc(6px + (100% - 12px) * "+((v-1)/9)+")");redraw()});
+const fin=e=>{e.target.classList.remove("bad");e.target.value=QS[t]===Infinity?"\u221e":String(+QS[t].toFixed(6));rest()};
+ti.addEventListener("change",fin);ti.addEventListener("blur",fin);
+inf.onclick=()=>{QS[t]=QS[t]===Infinity?2:Infinity;go()};
+show();tx(bar)},
+_t:{basis,newton,lp,exact,fitted,qnorm}};
+window.lrQ=api})()}catch(e){console.error("[lrQ]",e)}
+</script>   
+<script>
 /* linear regression demos (all three tabs): box for typing the regressor value(s) and reading the predicted response */
 window.lrQB=function(c){
 if(!document.getElementById("lrqbcss")){const st=document.createElement("style");st.id="lrqbcss";st.textContent="body #lrdemo .lr-qb{text-align:left;margin:0 0 .75rem;padding:.45rem .8rem .6rem;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;font-size:.84rem}body #lrdemo .lr-qh{font-weight:600;font-size:.8rem;color:var(--ink);margin:0 0 .15rem}body #lrdemo .lr-qn{font-size:.78rem;color:var(--mute);margin:0 0 .35rem}body #lrdemo .lr-qr{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .55rem;margin:.2rem 0}body #lrdemo .lr-qv{width:6rem;text-align:center;font:400 .99rem \"Times New Roman\",Times,serif;height:25px;box-sizing:border-box;padding-top:0;padding-bottom:0}body #lrdemo .lr-qe{color:#d63030;margin:.2rem 0 0}body #lrdemo .lr-qe:empty{display:none}body #lrdemo .lr-qp{margin:.25rem 0 0}";document.head.appendChild(st)}
@@ -3130,9 +3262,9 @@ const EX=[
 ];
 const HINT={add:"Click on the plot to add a data point (up to "+MAXN+"); drag a data point to move it. Use Zoom out to reach other regions of the plane. The table below can be edited as well.",del:"Click a data point to delete it."};
 const tn=window.__lrTab==="3"?3:window.__lrTab==="2"?2:1;window.__lrTab="1";
-root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-lp="1" class="${tn===1?"on":""}" aria-pressed="${tn===1}">Single-regressor, single-response</button><button type="button" data-lp="2" class="${tn===2?"on":""}" aria-pressed="${tn===2}">Two-regressors, single-response</button><button type="button" data-lp="3" class="${tn===3?"on":""}" aria-pressed="${tn===3}">More-than-two-regressors, single-response</button></div><div class="lr-p1"${tn!==1?" hidden":""}><div class="bc-p">
+lrQ.reset();root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-lp="1" class="${tn===1?"on":""}" aria-pressed="${tn===1}">Single-regressor, single-response</button><button type="button" data-lp="2" class="${tn===2?"on":""}" aria-pressed="${tn===2}">Two-regressors, single-response</button><button type="button" data-lp="3" class="${tn===3?"on":""}" aria-pressed="${tn===3}">More-than-two-regressors, single-response</button></div><div class="lr-p1"${tn!==1?" hidden":""}><div class="bc-p">
 <div class="bc-bar"><button type="button" data-m="add" class="on"><svg class="bc-ic lr-bi" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="lrBI" cx=".5" cy=".5" r=".5" fx=".34" fy=".32"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f2b92c"/><stop offset="1" stop-color="#a8780f"/></radialGradient></defs><circle cx="12" cy="12" r="11.6" fill="url(#lrBI)"/></svg> Data point</button><button type="button" data-m="del">&#10005; Delete data point</button><select class="bc-ex" aria-label="Examples"></select><button type="button" data-a="clr">Clear</button></div>
-<div class="bc-bar lr-md"><span class="lr-zl">Model</span><button type="button" data-d="1" class="on">Polynomial (degree 1)</button><button type="button" data-d="2">Polynomial (degree 2)</button><button type="button" data-d="3">Polynomial (degree 3)</button></div>
+<div class="bc-bar lr-md"><span class="lr-zl">Model</span><button type="button" data-d="1" class="on">Polynomial (degree 1)</button><button type="button" data-d="2">Polynomial (degree 2)</button><button type="button" data-d="3">Polynomial (degree 3)</button></div><div class="bc-bar lr-md kn-ob" data-lq="1"><span class="lr-zl">$q$:</span><span class="kn-ks kn-ps"><button type="button" data-qd="-1" aria-label="Decrease q">&minus;</button><span class="kn-rw" style="position:relative;display:inline-flex"><input type="range" min="1" max="10" step="0.01" value="2" aria-label="Residual norm power q"></span><button type="button" data-qd="1" aria-label="Increase q">+</button><input type="text" class="lr-in kn-qi" inputmode="decimal" value="2" aria-label="Residual norm power q, a real number from 1 to 10"><button type="button" class="kn-inf" aria-label="q equals infinity">$\infty$</button></span></div>
 <div class="bc-hint"></div>
 <div class="lr-main"><div class="lr-left"><div class="lr-pw"><svg class="bc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot with the fitted straight line"></svg><span class="lr-yl"></span><span class="lr-xl"></span></div>
 <div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z="out">Zoom out</button><button type="button" data-z="in">Zoom in</button><button type="button" data-z="fit">Fit to data</button><label><input type="checkbox" class="lr-rs" checked> Residuals</label></div><div class="lr-lg"><span><i class="lr-k ln"></i><span class="lr-ll">Best degree-1 polynomial</span></span><span class="lr-lrd"><i class="lr-k rd"></i>Residual</span></div></div></div><div class="lr-right"><div class="lr-ri"></div></div></div>
@@ -3140,7 +3272,7 @@ root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-
 <div class="bc-bar lr-ad"><button type="button" data-a="add">+ Add observation</button></div>
 </div></div><div class="lr-p2"${tn===2?"":" hidden"}><div class="bc-p">
 <div class="bc-bar"><select class="bc-ex lr-ex2" aria-label="Examples"></select><button type="button" data-a2="clr">Clear</button></div>
-<div class="bc-bar lr-md"><span class="lr-zl">Model</span><button type="button" data-d2="1" class="on">Polynomial (degree 1)</button><button type="button" data-d2="2">Polynomial (degree 2)</button><button type="button" data-d2="3">Polynomial (degree 3)</button></div>
+<div class="bc-bar lr-md"><span class="lr-zl">Model</span><button type="button" data-d2="1" class="on">Polynomial (degree 1)</button><button type="button" data-d2="2">Polynomial (degree 2)</button><button type="button" data-d2="3">Polynomial (degree 3)</button></div><div class="bc-bar lr-md kn-ob" data-lq="2"><span class="lr-zl">$q$:</span><span class="kn-ks kn-ps"><button type="button" data-qd="-1" aria-label="Decrease q">&minus;</button><span class="kn-rw" style="position:relative;display:inline-flex"><input type="range" min="1" max="10" step="0.01" value="2" aria-label="Residual norm power q"></span><button type="button" data-qd="1" aria-label="Increase q">+</button><input type="text" class="lr-in kn-qi" inputmode="decimal" value="2" aria-label="Residual norm power q, a real number from 1 to 10"><button type="button" class="kn-inf" aria-label="q equals infinity">$\infty$</button></span></div>
 <div class="bc-hint lr-h2"></div>
 <div class="lr-main"><div class="lr-left"><svg class="bc-svg lr-s2" viewBox="0 0 ${W} ${HP}" role="img" aria-label="Three-dimensional scatter plot with the fitted plane"></svg>
 <div class="lr-below"><div class="bc-bar lr-zm"><span class="lr-zl">View</span><button type="button" data-z2="out">Zoom out</button><button type="button" data-z2="in">Zoom in</button><button type="button" data-z2="fit">Fit to data</button><label><input type="checkbox" class="lr-rs2" checked> Residuals</label></div><div class="lr-lg"><span><i class="lr-k pl"></i><span class="lr-ll2">Best degree-1 polynomial</span></span><span class="lr-lrd"><i class="lr-k rd"></i>Residual</span></div></div></div><div class="lr-right"><div class="lr-ri lr-r2"></div></div></div>
@@ -3148,7 +3280,7 @@ root.innerHTML=String.raw`<div class="dm-tab lr-tab"><button type="button" data-
 <div class="bc-bar lr-ad"><button type="button" data-a2="add">+ Add observation</button></div>
 </div></div><div class="lr-p3"${tn===3?"":" hidden"}><div class="bc-p">
 <div class="bc-bar"><select class="bc-ex lr-ex3" aria-label="Examples"></select><button type="button" data-a3="clr">Clear</button></div>
-<div class="bc-bar lr-md"><span class="lr-zl">Number of regressors</span><span class="lr-kn">3</span><button type="button" data-a3="addc">+ Add regressor</button></div>
+<div class="bc-bar lr-md"><span class="lr-zl">Number of regressors</span><span class="lr-kn">3</span><button type="button" data-a3="addc">+ Add regressor</button></div><div class="bc-bar lr-md kn-ob" data-lq="3"><span class="lr-zl">$q$:</span><span class="kn-ks kn-ps"><button type="button" data-qd="-1" aria-label="Decrease q">&minus;</button><span class="kn-rw" style="position:relative;display:inline-flex"><input type="range" min="1" max="10" step="0.01" value="2" aria-label="Residual norm power q"></span><button type="button" data-qd="1" aria-label="Increase q">+</button><input type="text" class="lr-in kn-qi" inputmode="decimal" value="2" aria-label="Residual norm power q, a real number from 1 to 10"><button type="button" class="kn-inf" aria-label="q equals infinity">$\infty$</button></span></div>
 <div class="bc-hint lr-h3"></div>
 <div class="lr-tw lr-tw3"><table class="lr-tb"><thead></thead><tbody></tbody></table></div>
 <div class="bc-bar lr-ad"><button type="button" data-a3="add">+ Add observation</button></div>
@@ -3184,7 +3316,7 @@ return{b,m,ev:x=>hor(gm,(x-c)/h)}}
 const gy=dist.map(v=>{let s=0,q=0;for(const p of P)if(Math.abs(p.x-v)<=tol){s+=p.y;q++}return s/q}),A=dist.map(a=>dist.map(b=>{let s=0;for(let j=0;j<k;j++)s+=Math.pow(a*b,j);return s})),lam=solveN(A,gy),b=new Array(k).fill(0);
 dist.forEach((a,i)=>{for(let j=0;j<k;j++)b[j]+=lam[i]*Math.pow(a,j)});return{b,m,ev:x=>hor(b,x)}}
 /* least squares: normal equation X^T X beta = X^T y with X=[1 x] (degree 1) or [1 x x^2 (x^3)] */
-function fit(){const f=fit0();if(f)f.ym=Math.max(...vp().map(p=>Math.abs(p.y)));return f}function fit0(){const P=vp(),n=P.length;if(n<2)return null;
+function fit(){const f=lrQ.f1(fit0,vp(),deg);if(f)f.ym=Math.max(...vp().map(p=>Math.abs(p.y)));return f}function fit0(P0){const P=P0||vp(),n=P.length;if(n<2)return null;
 if(deg>1){const r=polyFit(P,deg);let se=0,sse=0,syt=0,sy=0;for(const p of P){const t=r.ev(p.x),e=p.y-t;se+=e;sse+=e*e;syt+=t;sy+=p.y}return{n,sy,b:r.b,ev:r.ev,m:r.m,deg,same:r.m<deg+1,se,sse,syt,b0:r.b[0],b1:r.b[1]}}
 let sx=0,sy=0,sxx=0,sxy=0;for(const p of P){sx+=p.x;sy+=p.y;sxx+=p.x*p.x;sxy+=p.x*p.y}
 const mx=sx/n,my=sy/n,same=P.every(p=>p.x===P[0].x);let b0,b1;
@@ -3221,20 +3353,20 @@ rows=Array.from({length:k},(_,j)=>j?P.map(p=>nv(Math.pow(p.x,j))).join('&'):P.ma
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
 tm=b.map((v,j)=>j?(v<0?"-":"+")+fmB(Math.abs(v))+"\\,"+pw(j):""),
 eq=f.deg===1?"y="+fmB(b[0])+tm.join("")+".":eqb("y="+fmB(b[0])+tm.join("")+".","\\begin{aligned}y&="+fmB(b[0])+tm[1]+(f.deg===3?tm[2]+"\\\\&\\quad{}"+tm[3]:"\\\\&\\quad{}"+tm[2])+".\\end{aligned}");
-let h='For the given ($n='+f.n+'$) data points'+(xl1&&yl1?' (<span style="white-space:nowrap">regressor $x$:</span> '+cvl(xl1)+'; <span style="white-space:nowrap">response $y$:</span> '+cvl(yl1)+')':'')+' and the model$$'+model+',$$we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+P.map(p=>nv(p.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
-if(f.same)h+='which has infinitely many solutions here: the $x_i$ take only '+f.m+' distinct value'+(f.m>1?'s':'')+', fewer than '+k+', so the columns of $\\mathbf{X}$ are linearly dependent, yet every solution gives the same best degree-'+f.deg+' polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
+let h='For the given ($n='+f.n+'$) data points'+(xl1&&yl1?' (<span style="white-space:nowrap">regressor $x$:</span> '+cvl(xl1)+'; <span style="white-space:nowrap">response $y$:</span> '+cvl(yl1)+')':'')+' and the model$$'+model+',$$we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+P.map(p=>nv(p.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">'+lrQ.ne(f,bs)+'';
+if(lrQ.on(f))h+=lrQ.sol(f,bs,bv);else if(f.same)h+='which has infinitely many solutions here: the $x_i$ take only '+f.m+' distinct value'+(f.m>1?'s':'')+', fewer than '+k+', so the columns of $\\mathbf{X}$ are linearly dependent, yet every solution gives the same best degree-'+f.deg+' polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
-h+='thus giving the best degree-'+f.deg+' polynomial fit to the given data points as'+(f.deg===1?'$$'+eq+'$$':eq)+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^'+k+'}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+nF(Math.sqrt(f.sse),f)+'.$$</p>';
+h+='thus giving '+lrQ.the(f)+' best degree-'+f.deg+' polynomial fit to the given data points as'+(f.deg===1?'$$'+eq+'$$':eq)+'<p class="lr-p">Furthermore,'+(lrQ.on(f)?lrQ.fu(f,"{"+k+"}",v=>nF(v,f)):'$$\\min_{'+bs+'\\in\\mathbb{R}^'+k+'}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+nF(Math.sqrt(f.sse),f)+'.$$</p>');
 rightEl.innerHTML=h;tex(rightEl)}
 function panel(){const f=fit();let h;if(f&&f.deg>1)return panelP(f);
-if(!f&&deg>1){rightEl.innerHTML='<div class="lr-res">Add at least two data points to fit a curve by least squares.</div>';return}
-if(!f){h='<div class="lr-res">Add at least two data points to fit a straight line by least squares.</div>'}
+if(!f&&deg>1){rightEl.innerHTML='<div class="lr-res">Add at least two data points to fit a curve '+lrQ.how(1)+'.</div>';return}
+if(!f){h='<div class="lr-res">Add at least two data points to fit a straight line '+lrQ.how(1)+'.</div>'}
 else{const zb=zB([f.b0,f.b1],[1,Math.max(...vp().map(p=>Math.abs(p.x)))],Math.max(...vp().map(p=>Math.abs(p.y)))),bv="\\begin{bmatrix}"+fmB(zb[0])+"\\\\"+fmB(zb[1])+"\\end{bmatrix}",eq="y="+fmB(zb[0])+(zb[1]<0?"-":"+")+fmB(Math.abs(zb[1]))+"\\,x",bs="\\boldsymbol{\\beta}";
 const P=vp(),nv=v=>String(+(+v).toFixed(4)),row=k=>P.map(p=>nv(p[k])).join('&');
-h='For the given ($n='+f.n+'$) data points'+(xl1&&yl1?' (<span style="white-space:nowrap">regressor $x$:</span> '+cvl(xl1)+'; <span style="white-space:nowrap">response $y$:</span> '+cvl(yl1)+')':'')+' and the model$$y=\\beta_0+\\beta_1x,$$we have$$\\mathbf{X}=\\begin{bmatrix}'+P.map(()=>'1').join('&')+'\\\\'+row('x')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
-if(f.same)h+='which has infinitely many solutions here: all $x_i$ are equal, so the two columns of $\\mathbf{X}$ are linearly dependent and every line through $('+M(f.c)+',\\,'+M(f.sy/f.n)+')$ is equally good. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
+h='For the given ($n='+f.n+'$) data points'+(xl1&&yl1?' (<span style="white-space:nowrap">regressor $x$:</span> '+cvl(xl1)+'; <span style="white-space:nowrap">response $y$:</span> '+cvl(yl1)+')':'')+' and the model$$y=\\beta_0+\\beta_1x,$$we have$$\\mathbf{X}=\\begin{bmatrix}'+P.map(()=>'1').join('&')+'\\\\'+row('x')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">'+lrQ.ne(f,bs)+'';
+if(lrQ.on(f))h+=lrQ.sol(f,bs,bv);else if(f.same)h+='which has infinitely many solutions here: all $x_i$ are equal, so the two columns of $\\mathbf{X}$ are linearly dependent and every line through $('+M(f.c)+',\\,'+M(f.sy/f.n)+')$ is equally good. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
-h+='thus giving the best degree-1 polynomial fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^2}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+nF(Math.sqrt(f.sse),f)+'.$$</p>'}
+h+='thus giving '+lrQ.the(f)+' best degree-1 polynomial fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,'+(lrQ.on(f)?lrQ.fu(f,"{2}",v=>nF(v,f)):'$$\\min_{'+bs+'\\in\\mathbb{R}^2}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+nF(Math.sqrt(f.sse),f)+'.$$</p>')}
 rightEl.innerHTML=h;tex(rightEl)}
 function hd(){const k=xl1+"|"+yl1+"|"+il1;if(k===hk)return;hk=k;const j=t=>t.lastIndexOf(" ("),ub=t=>j(t)>0&&t.endsWith(")"),cv=t=>ub(t)?t.slice(0,j(t))+", "+t.slice(j(t)+2,-1):t,nm=t=>ub(t)?t.slice(0,j(t)):t,th=body.parentElement.tHead.rows[0].cells;th[0].innerHTML="$i$ ("+(il1||"Observation no.")+")";th[1].innerHTML="$x_i$ ("+(xl1?cv(xl1):"Regressor-1")+")";th[2].innerHTML="$y_i$ ("+(yl1?cv(yl1):"Response-1")+")";const un=yl1&&ub(yl1)?", "+yl1.slice(j(yl1)+2,-1):"";th[3].innerHTML="$\\tilde{y}_i$ ("+(yl1?"Predicted "+nm(yl1).replace(/^.(?![A-Z])/,c=>c.toLowerCase())+un:"Predicted response-1")+")";th[4].innerHTML="$e_i\\triangleq y_i-\\tilde{y}_i$ (Residual"+un+")";const ab=q('.lr-p1 [data-a="add"]');if(ab)ab.textContent="+ Add "+(il1?il1.replace(/ no\.$/,"").replace(/^./,c=>c.toLowerCase()):"observation");tex(body.parentElement.tHead);const xP=s=>"$"+s.split("$").map((t,i)=>i%2?t:(t?"\\text{"+t+"}":"")).join("")+"$",xe=q(".lr-xl"),ye=q(".lr-yl");xe.innerHTML=xP(xl1||"Regressor-1");ye.innerHTML=xP(yl1||"Response-1");tex(xe);tex(ye)}
 var hk2="";function hx(){const k=xl1+"|"+yl1+"|"+il1;if(k===hk2)return;hk2=k;const p=yl1.lastIndexOf(" ("),b=yl1&&p>0&&yl1.endsWith(")"),un=b?", "+yl1.slice(p+2,-1):"",th=body.parentElement.tHead.rows[0].cells;if(un)th[3].innerHTML="$\\tilde{y}_i$ (Predicted "+yl1.slice(0,p).replace(/^.(?![A-Z])/,c=>c.toLowerCase())+un+")";th[4].innerHTML="$e_i\\triangleq y_i-\\tilde{y}_i$ (Residual"+un+")";const ab=q('.lr-p1 [data-a="add"]');if(ab)ab.textContent="+ Add "+(il1?il1.replace(/ no\.$/,"").replace(/^./,c=>c.toLowerCase()).replace(/^stocking$/,"stocking record"):"observation");tex(body.parentElement.tHead)}
@@ -3275,7 +3407,7 @@ const up=()=>{drag=-1;tipDrag=false};svg.addEventListener("pointerup",up);svg.ad
 root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;root.querySelectorAll("[data-m]").forEach(c=>c.classList.toggle("on",c===b));setHint()});
 /* wait period after Clear (tab 1): the panel is inactive until the reset happens */
 let lk1=0;
-{const qb=window.lrQB({root,right:rightEl,n:()=>1,lab:j=>xl1||"Regressor-1",yl:()=>yl1||"",fit:()=>fit(),uniq:f=>!f.same,ev:(f,x)=>f.ev(x[0])});const pq=panel;panel=function(){pq.apply(this,arguments);qb.sync()};qb.sync()}function lockSet1(on){const P=q(".lr-p1>.bc-p");P.classList.toggle("lr-wait",on);P.querySelectorAll(":scope>*:not(.bc-hint)").forEach(e=>{e.inert=on})}
+{lrQ.bar(root,1,()=>{tipHide();all(false)},flash,rest);const qb=window.lrQB({root,right:rightEl,n:()=>1,lab:j=>xl1||"Regressor-1",yl:()=>yl1||"",fit:()=>fit(),uniq:f=>!f.same&&!f.qn,ev:(f,x)=>f.ev(x[0])});const pq=panel;panel=function(){pq.apply(this,arguments);qb.sync()};qb.sync()}function lockSet1(on){const P=q(".lr-p1>.bc-p");P.classList.toggle("lr-wait",on);P.querySelectorAll(":scope>*:not(.bc-hint)").forEach(e=>{e.inert=on})}
 setTimeout(()=>{const r=(window.__lrLk||0)-Date.now();if(r>0&&!q(".lr-p1").hidden)lockOn1(Math.ceil(r/1000))},0);
 function lockOn1(n0){if(!n0)window.__lrLk=Date.now()+4000;clearTimeout(et1);clearInterval(lk1);let n=n0||4;const say=()=>{clearTimeout(ftm);hintEl.style.color="";hintEl.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet1(true);say();
 lk1=setInterval(()=>{if(!root.isConnected){clearInterval(lk1);return}n--;if(n>0){say();return}clearInterval(lk1);lk1=0;lockSet1(false);q('[data-m="add"]').click();q('[data-d="1"]').click();rsBox.checked=true;V={x0:0,x1:10,y0:0,y1:10};setHint();all(true)},1000)}
@@ -3357,7 +3489,7 @@ if(r<p){const Nn=ord.slice(r).map(k=>es.V.map(row=>row[k])),TN=Nn.map(nv=>mv(T,n
 const b=mv(T,gm),ev=(x1,x2)=>{const f=phi(x1,x2);let s=0;for(let i=0;i<p;i++)s+=gm[i]*f[i];return s};
 let sse=0;for(const q of Q){const e=q.y-ev(q.a,q.b);sse+=e*e}return{n,b,rank:r,sse,deg:d,p,ev,terms:tm}}
 let fc={k:"",v:null};
-function fit2(){const Q=vp2(),k=dg+"|"+Q.map(q=>q.a+","+q.b+","+q.y).join(";");if(fc.k===k)return fc.v;const v=dg>1?fitSurf(Q,dg):fitPlane(Q);if(v)v.ym=Math.max(...Q.map(q=>Math.abs(q.y)));fc={k,v};return v}
+function fit2(){const Q=vp2(),k=dg+"|"+lrQ.q(2)+"|"+Q.map(q=>q.a+","+q.b+","+q.y).join(";");if(fc.k===k)return fc.v;const v=lrQ.f2(dg>1?Q2=>fitSurf(Q2,dg):fitPlane,Q,dg,TERMS);if(v)v.ym=Math.max(...Q.map(q=>Math.abs(q.y)));fc={k,v};return v}
 /* 3-D view: x(1) -> X, x(2) -> Z, y -> up; box scaled to [-1,1]^3 */
 const nrm=(k,v)=>(v-R[k][0])/(R[k][1]-R[k][0])*2-1;
 const proj=(X,Y,Z)=>{const c=Math.cos(az),s=Math.sin(az),ce=Math.cos(el),se=Math.sin(el),x1=X*c-Z*s,z1=X*s+Z*c;return[CX+S3*x1,CY-S3*(Y*ce-z1*se),Y*se+z1*ce]};
@@ -3407,19 +3539,19 @@ mt=(t,i,j)=>t?"+\\beta_"+t+mon(i,j):"\\beta_0",
 model=eqb("{\\small y="+lines(mt,false)+",}","{\\small\\begin{aligned}y&="+lines(mt)+",\\end{aligned}}"),
 et=(t,i,j)=>t?(b[t]<0?"-":"+")+fmB(Math.abs(b[t]))+"\\,"+mon(i,j):fmB(b[0]),
 eq=eqb("{\\small y="+lines(et,false)+".}","{\\small\\begin{aligned}y&="+lines(et)+".\\end{aligned}}");
-let h='For the given ($n='+f.n+'$) data points'+dsc()+' and the model'+model+'we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+Q.map(q=>nv(q.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
-if(f.rank<k)h+='which has infinitely many solutions here: the '+k+' columns of $\\mathbf{X}$ are linearly dependent (its rank is '+f.rank+'), yet every solution gives the same best degree-'+f.deg+' polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
+let h='For the given ($n='+f.n+'$) data points'+dsc()+' and the model'+model+'we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+Q.map(q=>nv(q.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">'+lrQ.ne(f,bs)+'';
+if(lrQ.on(f))h+=lrQ.sol(f,bs,bv);else if(f.rank<k)h+='which has infinitely many solutions here: the '+k+' columns of $\\mathbf{X}$ are linearly dependent (its rank is '+f.rank+'), yet every solution gives the same best degree-'+f.deg+' polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
-h+='thus giving the best degree-'+f.deg+' polynomial fit to the given data points as'+eq+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^{'+k+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+nF(Math.sqrt(f.sse),f)+'.$$</p>';
+h+='thus giving '+lrQ.the(f)+' best degree-'+f.deg+' polynomial fit to the given data points as'+eq+'<p class="lr-p">Furthermore,'+(lrQ.on(f)?lrQ.fu(f,"{"+k+"}",v=>nF(v,f)):'$$\\min_{'+bs+'\\in\\mathbb{R}^{'+k+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+nF(Math.sqrt(f.sse),f)+'.$$</p>');
 ri.innerHTML=h;tex(ri)}
 function panel2(){const f=fit2();let h;if(f&&f.deg>1)return panelS(f);
-if(!f){h='<div class="lr-res">Add at least three data points to fit '+(dg>1?'a curved surface':'a plane')+' by least squares.</div>'}
+if(!f){h='<div class="lr-res">Add at least three data points to fit '+(dg>1?'a curved surface':'a plane')+' '+lrQ.how(2)+'.</div>'}
 else{const Q=vp2(),nv=v=>String(+(+v).toFixed(4)),row=k=>Q.map(p=>nv(p[k])).join('&'),b=zB(f.b,[1,Math.max(...Q.map(q=>Math.abs(q.a))),Math.max(...Q.map(q=>Math.abs(q.b)))],Math.max(...Q.map(q=>Math.abs(q.y)))),bs="\\boldsymbol{\\beta}",bv="\\begin{bmatrix}"+fmB(b[0])+"\\\\"+fmB(b[1])+"\\\\"+fmB(b[2])+"\\end{bmatrix}",sg=v=>(v<0?"-":"+"),
 eq="y="+fmB(b[0])+sg(b[1])+fmB(Math.abs(b[1]))+"\\,x^{(1)}"+sg(b[2])+fmB(Math.abs(b[2]))+"\\,x^{(2)}";
-h='For the given ($n='+f.n+'$) data points'+dsc()+' and the model$$y=\\beta_0+\\beta_1x^{(1)}+\\beta_2x^{(2)},$$we have$$\\mathbf{X}=\\begin{bmatrix}'+Q.map(()=>'1').join('&')+'\\\\'+row('a')+'\\\\'+row('b')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
-if(f.rank<3)h+='which has infinitely many solutions here: the 3 columns of $\\mathbf{X}$ are linearly dependent (its rank is '+f.rank+'), yet every solution gives the same best degree-1 polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
+h='For the given ($n='+f.n+'$) data points'+dsc()+' and the model$$y=\\beta_0+\\beta_1x^{(1)}+\\beta_2x^{(2)},$$we have$$\\mathbf{X}=\\begin{bmatrix}'+Q.map(()=>'1').join('&')+'\\\\'+row('a')+'\\\\'+row('b')+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+row('y')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">'+lrQ.ne(f,bs)+'';
+if(lrQ.on(f))h+=lrQ.sol(f,bs,bv);else if(f.rank<3)h+='which has infinitely many solutions here: the 3 columns of $\\mathbf{X}$ are linearly dependent (its rank is '+f.rank+'), yet every solution gives the same best degree-1 polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
-h+='thus giving the best degree-1 polynomial fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^3}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+nF(Math.sqrt(f.sse),f)+'.$$</p>'}
+h+='thus giving '+lrQ.the(f)+' best degree-1 polynomial fit to the given data points as$$'+eq+'.$$<p class="lr-p">Furthermore,'+(lrQ.on(f)?lrQ.fu(f,"{3}",v=>nF(v,f)):'$$\\min_{'+bs+'\\in\\mathbb{R}^3}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+nF(Math.sqrt(f.sse),f)+'.$$</p>')}
 ri.innerHTML=h;tex(ri)}
 function tb2f(){hd2();let h="";P.forEach((p,i)=>{h+='<tr><td>'+(i+1)+'</td>'+KEYS.map((k,j)=>'<td><input class="lr-in" data-i="'+i+'" data-k="'+k+'" inputmode="decimal" aria-label="'+(j<2?"x("+(j+1)+")":"y")+' of observation '+(i+1)+'"></td>').join('')+'<td class="lr-f"></td><td class="lr-e"></td><td><button type="button" class="lr-x" data-i="'+i+'" aria-label="Delete observation '+(i+1)+'">&#10005;</button></td></tr>'});
 tb2.innerHTML=h;tw2.hidden=!P.length;sync2()}
@@ -3451,7 +3583,7 @@ const up2=e=>{if(rot&&!rot.mv&&e&&e.type==="pointerup"&&e.pointerType==="touch")
 p2.querySelectorAll("[data-z2]").forEach(b=>b.onclick=()=>{const z=b.dataset.z2;if(z==="out")zoom2(2);else if(z==="in")zoom2(.5);else{fitR();az=.75;el=.5}ensure();plot2()});
 /* wait period after Clear (tab 2): the panel is inactive until the reset happens */
 let lk2=0;
-{const qb=window.lrQB({root,right:ri,n:()=>2,lab:j=>j?(L2.x2||"Regressor-2"):(L2.xl||"Regressor-1"),yl:()=>L2.yl||"",fit:()=>fit2(),uniq:f=>f.rank===f.p,ev:(f,x)=>f.ev(x[0],x[1])});const pq=panel2;panel2=function(){pq.apply(this,arguments);qb.sync()};qb.sync()}function lockSet2(on){const P=p2.querySelector(":scope>.bc-p");P.classList.toggle("lr-wait",on);P.querySelectorAll(":scope>*:not(.bc-hint)").forEach(e=>{e.inert=on})}
+{lrQ.bar(root,2,()=>{tipHide2();all2(false)},flash2,rest2);const qb=window.lrQB({root,right:ri,n:()=>2,lab:j=>j?(L2.x2||"Regressor-2"):(L2.xl||"Regressor-1"),yl:()=>L2.yl||"",fit:()=>fit2(),uniq:f=>f.rank===f.p&&!f.qn,ev:(f,x)=>f.ev(x[0],x[1])});const pq=panel2;panel2=function(){pq.apply(this,arguments);qb.sync()};qb.sync()}function lockSet2(on){const P=p2.querySelector(":scope>.bc-p");P.classList.toggle("lr-wait",on);P.querySelectorAll(":scope>*:not(.bc-hint)").forEach(e=>{e.inert=on})}
 setTimeout(()=>{const r=(window.__lrLk||0)-Date.now();if(r>0&&!p2.hidden)lockOn2(Math.ceil(r/1000))},0);
 function lockOn2(n0){if(!n0)window.__lrLk=Date.now()+4000;clearTimeout(et2);clearInterval(lk2);let n=n0||4;const say=()=>{clearTimeout(ftm2);hint2.style.color="";hint2.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet2(true);say();
 lk2=setInterval(()=>{if(!root.isConnected){clearInterval(lk2);return}n--;if(n>0){say();return}clearInterval(lk2);lk2=0;lockSet2(false);p2.querySelector('[data-d2="1"]').click();rs2.checked=true;az=.75;el=.5;R={a:[0,10],b:[0,10],y:[0,10]};hint2.style.color="";hint2.textContent=H2;all2(true)},1000)}
@@ -3522,21 +3654,21 @@ ev=x=>{let t=b[0];for(let j=0;j<k;j++)t+=b[j+1]*x[j];return t}}
 let sse=0;for(const q of Q){const e=q.y-ev(q.x);sse+=e*e}
 return{n,k,p,b,rank,sse,ev}}
 let fc3={k:"",v:null};
-function fit3(){const Q=vp3(),key=K+"|"+Q.map(q=>q.x.slice(0,K).join(",")+","+q.y).join(";");if(fc3.k===key)return fc3.v;const v=fitLin(Q,K);fc3={k:key,v};return v}
+function fit3(){const Q=vp3(),key=K+"|"+lrQ.q(3)+"|"+Q.map(q=>q.x.slice(0,K).join(",")+","+q.y).join(";");if(fc3.k===key)return fc3.v;const v=lrQ.f3(Q2=>fitLin(Q2,K),Q,K);fc3={k:key,v};return v}
 const WORD=["","","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen"];
 const mon3=(j,k)=>k===1?"x":"x^{("+j+")}";
 function panel3(){ex3.selectedIndex=exN3&&JSON.stringify([K,P3])===exS3?exI3:0;const f=fit3(),k=K,p=k+1,shape=k===1?"straight line":k===2?"plane":"hyperplane";
-if(!f){ri3.innerHTML='<div class="lr-res">Add at least '+WORD[p]+' data points to fit a best degree-1 polynomial by least squares.</div>';return}
+if(!f){ri3.innerHTML='<div class="lr-res">Add at least '+WORD[p]+' data points to fit a best degree-1 polynomial '+lrQ.how(3)+'.</div>';return}
 const Q=vp3(),nv=v=>String(+(+v).toPrecision(8)),b=zB(f.b,[1].concat(Array.from({length:k},(_,j)=>Math.max(...Q.map(q=>Math.abs(q.x[j]))))),Math.max(...Q.map(q=>Math.abs(q.y)))),bs="\\boldsymbol{\\beta}",
 bv="\\begin{bmatrix}"+b.map(fmB).join("\\\\")+"\\end{bmatrix}",
 rows=[Q.map(()=>'1').join('&')].concat(Array.from({length:k},(_,j)=>Q.map(q=>nv(q.x[j])).join('&'))).join('\\\\'),
 model="y=\\beta_0"+(k<=4?Array.from({length:k},(_,j)=>"+\\beta_"+(j+1)+mon3(j+1,k)).join(""):"+\\beta_1"+mon3(1,k)+"+\\beta_2"+mon3(2,k)+"+\\cdots+\\beta_{"+k+"}"+mon3(k,k))+",",
 tt=[fmB(b[0])].concat(Array.from({length:k},(_,j)=>(b[j+1]<0?"-":"+")+fmB(Math.abs(b[j+1]))+"\\,"+mon3(j+1,k))),
 eq=eqb("y="+tt.join("")+".",p<=3?0:"\\begin{aligned}y&="+tt.map((t,i)=>(i&&i%3===0?"\\\\&\\quad{}":"")+t).join("")+".\\end{aligned}");
-let h='For the given ($n='+f.n+'$) data points'+dsc3()+' and the model'+eqb(model)+'we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+Q.map(q=>nv(q.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}'+bs+'=\\mathbf{X}^\\intercal\\boldsymbol{y},$$';
-if(f.rank<p)h+='which has infinitely many solutions here: the '+p+' columns of $\\mathbf{X}$ are linearly dependent (its rank is '+f.rank+'), yet every solution gives the same best degree-1 polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
+let h='For the given ($n='+f.n+'$) data points'+dsc3()+' and the model'+eqb(model)+'we have$$\\mathbf{X}=\\begin{bmatrix}'+rows+'\\end{bmatrix}^\\intercal$$and$$\\boldsymbol{y}=\\begin{bmatrix}'+Q.map(q=>nv(q.y)).join('&')+'\\end{bmatrix}^\\intercal.$$<p class="lr-p">'+lrQ.ne(f,bs)+'';
+if(lrQ.on(f))h+=lrQ.sol(f,bs,bv);else if(f.rank<p)h+='which has infinitely many solutions here: the '+p+' columns of $\\mathbf{X}$ are linearly dependent (its rank is '+f.rank+'), yet every solution gives the same best degree-1 polynomial. The solution with the smallest $\\|'+bs+'\\|_2$ is$$'+bs+'='+bv+',$$';
 else h+='whose solution is$$'+bs+'='+bv+',$$';
-h+='thus giving the best degree-1 polynomial fit to the given data points as'+eq+'<p class="lr-p">Furthermore,$$\\min_{'+bs+'\\in\\mathbb{R}^{'+p+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+(nr=>nr===0||nr>=1||nr<1e-3?fmB(nr):String(+nr.toPrecision(4)))(Math.sqrt(f.sse)<1e-9*Math.max(1e-300,...Q.map(q=>Math.abs(q.y)))?0:Math.sqrt(f.sse))+'.$$</p>';
+h+='thus giving '+lrQ.the(f)+' best degree-1 polynomial fit to the given data points as'+eq+'<p class="lr-p">Furthermore,'+(lrQ.on(f)?lrQ.fu(f,"{"+p+"}",v=>(nr=>nr===0||nr>=1||nr<1e-3?fmB(nr):String(+nr.toPrecision(4)))(v<1e-9*Math.max(1e-300,...Q.map(q=>Math.abs(q.y)))?0:v)):'$$\\min_{'+bs+'\\in\\mathbb{R}^{'+p+'}}\\|\\boldsymbol{y}-\\mathbf{X}'+bs+'\\|_2=\\left|\\sqrt{\\sum_{i=1}^{'+f.n+'}e_i^2}\\,\\right|='+(nr=>nr===0||nr>=1||nr<1e-3?fmB(nr):String(+nr.toPrecision(4)))(Math.sqrt(f.sse)<1e-9*Math.max(1e-300,...Q.map(q=>Math.abs(q.y)))?0:Math.sqrt(f.sse))+'.$$</p>');
 ri3.innerHTML=h;tex(ri3)}
 function head3(){let h='<tr><th>$i$ (Observation)</th>';for(let j=1;j<=K;j++)h+='<th>$x_i^{('+j+')}$ (Regressor-'+j+')<button type="button" class="lr-x lr-cx" data-c="'+(j-1)+'" aria-label="Delete regressor '+j+'">&#10005;</button></th>';
 h+='<th>$y_i$ (Response-1)</th><th class="r">$\\tilde{y}_i$ (Predicted response-1)</th><th class="r">$e_i\\triangleq y_i-\\tilde{y}_i$ (Residual)</th><th></th></tr>';th3.innerHTML=h;hx3();tex(tw3)}
@@ -3557,7 +3689,7 @@ p3.querySelector('[data-a3="addc"]').onclick=()=>{if(K>=MAXK){flash3("At most "+
 th3.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;if(K<=MINK){flash3("At least "+MINK+" regressors are required in this section.");return}const c=+b.dataset.c;L3.xl.splice(c,1);P3.forEach(p=>{p.x.splice(c,1);p.x.push(null)});hint3.style.color="";hint3.textContent=H3;setK(K-1)});
 /* wait period after Clear (tab 3): the panel is inactive until the reset happens */
 let lk3=0;
-{const qb=window.lrQB({root,right:ri3,n:()=>K,lab:j=>L3.xl[j]||"Regressor-"+(j+1),yl:()=>L3.yl||"",fit:()=>fit3(),uniq:f=>f.rank===f.p,ev:(f,x)=>f.ev(x)});const pq=panel3;panel3=function(){pq.apply(this,arguments);qb.sync()};qb.sync()}function lockSet3(on){const P=p3.querySelector(":scope>.bc-p");P.classList.toggle("lr-wait",on);P.querySelectorAll(":scope>*:not(.bc-hint)").forEach(e=>{e.inert=on})}
+{lrQ.bar(root,3,()=>all3(false),flash3,rest3);const qb=window.lrQB({root,right:ri3,n:()=>K,lab:j=>L3.xl[j]||"Regressor-"+(j+1),yl:()=>L3.yl||"",fit:()=>fit3(),uniq:f=>f.rank===f.p&&!f.qn,ev:(f,x)=>f.ev(x)});const pq=panel3;panel3=function(){pq.apply(this,arguments);qb.sync()};qb.sync()}function lockSet3(on){const P=p3.querySelector(":scope>.bc-p");P.classList.toggle("lr-wait",on);P.querySelectorAll(":scope>*:not(.bc-hint)").forEach(e=>{e.inert=on})}
 setTimeout(()=>{const r=(window.__lrLk||0)-Date.now();if(r>0&&!p3.hidden)lockOn3(Math.ceil(r/1000))},0);
 function lockOn3(n0){if(!n0)window.__lrLk=Date.now()+4000;clearTimeout(et3);clearInterval(lk3);let n=n0||4;const say=()=>{clearTimeout(ftm3);hint3.style.color="";hint3.textContent="Everything cleared. Resetting, please wait\u2026 ready in "+n+" s."};lockSet3(true);say();
 lk3=setInterval(()=>{if(!root.isConnected){clearInterval(lk3);return}n--;if(n>0){say();return}clearInterval(lk3);lk3=0;lockSet3(false);hint3.style.color="";hint3.textContent=H3;setK(3)},1000)}
