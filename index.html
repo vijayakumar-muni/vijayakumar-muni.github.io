@@ -3161,8 +3161,8 @@ on:f=>!!f&&f.qq!==undefined,
 the:f=>f&&f.qn?"a":"the",
 ne(f,bs){if(!(f&&f.qq!==undefined))return"Least-squares normal equation:$$\\mathbf{X}^\\intercal\\mathbf{X}"+bs+"=\\mathbf{X}^\\intercal\\boldsymbol{y},$$";
 const q=f.qq,n=f.n,E="\\|\\boldsymbol{y}-\\mathbf{X}"+BS+"\\|",e="e_i=y_i-(\\mathbf{X}"+BS+")_i";
-if(q===1)return"For $q=1$ there is no normal equation, because $"+E+"_1=\\sum_{i=1}^{"+n+"}|e_i|$, with $"+e+"$, is not differentiable. The minimiser solves the linear program$$\\begin{aligned}\\min_{"+BS+",\\,\\boldsymbol{u},\\,\\boldsymbol{v}}\\ &\\sum_{i=1}^{"+n+"}(u_i+v_i)\\\\\\text{subject to}\\ &\\mathbf{X}"+BS+"+\\boldsymbol{u}-\\boldsymbol{v}=\\boldsymbol{y},\\\\&\\boldsymbol{u},\\boldsymbol{v}\\ge\\mathbf{0}.\\end{aligned}$$";
-if(q===Infinity)return"For $q=\\infty$ there is no normal equation, because $"+E+"_\\infty=\\max_i|e_i|$, with $"+e+"$, is not differentiable. The minimiser solves the linear program$$\\begin{aligned}\\min_{"+BS+",\\,t}\\ &t\\\\\\text{subject to}\\ &-t\\le y_i-(\\mathbf{X}"+BS+")_i\\le t,\\\\&i=1,\\dots,"+n+".\\end{aligned}$$";
+if(q===1)return"For $q=1$ there is no normal equation, because $"+E+"_1=\\sum_{i=1}^{"+n+"}|e_i|$, with $"+e+"$, is not differentiable. The minimiser solves the linear program$$\\begin{array}{ll}\\min_{"+BS+",\\,\\boldsymbol{u},\\,\\boldsymbol{v}}&\\sum_{i=1}^{"+n+"}(u_i+v_i)\\\\\\text{subject to}&\\mathbf{X}"+BS+"+\\boldsymbol{u}-\\boldsymbol{v}=\\boldsymbol{y},\\\\&\\boldsymbol{u}\\ge\\mathbf{0},\\ \\boldsymbol{v}\\ge\\mathbf{0}.\\end{array}$$";
+if(q===Infinity)return"For $q=\\infty$ there is no normal equation, because $"+E+"_\\infty=\\max_i|e_i|$, with $"+e+"$, is not differentiable. The minimiser solves the linear program$$\\begin{array}{ll}\\min_{"+BS+",\\,t}&t\\\\\\text{subject to}&-t\\le y_i-(\\mathbf{X}"+BS+")_i\\le t,\\\\&i=1,\\dots,"+n+".\\end{array}$$";
 return"Normal equation for $q="+qt(q)+"$ (the gradient of $"+E+"_q^q$ vanishes), with $"+e+"$:$$\\mathbf{X}^\\intercal\\boldsymbol{d}=\\mathbf{0},\\quad d_i=\\operatorname{sgn}(e_i)\\,|e_i|^{"+qt(q-1)+"},$$"},
 sol(f,bs,bv){const q=f.qq,lin=q===1||q===Infinity,def=f.same!==undefined?f.same:f.rank<f.p,dg=f.deg||1,nl=bs+"="+bv+",$$";
 let why;if(f.same!==undefined)why=f.deg>1?"the $x_i$ take only "+f.m+" distinct value"+(f.m>1?"s":"")+", fewer than "+(f.deg+1)+", so the columns of $\\mathbf{X}$ are linearly dependent":"all $x_i$ are equal, so the two columns of $\\mathbf{X}$ are linearly dependent";
@@ -3192,7 +3192,7 @@ inf.onclick=()=>{QS[t]=QS[t]===Infinity?2:Infinity;go()};
 show();tx(bar)},
 _t:{basis,newton,lp,exact,fitted,qnorm}};
 window.lrQ=api})()}catch(e){console.error("[lrQ]",e)}
-</script>   
+</script>
 <script>
 /* linear regression demos (all three tabs): box for typing the regressor value(s) and reading the predicted response */
 window.lrQB=function(c){
